@@ -1,0 +1,92 @@
+{
+  "digital": {
+    "pricing": {
+      "details": "Voir les détails"
+    },
+    "licenses": {
+      "title": "Licences et téléchargements",
+      "empty": "Tu n'as pas encore de licence.",
+      "key": "Clé de licence",
+      "status": {
+        "active": "Active",
+        "revoked": "Révoquée",
+        "expired": "Expirée"
+      },
+      "revoked_reason": "Raison",
+      "activations": "Activations",
+      "unlimited": "Illimité",
+      "expires": "Expire le",
+      "purchased": "Acheté le",
+      "downloads": "Téléchargements",
+      "download": "Télécharger",
+      "latest": "Dernière",
+      "version": "Version",
+      "file": "Fichier",
+      "size": "Taille",
+      "download_error": "Le téléchargement n'a pas pu démarrer. Réessaie.",
+      "need_help": "Besoin d'aide ?",
+      "contact_support": "Contacter le support"
+    },
+    "changelog": {
+      "all": "Toutes les versions",
+      "empty": "Aucune version pour le moment.",
+      "version": "Version {{ version }}"
+    },
+    "units": {
+      "b": "o",
+      "kb": "Ko",
+      "mb": "Mo",
+      "gb": "Go"
+    }
+  },
+  "content": {
+    "digital": {
+      "hero_heading": "Un logiciel qui fonctionne dès le jour de l'achat",
+      "hero_subheading": "Clés de licence immédiates, téléchargements et mises à jour gratuites pour chaque offre.",
+      "see_pricing": "Voir les tarifs",
+      "read_docs": "Lire la documentation",
+      "features_heading": "Pourquoi nos clients nous choisissent",
+      "feature_instant": "Livraison immédiate",
+      "feature_instant_text": "Ta clé de licence et ton lien de téléchargement apparaissent juste après le paiement.",
+      "feature_updates": "Mises à jour gratuites",
+      "feature_updates_text": "Chaque nouvelle version est dans ton compte tant que ta licence est active.",
+      "pricing_heading": "Tarifs",
+      "pricing_text": "Choisis l'offre qui te convient. Les prix sont affichés dans ta devise.",
+      "pricing_note": "Les taxes sont calculées au paiement.",
+      "per_year": "/ an",
+      "most_popular": "Le plus populaire",
+      "plan_starter_features": "1 appareil\nToutes les fonctions de base\nSupport par e-mail",
+      "plan_pro_features": "3 appareils\nToutes les fonctions\nSupport prioritaire",
+      "plan_team_features": "10 appareils\nGestion d'équipe\nSupport dédié",
+      "changelog_heading": "Nouveautés",
+      "release_110": "<p>Démarrage plus rapide et nouveau thème sombre.</p>",
+      "release_100": "<p>Première version publique.</p>",
+      "resources_heading": "Ressources",
+      "docs": "Documentation",
+      "docs_text": "Guides d'installation et d'utilisation du produit.",
+      "my_licenses": "Mes licences",
+      "my_licenses_text": "Clés de licence et téléchargements de tes achats.",
+      "support": "Support",
+      "support_text": "Une question sur ta licence ? Nous sommes là pour t'aider.",
+      "faq_delivery_question": "Comment recevoir mon produit ?",
+      "faq_delivery_answer": "<p>Juste après le paiement, ta clé de licence et ton téléchargement apparaissent sur la page Licences et dans ton e-mail.</p>",
+      "faq_devices_question": "Sur combien d'appareils puis-je l'utiliser ?",
+      "faq_devices_answer": "<p>Chaque offre indique son nombre d'activations. La page Licences montre combien tu en as utilisé.</p>",
+      "faq_updates_question": "Les mises à jour sont-elles incluses ?",
+      "faq_updates_answer": "<p>Oui. Les nouvelles versions sont gratuites tant que ta licence est active.</p>",
+      "products": "Produits",
+      "pricing": "Tarifs",
+      "changelog": "Journal des modifications",
+      "announcement": "La version 1.1 est sortie : découvre les nouveautés",
+      "footer_text": "<p>Produits numériques livrés instantanément.</p>",
+      "licenses_text": "Clés de licence et téléchargements pour tous tes achats.",
+      "view_licenses": "Voir mes licences",
+      "product_delivery_text": "<p>Ta clé de licence et ton lien de téléchargement sont livrés juste après le paiement.</p>",
+      "whats_included": "Ce qui est inclus",
+      "included_key": "Clé de licence",
+      "included_key_text": "Une clé personnelle pour activer le produit.",
+      "included_download": "Téléchargement",
+      "included_download_text": "La dernière version, et les précédentes dans ton compte."
+    }
+  }
+}

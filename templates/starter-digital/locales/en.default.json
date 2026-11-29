@@ -1,0 +1,92 @@
+{
+  "digital": {
+    "pricing": {
+      "details": "See details"
+    },
+    "licenses": {
+      "title": "Licenses & downloads",
+      "empty": "You don't have any licenses yet.",
+      "key": "License key",
+      "status": {
+        "active": "Active",
+        "revoked": "Revoked",
+        "expired": "Expired"
+      },
+      "revoked_reason": "Reason",
+      "activations": "Activations",
+      "unlimited": "Unlimited",
+      "expires": "Expires",
+      "purchased": "Purchased",
+      "downloads": "Downloads",
+      "download": "Download",
+      "latest": "Latest",
+      "version": "Version",
+      "file": "File",
+      "size": "Size",
+      "download_error": "The download could not be started. Try again.",
+      "need_help": "Need help?",
+      "contact_support": "Contact support"
+    },
+    "changelog": {
+      "all": "All releases",
+      "empty": "No releases yet.",
+      "version": "Version {{ version }}"
+    },
+    "units": {
+      "b": "B",
+      "kb": "KB",
+      "mb": "MB",
+      "gb": "GB"
+    }
+  },
+  "content": {
+    "digital": {
+      "hero_heading": "Software that works the day you buy it",
+      "hero_subheading": "Instant license keys, downloads and free updates for every plan.",
+      "see_pricing": "See pricing",
+      "read_docs": "Read the docs",
+      "features_heading": "Why customers choose us",
+      "feature_instant": "Instant delivery",
+      "feature_instant_text": "Your license key and download link appear right after payment.",
+      "feature_updates": "Free updates",
+      "feature_updates_text": "Every new version is in your account while your license is active.",
+      "pricing_heading": "Pricing",
+      "pricing_text": "Pick the plan that fits you. Prices are shown in your currency.",
+      "pricing_note": "Taxes are calculated at checkout.",
+      "per_year": "/ year",
+      "most_popular": "Most popular",
+      "plan_starter_features": "1 device\nAll core features\nEmail support",
+      "plan_pro_features": "3 devices\nAll features\nPriority support",
+      "plan_team_features": "10 devices\nTeam management\nDedicated support",
+      "changelog_heading": "What's new",
+      "release_110": "<p>Faster start-up and a new dark theme.</p>",
+      "release_100": "<p>First public release.</p>",
+      "resources_heading": "Resources",
+      "docs": "Docs",
+      "docs_text": "Guides for installing and using the product.",
+      "my_licenses": "My licenses",
+      "my_licenses_text": "License keys and downloads for your purchases.",
+      "support": "Support",
+      "support_text": "Questions about your license? We are here to help.",
+      "faq_delivery_question": "How do I receive my product?",
+      "faq_delivery_answer": "<p>Right after payment, your license key and download appear on the Licenses page and in your email.</p>",
+      "faq_devices_question": "On how many devices can I use it?",
+      "faq_devices_answer": "<p>Each plan lists its number of activations. The Licenses page shows how many you have used.</p>",
+      "faq_updates_question": "Are updates included?",
+      "faq_updates_answer": "<p>Yes. New versions are free while your license is active.</p>",
+      "products": "Products",
+      "pricing": "Pricing",
+      "changelog": "Changelog",
+      "announcement": "Version 1.1 is out: see what's new",
+      "footer_text": "<p>Digital products with instant delivery.</p>",
+      "licenses_text": "License keys and downloads for everything you bought.",
+      "view_licenses": "View my licenses",
+      "product_delivery_text": "<p>Your license key and download link are delivered instantly after payment.</p>",
+      "whats_included": "What's included",
+      "included_key": "License key",
+      "included_key_text": "A personal key to activate the product.",
+      "included_download": "Download",
+      "included_download_text": "The latest version, with earlier ones in your account."
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "heading": "t:content.games.hero_heading",
+        "subheading": "t:content.games.hero_subheading",
+        "height": "medium",
+        "alignment": "center"
+      },
+      "blocks": {
+        "shop": { "type": "button", "settings": { "label": "t:content.hero.shop_button", "link": "/store", "style": "primary" } },
+        "vote": { "type": "button", "settings": { "label": "t:content.games.vote_button", "link": "/vote", "style": "secondary" } }
+      },
+      "block_order": ["shop", "vote"]
+    },
+    "servers": {
+      "type": "server-list",
+      "settings": { "heading": "t:content.games.servers_heading", "columns": "3" }
+    },
+    "ranks": {
+      "type": "rank-tiers",
+      "settings": { "heading": "t:content.games.ranks_heading", "text": "t:content.games.ranks_text", "limit": 4 }
+    },
+    "cosmetics": {
+      "type": "rank-tiers",
+      "settings": { "heading": "t:content.games.cosmetics_heading", "text": "t:content.games.cosmetics_text", "limit": 4, "show_description": false, "muted_background": true }
+    },
+    "stats": { "type": "stats", "settings": { "show_sales": false } },
+    "news": { "type": "latest-posts", "settings": { "heading": "t:content.announcements", "limit": 3 } },
+    "discord": { "type": "discord-widget", "settings": { "invite_url": "https://discord.com" } },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q1": { "type": "question", "settings": { "question": "t:content.games.faq_join_question", "answer": "t:content.games.faq_join_answer" } },
+        "q2": { "type": "question", "settings": { "question": "t:content.faq.delivery_question", "answer": "t:content.faq.delivery_answer" } },
+        "q3": { "type": "question", "settings": { "question": "t:content.games.faq_chest_question", "answer": "t:content.games.faq_chest_answer" } }
+      },
+      "block_order": ["q1", "q2", "q3"]
+    }
+  },
+  "order": ["hero", "servers", "ranks", "cosmetics", "stats", "news", "discord", "faq"]
+}

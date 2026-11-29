@@ -1,0 +1,75 @@
+{%- comment -%}
+  Status page: 404, maintenance (errors/404.json, errors/maintenance.json). If the heading and text are empty, the
+  default text from locales is used. The 500 page is intentionally a .liquid template (templates/errors/500.liquid):
+  .liquid templates also work in v2.
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+<div class="section">
+  <div class="container">
+    <div class="message-page">
+      {%- if s.kind == 'not_found' -%}<div class="message-page__code" aria-hidden="true">404</div>{%- endif -%}
+      <h1 class="h2">
+        {%- if s.heading != blank -%}{{ s.heading }}
+        {%- elsif s.kind == 'maintenance' -%}{{ 'errors.maintenance_title' | t }}
+        {%- else -%}{{ 'errors.not_found_title' | t }}{%- endif -%}
+      </h1>
+      <p class="muted">
+        {%- if s.text != blank -%}{{ s.text }}
+        {%- elsif s.kind == 'maintenance' -%}{{ 'errors.maintenance_text' | t }}
+        {%- else -%}{{ 'errors.not_found_text' | t }}{%- endif -%}
+      </p>
+      {%- if s.show_buttons -%}
+        <p class="hero__actions" style="justify-content: center;">
+          <a class="button button--primary" href="{{ '/' | locale_url }}">{{ 'general.back_home' | t }}</a>
+          {%- if s.kind == 'not_found' -%}<a class="button button--secondary" href="{{ '/search' | locale_url }}">{{ 'search.title' | t }}</a>{%- endif -%}
+        </p>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main-message.name",
+  "settings": [
+    {
+      "type": "select",
+      "id": "kind",
+      "label": "t:sections.main-message.settings.kind.label",
+      "default": "not_found",
+      "options": [
+        {
+          "value": "not_found",
+          "label": "t:sections.main-message.settings.kind.options.not_found"
+        },
+        {
+          "value": "maintenance",
+          "label": "t:sections.main-message.settings.kind.options.maintenance"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.main-message.settings.heading.label",
+      "info": "t:sections.main-message.settings.heading.info"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:sections.main-message.settings.text.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_buttons",
+      "label": "t:sections.main-message.settings.show_buttons.label",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.main-message.presets.preset_1.name"
+    }
+  ]
+}
+{% endschema %}

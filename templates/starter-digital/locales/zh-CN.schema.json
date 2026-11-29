@@ -1,0 +1,80 @@
+{
+  "sections": {
+    "pricing-plans": {
+      "name": "价格方案",
+      "settings": {
+        "note": {
+          "label": "方案下方的说明"
+        },
+        "show_details_link": {
+          "label": "商品页面链接"
+        }
+      },
+      "blocks": {
+        "plan": {
+          "name": "方案",
+          "settings": {
+            "title": {
+              "info": "留空：商品名称"
+            },
+            "period": {
+              "label": "计费周期标签"
+            },
+            "features": {
+              "label": "功能",
+              "info": "每行一个功能"
+            },
+            "badge": {
+              "label": "徽标"
+            },
+            "highlight": {
+              "label": "突出显示此方案"
+            }
+          }
+        }
+      }
+    },
+    "main-licenses": {
+      "name": "许可证与下载",
+      "settings": {
+        "files_limit": {
+          "label": "每个许可证显示的版本数"
+        },
+        "support_link": {
+          "label": "支持链接"
+        }
+      }
+    },
+    "changelog": {
+      "name": "版本说明",
+      "settings": {
+        "limit": {
+          "label": "显示的版本数"
+        },
+        "mark_latest": {
+          "label": "标记最新版本"
+        },
+        "all_link": {
+          "label": "\"全部版本\"链接"
+        }
+      },
+      "blocks": {
+        "release": {
+          "name": "版本",
+          "settings": {
+            "version": {
+              "label": "版本号"
+            },
+            "date": {
+              "label": "发布日期",
+              "info": "按输入内容显示，例如 2026-11-27"
+            },
+            "notes": {
+              "label": "版本说明"
+            }
+          }
+        }
+      }
+    }
+  }
+}

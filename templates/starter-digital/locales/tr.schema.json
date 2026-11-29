@@ -1,0 +1,80 @@
+{
+  "sections": {
+    "pricing-plans": {
+      "name": "Fiyat paketleri",
+      "settings": {
+        "note": {
+          "label": "Paketlerin altındaki not"
+        },
+        "show_details_link": {
+          "label": "Ürün sayfası bağlantısı"
+        }
+      },
+      "blocks": {
+        "plan": {
+          "name": "Paket",
+          "settings": {
+            "title": {
+              "info": "Boş: ürün adı"
+            },
+            "period": {
+              "label": "Ödeme dönemi etiketi"
+            },
+            "features": {
+              "label": "Özellikler",
+              "info": "Her satıra bir özellik"
+            },
+            "badge": {
+              "label": "Rozet"
+            },
+            "highlight": {
+              "label": "Bu paketi vurgula"
+            }
+          }
+        }
+      }
+    },
+    "main-licenses": {
+      "name": "Lisanslar ve indirmeler",
+      "settings": {
+        "files_limit": {
+          "label": "Lisans başına listelenen sürüm"
+        },
+        "support_link": {
+          "label": "Destek bağlantısı"
+        }
+      }
+    },
+    "changelog": {
+      "name": "Sürüm notları",
+      "settings": {
+        "limit": {
+          "label": "Gösterilecek sürüm sayısı"
+        },
+        "mark_latest": {
+          "label": "En yeni sürümü işaretle"
+        },
+        "all_link": {
+          "label": "\"Bütün sürümler\" bağlantısı"
+        }
+      },
+      "blocks": {
+        "release": {
+          "name": "Sürüm",
+          "settings": {
+            "version": {
+              "label": "Sürüm"
+            },
+            "date": {
+              "label": "Yayın tarihi",
+              "info": "Yazıldığı gibi gösterilir, ör. 2026-11-27"
+            },
+            "notes": {
+              "label": "Sürüm notları"
+            }
+          }
+        }
+      }
+    }
+  }
+}

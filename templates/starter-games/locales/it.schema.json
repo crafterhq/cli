@@ -1,0 +1,78 @@
+{
+  "sections": {
+    "server-list": {
+      "name": "Elenco server",
+      "settings": {
+        "show_address": {
+          "label": "Indirizzo del server con pulsante copia"
+        },
+        "show_game": {
+          "label": "Mostra il gioco"
+        }
+      }
+    },
+    "rank-tiers": {
+      "name": "Gradi e cosmetici",
+      "settings": {
+        "category": {
+          "info": "Vuoto: tutti i prodotti del negozio"
+        },
+        "show_images": {
+          "label": "Mostra immagini"
+        },
+        "show_description": {
+          "label": "Mostra descrizione"
+        }
+      }
+    },
+    "main-chest": {
+      "name": "Baule",
+      "settings": {
+        "show_used": {
+          "label": "Mostra oggetti usati"
+        }
+      }
+    },
+    "main-vote": {
+      "name": "Voto"
+    },
+    "main-punishments": {
+      "name": "Sanzioni",
+      "settings": {
+        "show_filters": {
+          "label": "Filtri per tipo"
+        },
+        "show_staff": {
+          "label": "Mostra membro dello staff"
+        }
+      }
+    },
+    "discord-widget": {
+      "name": "Discord",
+      "settings": {
+        "invite_url": {
+          "label": "Link di invito"
+        },
+        "server_id": {
+          "label": "ID del server per il widget",
+          "info": "Attiva il widget nelle impostazioni del server Discord, poi incolla l'ID del server. Lascia vuoto per nasconderlo."
+        },
+        "widget_theme": {
+          "label": "Tema del widget",
+          "options": {
+            "dark": "Scuro",
+            "light": "Chiaro"
+          }
+        }
+      }
+    },
+    "player-account": {
+      "name": "Account Minecraft",
+      "settings": {
+        "show_uuid": {
+          "label": "Mostra UUID con pulsante copia"
+        }
+      }
+    }
+  }
+}

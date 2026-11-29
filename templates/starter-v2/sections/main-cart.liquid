@@ -1,0 +1,134 @@
+{%- comment -%}
+  /cart: the cart lives in the storefront (#434: signed cookie for visitors, account when signed in). The first view is
+  rendered on the server from the `cart` object (no JS needed); Crafter.cart makes changes and assets/theme.js re-renders
+  the lines the same way, with amounts printed via Crafter.money.format.
+  The checkout button calls Crafter.checkout() (/checkout?purpose=cart); without JS the link goes to the same URL.
+  Checkout does not open with a language prefix (it reads the language from the referring page), so the URL is not
+  prefixed with locale_url.
+  If the customer sees a currency other than the store's, amounts are estimates; the final amount is set at checkout.
+  JS reads its strings from the theme-strings JSON block in the layout, so all strings come from locales/ files.
+  Coupon (#476): the code is applied with Crafter.cart.setCoupon and validated on the server immediately (if invalid the
+  cart does not change and the error is shown below the form). An applied coupon appears as a tag with a remove button.
+  cart.total_price is the amount after the coupon discount, cart.items_subtotal_price the subtotal before discount.
+  The form needs JS; it is shown once the SDK is ready.
+  data-cart-state: the cart signature of this render (coupon|line:qty). When an older SDK (no discount field) changes
+  the cart, theme.js re-renders the section from the server; if the signature is unchanged it does not (no loop).
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+{%- assign default_heading = 'cart.title' | t -%}
+<div class="section">
+  <div class="container">
+    <div class="section-heading"><h1>{{ s.heading | default: default_heading }}</h1></div>
+    {%- assign cart_items = cart.items -%}
+    {%- assign cart_lines = cart_items.size | default: 0 -%}
+    {%- assign cart_coupon = cart.coupon -%}
+    {%- assign coupon_discount = cart.coupon_discount | default: 0 -%}
+    {%- capture cart_state -%}{{ cart_coupon }}|{%- for item in cart_items -%}{{ item.id }}:{{ item.quantity }},{%- endfor -%}{%- endcapture -%}
+    <div data-cart data-cart-state="{{ cart_state }}">
+      <p class="empty" data-cart-empty{% if cart_lines > 0 %} hidden{% endif %}>
+        {{ 'cart.empty' | t }}
+        {%- if s.show_continue -%}<br><a class="button button--primary" href="{{ s.continue_link | default: '/store' }}" style="margin-top: 1rem;">{{ 'cart.continue' | t }}</a>{%- endif -%}
+      </p>
+      <div class="cart-layout" data-cart-content{% if cart_lines == 0 %} hidden{% endif %}>
+        <ul class="cart-lines" data-cart-lines aria-live="polite">
+          {%- for item in cart_items -%}
+            <li class="cart-line" data-line-id="{{ item.id }}" data-line-quantity-value="{{ item.quantity }}">
+              <div class="cart-line__media">
+                {%- if item.image -%}<img src="{{ item.image }}" alt="" width="64" height="64" data-line-image>{%- else -%}<img alt="" width="64" height="64" data-line-image hidden>{%- endif -%}
+              </div>
+              <div>
+                <p class="cart-line__title" data-line-name>{%- if item.url -%}<a href="{{ item.url | locale_url }}">{{ item.title | default: item.name }}</a>{%- else -%}{{ item.title | default: item.name }}{%- endif -%}</p>
+                <div class="cart-line__qty">
+                  <button type="button" data-line-decrease aria-label="{{ 'cart.decrease' | t }}">−</button>
+                  <span data-line-quantity>{{ item.quantity }}</span>
+                  <button type="button" data-line-increase aria-label="{{ 'cart.increase' | t }}">+</button>
+                </div>
+              </div>
+              <div class="text-center">
+                <div data-line-total>{{ item.line_price | money }}</div>
+                <button type="button" class="button button--link button--sm" data-line-remove>{{ 'cart.remove' | t }}</button>
+              </div>
+            </li>
+          {%- endfor -%}
+        </ul>
+        <aside class="cart-summary" aria-label="{{ 'cart.summary' | t }}">
+          <div class="cart-coupon" data-coupon>
+            <form class="cart-coupon__form" data-coupon-form hidden novalidate>
+              <label class="visually-hidden" for="CartCouponCode-{{ section.id }}">{{ 'cart.coupon.label' | t }}</label>
+              <input class="input" type="text" id="CartCouponCode-{{ section.id }}" name="code" placeholder="{{ 'cart.coupon.label' | t }}" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="64" aria-describedby="CartCouponMessage-{{ section.id }}" data-coupon-input>
+              <button type="submit" class="button button--secondary">{{ 'cart.coupon.apply' | t }}</button>
+            </form>
+            <div class="cart-coupon__applied" tabindex="-1" data-coupon-applied{% if cart_coupon == blank %} hidden{% endif %}>
+              <span class="visually-hidden">{{ 'cart.coupon.applied' | t }}</span>
+              <span class="cart-coupon__code" data-coupon-code>{{ cart_coupon }}</span>
+              <button type="button" class="cart-coupon__remove" id="CartCouponRemove-{{ section.id }}" aria-label="{{ 'cart.coupon.remove' | t: code: cart_coupon }}" data-coupon-remove>{% render 'icon', name: 'x' %}</button>
+            </div>
+            <p class="cart-coupon__note muted" data-coupon-free hidden>{{ 'cart.coupon.free_product' | t }}</p>
+            <p class="cart-coupon__message" id="CartCouponMessage-{{ section.id }}" role="status" aria-live="polite" data-coupon-message></p>
+          </div>
+          <div class="cart-summary__totals" data-cart-totals>
+            <div class="cart-summary__row"><span>{{ 'cart.subtotal' | t }}</span><span data-cart-subtotal>{%- if cart_lines > 0 -%}{{ cart.items_subtotal_price | money }}{%- endif -%}</span></div>
+            <div class="cart-summary__row cart-summary__row--discount" data-cart-discount-row{% unless coupon_discount > 0 %} hidden{% endunless %}><span data-cart-discount-label>{{ 'cart.coupon.discount' | t: code: cart_coupon }}</span><span data-cart-discount>{%- if coupon_discount > 0 -%}−{{ coupon_discount | money }}{%- endif -%}</span></div>
+            <div class="cart-summary__row cart-summary__row--total"><span>{{ 'cart.total' | t }}</span><span data-cart-total>{%- if cart_lines > 0 -%}{{ cart.total_price | money }}{%- endif -%}</span></div>
+          </div>
+          {%- if localization.currency and localization.currency.iso_code != website.currency -%}
+            <p class="muted">{{ 'cart.estimated' | t }}</p>
+          {%- endif -%}
+          {%- if s.note != blank -%}<div class="rte muted">{{ s.note | raw }}</div>{%- endif -%}
+          <a class="button button--primary button--block" href="/checkout?purpose=cart" data-checkout>{{ 'cart.checkout' | t }}</a>
+          {%- if s.show_continue -%}<a class="button button--secondary button--block" href="{{ s.continue_link | default: '/store' }}">{{ 'cart.continue' | t }}</a>{%- endif -%}
+        </aside>
+      </div>
+      <template data-cart-line-template>
+        <li class="cart-line">
+          <div class="cart-line__media"><img alt="" width="64" height="64" data-line-image hidden></div>
+          <div>
+            <p class="cart-line__title" data-line-name></p>
+            <div class="cart-line__qty">
+              <button type="button" data-line-decrease>−</button>
+              <span data-line-quantity></span>
+              <button type="button" data-line-increase>+</button>
+            </div>
+          </div>
+          <div class="text-center">
+            <div data-line-total></div>
+            <button type="button" class="button button--link button--sm" data-line-remove>{{ 'cart.remove' | t }}</button>
+          </div>
+        </li>
+      </template>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main-cart.name",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.main-cart.settings.heading.label",
+      "default": "t:content.common.cart"
+    },
+    {
+      "type": "richtext",
+      "id": "note",
+      "label": "t:sections.main-cart.settings.note.label",
+      "default": "t:content.cart_note"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_continue",
+      "label": "t:sections.main-cart.settings.show_continue.label",
+      "default": true
+    },
+    {
+      "type": "url",
+      "id": "continue_link",
+      "label": "t:sections.main-cart.settings.continue_link.label",
+      "default": "/store"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,31 @@
+{
+  "type": "header",
+  "name": "Header group",
+  "sections": {
+    "announcement": {
+      "type": "announcement-bar",
+      "settings": {
+        "text": "t:content.announcement",
+        "link": "/store",
+        "dismissible": true
+      }
+    },
+    "header": {
+      "type": "header",
+      "settings": {
+        "menu_alignment": "center",
+        "sticky": true
+      },
+      "blocks": {
+        "store": { "type": "link", "settings": { "label": "t:content.common.store", "url": "/store" } },
+        "vote": { "type": "link", "settings": { "label": "t:content.games.vote", "url": "/vote" } },
+        "punishments": { "type": "link", "settings": { "label": "t:content.games.punishments", "url": "/punishments" } },
+        "forum": { "type": "link", "settings": { "label": "t:content.common.forum", "url": "/forum" } },
+        "help": { "type": "link", "settings": { "label": "t:content.common.help", "url": "/help" } },
+        "chest": { "type": "cta", "settings": { "label": "t:content.games.chest", "url": "/chest" } }
+      },
+      "block_order": ["store", "vote", "punishments", "forum", "help", "chest"]
+    }
+  },
+  "order": ["announcement", "header"]
+}

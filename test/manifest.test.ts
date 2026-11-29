@@ -7,8 +7,8 @@ import { makeTempDir } from './helpers';
 const THEME_ID = '11111111-2222-3333-4444-555555555555';
 const SERVER_MANIFEST = {
     marketplaceThemeId: THEME_ID,
-    name: 'Server Name',
-    description: 'Server description',
+    name: 'Sunucu Adı',
+    description: 'Sunucu açıklaması',
     version: '1.0.0',
     author: { id: 'u1', name: 'Dev' },
 };
@@ -42,14 +42,14 @@ describe('mergeManifest', () => {
         expect(merged.themeVersion).toBe(2);
         expect(merged.name).toBe('Yerel Ad');
         expect(merged.version).toBe('2.3.0');
-        expect(merged.description).toBe('Server description');
+        expect(merged.description).toBe('Sunucu açıklaması');
         expect(merged.author).toEqual(SERVER_MANIFEST.author);
         expect(added.sort()).toEqual(['author', 'description']);
     });
 });
 
 describe('syncManifest: the local manifest is never overwritten', () => {
-    it('does not touch the file or ask when no fields are missing', async () => {
+    it('leaves the file alone and does not prompt when no field is missing', async () => {
         const local = { ...SERVER_MANIFEST, themeVersion: 2, name: 'v2 Tema' };
         const root = await project(local);
         const before = await rawManifest(root);
@@ -60,7 +60,7 @@ describe('syncManifest: the local manifest is never overwritten', () => {
         expect(await rawManifest(root)).toBe(before);
     });
 
-    it('leaves the file unchanged if the user declines (themeVersion is not lost)', async () => {
+    it('the file is unchanged if the user declines (themeVersion is kept)', async () => {
         const root = await project({ marketplaceThemeId: THEME_ID, themeVersion: 2 });
         const before = await rawManifest(root);
         const o = opts(false);
@@ -70,14 +70,14 @@ describe('syncManifest: the local manifest is never overwritten', () => {
         expect(await rawManifest(root)).toBe(before);
     });
 
-    it('adds only missing fields if the user confirms, themeVersion stays', async () => {
+    it('if the user confirms only missing fields are added and themeVersion stays', async () => {
         const root = await project({ marketplaceThemeId: THEME_ID, themeVersion: 2, version: '2.0.0' });
         const outcome = await syncManifest(root, THEME_ID, async () => SERVER_MANIFEST, opts(true));
         expect(outcome).toBe('updated');
         const m = await readManifest(root);
         expect(m.themeVersion).toBe(2);
         expect(m.version).toBe('2.0.0');
-        expect(m.name).toBe('Server Name');
+        expect(m.name).toBe('Sunucu Adı');
     });
 
     it('writes nothing in non-interactive mode', async () => {
@@ -90,7 +90,7 @@ describe('syncManifest: the local manifest is never overwritten', () => {
         expect(await rawManifest(root)).toBe(before);
     });
 
-    it('does not touch a corrupt JSON file', async () => {
+    it('does not touch a malformed JSON file', async () => {
         const root = await project(undefined, '{ "themeVersion": 2, ');
         const o = opts(true);
         const outcome = await syncManifest(root, THEME_ID, async () => SERVER_MANIFEST, o);
@@ -98,7 +98,7 @@ describe('syncManifest: the local manifest is never overwritten', () => {
         expect(await rawManifest(root)).toBe('{ "themeVersion": 2, ');
     });
 
-    it('does not touch the file if the server returns an error', async () => {
+    it('does not touch the file when the server errors', async () => {
         const root = await project({ marketplaceThemeId: THEME_ID, themeVersion: 2, name: 'x', description: 'y', version: '1', author: {} });
         const before = await rawManifest(root);
         const outcome = await syncManifest(root, THEME_ID, async () => { throw new Error('500'); }, opts(true));
@@ -106,7 +106,7 @@ describe('syncManifest: the local manifest is never overwritten', () => {
         expect(await rawManifest(root)).toBe(before);
     });
 
-    it('creates the file only with confirmation if it does not exist', async () => {
+    it('creates a missing file only after confirmation', async () => {
         const declinedRoot = await project();
         expect(await syncManifest(declinedRoot, THEME_ID, async () => SERVER_MANIFEST, opts(false))).toBe('declined');
         expect(await fs.pathExists(path.join(declinedRoot, MANIFEST_FILE))).toBe(false);
@@ -116,7 +116,7 @@ describe('syncManifest: the local manifest is never overwritten', () => {
         expect((await readManifest(root)).marketplaceThemeId).toBe(THEME_ID);
     });
 
-    it('does not change the ID of a manifest belonging to another theme without confirmation, and does not add that theme\'s data', async () => {
+    it('does not change the id of another theme\'s manifest without confirmation or add that theme\'s details', async () => {
         const other = { marketplaceThemeId: 'other-theme', themeVersion: 2 };
         const root = await project(other);
         const before = await rawManifest(root);

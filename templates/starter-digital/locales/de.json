@@ -1,0 +1,92 @@
+{
+  "digital": {
+    "pricing": {
+      "details": "Details ansehen"
+    },
+    "licenses": {
+      "title": "Lizenzen & Downloads",
+      "empty": "Du hast noch keine Lizenzen.",
+      "key": "Lizenzschlüssel",
+      "status": {
+        "active": "Aktiv",
+        "revoked": "Widerrufen",
+        "expired": "Abgelaufen"
+      },
+      "revoked_reason": "Grund",
+      "activations": "Aktivierungen",
+      "unlimited": "Unbegrenzt",
+      "expires": "Läuft ab",
+      "purchased": "Gekauft am",
+      "downloads": "Downloads",
+      "download": "Herunterladen",
+      "latest": "Neueste",
+      "version": "Version",
+      "file": "Datei",
+      "size": "Größe",
+      "download_error": "Der Download konnte nicht gestartet werden. Versuche es erneut.",
+      "need_help": "Brauchst du Hilfe?",
+      "contact_support": "Support kontaktieren"
+    },
+    "changelog": {
+      "all": "Alle Versionen",
+      "empty": "Noch keine Versionen.",
+      "version": "Version {{ version }}"
+    },
+    "units": {
+      "b": "B",
+      "kb": "KB",
+      "mb": "MB",
+      "gb": "GB"
+    }
+  },
+  "content": {
+    "digital": {
+      "hero_heading": "Software, die ab dem Kauftag funktioniert",
+      "hero_subheading": "Sofortige Lizenzschlüssel, Downloads und kostenlose Updates in jedem Tarif.",
+      "see_pricing": "Preise ansehen",
+      "read_docs": "Zur Dokumentation",
+      "features_heading": "Warum Kunden uns wählen",
+      "feature_instant": "Sofortige Lieferung",
+      "feature_instant_text": "Lizenzschlüssel und Downloadlink erscheinen direkt nach der Zahlung.",
+      "feature_updates": "Kostenlose Updates",
+      "feature_updates_text": "Jede neue Version liegt in deinem Konto, solange deine Lizenz aktiv ist.",
+      "pricing_heading": "Preise",
+      "pricing_text": "Wähle den passenden Tarif. Preise werden in deiner Währung angezeigt.",
+      "pricing_note": "Steuern werden an der Kasse berechnet.",
+      "per_year": "/ Jahr",
+      "most_popular": "Am beliebtesten",
+      "plan_starter_features": "1 Gerät\nAlle Kernfunktionen\nE-Mail-Support",
+      "plan_pro_features": "3 Geräte\nAlle Funktionen\nBevorzugter Support",
+      "plan_team_features": "10 Geräte\nTeamverwaltung\nPersönlicher Support",
+      "changelog_heading": "Neuigkeiten",
+      "release_110": "<p>Schnellerer Start und ein neues dunkles Design.</p>",
+      "release_100": "<p>Erste öffentliche Version.</p>",
+      "resources_heading": "Ressourcen",
+      "docs": "Dokumentation",
+      "docs_text": "Anleitungen zur Installation und Nutzung.",
+      "my_licenses": "Meine Lizenzen",
+      "my_licenses_text": "Lizenzschlüssel und Downloads zu deinen Käufen.",
+      "support": "Support",
+      "support_text": "Fragen zu deiner Lizenz? Wir helfen gern.",
+      "faq_delivery_question": "Wie erhalte ich mein Produkt?",
+      "faq_delivery_answer": "<p>Direkt nach der Zahlung findest du Lizenzschlüssel und Download auf der Seite „Lizenzen“ und in deiner E-Mail.</p>",
+      "faq_devices_question": "Auf wie vielen Geräten kann ich es nutzen?",
+      "faq_devices_answer": "<p>Jeder Tarif nennt seine Anzahl an Aktivierungen. Auf der Seite „Lizenzen“ siehst du, wie viele du genutzt hast.</p>",
+      "faq_updates_question": "Sind Updates enthalten?",
+      "faq_updates_answer": "<p>Ja. Neue Versionen sind kostenlos, solange deine Lizenz aktiv ist.</p>",
+      "products": "Produkte",
+      "pricing": "Preise",
+      "changelog": "Änderungen",
+      "announcement": "Version 1.1 ist da: sieh dir die Neuerungen an",
+      "footer_text": "<p>Digitale Produkte mit sofortiger Lieferung.</p>",
+      "licenses_text": "Lizenzschlüssel und Downloads für alles, was du gekauft hast.",
+      "view_licenses": "Meine Lizenzen ansehen",
+      "product_delivery_text": "<p>Lizenzschlüssel und Downloadlink werden direkt nach der Zahlung geliefert.</p>",
+      "whats_included": "Das ist enthalten",
+      "included_key": "Lizenzschlüssel",
+      "included_key_text": "Ein persönlicher Schlüssel zur Aktivierung.",
+      "included_download": "Download",
+      "included_download_text": "Die neueste Version, ältere findest du in deinem Konto."
+    }
+  }
+}

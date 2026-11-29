@@ -1,0 +1,1003 @@
+{
+  "sections": {
+    "announcement-bar": {
+      "name": "公告栏",
+      "settings": {
+        "text": {
+          "label": "公告文字"
+        },
+        "link": {
+          "label": "链接"
+        },
+        "background": {
+          "label": "背景颜色",
+          "info": "留空时使用主题主色"
+        },
+        "foreground": {
+          "label": "文字颜色"
+        },
+        "dismissible": {
+          "label": "可关闭"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "公告栏"
+        }
+      }
+    },
+    "cookie-banner": {
+      "name": "Cookie 提示",
+      "settings": {
+        "policy_link": {
+          "label": "政策链接"
+        }
+      }
+    },
+    "custom-html": {
+      "name": "自定义 HTML",
+      "settings": {
+        "paragraph_0": {
+          "content": "此处输入的 HTML 将原样输出。请勿粘贴不可信的代码。"
+        },
+        "html": {
+          "label": "HTML"
+        },
+        "max_width": {
+          "label": "最大宽度（px）"
+        },
+        "padding": {
+          "label": "垂直内边距"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "自定义 HTML"
+        }
+      }
+    },
+    "faq": {
+      "name": "常见问题",
+      "settings": {
+        "heading": {
+          "label": "标题"
+        },
+        "intro": {
+          "label": "简介"
+        },
+        "open_first": {
+          "label": "默认展开第一个问题"
+        }
+      },
+      "blocks": {
+        "question": {
+          "name": "问题",
+          "settings": {
+            "question": {
+              "label": "问题"
+            },
+            "answer": {
+              "label": "回答"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "常见问题"
+        }
+      }
+    },
+    "featured-products": {
+      "name": "精选商品",
+      "settings": {
+        "heading": {
+          "label": "标题"
+        },
+        "category": {
+          "label": "分类"
+        },
+        "highlight_product": {
+          "label": "重点商品"
+        },
+        "limit": {
+          "label": "商品数量"
+        },
+        "columns": {
+          "label": "列数"
+        },
+        "show_sold_out": {
+          "label": "显示已售罄商品"
+        },
+        "view_all_link": {
+          "label": "“查看全部”链接"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "精选商品"
+        }
+      }
+    },
+    "footer": {
+      "name": "页脚",
+      "settings": {
+        "header_0": {
+          "content": "版权"
+        },
+        "copyright": {
+          "label": "版权文字",
+          "info": "默认为商店名称"
+        },
+        "paragraph_2": {
+          "content": "“使用 Crafter 制作”徽章由平台根据您的套餐自动添加。"
+        },
+        "show_language_selector": {
+          "label": "显示语言选择器",
+          "info": "启用多种语言时显示（设置 → 语言）。"
+        },
+        "show_currency_selector": {
+          "label": "显示货币选择器",
+          "info": "启用顾客货币时显示（设置 → 付款）。"
+        },
+        "selector_style": {
+          "label": "选择器样式",
+          "info": "下拉菜单让页脚保持简洁；行内列表显示全部选项。",
+          "options": {
+            "dropdown": "下拉菜单",
+            "inline": "行内列表"
+          }
+        }
+      },
+      "blocks": {
+        "links": {
+          "name": "链接列表",
+          "settings": {
+            "heading": {
+              "label": "标题"
+            },
+            "label_1": {
+              "label": "链接 1 文字"
+            },
+            "url_1": {
+              "label": "链接 1"
+            },
+            "label_2": {
+              "label": "链接 2 文字"
+            },
+            "url_2": {
+              "label": "链接 2"
+            },
+            "label_3": {
+              "label": "链接 3 文字"
+            },
+            "url_3": {
+              "label": "链接 3"
+            },
+            "label_4": {
+              "label": "链接 4 文字"
+            },
+            "url_4": {
+              "label": "链接 4"
+            }
+          }
+        },
+        "page_link": {
+          "name": "页面链接",
+          "settings": {
+            "heading": {
+              "label": "标题"
+            },
+            "page": {
+              "label": "页面"
+            },
+            "label": {
+              "label": "链接文字"
+            }
+          }
+        },
+        "text": {
+          "name": "文本",
+          "settings": {
+            "heading": {
+              "label": "标题"
+            },
+            "text": {
+              "label": "文本"
+            }
+          }
+        },
+        "social": {
+          "name": "社交链接",
+          "settings": {
+            "heading": {
+              "label": "标题"
+            },
+            "website": {
+              "label": "网站"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "页脚"
+        }
+      }
+    },
+    "header": {
+      "name": "页眉",
+      "settings": {
+        "logo": {
+          "label": "Logo",
+          "info": "未设置时依次使用商店 Logo、商店名称"
+        },
+        "logo_width": {
+          "label": "Logo 宽度"
+        },
+        "menu_alignment": {
+          "label": "菜单对齐",
+          "options": {
+            "left": "左对齐",
+            "center": "居中",
+            "right": "右对齐"
+          }
+        },
+        "sticky": {
+          "label": "固定页眉"
+        },
+        "show_localization": {
+          "label": "显示语言和货币选择器",
+          "info": "仅在启用了多种语言或货币时显示。"
+        },
+        "show_search": {
+          "label": "搜索按钮"
+        },
+        "show_theme_toggle": {
+          "label": "浅色/深色切换"
+        },
+        "show_account": {
+          "label": "账户按钮"
+        },
+        "show_cart": {
+          "label": "购物车按钮"
+        }
+      },
+      "blocks": {
+        "link": {
+          "name": "菜单链接",
+          "settings": {
+            "label": {
+              "label": "标签"
+            },
+            "url": {
+              "label": "链接"
+            }
+          }
+        },
+        "cta": {
+          "name": "行动号召",
+          "settings": {
+            "label": {
+              "label": "标签"
+            },
+            "url": {
+              "label": "链接"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "页眉"
+        }
+      }
+    },
+    "hero": {
+      "name": "首屏横幅",
+      "settings": {
+        "heading": {
+          "label": "标题"
+        },
+        "heading_font": {
+          "label": "标题字体",
+          "info": "留空时使用主题标题字体"
+        },
+        "subheading": {
+          "label": "副标题"
+        },
+        "image": {
+          "label": "背景图片"
+        },
+        "overlay": {
+          "label": "图片遮罩"
+        },
+        "text_color": {
+          "label": "文字颜色"
+        },
+        "alignment": {
+          "label": "对齐方式",
+          "options": {
+            "left": "左对齐",
+            "center": "居中"
+          }
+        },
+        "height": {
+          "label": "高度",
+          "options": {
+            "small": "小",
+            "medium": "中",
+            "large": "大"
+          }
+        }
+      },
+      "blocks": {
+        "button": {
+          "name": "按钮",
+          "settings": {
+            "label": {
+              "label": "标签"
+            },
+            "link": {
+              "label": "链接"
+            },
+            "style": {
+              "label": "样式",
+              "options": {
+                "primary": "实心",
+                "secondary": "描边"
+              }
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "首屏横幅"
+        }
+      }
+    },
+    "image-with-text": {
+      "name": "图文",
+      "settings": {
+        "image": {
+          "label": "图片"
+        },
+        "image_position": {
+          "label": "图片位置",
+          "options": {
+            "left": "左对齐",
+            "right": "右对齐"
+          }
+        },
+        "image_width": {
+          "label": "图片宽度"
+        },
+        "heading": {
+          "label": "标题"
+        },
+        "text": {
+          "label": "文本"
+        },
+        "button_label": {
+          "label": "按钮文字"
+        },
+        "button_link": {
+          "label": "按钮链接"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "图文"
+        }
+      }
+    },
+    "latest-posts": {
+      "name": "最新文章",
+      "settings": {
+        "heading": {
+          "label": "标题"
+        },
+        "limit": {
+          "label": "文章数量"
+        },
+        "show_excerpt": {
+          "label": "显示摘要"
+        },
+        "show_date": {
+          "label": "显示日期"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "最新文章"
+        }
+      }
+    },
+    "main-article": {
+      "name": "博客：文章",
+      "settings": {
+        "show_image": {
+          "label": "封面图片"
+        },
+        "show_author": {
+          "label": "作者"
+        },
+        "show_date": {
+          "label": "日期"
+        },
+        "narrow": {
+          "label": "窄栏"
+        }
+      }
+    },
+    "main-auth": {
+      "name": "登录与注册",
+      "settings": {
+        "intro": {
+          "label": "简介文字"
+        },
+        "layout": {
+          "label": "布局",
+          "options": {
+            "centered": "居中卡片",
+            "split": "图文分栏"
+          }
+        },
+        "image": {
+          "label": "侧边图片",
+          "info": "仅用于分栏布局"
+        },
+        "show_providers": {
+          "label": "社交登录按钮"
+        },
+        "show_provider_hints": {
+          "label": "Microsoft 按钮下方的登录提示"
+        }
+      }
+    },
+    "main-blog": {
+      "name": "博客：列表",
+      "settings": {
+        "heading": {
+          "label": "标题"
+        },
+        "show_excerpt": {
+          "label": "显示摘要"
+        },
+        "columns": {
+          "label": "列数"
+        }
+      }
+    },
+    "main-cart": {
+      "name": "购物车",
+      "settings": {
+        "heading": {
+          "label": "标题"
+        },
+        "note": {
+          "label": "结账备注"
+        },
+        "show_continue": {
+          "label": "继续购物按钮"
+        },
+        "continue_link": {
+          "label": "继续购物链接"
+        }
+      }
+    },
+    "main-category": {
+      "name": "商店：商品列表",
+      "settings": {
+        "show_breadcrumbs": {
+          "label": "显示面包屑导航"
+        },
+        "show_description": {
+          "label": "分类描述"
+        },
+        "show_filters": {
+          "label": "筛选与排序"
+        },
+        "columns": {
+          "label": "列数"
+        }
+      }
+    },
+    "main-forum-category": {
+      "name": "论坛：主题列表",
+      "settings": {
+        "show_counts": {
+          "label": "回复数与浏览数"
+        }
+      }
+    },
+    "main-forum-topic": {
+      "name": "论坛：主题",
+      "settings": {
+        "messages_limit": {
+          "label": "显示的消息数"
+        }
+      }
+    },
+    "main-forum": {
+      "name": "论坛：分类",
+      "settings": {
+        "heading": {
+          "label": "标题"
+        },
+        "show_statistics": {
+          "label": "显示统计数据"
+        }
+      }
+    },
+    "main-help-category": {
+      "name": "帮助：分类",
+      "settings": {
+        "open_first": {
+          "label": "默认展开第一篇文章"
+        }
+      }
+    },
+    "main-help": {
+      "name": "帮助中心",
+      "settings": {
+        "heading": {
+          "label": "标题"
+        },
+        "show_faqs": {
+          "label": "显示常见问题"
+        }
+      }
+    },
+    "main-message": {
+      "name": "状态消息",
+      "settings": {
+        "kind": {
+          "label": "类型",
+          "options": {
+            "not_found": "未找到",
+            "maintenance": "维护"
+          }
+        },
+        "heading": {
+          "label": "标题",
+          "info": "留空时使用语言文件中的文本"
+        },
+        "text": {
+          "label": "文本"
+        },
+        "show_buttons": {
+          "label": "显示按钮"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "状态消息"
+        }
+      }
+    },
+    "main-page": {
+      "name": "页面内容",
+      "settings": {
+        "show_title": {
+          "label": "显示标题"
+        },
+        "narrow": {
+          "label": "窄栏"
+        }
+      }
+    },
+    "main-password": {
+      "name": "密码",
+      "settings": {
+        "mode": {
+          "label": "界面",
+          "options": {
+            "forgot": "忘记密码",
+            "reset": "重置密码"
+          }
+        }
+      }
+    },
+    "main-product": {
+      "name": "商品",
+      "settings": {
+        "show_breadcrumbs": {
+          "label": "显示面包屑导航"
+        },
+        "sticky_info": {
+          "label": "固定商品信息"
+        },
+        "media_ratio": {
+          "label": "图片比例",
+          "options": {
+            "square": "正方形",
+            "portrait": "纵向",
+            "landscape": "横向"
+          }
+        }
+      },
+      "blocks": {
+        "title": {
+          "name": "标题"
+        },
+        "price": {
+          "name": "价格"
+        },
+        "stock": {
+          "name": "库存状态",
+          "settings": {
+            "show_count": {
+              "label": "显示剩余库存"
+            }
+          }
+        },
+        "buy_buttons": {
+          "name": "购买按钮"
+        },
+        "description": {
+          "name": "描述",
+          "settings": {
+            "show_heading": {
+              "label": "显示标题"
+            }
+          }
+        },
+        "features": {
+          "name": "分类亮点"
+        },
+        "text": {
+          "name": "文本",
+          "settings": {
+            "text": {
+              "label": "文本"
+            }
+          }
+        }
+      }
+    },
+    "main-profile": {
+      "name": "账户",
+      "settings": {
+        "show_balance": {
+          "label": "显示余额"
+        },
+        "show_top_up": {
+          "label": "显示余额充值按钮"
+        },
+        "show_wall": {
+          "label": "留言墙"
+        }
+      }
+    },
+    "main-search": {
+      "name": "搜索",
+      "settings": {
+        "limit": {
+          "label": "最大结果数"
+        }
+      }
+    },
+    "main-server": {
+      "name": "商店：分类",
+      "settings": {
+        "show_breadcrumbs": {
+          "label": "显示面包屑导航"
+        },
+        "show_description": {
+          "label": "分类描述"
+        },
+        "columns": {
+          "label": "列数"
+        }
+      }
+    },
+    "main-store": {
+      "name": "商店：商品",
+      "settings": {
+        "heading": {
+          "label": "标题"
+        },
+        "show_servers": {
+          "label": "显示服务器"
+        },
+        "featured_server": {
+          "label": "精选服务器"
+        },
+        "show_status": {
+          "label": "显示玩家人数"
+        },
+        "columns": {
+          "label": "列数"
+        }
+      }
+    },
+    "multicolumn": {
+      "name": "多列",
+      "settings": {
+        "heading": {
+          "label": "标题"
+        },
+        "columns": {
+          "label": "列数"
+        },
+        "centered": {
+          "label": "标题居中"
+        }
+      },
+      "blocks": {
+        "column": {
+          "name": "列",
+          "settings": {
+            "icon": {
+              "label": "图标",
+              "options": {
+                "zap": "闪电",
+                "shield": "盾牌",
+                "clock": "时钟",
+                "star": "星星",
+                "chat": "聊天",
+                "server": "服务器"
+              }
+            },
+            "title": {
+              "label": "标题"
+            },
+            "text": {
+              "label": "文本"
+            },
+            "link": {
+              "label": "链接"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "多列"
+        }
+      }
+    },
+    "rich-text": {
+      "name": "富文本",
+      "settings": {
+        "heading": {
+          "label": "标题"
+        },
+        "text": {
+          "label": "文本"
+        },
+        "button_label": {
+          "label": "按钮文字"
+        },
+        "button_link": {
+          "label": "按钮链接"
+        },
+        "alignment": {
+          "label": "对齐方式",
+          "options": {
+            "left": "左对齐",
+            "center": "居中"
+          }
+        },
+        "background": {
+          "label": "背景",
+          "options": {
+            "none": "无",
+            "muted": "表面"
+          }
+        },
+        "narrow": {
+          "label": "窄栏"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "富文本"
+        }
+      }
+    },
+    "stats": {
+      "name": "统计数据",
+      "settings": {
+        "heading": {
+          "label": "标题"
+        },
+        "show_online": {
+          "label": "在线玩家"
+        },
+        "show_members": {
+          "label": "会员"
+        },
+        "show_sales": {
+          "label": "销量"
+        },
+        "show_servers": {
+          "label": "服务器"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "统计数据"
+        }
+      }
+    },
+    "video": {
+      "name": "视频",
+      "settings": {
+        "heading": {
+          "label": "标题"
+        },
+        "video": {
+          "label": "视频链接",
+          "info": "YouTube、Vimeo 或 .mp4 链接"
+        },
+        "caption": {
+          "label": "说明文字"
+        },
+        "narrow": {
+          "label": "窄栏"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "视频"
+        }
+      }
+    },
+    "main-order-complete": {
+      "name": "订单结果",
+      "settings": {
+        "show_items": {
+          "label": "显示订购的商品"
+        },
+        "account_link": {
+          "label": "下一步链接",
+          "info": "买家查看所购商品的位置，例如 /chest 或 /licenses"
+        }
+      }
+    },
+    "shared": {
+      "muted_background": {
+        "label": "阴影背景"
+      }
+    }
+  },
+  "settings_schema": {
+    "colors": {
+      "name": "颜色（浅色）",
+      "settings": {
+        "background": {
+          "label": "背景"
+        },
+        "surface": {
+          "label": "表面"
+        },
+        "foreground": {
+          "label": "文本"
+        },
+        "muted": {
+          "label": "次要文字"
+        },
+        "border": {
+          "label": "边框"
+        },
+        "primary": {
+          "label": "主色"
+        },
+        "contrast": {
+          "label": "主色上的文字"
+        },
+        "accent": {
+          "label": "强调色"
+        },
+        "success": {
+          "label": "成功"
+        },
+        "danger": {
+          "label": "危险"
+        }
+      }
+    },
+    "colors_dark": {
+      "name": "颜色（深色）",
+      "settings": {
+        "background": {
+          "label": "背景"
+        },
+        "surface": {
+          "label": "表面"
+        },
+        "foreground": {
+          "label": "文本"
+        },
+        "muted": {
+          "label": "次要文字"
+        },
+        "border": {
+          "label": "边框"
+        },
+        "primary": {
+          "label": "主色"
+        },
+        "contrast": {
+          "label": "主色上的文字"
+        },
+        "accent": {
+          "label": "强调色"
+        }
+      }
+    },
+    "appearance": {
+      "name": "外观",
+      "settings": {
+        "color_scheme": {
+          "label": "配色方案",
+          "options": {
+            "auto": "跟随设备",
+            "light": "浅色",
+            "dark": "深色"
+          }
+        }
+      }
+    },
+    "typography": {
+      "name": "字体排版",
+      "settings": {
+        "font_body": {
+          "label": "正文字体",
+          "options": {
+            "system": "系统字体"
+          }
+        },
+        "font_heading": {
+          "label": "标题字体",
+          "options": {
+            "same": "与正文相同"
+          }
+        },
+        "base_size": {
+          "label": "基础字号（px）"
+        },
+        "heading_scale": {
+          "label": "标题缩放（%）"
+        }
+      }
+    },
+    "shape": {
+      "name": "圆角",
+      "settings": {
+        "radius": {
+          "label": "卡片圆角（px）"
+        },
+        "button_radius": {
+          "label": "按钮圆角（px）"
+        }
+      }
+    },
+    "spacing": {
+      "name": "间距",
+      "settings": {
+        "section": {
+          "label": "分区间距（px）"
+        },
+        "container": {
+          "label": "页面宽度（px）"
+        },
+        "gutter": {
+          "label": "栏间距（px）"
+        }
+      }
+    },
+    "home": {
+      "name": "首页",
+      "settings": {
+        "featured_category": {
+          "label": "精选分类",
+          "info": "“精选商品”分区将展示此分类中的商品"
+        }
+      }
+    }
+  }
+}

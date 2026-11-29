@@ -1,0 +1,209 @@
+{%- liquid
+  assign s = section.settings
+  assign logo = s.logo | default: website.logo
+-%}
+{%- comment -%} A sticky header only makes sense in a section group: if added to a page template (section.location == "template") it does not stick {%- endcomment -%}
+<div class="header{% if s.sticky and section.location == 'header-group' %} header--sticky{% endif %}" data-header>
+  <div class="container header__inner">
+    <button type="button" class="icon-button header__menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="HeaderNav-{{ section.id }}" aria-label="{{ 'general.menu' | t }}">
+      {%- render 'icon', name: 'menu' -%}
+    </button>
+    <a href="{{ '/' | locale_url }}" class="header__logo" style="--logo-width: {{ s.logo_width }}px;">
+      {%- if logo != blank -%}
+        <img src="{{ logo }}" alt="{{ website.name }}" width="{{ s.logo_width }}" height="44">
+      {%- else -%}
+        {{ website.name | default: 'Crafter' }}
+      {%- endif -%}
+    </a>
+    <nav class="header__nav header__nav--{{ s.menu_alignment }}" id="HeaderNav-{{ section.id }}" aria-label="{{ 'general.main_menu' | t }}">
+      <ul>
+        {%- for block in section.blocks -%}
+          {%- assign item_url = block.settings.url | default: '/' | locale_url -%}
+          <li {{ block.crafter_attributes }}>
+            <a
+              href="{{ item_url }}"
+              class="{% if block.type == 'cta' %}button button--primary button--sm{% else %}nav-link{% endif %}"
+              {% if request.path == item_url %}aria-current="page"{% endif %}
+            >{{ block.settings.label }}</a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+    <div class="header__actions">
+      {%- if s.show_localization -%}
+        {%- comment -%} Language and currency selectors (off by default; same snippet as the footer) {%- endcomment -%}
+        <div class="header__localization">
+          {%- render 'localization-form', id: 'Header', languages: true, currencies: true, style: 'dropdown', position: 'header' -%}
+        </div>
+      {%- endif -%}
+      {%- if s.show_search -%}
+        <a class="icon-button" href="{{ '/search' | locale_url }}" aria-label="{{ 'search.title' | t }}">{% render 'icon', name: 'search' %}</a>
+      {%- endif -%}
+      {%- if s.show_theme_toggle -%}
+        <button type="button" class="icon-button theme-toggle" data-theme-toggle aria-label="{{ 'general.theme_toggle' | t }}">
+          {%- render 'icon', name: 'sun' -%}{%- render 'icon', name: 'moon' -%}
+        </button>
+      {%- endif -%}
+      {%- if s.show_account -%}
+        {%- if customer -%}
+          <a class="icon-button" href="{{ '/profile' | locale_url }}" aria-label="{{ 'account.title' | t }}">{% render 'icon', name: 'user' %}</a>
+        {%- else -%}
+          <a class="icon-button" href="{{ '/auth' | locale_url }}" aria-label="{{ 'auth.login_title' | t }}">{% render 'icon', name: 'user' %}</a>
+        {%- endif -%}
+      {%- endif -%}
+      {%- if s.show_cart -%}
+        <a class="icon-button" href="{{ '/cart' | locale_url }}" aria-label="{{ 'cart.title' | t }}">
+          {%- render 'icon', name: 'cart' -%}
+          {%- comment -%} The count comes from the server-side `cart` object (#434); the SDK updates it on change {%- endcomment -%}
+          {%- assign cart_count = cart.item_count | default: 0 -%}
+          <span class="count-badge" data-cart-count{% if cart_count == 0 %} hidden{% endif %}>{{ cart_count }}</span>
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.header.name",
+  "tag": "header",
+  "class": "section-header",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "t:sections.header.settings.logo.label",
+      "info": "t:sections.header.settings.logo.info"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "label": "t:sections.header.settings.logo_width.label",
+      "min": 80,
+      "max": 240,
+      "step": 8,
+      "unit": "px",
+      "default": 120
+    },
+    {
+      "type": "select",
+      "id": "menu_alignment",
+      "label": "t:sections.header.settings.menu_alignment.label",
+      "default": "center",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:sections.header.settings.menu_alignment.options.left"
+        },
+        {
+          "value": "center",
+          "label": "t:sections.header.settings.menu_alignment.options.center"
+        },
+        {
+          "value": "right",
+          "label": "t:sections.header.settings.menu_alignment.options.right"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky",
+      "label": "t:sections.header.settings.sticky.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_localization",
+      "label": "t:sections.header.settings.show_localization.label",
+      "info": "t:sections.header.settings.show_localization.info",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_search",
+      "label": "t:sections.header.settings.show_search.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_theme_toggle",
+      "label": "t:sections.header.settings.show_theme_toggle.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_account",
+      "label": "t:sections.header.settings.show_account.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cart",
+      "label": "t:sections.header.settings.show_cart.label",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "link",
+      "name": "t:sections.header.blocks.link.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:sections.header.blocks.link.settings.label.label",
+          "default": "t:content.common.store"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "t:sections.header.blocks.link.settings.url.label",
+          "default": "/store"
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "name": "t:sections.header.blocks.cta.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:sections.header.blocks.cta.settings.label.label",
+          "default": "Discord"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "t:sections.header.blocks.cta.settings.url.label",
+          "default": "/"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "t:sections.header.presets.preset_1.name",
+      "blocks": [
+        {
+          "type": "link",
+          "settings": {
+            "label": "t:content.common.store",
+            "url": "/store"
+          }
+        },
+        {
+          "type": "link",
+          "settings": {
+            "label": "t:content.common.blog",
+            "url": "/posts"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

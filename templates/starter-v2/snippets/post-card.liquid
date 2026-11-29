@@ -1,0 +1,25 @@
+{%- comment -%} Blog post card. Usage: {% render 'post-card', post: post, show_excerpt: true, show_date: true %} {%- endcomment -%}
+{%- liquid
+  assign post_image = post.featuredImage | default: post.image
+  assign post_date = post.publishedAt | default: post.createdAt
+-%}
+<a class="card card--link" href="/posts/{{ post.slug | default: post.id }}">
+  <div class="card__media">
+    {%- if post_image != blank -%}
+      <img src="{{ post_image }}" alt="" loading="lazy" width="800" height="450">
+    {%- else -%}
+      <span class="placeholder">{% render 'icon', name: 'chat' %}</span>
+    {%- endif -%}
+  </div>
+  <div class="card__body">
+    {%- if show_date and post_date != blank -%}<p class="muted">{% render 'date', value: post_date %}</p>{%- endif -%}
+    <h3>{{ post.title }}</h3>
+    {%- if show_excerpt -%}
+      {%- if post.excerpt != blank -%}
+        <p class="muted">{{ post.excerpt | truncate: 140 }}</p>
+      {%- else -%}
+        <p class="muted">{{ post.content | lexical_text | truncate: 140 }}</p>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</a>

@@ -1,0 +1,80 @@
+{
+  "sections": {
+    "pricing-plans": {
+      "name": "Piani tariffari",
+      "settings": {
+        "note": {
+          "label": "Nota sotto i piani"
+        },
+        "show_details_link": {
+          "label": "Link alla pagina del prodotto"
+        }
+      },
+      "blocks": {
+        "plan": {
+          "name": "Piano",
+          "settings": {
+            "title": {
+              "info": "Vuoto: nome del prodotto"
+            },
+            "period": {
+              "label": "Etichetta del periodo"
+            },
+            "features": {
+              "label": "Funzioni",
+              "info": "Una funzione per riga"
+            },
+            "badge": {
+              "label": "Etichetta"
+            },
+            "highlight": {
+              "label": "Evidenzia questo piano"
+            }
+          }
+        }
+      }
+    },
+    "main-licenses": {
+      "name": "Licenze e download",
+      "settings": {
+        "files_limit": {
+          "label": "Versioni per licenza"
+        },
+        "support_link": {
+          "label": "Link all'assistenza"
+        }
+      }
+    },
+    "changelog": {
+      "name": "Note di rilascio",
+      "settings": {
+        "limit": {
+          "label": "Versioni da mostrare"
+        },
+        "mark_latest": {
+          "label": "Segna la versione più recente"
+        },
+        "all_link": {
+          "label": "Link «Tutte le versioni»"
+        }
+      },
+      "blocks": {
+        "release": {
+          "name": "Versione",
+          "settings": {
+            "version": {
+              "label": "Versione"
+            },
+            "date": {
+              "label": "Data di rilascio",
+              "info": "Mostrata così com'è, ad es. 2026-11-27"
+            },
+            "notes": {
+              "label": "Note di rilascio"
+            }
+          }
+        }
+      }
+    }
+  }
+}

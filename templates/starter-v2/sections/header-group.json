@@ -1,0 +1,30 @@
+{
+  "type": "header",
+  "name": "Header group",
+  "sections": {
+    "announcement": {
+      "type": "announcement-bar",
+      "settings": {
+        "text": "t:content.announcement",
+        "link": "/store",
+        "dismissible": true
+      }
+    },
+    "header": {
+      "type": "header",
+      "settings": {
+        "menu_alignment": "center",
+        "sticky": true
+      },
+      "blocks": {
+        "store": { "type": "link", "settings": { "label": "t:content.common.store", "url": "/store" } },
+        "blog": { "type": "link", "settings": { "label": "t:content.common.blog", "url": "/posts" } },
+        "forum": { "type": "link", "settings": { "label": "t:content.common.forum", "url": "/forum" } },
+        "help": { "type": "link", "settings": { "label": "t:content.common.help", "url": "/help" } },
+        "discord": { "type": "cta", "settings": { "label": "Discord", "url": "https://discord.com" }, "disabled": true }
+      },
+      "block_order": ["store", "blog", "forum", "help", "discord"]
+    }
+  },
+  "order": ["announcement", "header"]
+}

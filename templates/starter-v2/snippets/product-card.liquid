@@ -1,0 +1,32 @@
+{%- comment -%}
+  Product card. Usage: {% render 'product-card', product: product, server: server, category: category, highlight: false %}
+  Link: product.url from the engine (/products/<product>, server-independent, #446); on older engines without url it
+  is built from server and category (/store/<server>/<category>/<product>), and without both the card links to the store.
+{%- endcomment -%}
+{%- liquid
+  assign card_image = product.images | first | default: product.image
+  assign card_url = '/store'
+  if product.url != blank
+    assign card_url = product.url | locale_url
+  elsif server.slug and category.slug
+    assign card_slug = product.slug | default: product.id
+    assign card_url = '/store/' | append: server.slug | append: '/' | append: category.slug | append: '/' | append: card_slug
+  endif
+-%}
+<article class="card product-card{% if product.sold_out %} is-sold-out{% endif %}{% if highlight %} product-card--highlight{% endif %}">
+  <a class="product-card__media" href="{{ card_url }}" tabindex="-1" aria-hidden="true">
+    {%- if card_image != blank -%}
+      <img src="{{ card_image }}" alt="" loading="lazy" width="600" height="600">
+    {%- else -%}
+      <span class="placeholder">{% render 'icon', name: 'box' %}</span>
+    {%- endif -%}
+  </a>
+  <div class="product-card__body">
+    <h3 class="product-card__title"><a href="{{ card_url }}">{{ product.name }}</a></h3>
+    {%- if product.sold_out -%}<span class="badge badge--danger">{{ 'product.sold_out' | t }}</span>{%- endif -%}
+    <div class="product-card__footer">
+      {% render 'price', product: product %}
+      {%- unless product.sold_out -%}{% render 'buy-button', product: product, size: 'sm' %}{%- endunless -%}
+    </div>
+  </div>
+</article>

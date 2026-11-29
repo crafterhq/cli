@@ -1,0 +1,80 @@
+{
+  "sections": {
+    "pricing-plans": {
+      "name": "Preistarife",
+      "settings": {
+        "note": {
+          "label": "Hinweis unter den Tarifen"
+        },
+        "show_details_link": {
+          "label": "Link zur Produktseite"
+        }
+      },
+      "blocks": {
+        "plan": {
+          "name": "Tarif",
+          "settings": {
+            "title": {
+              "info": "Leer: Produktname"
+            },
+            "period": {
+              "label": "Bezeichnung des Abrechnungszeitraums"
+            },
+            "features": {
+              "label": "Funktionen",
+              "info": "Eine Funktion pro Zeile"
+            },
+            "badge": {
+              "label": "Abzeichen"
+            },
+            "highlight": {
+              "label": "Diesen Tarif hervorheben"
+            }
+          }
+        }
+      }
+    },
+    "main-licenses": {
+      "name": "Lizenzen und Downloads",
+      "settings": {
+        "files_limit": {
+          "label": "Versionen pro Lizenz"
+        },
+        "support_link": {
+          "label": "Support-Link"
+        }
+      }
+    },
+    "changelog": {
+      "name": "Versionshinweise",
+      "settings": {
+        "limit": {
+          "label": "Anzahl der Versionen"
+        },
+        "mark_latest": {
+          "label": "Neueste Version markieren"
+        },
+        "all_link": {
+          "label": "Link „Alle Versionen“"
+        }
+      },
+      "blocks": {
+        "release": {
+          "name": "Version",
+          "settings": {
+            "version": {
+              "label": "Version"
+            },
+            "date": {
+              "label": "Veröffentlichungsdatum",
+              "info": "Wird wie eingegeben angezeigt, z. B. 2026-11-27"
+            },
+            "notes": {
+              "label": "Versionshinweise"
+            }
+          }
+        }
+      }
+    }
+  }
+}

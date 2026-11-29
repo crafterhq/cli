@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-order-complete",
+      "settings": { "show_items": true, "account_link": "/chest", "account_label": "t:content.games.open_chest" }
+    }
+  },
+  "order": ["main"]
+}

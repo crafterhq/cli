@@ -1,0 +1,115 @@
+{%- comment -%}
+  /categories/<category> (and the legacy /store/<server>/<category>): product list, no server required (#446).
+  Data: `category`, `products`, `catalog_filters`; `server` if the category has a server.
+  The price filter (priceMin/priceMax) is passed to the backend by the storefront; sorting is done here.
+  With JS the form uses the section rendering endpoint: a ?section_id=<this section> request re-renders only this section.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign params = request.searchParams
+  assign sort = params.sort | default: 'default'
+  assign product_list = products
+  case sort
+    when 'price_asc'
+      assign product_list = products | sort: 'price'
+    when 'price_desc'
+      assign product_list = products | sort: 'price' | reverse
+    when 'name'
+      assign product_list = products | sort: 'name'
+  endcase
+-%}
+<div class="section">
+  <div class="container">
+    {%- if s.show_breadcrumbs -%}
+      <ol class="breadcrumbs">
+        <li><a href="{{ '/store' | locale_url }}">{{ 'store.title' | t }}</a></li>
+        {%- if server.url != blank -%}<li><a href="{{ server.url | locale_url }}">{{ server.name }}</a></li>{%- endif -%}
+        <li aria-current="page">{{ category.name }}</li>
+      </ol>
+    {%- endif -%}
+    <div class="section-heading"><h1>{{ category.name }}</h1></div>
+    {%- if s.show_description and category.description != blank -%}<p class="muted">{{ category.description }}</p>{%- endif -%}
+
+    {%- if s.show_filters -%}
+      <form class="filters" method="get" data-section-filter="{{ section.id }}" aria-label="{{ 'store.filter' | t }}">
+        <div class="field">
+          <label for="Sort-{{ section.id }}">{{ 'store.sort' | t }}</label>
+          <select class="select" id="Sort-{{ section.id }}" name="sort">
+            <option value="default"{% if sort == 'default' %} selected{% endif %}>{{ 'store.sort_default' | t }}</option>
+            <option value="price_asc"{% if sort == 'price_asc' %} selected{% endif %}>{{ 'store.sort_price_asc' | t }}</option>
+            <option value="price_desc"{% if sort == 'price_desc' %} selected{% endif %}>{{ 'store.sort_price_desc' | t }}</option>
+            <option value="name"{% if sort == 'name' %} selected{% endif %}>{{ 'store.sort_name' | t }}</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="PriceMin-{{ section.id }}">{{ 'store.price_min' | t }}</label>
+          <input class="input" id="PriceMin-{{ section.id }}" type="number" name="priceMin" min="0" step="1" inputmode="numeric" value="{{ params.priceMin }}" placeholder="{{ catalog_filters.price.min }}">
+        </div>
+        <div class="field">
+          <label for="PriceMax-{{ section.id }}">{{ 'store.price_max' | t }}</label>
+          <input class="input" id="PriceMax-{{ section.id }}" type="number" name="priceMax" min="0" step="1" inputmode="numeric" value="{{ params.priceMax }}" placeholder="{{ catalog_filters.price.max }}">
+        </div>
+        <button class="button button--secondary" type="submit">{{ 'store.apply' | t }}</button>
+        <a class="button button--link" href="{{ request.path }}">{{ 'store.reset' | t }}</a>
+      </form>
+    {%- endif -%}
+
+    {%- if product_list.size > 0 -%}
+      <p class="muted" role="status">{{ 'store.product_count' | t }}: {{ product_list.size }}</p>
+      <div class="grid grid--{{ s.columns }}">
+        {%- for product in product_list -%}
+          {% render 'product-card', product: product, server: server, category: category %}
+        {%- endfor -%}
+      </div>
+    {%- else -%}
+      <p class="empty">{{ 'product.empty' | t }}</p>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main-category.name",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_breadcrumbs",
+      "label": "t:sections.main-category.settings.show_breadcrumbs.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_description",
+      "label": "t:sections.main-category.settings.show_description.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_filters",
+      "label": "t:sections.main-category.settings.show_filters.label",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "columns",
+      "label": "t:sections.main-category.settings.columns.label",
+      "default": "3",
+      "options": [
+        {
+          "value": "2",
+          "label": "2"
+        },
+        {
+          "value": "3",
+          "label": "3"
+        },
+        {
+          "value": "4",
+          "label": "4"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

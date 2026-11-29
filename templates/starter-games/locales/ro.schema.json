@@ -1,0 +1,78 @@
+{
+  "sections": {
+    "server-list": {
+      "name": "Lista serverelor",
+      "settings": {
+        "show_address": {
+          "label": "Adresa serverului cu buton de copiere"
+        },
+        "show_game": {
+          "label": "Afișează jocul"
+        }
+      }
+    },
+    "rank-tiers": {
+      "name": "Ranguri și cosmetice",
+      "settings": {
+        "category": {
+          "info": "Gol: toate produsele magazinului"
+        },
+        "show_images": {
+          "label": "Afișează imaginile"
+        },
+        "show_description": {
+          "label": "Afișează descrierea"
+        }
+      }
+    },
+    "main-chest": {
+      "name": "Cufăr",
+      "settings": {
+        "show_used": {
+          "label": "Afișează obiectele folosite"
+        }
+      }
+    },
+    "main-vote": {
+      "name": "Vot"
+    },
+    "main-punishments": {
+      "name": "Sancțiuni",
+      "settings": {
+        "show_filters": {
+          "label": "Filtre după tip"
+        },
+        "show_staff": {
+          "label": "Afișează moderatorul"
+        }
+      }
+    },
+    "discord-widget": {
+      "name": "Discord",
+      "settings": {
+        "invite_url": {
+          "label": "Link de invitație"
+        },
+        "server_id": {
+          "label": "ID-ul serverului pentru widget",
+          "info": "Activează widgetul în setările serverului Discord, apoi lipește ID-ul serverului. Lasă gol ca să-l ascunzi."
+        },
+        "widget_theme": {
+          "label": "Tema widgetului",
+          "options": {
+            "dark": "Întunecat",
+            "light": "Luminos"
+          }
+        }
+      }
+    },
+    "player-account": {
+      "name": "Cont Minecraft",
+      "settings": {
+        "show_uuid": {
+          "label": "Afișează UUID cu buton de copiere"
+        }
+      }
+    }
+  }
+}

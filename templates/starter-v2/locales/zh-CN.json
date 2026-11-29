@@ -1,0 +1,302 @@
+{
+  "general": {
+    "skip_to_content": "跳至内容",
+    "menu": "菜单",
+    "main_menu": "主菜单",
+    "close": "关闭",
+    "theme_toggle": "浅色/深色主题",
+    "view_all": "查看全部",
+    "read_more": "阅读更多",
+    "back_home": "返回首页",
+    "website": "网站",
+    "video": "视频",
+    "social": {
+      "discord": "Discord",
+      "youtube": "YouTube"
+    },
+    "copy": "复制",
+    "copied": "已复制"
+  },
+  "product": {
+    "add_to_cart": "加入购物车",
+    "added": "已加入购物车",
+    "sold_out": "已售罄",
+    "in_stock": "有货",
+    "stock_left": "剩余",
+    "sale": "促销",
+    "regular_price": "原价",
+    "description": "商品描述",
+    "empty": "暂无商品。",
+    "not_found": "未找到商品",
+    "delivery_servers": "发放至"
+  },
+  "cart": {
+    "title": "购物车",
+    "empty": "购物车是空的。",
+    "continue": "继续购物",
+    "summary": "订单摘要",
+    "subtotal": "小计",
+    "total": "合计",
+    "checkout": "结账",
+    "remove": "移除",
+    "increase": "增加数量",
+    "decrease": "减少数量",
+    "estimated": "金额为预估值，以付款时为准。",
+    "coupon": {
+      "label": "优惠码",
+      "apply": "使用",
+      "applied": "已使用的优惠码",
+      "remove": "移除优惠码 {{ code }}",
+      "discount": "优惠（{{ code }}）",
+      "free_product": "订单将附赠一件赠品。",
+      "removed": "优惠码 {{ code }} 已失效，已为你移除。",
+      "error": "无法使用该优惠码，请重试。",
+      "remove_error": "无法移除优惠码，请重试。",
+      "errors": {
+        "not_found": "该优惠码不存在。",
+        "inactive": "该优惠码当前未启用。",
+        "usage_limit_reached": "该优惠码已达到使用次数上限。",
+        "already_used_by_user": "你已使用过该优惠码。",
+        "not_assigned_to_user": "该优惠码不适用于你的账户。",
+        "cart_total_below_minimum": "购物车金额需满 {{ amount }} 才能使用该优惠码。",
+        "invalid_for_product": "该优惠码不适用于购物车中的商品。",
+        "invalid_type": "该优惠码无法用于此订单。"
+      }
+    }
+  },
+  "store": {
+    "title": "商店",
+    "no_servers": "尚未添加服务器。",
+    "no_categories": "该服务器暂无分类。",
+    "players_online": "在线",
+    "filter": "筛选商品",
+    "sort": "排序",
+    "sort_default": "推荐",
+    "sort_price_asc": "价格从低到高",
+    "sort_price_desc": "价格从高到低",
+    "sort_name": "名称",
+    "price_min": "最低价格",
+    "price_max": "最高价格",
+    "apply": "应用",
+    "reset": "清除",
+    "product_count": "商品",
+    "servers": "服务器",
+    "categories": "分类",
+    "all_products": "全部商品",
+    "sort_newest": "最新",
+    "pagination": "分页",
+    "previous_page": "上一页",
+    "next_page": "下一页"
+  },
+  "auth": {
+    "login_title": "登录",
+    "register_title": "注册",
+    "username": "用户名",
+    "email": "邮箱",
+    "password": "密码",
+    "confirm_password": "确认密码",
+    "new_password": "新密码",
+    "submit_login": "登录",
+    "submit_register": "创建账户",
+    "no_account": "还没有账户？",
+    "have_account": "已有账户？",
+    "forgot": "忘记密码",
+    "forgot_title": "重置密码",
+    "forgot_text": "输入账户邮箱，我们会向您发送重置链接。",
+    "send_link": "发送链接",
+    "reset_title": "设置新密码",
+    "reset_submit": "保存密码",
+    "back_to_login": "返回登录",
+    "or": "或",
+    "continue_with": "继续使用",
+    "success_forgot": "如果该邮箱已注册，重置链接已发送。",
+    "success_reset": "密码已更新，正在跳转至登录页。",
+    "error_generic": "出了点问题。请检查信息后重试。",
+    "logout": "退出登录",
+    "microsoft": "使用 Microsoft 登录",
+    "microsoft_hint": "使用你的 Minecraft: Java Edition 账号。购买的物品会发放到你已验证的账号。",
+    "microsoft_bedrock_hint": "Bedrock 玩家可以使用 Xbox 账号登录。",
+    "connected": "已关联：{{ username }}"
+  },
+  "account": {
+    "title": "我的账户",
+    "guest": "登录后查看个人资料",
+    "member_since": "注册时间",
+    "balance": "余额",
+    "top_up": "充值余额",
+    "wall": "留言墙",
+    "no_wall": "暂无留言。"
+  },
+  "blog": {
+    "title": "博客",
+    "empty": "暂无文章。",
+    "not_found": "未找到文章。",
+    "by": "作者",
+    "back": "全部文章"
+  },
+  "forum": {
+    "title": "论坛",
+    "topics": "主题",
+    "replies": "回复",
+    "views": "浏览",
+    "empty": "暂无论坛分类。",
+    "no_topics": "该分类下暂无主题。",
+    "not_found": "未找到主题。",
+    "pinned": "置顶",
+    "locked": "已锁定",
+    "login_to_reply": "登录后回复"
+  },
+  "help": {
+    "title": "帮助",
+    "empty": "帮助中心暂无内容。",
+    "faq": "常见问题",
+    "no_articles": "该分类下暂无文章。"
+  },
+  "search": {
+    "title": "搜索",
+    "placeholder": "搜索商品",
+    "submit": "搜索",
+    "hint": "输入要查找的商品名称。",
+    "empty": "没有符合条件的商品。"
+  },
+  "stats": {
+    "online": "在线玩家",
+    "members": "会员",
+    "sales": "销量",
+    "servers": "服务器"
+  },
+  "page": {
+    "empty": "未找到页面内容。"
+  },
+  "errors": {
+    "not_found_title": "页面不存在",
+    "not_found_text": "您要找的页面可能已被移动或删除。",
+    "server_title": "出了点问题",
+    "server_text": "暂时无法显示此页面，请稍后重试。",
+    "maintenance_title": "维护中",
+    "maintenance_text": "商店正在进行短暂维护，请稍后再试。"
+  },
+  "cookie": {
+    "label": "Cookie 提示",
+    "text": "我们使用网站正常运行所必需的 Cookie。",
+    "policy": "详情",
+    "accept": "好的"
+  },
+  "localization": {
+    "language": "语言",
+    "currency": "货币",
+    "search_currency": "搜索货币",
+    "no_results": "未找到货币"
+  },
+  "content": {
+    "announcement": "本周末所有等级八折",
+    "custom_html": "<p>自定义内容</p>",
+    "faq": {
+      "heading": "常见问题",
+      "delivery_question": "发货需要多长时间？",
+      "delivery_answer": "<p>付款确认后，物品会立即发放到游戏中。</p>",
+      "refund_question": "可以退款吗？",
+      "refund_answer": "<p>未使用的物品可在 14 天内退款。</p>",
+      "payment_question": "支持哪些支付方式？",
+      "payment_answer": "<p>你可以使用银行卡或余额付款。</p>",
+      "when_delivered_question": "物品什么时候发放？"
+    },
+    "featured_products": "精选商品",
+    "common": {
+      "store": "商店",
+      "all_products": "全部商品",
+      "cart": "购物车",
+      "search": "搜索",
+      "blog": "博客",
+      "forum": "论坛",
+      "help": "帮助",
+      "contact": "联系我们"
+    },
+    "footer": {
+      "text": "<p>为玩家打造的快速、安全的商店。</p>",
+      "community": "社区",
+      "follow_us": "关注我们"
+    },
+    "about": {
+      "heading": "关于我们",
+      "text": "<p>我们为社区提供公平、快速、安全的游戏体验。</p>"
+    },
+    "hero": {
+      "heading": "欢迎来到我们的服务器",
+      "subheading": "等级、宝箱等，<strong>即时</strong>发放。",
+      "shop_button": "前往商店",
+      "join_server": "加入服务器",
+      "how_to_join": "如何加入？"
+    },
+    "events": {
+      "heading": "每天都有新活动",
+      "text": "<p>锦标赛、赛季奖励和社区活动让服务器始终充满活力。</p>",
+      "button": "活动"
+    },
+    "announcements": "公告",
+    "cart_note": "<p>付款由 CrafterPayments 安全处理。</p>",
+    "product": {
+      "delivery_text": "<p>付款后，物品会自动发放到游戏中。</p>",
+      "before_you_buy": "购买前须知"
+    },
+    "features": {
+      "heading": "为什么选择我们？",
+      "instant_delivery": "即时发放",
+      "instant_delivery_text": "付款后物品会自动发放到游戏中。",
+      "secure_payments": "安全支付",
+      "secure_payments_text": "付款受 CrafterPayments 保护。",
+      "live_support": "在线客服",
+      "live_support_text": "我们的团队每天都会回复工单。",
+      "always_open": "全天候访问",
+      "always_open_text": "商店全天开放。"
+    },
+    "video": {
+      "heading": "服务器宣传片"
+    },
+    "help": {
+      "heading": "没有找到答案？",
+      "text": "<p>你可以向我们的客服团队提交工单。</p>",
+      "button": "提交工单"
+    },
+    "contact": {
+      "heading": "联系我们",
+      "support_title": "客服工单",
+      "support_text": "如对订单有疑问，请提交客服工单。",
+      "help_title": "帮助中心",
+      "help_text": "常见问题解答。"
+    },
+    "blog": {
+      "more_posts": "更多文章"
+    },
+    "order": {
+      "account_label": "前往我的账户"
+    }
+  },
+  "formats": {
+    "date": "%Y/%m/%d"
+  },
+  "order": {
+    "complete_title": "感谢你的订单",
+    "complete_text": "我们已收到你的付款。",
+    "processing_title": "正在处理你的付款",
+    "processing_text": "付款确认后，此页面会自动更新。",
+    "not_completed_title": "你的订单未完成",
+    "not_completed_text": "未扣款。你可以返回购物车重试。",
+    "invalid_title": "未找到订单",
+    "invalid_text": "此订单链接无效或已过期。",
+    "test_mode": "测试模式",
+    "test_mode_text": "这是一笔测试订单，未产生真实扣款。",
+    "number": "订单号",
+    "date": "日期",
+    "items": "商品",
+    "total": "合计",
+    "back_to_cart": "返回购物车",
+    "delivery": {
+      "pending": "正在发放",
+      "delivered": "已发放",
+      "needs_review": "发放正在审核中",
+      "failed": "发放失败，已通知我们的团队。",
+      "refunded": "已退款"
+    }
+  }
+}

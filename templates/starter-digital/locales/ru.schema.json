@@ -1,0 +1,80 @@
+{
+  "sections": {
+    "pricing-plans": {
+      "name": "Тарифы",
+      "settings": {
+        "note": {
+          "label": "Примечание под тарифами"
+        },
+        "show_details_link": {
+          "label": "Ссылка на страницу товара"
+        }
+      },
+      "blocks": {
+        "plan": {
+          "name": "Тариф",
+          "settings": {
+            "title": {
+              "info": "Пусто: название товара"
+            },
+            "period": {
+              "label": "Подпись периода оплаты"
+            },
+            "features": {
+              "label": "Возможности",
+              "info": "Одна возможность на строку"
+            },
+            "badge": {
+              "label": "Значок"
+            },
+            "highlight": {
+              "label": "Выделить этот тариф"
+            }
+          }
+        }
+      }
+    },
+    "main-licenses": {
+      "name": "Лицензии и загрузки",
+      "settings": {
+        "files_limit": {
+          "label": "Версий на лицензию"
+        },
+        "support_link": {
+          "label": "Ссылка на поддержку"
+        }
+      }
+    },
+    "changelog": {
+      "name": "Примечания к выпуску",
+      "settings": {
+        "limit": {
+          "label": "Сколько выпусков показывать"
+        },
+        "mark_latest": {
+          "label": "Отмечать последний выпуск"
+        },
+        "all_link": {
+          "label": "Ссылка «Все версии»"
+        }
+      },
+      "blocks": {
+        "release": {
+          "name": "Выпуск",
+          "settings": {
+            "version": {
+              "label": "Версия"
+            },
+            "date": {
+              "label": "Дата выпуска",
+              "info": "Показывается как есть, например 2026-11-27"
+            },
+            "notes": {
+              "label": "Описание выпуска"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://docs.crafter.net.tr/schemas/theme-v2/template.schema.json",
+  "title": "Crafter theme v2 JSON template or section group",
+  "description": "templates/<name>.json (a page built from sections) and sections/<group>.json (header-group, footer-group). Every section id appears in order exactly once; at most 25 sections.",
+  "type": "object",
+  "required": [
+    "sections",
+    "order"
+  ],
+  "properties": {
+    "type": {
+      "type": "string",
+      "description": "Section groups only: header, footer, …"
+    },
+    "name": {
+      "type": "string",
+      "description": "Section groups only: name in the editor."
+    },
+    "sections": {
+      "type": "object",
+      "maxProperties": 25,
+      "propertyNames": {
+        "pattern": "^[A-Za-z0-9_-]{1,64}$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,64}$",
+            "description": "File name of the section (sections/<type>.liquid)."
+          },
+          "settings": {
+            "type": "object",
+            "description": "Values for the section's schema settings. Text may be \"t:<key>\" from locales/*.json."
+          },
+          "blocks": {
+            "type": "object",
+            "propertyNames": {
+              "pattern": "^[A-Za-z0-9_-]{1,64}$"
+            },
+            "additionalProperties": {
+              "type": "object",
+              "required": [
+                "type"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "type": {
+                  "type": "string"
+                },
+                "settings": {
+                  "type": "object"
+                },
+                "disabled": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "block_order": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "disabled": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "order": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    }
+  }
+}

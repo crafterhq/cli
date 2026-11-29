@@ -1,0 +1,33 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "about": { "type": "text", "settings": { "heading": "t:content.about.heading", "text": "t:content.digital.footer_text" } },
+        "product": {
+          "type": "links",
+          "settings": {
+            "heading": "t:content.digital.products",
+            "label_1": "t:content.digital.pricing", "url_1": "/#pricing",
+            "label_2": "t:content.digital.changelog", "url_2": "/changelog",
+            "label_3": "t:content.common.cart", "url_3": "/cart"
+          }
+        },
+        "resources": {
+          "type": "links",
+          "settings": {
+            "heading": "t:content.digital.resources_heading",
+            "label_1": "t:content.digital.docs", "url_1": "/help",
+            "label_2": "t:content.digital.my_licenses", "url_2": "/licenses",
+            "label_3": "t:content.common.blog", "url_3": "/posts",
+            "label_4": "t:content.common.contact", "url_4": "/iletisim"
+          }
+        }
+      },
+      "block_order": ["about", "product", "resources"]
+    }
+  },
+  "order": ["footer"]
+}

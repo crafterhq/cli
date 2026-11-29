@@ -1,0 +1,92 @@
+{
+  "digital": {
+    "pricing": {
+      "details": "Visa detaljer"
+    },
+    "licenses": {
+      "title": "Licenser och nedladdningar",
+      "empty": "Du har inga licenser än.",
+      "key": "Licensnyckel",
+      "status": {
+        "active": "Aktiv",
+        "revoked": "Återkallad",
+        "expired": "Utgången"
+      },
+      "revoked_reason": "Anledning",
+      "activations": "Aktiveringar",
+      "unlimited": "Obegränsat",
+      "expires": "Går ut",
+      "purchased": "Köpt",
+      "downloads": "Nedladdningar",
+      "download": "Ladda ned",
+      "latest": "Senaste",
+      "version": "Version",
+      "file": "Fil",
+      "size": "Storlek",
+      "download_error": "Nedladdningen kunde inte startas. Försök igen.",
+      "need_help": "Behöver du hjälp?",
+      "contact_support": "Kontakta support"
+    },
+    "changelog": {
+      "all": "Alla versioner",
+      "empty": "Inga versioner än.",
+      "version": "Version {{ version }}"
+    },
+    "units": {
+      "b": "B",
+      "kb": "KB",
+      "mb": "MB",
+      "gb": "GB"
+    }
+  },
+  "content": {
+    "digital": {
+      "hero_heading": "Programvara som fungerar samma dag du köper den",
+      "hero_subheading": "Licensnycklar direkt, nedladdningar och gratis uppdateringar i alla planer.",
+      "see_pricing": "Se priser",
+      "read_docs": "Läs dokumentationen",
+      "features_heading": "Därför väljer kunderna oss",
+      "feature_instant": "Direkt leverans",
+      "feature_instant_text": "Licensnyckeln och nedladdningslänken visas direkt efter betalningen.",
+      "feature_updates": "Gratis uppdateringar",
+      "feature_updates_text": "Varje ny version finns i ditt konto så länge licensen är aktiv.",
+      "pricing_heading": "Priser",
+      "pricing_text": "Välj planen som passar dig. Priserna visas i din valuta.",
+      "pricing_note": "Skatter beräknas i kassan.",
+      "per_year": "/ år",
+      "most_popular": "Populärast",
+      "plan_starter_features": "1 enhet\nAlla grundfunktioner\nSupport via e-post",
+      "plan_pro_features": "3 enheter\nAlla funktioner\nPrioriterad support",
+      "plan_team_features": "10 enheter\nTeamhantering\nDedikerad support",
+      "changelog_heading": "Nyheter",
+      "release_110": "<p>Snabbare start och ett nytt mörkt tema.</p>",
+      "release_100": "<p>Första offentliga versionen.</p>",
+      "resources_heading": "Resurser",
+      "docs": "Dokumentation",
+      "docs_text": "Guider för installation och användning.",
+      "my_licenses": "Mina licenser",
+      "my_licenses_text": "Licensnycklar och nedladdningar för dina köp.",
+      "support": "Support",
+      "support_text": "Frågor om din licens? Vi hjälper gärna till.",
+      "faq_delivery_question": "Hur får jag min produkt?",
+      "faq_delivery_answer": "<p>Direkt efter betalningen visas licensnyckeln och nedladdningen på sidan Licenser och i din e-post.</p>",
+      "faq_devices_question": "På hur många enheter kan jag använda den?",
+      "faq_devices_answer": "<p>Varje plan anger antalet aktiveringar. Sidan Licenser visar hur många du har använt.</p>",
+      "faq_updates_question": "Ingår uppdateringar?",
+      "faq_updates_answer": "<p>Ja. Nya versioner är gratis så länge licensen är aktiv.</p>",
+      "products": "Produkter",
+      "pricing": "Priser",
+      "changelog": "Ändringslogg",
+      "announcement": "Version 1.1 är här: se nyheterna",
+      "footer_text": "<p>Digitala produkter med direkt leverans.</p>",
+      "licenses_text": "Licensnycklar och nedladdningar för allt du har köpt.",
+      "view_licenses": "Visa mina licenser",
+      "product_delivery_text": "<p>Licensnyckeln och nedladdningslänken levereras direkt efter betalningen.</p>",
+      "whats_included": "Det här ingår",
+      "included_key": "Licensnyckel",
+      "included_key_text": "En personlig nyckel för att aktivera produkten.",
+      "included_download": "Nedladdning",
+      "included_download_text": "Senaste versionen, och tidigare i ditt konto."
+    }
+  }
+}

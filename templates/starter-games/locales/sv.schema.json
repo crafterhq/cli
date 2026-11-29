@@ -1,0 +1,78 @@
+{
+  "sections": {
+    "server-list": {
+      "name": "Serverlista",
+      "settings": {
+        "show_address": {
+          "label": "Serveradress med kopieringsknapp"
+        },
+        "show_game": {
+          "label": "Visa spel"
+        }
+      }
+    },
+    "rank-tiers": {
+      "name": "Ranker och kosmetik",
+      "settings": {
+        "category": {
+          "info": "Tomt: alla produkter i butiken"
+        },
+        "show_images": {
+          "label": "Visa bilder"
+        },
+        "show_description": {
+          "label": "Visa beskrivning"
+        }
+      }
+    },
+    "main-chest": {
+      "name": "Kista",
+      "settings": {
+        "show_used": {
+          "label": "Visa använda föremål"
+        }
+      }
+    },
+    "main-vote": {
+      "name": "Röstning"
+    },
+    "main-punishments": {
+      "name": "Straff",
+      "settings": {
+        "show_filters": {
+          "label": "Typfilter"
+        },
+        "show_staff": {
+          "label": "Visa personal"
+        }
+      }
+    },
+    "discord-widget": {
+      "name": "Discord",
+      "settings": {
+        "invite_url": {
+          "label": "Inbjudningslänk"
+        },
+        "server_id": {
+          "label": "Server-ID för widgeten",
+          "info": "Slå på widgeten i Discord-serverns inställningar och klistra in server-ID:t. Lämna tomt för att dölja den."
+        },
+        "widget_theme": {
+          "label": "Widgettema",
+          "options": {
+            "dark": "Mörkt",
+            "light": "Ljust"
+          }
+        }
+      }
+    },
+    "player-account": {
+      "name": "Minecraft-konto",
+      "settings": {
+        "show_uuid": {
+          "label": "Visa UUID med kopieringsknapp"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "sections": {
+    "pricing-plans": {
+      "name": "Тарифи",
+      "settings": {
+        "note": {
+          "label": "Примітка під тарифами"
+        },
+        "show_details_link": {
+          "label": "Посилання на сторінку товару"
+        }
+      },
+      "blocks": {
+        "plan": {
+          "name": "Тариф",
+          "settings": {
+            "title": {
+              "info": "Порожньо: назва товару"
+            },
+            "period": {
+              "label": "Підпис періоду оплати"
+            },
+            "features": {
+              "label": "Можливості",
+              "info": "Одна можливість на рядок"
+            },
+            "badge": {
+              "label": "Значок"
+            },
+            "highlight": {
+              "label": "Виділити цей тариф"
+            }
+          }
+        }
+      }
+    },
+    "main-licenses": {
+      "name": "Ліцензії та завантаження",
+      "settings": {
+        "files_limit": {
+          "label": "Версій на ліцензію"
+        },
+        "support_link": {
+          "label": "Посилання на підтримку"
+        }
+      }
+    },
+    "changelog": {
+      "name": "Примітки до випуску",
+      "settings": {
+        "limit": {
+          "label": "Скільки випусків показувати"
+        },
+        "mark_latest": {
+          "label": "Позначати останній випуск"
+        },
+        "all_link": {
+          "label": "Посилання «Усі версії»"
+        }
+      },
+      "blocks": {
+        "release": {
+          "name": "Випуск",
+          "settings": {
+            "version": {
+              "label": "Версія"
+            },
+            "date": {
+              "label": "Дата випуску",
+              "info": "Показується як є, наприклад 2026-11-27"
+            },
+            "notes": {
+              "label": "Опис випуску"
+            }
+          }
+        }
+      }
+    }
+  }
+}

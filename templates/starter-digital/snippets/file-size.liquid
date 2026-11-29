@@ -1,0 +1,20 @@
+{%- comment -%}
+  File size from bytes, with translated units (`digital.units.*`). Usage: {% render 'file-size', bytes: file.fileSize %}
+{%- endcomment -%}
+{%- liquid
+  assign size_bytes = bytes | default: 0 | plus: 0
+  if size_bytes >= 1073741824
+    assign size_value = size_bytes | divided_by: 1073741824.0 | round: 1
+    assign size_unit = 'digital.units.gb' | t
+  elsif size_bytes >= 1048576
+    assign size_value = size_bytes | divided_by: 1048576.0 | round: 1
+    assign size_unit = 'digital.units.mb' | t
+  elsif size_bytes >= 1024
+    assign size_value = size_bytes | divided_by: 1024.0 | round
+    assign size_unit = 'digital.units.kb' | t
+  else
+    assign size_value = size_bytes
+    assign size_unit = 'digital.units.b' | t
+  endif
+-%}
+{%- if size_bytes > 0 -%}{{ size_value }}&nbsp;{{ size_unit }}{%- endif -%}

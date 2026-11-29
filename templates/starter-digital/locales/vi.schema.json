@@ -1,0 +1,80 @@
+{
+  "sections": {
+    "pricing-plans": {
+      "name": "Bảng gói giá",
+      "settings": {
+        "note": {
+          "label": "Ghi chú dưới các gói"
+        },
+        "show_details_link": {
+          "label": "Liên kết đến trang sản phẩm"
+        }
+      },
+      "blocks": {
+        "plan": {
+          "name": "Gói",
+          "settings": {
+            "title": {
+              "info": "Để trống: tên sản phẩm"
+            },
+            "period": {
+              "label": "Nhãn chu kỳ thanh toán"
+            },
+            "features": {
+              "label": "Tính năng",
+              "info": "Mỗi dòng một tính năng"
+            },
+            "badge": {
+              "label": "Huy hiệu"
+            },
+            "highlight": {
+              "label": "Làm nổi bật gói này"
+            }
+          }
+        }
+      }
+    },
+    "main-licenses": {
+      "name": "Giấy phép và tải xuống",
+      "settings": {
+        "files_limit": {
+          "label": "Số phiên bản mỗi giấy phép"
+        },
+        "support_link": {
+          "label": "Liên kết hỗ trợ"
+        }
+      }
+    },
+    "changelog": {
+      "name": "Ghi chú phát hành",
+      "settings": {
+        "limit": {
+          "label": "Số bản phát hành hiển thị"
+        },
+        "mark_latest": {
+          "label": "Đánh dấu bản mới nhất"
+        },
+        "all_link": {
+          "label": "Liên kết \"Tất cả phiên bản\""
+        }
+      },
+      "blocks": {
+        "release": {
+          "name": "Bản phát hành",
+          "settings": {
+            "version": {
+              "label": "Phiên bản"
+            },
+            "date": {
+              "label": "Ngày phát hành",
+              "info": "Hiển thị đúng như nhập, ví dụ 2026-11-27"
+            },
+            "notes": {
+              "label": "Ghi chú phát hành"
+            }
+          }
+        }
+      }
+    }
+  }
+}

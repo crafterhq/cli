@@ -1,0 +1,10 @@
+# Project files that are not theme files are not uploaded to the store
+README.md
+AGENTS.md
+CLAUDE.md
+CHANGELOG.md
+llms.txt
+# Marketplace listing (#550) and editor/AI tooling: not pushed to store themes. "crafter pack" still puts
+# listing/ and CHANGELOG.md into the marketplace package.
+listing/
+schemas/

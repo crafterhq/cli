@@ -1,0 +1,78 @@
+{
+  "sections": {
+    "server-list": {
+      "name": "Список серверів",
+      "settings": {
+        "show_address": {
+          "label": "Адреса сервера з кнопкою копіювання"
+        },
+        "show_game": {
+          "label": "Показувати гру"
+        }
+      }
+    },
+    "rank-tiers": {
+      "name": "Ранги та косметика",
+      "settings": {
+        "category": {
+          "info": "Порожньо: усі товари магазину"
+        },
+        "show_images": {
+          "label": "Показувати зображення"
+        },
+        "show_description": {
+          "label": "Показувати опис"
+        }
+      }
+    },
+    "main-chest": {
+      "name": "Скриня",
+      "settings": {
+        "show_used": {
+          "label": "Показувати використані"
+        }
+      }
+    },
+    "main-vote": {
+      "name": "Голосування"
+    },
+    "main-punishments": {
+      "name": "Покарання",
+      "settings": {
+        "show_filters": {
+          "label": "Фільтри за типом"
+        },
+        "show_staff": {
+          "label": "Показувати модератора"
+        }
+      }
+    },
+    "discord-widget": {
+      "name": "Discord",
+      "settings": {
+        "invite_url": {
+          "label": "Посилання-запрошення"
+        },
+        "server_id": {
+          "label": "ID сервера для віджета",
+          "info": "Увімкни віджет у налаштуваннях Discord-сервера й встав ID сервера. Залиш порожнім, щоб приховати."
+        },
+        "widget_theme": {
+          "label": "Тема віджета",
+          "options": {
+            "dark": "Темна",
+            "light": "Світла"
+          }
+        }
+      }
+    },
+    "player-account": {
+      "name": "Акаунт Minecraft",
+      "settings": {
+        "show_uuid": {
+          "label": "Показувати UUID з кнопкою копіювання"
+        }
+      }
+    }
+  }
+}

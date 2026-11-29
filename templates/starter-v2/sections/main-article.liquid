@@ -1,0 +1,61 @@
+{%- comment -%} /posts/<slug>: blog post. Data: `post` (content is Lexical JSON, printed with lexical_html). {%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign post_date = post.publishedAt | default: post.createdAt
+  assign post_image = post.featuredImage | default: post.image
+-%}
+<article class="section">
+  <div class="container{% if s.narrow %} container--narrow{% endif %}">
+    {%- if post -%}
+      <p><a class="link-arrow" href="{{ '/posts' | locale_url }}">{{ 'blog.back' | t }}</a></p>
+      <h1>{{ post.title }}</h1>
+      <div class="post-meta">
+        {%- if s.show_author and post.authorName != blank -%}<span>{{ 'blog.by' | t }} {{ post.authorName }}</span>{%- endif -%}
+        {%- if s.show_date and post_date != blank -%}{% render 'date', value: post_date %}{%- endif -%}
+      </div>
+      {%- if s.show_image and post_image != blank -%}
+        <img src="{{ post_image }}" alt="" width="1200" height="630" style="border-radius: var(--radius); margin-bottom: 2rem;">
+      {%- endif -%}
+      <div class="rte">{{ post.content | lexical_html }}</div>
+      {%- if post.tags.size > 0 -%}
+        <p style="margin-top: 2rem;">{%- for tag in post.tags -%}<span class="badge">{{ tag }}</span> {% endfor -%}</p>
+      {%- endif -%}
+    {%- else -%}
+      <p class="empty">{{ 'blog.not_found' | t }}</p>
+    {%- endif -%}
+  </div>
+</article>
+
+{% schema %}
+{
+  "name": "t:sections.main-article.name",
+  "tag": "article",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_image",
+      "label": "t:sections.main-article.settings.show_image.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_author",
+      "label": "t:sections.main-article.settings.show_author.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_date",
+      "label": "t:sections.main-article.settings.show_date.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "narrow",
+      "label": "t:sections.main-article.settings.narrow.label",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

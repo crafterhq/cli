@@ -1,0 +1,34 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "about": { "type": "text", "settings": { "heading": "t:content.about.heading", "text": "t:content.footer.text" } },
+        "shop": {
+          "type": "links",
+          "settings": {
+            "heading": "t:content.common.store",
+            "label_1": "t:content.common.all_products", "url_1": "/store",
+            "label_2": "t:content.common.cart", "url_2": "/cart",
+            "label_3": "t:content.common.search", "url_3": "/search"
+          }
+        },
+        "community": {
+          "type": "links",
+          "settings": {
+            "heading": "t:content.footer.community",
+            "label_1": "t:content.common.blog", "url_1": "/posts",
+            "label_2": "t:content.common.forum", "url_2": "/forum",
+            "label_3": "t:content.common.help", "url_3": "/help",
+            "label_4": "t:content.common.contact", "url_4": "/iletisim"
+          }
+        },
+        "social": { "type": "social", "settings": { "heading": "t:content.footer.follow_us", "discord": "https://discord.com", "youtube": "https://www.youtube.com" } }
+      },
+      "block_order": ["about", "shop", "community", "social"]
+    }
+  },
+  "order": ["footer"]
+}

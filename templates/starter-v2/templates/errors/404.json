@@ -1,0 +1,6 @@
+{
+  "sections": {
+    "main": { "type": "main-message", "settings": { "kind": "not_found" } }
+  },
+  "order": ["main"]
+}

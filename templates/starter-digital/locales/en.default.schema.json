@@ -1,0 +1,80 @@
+{
+  "sections": {
+    "pricing-plans": {
+      "name": "Pricing plans",
+      "settings": {
+        "note": {
+          "label": "Note under the plans"
+        },
+        "show_details_link": {
+          "label": "Link to the product page"
+        }
+      },
+      "blocks": {
+        "plan": {
+          "name": "Plan",
+          "settings": {
+            "title": {
+              "info": "Empty: product name"
+            },
+            "period": {
+              "label": "Billing period label"
+            },
+            "features": {
+              "label": "Features",
+              "info": "One feature per line"
+            },
+            "badge": {
+              "label": "Badge"
+            },
+            "highlight": {
+              "label": "Highlight this plan"
+            }
+          }
+        }
+      }
+    },
+    "main-licenses": {
+      "name": "Licenses and downloads",
+      "settings": {
+        "files_limit": {
+          "label": "Versions listed per license"
+        },
+        "support_link": {
+          "label": "Support link"
+        }
+      }
+    },
+    "changelog": {
+      "name": "Release notes",
+      "settings": {
+        "limit": {
+          "label": "Releases to show"
+        },
+        "mark_latest": {
+          "label": "Mark the newest release"
+        },
+        "all_link": {
+          "label": "\"All releases\" link"
+        }
+      },
+      "blocks": {
+        "release": {
+          "name": "Release",
+          "settings": {
+            "version": {
+              "label": "Version"
+            },
+            "date": {
+              "label": "Release date",
+              "info": "Shown as written, e.g. 2026-11-27"
+            },
+            "notes": {
+              "label": "Release notes"
+            }
+          }
+        }
+      }
+    }
+  }
+}

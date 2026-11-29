@@ -1,0 +1,53 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "heading": "t:content.hero.heading",
+        "subheading": "t:content.hero.subheading",
+        "height": "medium",
+        "alignment": "center"
+      },
+      "blocks": {
+        "shop": { "type": "button", "settings": { "label": "t:content.hero.shop_button", "link": "/store", "style": "primary" } },
+        "join": { "type": "button", "settings": { "label": "t:content.hero.how_to_join", "link": "/help", "style": "secondary" } }
+      },
+      "block_order": ["shop", "join"]
+    },
+    "stats": { "type": "stats", "settings": { "show_sales": false } },
+    "featured": {
+      "type": "featured-products",
+      "settings": { "heading": "t:content.featured_products", "limit": 4, "columns": "4" }
+    },
+    "features": {
+      "type": "multicolumn",
+      "settings": { "heading": "t:content.features.heading", "columns": "3" },
+      "blocks": {
+        "delivery": { "type": "column", "settings": { "icon": "zap", "title": "t:content.features.instant_delivery", "text": "t:content.features.instant_delivery_text" } },
+        "secure": { "type": "column", "settings": { "icon": "shield", "title": "t:content.features.secure_payments", "text": "t:content.features.secure_payments_text" } },
+        "support": { "type": "column", "settings": { "icon": "chat", "title": "t:content.features.live_support", "text": "t:content.features.live_support_text", "link": "/help" } }
+      },
+      "block_order": ["delivery", "secure", "support"]
+    },
+    "story": {
+      "type": "image-with-text",
+      "settings": { "image_position": "right", "image_width": 50 }
+    },
+    "news": { "type": "latest-posts", "settings": { "heading": "t:content.announcements", "limit": 3 } },
+    "trailer": {
+      "type": "video",
+      "settings": { "heading": "t:content.video.heading", "video": "https://www.youtube.com/watch?v=dQw4w9WgXcQ" },
+      "disabled": true
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q1": { "type": "question", "settings": { "question": "t:content.faq.delivery_question", "answer": "t:content.faq.delivery_answer" } },
+        "q2": { "type": "question", "settings": { "question": "t:content.faq.payment_question", "answer": "t:content.faq.payment_answer" } },
+        "q3": { "type": "question", "settings": { "question": "t:content.faq.refund_question", "answer": "t:content.faq.refund_answer" }, "disabled": true }
+      },
+      "block_order": ["q1", "q2", "q3"]
+    }
+  },
+  "order": ["hero", "stats", "featured", "features", "story", "news", "trailer", "faq"]
+}

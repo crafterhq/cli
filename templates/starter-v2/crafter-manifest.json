@@ -1,0 +1,7 @@
+{
+  "name": "Crafter Starter v2",
+  "version": "0.1.0",
+  "themeVersion": 2,
+  "author": { "id": "crafter", "name": "Crafter" },
+  "description": "Neutral starter theme that uses every feature of the theme v2 engine and editor."
+}

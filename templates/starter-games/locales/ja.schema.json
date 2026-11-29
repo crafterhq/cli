@@ -1,0 +1,78 @@
+{
+  "sections": {
+    "server-list": {
+      "name": "サーバー一覧",
+      "settings": {
+        "show_address": {
+          "label": "コピーボタン付きのサーバーアドレス"
+        },
+        "show_game": {
+          "label": "ゲームを表示"
+        }
+      }
+    },
+    "rank-tiers": {
+      "name": "ランクとコスメ",
+      "settings": {
+        "category": {
+          "info": "空欄: ストアのすべての商品"
+        },
+        "show_images": {
+          "label": "画像を表示"
+        },
+        "show_description": {
+          "label": "説明を表示"
+        }
+      }
+    },
+    "main-chest": {
+      "name": "チェスト",
+      "settings": {
+        "show_used": {
+          "label": "使用済みアイテムを表示"
+        }
+      }
+    },
+    "main-vote": {
+      "name": "投票"
+    },
+    "main-punishments": {
+      "name": "処罰",
+      "settings": {
+        "show_filters": {
+          "label": "種類フィルター"
+        },
+        "show_staff": {
+          "label": "スタッフを表示"
+        }
+      }
+    },
+    "discord-widget": {
+      "name": "Discord",
+      "settings": {
+        "invite_url": {
+          "label": "招待リンク"
+        },
+        "server_id": {
+          "label": "ウィジェット用のサーバー ID",
+          "info": "Discord サーバーの設定でウィジェットを有効にし、サーバー ID を貼り付けます。空欄なら表示しません。"
+        },
+        "widget_theme": {
+          "label": "ウィジェットのテーマ",
+          "options": {
+            "dark": "ダーク",
+            "light": "ライト"
+          }
+        }
+      }
+    },
+    "player-account": {
+      "name": "Minecraft アカウント",
+      "settings": {
+        "show_uuid": {
+          "label": "コピーボタン付きで UUID を表示"
+        }
+      }
+    }
+  }
+}

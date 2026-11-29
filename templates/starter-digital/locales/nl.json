@@ -1,0 +1,92 @@
+{
+  "digital": {
+    "pricing": {
+      "details": "Details bekijken"
+    },
+    "licenses": {
+      "title": "Licenties en downloads",
+      "empty": "Je hebt nog geen licenties.",
+      "key": "Licentiesleutel",
+      "status": {
+        "active": "Actief",
+        "revoked": "Ingetrokken",
+        "expired": "Verlopen"
+      },
+      "revoked_reason": "Reden",
+      "activations": "Activaties",
+      "unlimited": "Onbeperkt",
+      "expires": "Verloopt",
+      "purchased": "Gekocht op",
+      "downloads": "Downloads",
+      "download": "Downloaden",
+      "latest": "Nieuwste",
+      "version": "Versie",
+      "file": "Bestand",
+      "size": "Grootte",
+      "download_error": "De download kon niet worden gestart. Probeer het opnieuw.",
+      "need_help": "Hulp nodig?",
+      "contact_support": "Neem contact op met support"
+    },
+    "changelog": {
+      "all": "Alle versies",
+      "empty": "Nog geen versies.",
+      "version": "Versie {{ version }}"
+    },
+    "units": {
+      "b": "B",
+      "kb": "KB",
+      "mb": "MB",
+      "gb": "GB"
+    }
+  },
+  "content": {
+    "digital": {
+      "hero_heading": "Software die werkt vanaf de dag dat je koopt",
+      "hero_subheading": "Direct een licentiesleutel, downloads en gratis updates bij elk abonnement.",
+      "see_pricing": "Prijzen bekijken",
+      "read_docs": "Lees de documentatie",
+      "features_heading": "Waarom klanten voor ons kiezen",
+      "feature_instant": "Directe levering",
+      "feature_instant_text": "Je licentiesleutel en downloadlink verschijnen direct na betaling.",
+      "feature_updates": "Gratis updates",
+      "feature_updates_text": "Elke nieuwe versie staat in je account zolang je licentie actief is.",
+      "pricing_heading": "Prijzen",
+      "pricing_text": "Kies het abonnement dat bij je past. Prijzen staan in jouw valuta.",
+      "pricing_note": "Belastingen worden bij het afrekenen berekend.",
+      "per_year": "/ jaar",
+      "most_popular": "Populairst",
+      "plan_starter_features": "1 apparaat\nAlle basisfuncties\nSupport per e-mail",
+      "plan_pro_features": "3 apparaten\nAlle functies\nVoorrang bij support",
+      "plan_team_features": "10 apparaten\nTeambeheer\nPersoonlijke support",
+      "changelog_heading": "Wat is er nieuw",
+      "release_110": "<p>Sneller opstarten en een nieuw donker thema.</p>",
+      "release_100": "<p>Eerste openbare versie.</p>",
+      "resources_heading": "Hulpbronnen",
+      "docs": "Documentatie",
+      "docs_text": "Handleidingen voor installatie en gebruik.",
+      "my_licenses": "Mijn licenties",
+      "my_licenses_text": "Licentiesleutels en downloads van je aankopen.",
+      "support": "Support",
+      "support_text": "Vragen over je licentie? We helpen je graag.",
+      "faq_delivery_question": "Hoe ontvang ik mijn product?",
+      "faq_delivery_answer": "<p>Direct na betaling verschijnen je licentiesleutel en download op de pagina Licenties en in je e-mail.</p>",
+      "faq_devices_question": "Op hoeveel apparaten kan ik het gebruiken?",
+      "faq_devices_answer": "<p>Elk abonnement vermeldt het aantal activaties. Op de pagina Licenties zie je hoeveel je er hebt gebruikt.</p>",
+      "faq_updates_question": "Zijn updates inbegrepen?",
+      "faq_updates_answer": "<p>Ja. Nieuwe versies zijn gratis zolang je licentie actief is.</p>",
+      "products": "Producten",
+      "pricing": "Prijzen",
+      "changelog": "Wijzigingen",
+      "announcement": "Versie 1.1 is uit: bekijk wat er nieuw is",
+      "footer_text": "<p>Digitale producten met directe levering.</p>",
+      "licenses_text": "Licentiesleutels en downloads voor alles wat je hebt gekocht.",
+      "view_licenses": "Mijn licenties bekijken",
+      "product_delivery_text": "<p>Je licentiesleutel en downloadlink worden direct na betaling geleverd.</p>",
+      "whats_included": "Wat is inbegrepen",
+      "included_key": "Licentiesleutel",
+      "included_key_text": "Een persoonlijke sleutel om het product te activeren.",
+      "included_download": "Download",
+      "included_download_text": "De nieuwste versie, oudere staan in je account."
+    }
+  }
+}

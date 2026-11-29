@@ -1,0 +1,92 @@
+{
+  "digital": {
+    "pricing": {
+      "details": "عرض التفاصيل"
+    },
+    "licenses": {
+      "title": "التراخيص والتنزيلات",
+      "empty": "ليس لديك أي تراخيص بعد.",
+      "key": "مفتاح الترخيص",
+      "status": {
+        "active": "نشط",
+        "revoked": "ملغى",
+        "expired": "منتهي"
+      },
+      "revoked_reason": "السبب",
+      "activations": "التفعيلات",
+      "unlimited": "غير محدود",
+      "expires": "ينتهي في",
+      "purchased": "تاريخ الشراء",
+      "downloads": "التنزيلات",
+      "download": "تنزيل",
+      "latest": "الأحدث",
+      "version": "الإصدار",
+      "file": "الملف",
+      "size": "الحجم",
+      "download_error": "تعذّر بدء التنزيل. حاول مرة أخرى.",
+      "need_help": "هل تحتاج إلى مساعدة؟",
+      "contact_support": "تواصل مع الدعم"
+    },
+    "changelog": {
+      "all": "كل الإصدارات",
+      "empty": "لا توجد إصدارات بعد.",
+      "version": "الإصدار {{ version }}"
+    },
+    "units": {
+      "b": "بايت",
+      "kb": "ك.ب",
+      "mb": "م.ب",
+      "gb": "ج.ب"
+    }
+  },
+  "content": {
+    "digital": {
+      "hero_heading": "برامج تعمل من يوم شرائها",
+      "hero_subheading": "مفاتيح ترخيص فورية وتنزيلات وتحديثات مجانية في كل خطة.",
+      "see_pricing": "عرض الأسعار",
+      "read_docs": "اقرأ التوثيق",
+      "features_heading": "لماذا يختارنا العملاء",
+      "feature_instant": "تسليم فوري",
+      "feature_instant_text": "يظهر مفتاح الترخيص ورابط التنزيل فور الدفع.",
+      "feature_updates": "تحديثات مجانية",
+      "feature_updates_text": "كل إصدار جديد متاح في حسابك ما دام ترخيصك نشطًا.",
+      "pricing_heading": "الأسعار",
+      "pricing_text": "اختر الخطة المناسبة لك. تُعرض الأسعار بعملتك.",
+      "pricing_note": "تُحسب الضرائب عند الدفع.",
+      "per_year": "/ سنة",
+      "most_popular": "الأكثر شيوعًا",
+      "plan_starter_features": "جهاز واحد\nكل الميزات الأساسية\nدعم عبر البريد الإلكتروني",
+      "plan_pro_features": "3 أجهزة\nكل الميزات\nدعم ذو أولوية",
+      "plan_team_features": "10 أجهزة\nإدارة الفريق\nدعم مخصص",
+      "changelog_heading": "ما الجديد",
+      "release_110": "<p>تشغيل أسرع وسمة داكنة جديدة.</p>",
+      "release_100": "<p>أول إصدار عام.</p>",
+      "resources_heading": "الموارد",
+      "docs": "التوثيق",
+      "docs_text": "أدلة لتثبيت المنتج واستخدامه.",
+      "my_licenses": "تراخيصي",
+      "my_licenses_text": "مفاتيح الترخيص والتنزيلات لمشترياتك.",
+      "support": "الدعم",
+      "support_text": "لديك أسئلة عن ترخيصك؟ نحن هنا للمساعدة.",
+      "faq_delivery_question": "كيف أستلم منتجي؟",
+      "faq_delivery_answer": "<p>فور الدفع يظهر مفتاح الترخيص والتنزيل في صفحة التراخيص وفي بريدك الإلكتروني.</p>",
+      "faq_devices_question": "على كم جهاز يمكنني استخدامه؟",
+      "faq_devices_answer": "<p>تحدد كل خطة عدد مرات التفعيل. تعرض صفحة التراخيص عدد ما استخدمته.</p>",
+      "faq_updates_question": "هل التحديثات مشمولة؟",
+      "faq_updates_answer": "<p>نعم. الإصدارات الجديدة مجانية ما دام ترخيصك نشطًا.</p>",
+      "products": "المنتجات",
+      "pricing": "الأسعار",
+      "changelog": "سجل التغييرات",
+      "announcement": "صدر الإصدار 1.1: اكتشف الجديد",
+      "footer_text": "<p>منتجات رقمية بتسليم فوري.</p>",
+      "licenses_text": "مفاتيح الترخيص والتنزيلات لكل ما اشتريته.",
+      "view_licenses": "عرض تراخيصي",
+      "product_delivery_text": "<p>يُسلَّم مفتاح الترخيص ورابط التنزيل فور الدفع.</p>",
+      "whats_included": "ما الذي يتضمنه",
+      "included_key": "مفتاح الترخيص",
+      "included_key_text": "مفتاح شخصي لتفعيل المنتج.",
+      "included_download": "التنزيل",
+      "included_download_text": "أحدث إصدار، والإصدارات السابقة في حسابك."
+    }
+  }
+}

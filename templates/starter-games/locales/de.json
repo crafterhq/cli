@@ -1,0 +1,88 @@
+{
+  "games": {
+    "servers": {
+      "address": "Serveradresse",
+      "open_store": "Shop öffnen",
+      "players_online": "Spieler online: {{ online }}",
+      "servers_online": "Server online: {{ online }}"
+    },
+    "ranks": {
+      "most_popular": "Am beliebtesten"
+    },
+    "chest": {
+      "title": "Truhe",
+      "use": "Verwenden",
+      "used": "Verwendet",
+      "received": "Erhalten am",
+      "empty": "Deine Truhe ist leer.",
+      "login": "Melde dich an, um deine Truhe zu sehen.",
+      "use_success": "An den Server gesendet. Betritt das Spiel, um es zu erhalten."
+    },
+    "vote": {
+      "title": "Abstimmen",
+      "open": "Abstimmen",
+      "claim": "Belohnung abholen",
+      "cooldown": "Abklingzeit: {{ hours }} Std.",
+      "empty": "Es gibt noch keine Abstimmungsseiten.",
+      "claimed": "Belohnung abgeholt."
+    },
+    "punishments": {
+      "title": "Strafen",
+      "player": "Spieler",
+      "type": "Art",
+      "reason": "Grund",
+      "staff": "Teammitglied",
+      "date": "Datum",
+      "expires": "Endet",
+      "permanent": "Dauerhaft",
+      "expired": "Abgelaufen",
+      "empty": "Keine Strafen vorhanden.",
+      "types": {
+        "all": "Alle",
+        "ban": "Bann",
+        "mute": "Stummschaltung",
+        "kick": "Kick",
+        "warn": "Verwarnung"
+      }
+    },
+    "discord": {
+      "join": "Tritt unserem Discord bei"
+    },
+    "account": {
+      "minecraft_title": "Minecraft-Konto",
+      "verified": "Mit Microsoft verifiziert",
+      "edition_java": "Java Edition",
+      "edition_bedrock": "Bedrock Edition",
+      "connect": "Microsoft-Konto verbinden",
+      "connect_hint": "Dein Benutzername auf der Seite muss deinem Minecraft-Namen entsprechen.",
+      "unlink": "Trennen"
+    }
+  },
+  "content": {
+    "games": {
+      "hero_heading": "Dein Server, deine Community",
+      "hero_subheading": "Ränge, Kosmetik und Kisten landen im Spiel, sobald du bezahlt hast.",
+      "vote_button": "Stimm für uns ab",
+      "servers_heading": "Unsere Server",
+      "ranks_heading": "Ränge",
+      "ranks_text": "Unterstütze den Server und schalte Extras frei.",
+      "cosmetics_heading": "Kosmetik",
+      "cosmetics_text": "Fall auf mit Haustieren, Spuren und Hüten.",
+      "discord_heading": "Werde Teil der Community",
+      "discord_text": "<p>Events, Gewinnspiele und Support findest du auf unserem Discord.</p>",
+      "discord_button": "Discord beitreten",
+      "faq_join_question": "Wie trete ich dem Server bei?",
+      "faq_join_answer": "<p>Kopiere die Serveradresse oben und füge sie in der Serverliste deines Spiels hinzu.</p>",
+      "faq_chest_question": "Was ist die Truhe?",
+      "faq_chest_answer": "<p>Gekaufte Items warten in deiner Truhe, bis du sie im Spiel abholst. So geht nichts verloren, während du offline bist.</p>",
+      "chest_text": "Gekaufte oder erhaltene Items warten hier, bis du sie im Spiel verwendest.",
+      "vote_text": "Stimme jeden Tag auf diesen Seiten für uns ab und hol dir deine Belohnung.",
+      "punishments_text": "Banns, Stummschaltungen und Verwarnungen auf unseren Servern.",
+      "auth_intro": "Melde dich mit deinem Spielkonto an, damit deine Käufe geliefert werden.",
+      "open_chest": "Meine Truhe öffnen",
+      "vote": "Abstimmen",
+      "punishments": "Strafen",
+      "chest": "Truhe"
+    }
+  }
+}

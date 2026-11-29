@@ -1,0 +1,74 @@
+{%- comment -%}
+  Player identity on the profile (#381): the Minecraft account verified with Microsoft.
+  Shown only on the signed-in customer's own profile.
+    customer.minecraft = { verified, uuid, name, username, edition: 'java' | 'bedrock', gamertag, linked_at }
+                         or { verified: false }
+    auth.providers.microsoft.connect_url   links the Microsoft account (no JS)
+  Disconnect: POST /api/storefront/v2/users/me/microsoft/unlink (assets/games.js). A 400 microsoft_unlink_not_allowed
+  means the account was created with Microsoft and has no password; the server message explains it.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign own_profile = false
+  if customer
+    if profileUser == nil or profileUser.id == customer.id
+      assign own_profile = true
+    endif
+  endif
+  assign minecraft = customer.minecraft
+  assign microsoft = auth.providers.microsoft
+-%}
+{%- if own_profile and microsoft.isActive or own_profile and minecraft.verified -%}
+  <div class="section section--tight">
+    <div class="container container--narrow">
+      <div class="card account-card stack" data-player-account data-error="{{ 'auth.error_generic' | t }}">
+        <h2 class="h3">{{ 'games.account.minecraft_title' | t }}</h2>
+        {%- if auth.error and auth.error.provider == 'microsoft' -%}
+          <p class="form__message form__message--error" role="alert">{{ auth.error.message }}</p>
+        {%- elsif auth.status and auth.status.code == 'connected' -%}
+          <p class="form__message form__message--success" role="status">{{ 'auth.connected' | t: username: auth.status.username }}</p>
+        {%- endif -%}
+        <p class="form__message form__message--error" data-player-message role="alert" hidden></p>
+        {%- if minecraft.verified -%}
+          {%- assign player_name = minecraft.name | default: minecraft.username -%}
+          <div class="account-card__row">
+            <div>
+              <p class="h3">{{ player_name }}</p>
+              <p class="muted">
+                {%- if minecraft.edition == 'bedrock' -%}{{ 'games.account.edition_bedrock' | t }}{%- else -%}{{ 'games.account.edition_java' | t }}{%- endif -%}
+                {%- if minecraft.gamertag != blank and minecraft.edition == 'bedrock' %} &middot; {{ minecraft.gamertag }}{% endif -%}
+              </p>
+            </div>
+            <span class="badge badge--success">{% render 'icon', name: 'check' %}{{ 'games.account.verified' | t }}</span>
+          </div>
+          {%- if s.show_uuid and minecraft.uuid != blank -%}
+            <div class="copy-field">
+              <code>{{ minecraft.uuid }}</code>
+              <button type="button" class="button button--secondary button--sm" data-copy="{{ minecraft.uuid }}" data-copied="{{ 'general.copied' | t }}">{{ 'general.copy' | t }}</button>
+            </div>
+          {%- endif -%}
+          <p><button type="button" class="button button--link" data-microsoft-unlink>{{ 'games.account.unlink' | t }}</button></p>
+        {%- elsif microsoft.connect_url != blank -%}
+          <p class="muted">{{ 'games.account.connect_hint' | t }}</p>
+          <p><a class="button button--microsoft" href="{{ microsoft.connect_url }}">{{ 'games.account.connect' | t }}</a></p>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+  <script src="{{ 'games.js' | asset_url }}" defer></script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.player-account.name",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_uuid",
+      "label": "t:sections.player-account.settings.show_uuid.label",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

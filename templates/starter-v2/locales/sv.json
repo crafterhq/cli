@@ -1,0 +1,302 @@
+{
+  "general": {
+    "skip_to_content": "Hoppa till innehållet",
+    "menu": "Meny",
+    "main_menu": "Huvudmeny",
+    "close": "Stäng",
+    "theme_toggle": "Ljust/mörkt tema",
+    "view_all": "Visa alla",
+    "read_more": "Läs mer",
+    "back_home": "Tillbaka till startsidan",
+    "website": "Webbplats",
+    "video": "Video",
+    "social": {
+      "discord": "Discord",
+      "youtube": "YouTube"
+    },
+    "copy": "Kopiera",
+    "copied": "Kopierat"
+  },
+  "product": {
+    "add_to_cart": "Lägg i varukorgen",
+    "added": "Tillagd i varukorgen",
+    "sold_out": "Slutsåld",
+    "in_stock": "I lager",
+    "stock_left": "Kvar",
+    "sale": "Rea",
+    "regular_price": "Ordinarie pris",
+    "description": "Beskrivning",
+    "empty": "Det finns inga produkter här än.",
+    "not_found": "Produkten hittades inte",
+    "delivery_servers": "Levereras till"
+  },
+  "cart": {
+    "title": "Varukorg",
+    "empty": "Din varukorg är tom.",
+    "continue": "Fortsätt handla",
+    "summary": "Ordersammanfattning",
+    "subtotal": "Delsumma",
+    "total": "Totalt",
+    "checkout": "Till kassan",
+    "remove": "Ta bort",
+    "increase": "Öka antal",
+    "decrease": "Minska antal",
+    "estimated": "Uppskattat belopp. Slutligt belopp visas vid betalning.",
+    "coupon": {
+      "label": "Rabattkod",
+      "apply": "Använd",
+      "applied": "Tillämpad rabattkod",
+      "remove": "Ta bort rabattkoden {{ code }}",
+      "discount": "Rabatt ({{ code }})",
+      "free_product": "En gratis produkt läggs till i din beställning.",
+      "removed": "Rabattkoden {{ code }} är inte längre giltig och har tagits bort.",
+      "error": "Rabattkoden kunde inte användas. Försök igen.",
+      "remove_error": "Rabattkoden kunde inte tas bort. Försök igen.",
+      "errors": {
+        "not_found": "Rabattkoden finns inte.",
+        "inactive": "Rabattkoden är inte aktiv just nu.",
+        "usage_limit_reached": "Rabattkoden har nått sin användningsgräns.",
+        "already_used_by_user": "Du har redan använt den här rabattkoden.",
+        "not_assigned_to_user": "Rabattkoden gäller inte för ditt konto.",
+        "cart_total_below_minimum": "Rabattkoden kräver att varukorgen är på minst {{ amount }}.",
+        "invalid_for_product": "Rabattkoden gäller inte för produkterna i din varukorg.",
+        "invalid_type": "Rabattkoden kan inte användas för den här beställningen."
+      }
+    }
+  },
+  "store": {
+    "title": "Butik",
+    "no_servers": "Inga servrar har lagts till än.",
+    "no_categories": "Den här servern har inga kategorier än.",
+    "players_online": "Online",
+    "filter": "Filtrera produkter",
+    "sort": "Sortera",
+    "sort_default": "Rekommenderat",
+    "sort_price_asc": "Pris: lågt till högt",
+    "sort_price_desc": "Pris: högt till lågt",
+    "sort_name": "Namn",
+    "price_min": "Lägsta pris",
+    "price_max": "Högsta pris",
+    "apply": "Använd",
+    "reset": "Rensa",
+    "product_count": "Produkter",
+    "servers": "Servrar",
+    "categories": "Kategorier",
+    "all_products": "Alla produkter",
+    "sort_newest": "Nyast",
+    "pagination": "Sidor",
+    "previous_page": "Föregående",
+    "next_page": "Nästa"
+  },
+  "auth": {
+    "login_title": "Logga in",
+    "register_title": "Registrera dig",
+    "username": "Användarnamn",
+    "email": "E-post",
+    "password": "Lösenord",
+    "confirm_password": "Bekräfta lösenord",
+    "new_password": "Nytt lösenord",
+    "submit_login": "Logga in",
+    "submit_register": "Skapa konto",
+    "no_account": "Inget konto än?",
+    "have_account": "Har du redan ett konto?",
+    "forgot": "Glömt lösenordet",
+    "forgot_title": "Återställ ditt lösenord",
+    "forgot_text": "Ange e-postadressen för ditt konto så skickar vi en återställningslänk.",
+    "send_link": "Skicka länk",
+    "reset_title": "Välj ett nytt lösenord",
+    "reset_submit": "Spara lösenord",
+    "back_to_login": "Tillbaka till inloggningen",
+    "or": "eller",
+    "continue_with": "Fortsätt med",
+    "success_forgot": "Om e-postadressen är registrerad har vi skickat en återställningslänk.",
+    "success_reset": "Ditt lösenord har uppdaterats. Du skickas vidare till inloggningen.",
+    "error_generic": "Något gick fel. Kontrollera dina uppgifter och försök igen.",
+    "logout": "Logga ut",
+    "microsoft": "Logga in med Microsoft",
+    "microsoft_hint": "Använd ditt Minecraft: Java Edition-konto. Köp levereras till ditt verifierade konto.",
+    "microsoft_bedrock_hint": "Bedrock-spelare kan logga in med sitt Xbox-konto.",
+    "connected": "Ansluten: {{ username }}"
+  },
+  "account": {
+    "title": "Mitt konto",
+    "guest": "Logga in för att se profilen",
+    "member_since": "Medlem sedan",
+    "balance": "Saldo",
+    "top_up": "Fyll på saldo",
+    "wall": "Profilvägg",
+    "no_wall": "Inga meddelanden än."
+  },
+  "blog": {
+    "title": "Blogg",
+    "empty": "Inga inlägg än.",
+    "not_found": "Inlägget hittades inte.",
+    "by": "Av",
+    "back": "Alla inlägg"
+  },
+  "forum": {
+    "title": "Forum",
+    "topics": "Ämnen",
+    "replies": "Svar",
+    "views": "Visningar",
+    "empty": "Det finns inga forumkategorier än.",
+    "no_topics": "Det finns inga ämnen i den här kategorin än.",
+    "not_found": "Ämnet hittades inte.",
+    "pinned": "Fäst",
+    "locked": "Låst",
+    "login_to_reply": "Logga in för att svara"
+  },
+  "help": {
+    "title": "Hjälp",
+    "empty": "Hjälpcentret är tomt.",
+    "faq": "Vanliga frågor",
+    "no_articles": "Det finns inga artiklar i den här kategorin än."
+  },
+  "search": {
+    "title": "Sök",
+    "placeholder": "Sök produkter",
+    "submit": "Sök",
+    "hint": "Skriv namnet på produkten du letar efter.",
+    "empty": "Inga produkter matchar din sökning."
+  },
+  "stats": {
+    "online": "Spelare online",
+    "members": "Medlemmar",
+    "sales": "Försäljningar",
+    "servers": "Servrar"
+  },
+  "page": {
+    "empty": "Sidans innehåll hittades inte."
+  },
+  "errors": {
+    "not_found_title": "Sidan hittades inte",
+    "not_found_text": "Sidan du letar efter kan ha flyttats eller tagits bort.",
+    "server_title": "Något gick fel",
+    "server_text": "Vi kan inte visa den här sidan just nu. Försök igen om en stund.",
+    "maintenance_title": "Underhåll pågår",
+    "maintenance_text": "Butiken är stängd för underhåll en kort stund. Försök igen snart."
+  },
+  "cookie": {
+    "label": "Om cookies",
+    "text": "Vi använder cookies som krävs för att webbplatsen ska fungera.",
+    "policy": "Mer info",
+    "accept": "OK"
+  },
+  "localization": {
+    "language": "Språk",
+    "currency": "Valuta",
+    "search_currency": "Sök valuta",
+    "no_results": "Inga valutor hittades"
+  },
+  "content": {
+    "announcement": "20 % rabatt på alla ranker i helgen",
+    "custom_html": "<p>Eget innehåll</p>",
+    "faq": {
+      "heading": "Vanliga frågor",
+      "delivery_question": "Hur lång tid tar leveransen?",
+      "delivery_answer": "<p>Föremål levereras i spelet så snart din betalning har bekräftats.</p>",
+      "refund_question": "Kan jag få återbetalning?",
+      "refund_answer": "<p>Oanvända föremål kan återbetalas inom 14 dagar.</p>",
+      "payment_question": "Vilka betalningsmetoder finns?",
+      "payment_answer": "<p>Du kan betala med kort eller med ditt saldo.</p>",
+      "when_delivered_question": "När levereras föremålet?"
+    },
+    "featured_products": "Utvalda produkter",
+    "common": {
+      "store": "Butik",
+      "all_products": "Alla produkter",
+      "cart": "Varukorg",
+      "search": "Sök",
+      "blog": "Blogg",
+      "forum": "Forum",
+      "help": "Hjälp",
+      "contact": "Kontakt"
+    },
+    "footer": {
+      "text": "<p>En snabb och säker butik för spelare.</p>",
+      "community": "Community",
+      "follow_us": "Följ oss"
+    },
+    "about": {
+      "heading": "Om oss",
+      "text": "<p>Vi erbjuder vår community en rättvis, snabb och säker spelupplevelse.</p>"
+    },
+    "hero": {
+      "heading": "Välkommen till vår server",
+      "subheading": "Ranker, lådor och mer, levererat <strong>direkt</strong>.",
+      "shop_button": "Till butiken",
+      "join_server": "Gå med i servern",
+      "how_to_join": "Hur går jag med?"
+    },
+    "events": {
+      "heading": "Nya evenemang varje dag",
+      "text": "<p>Turneringar, säsongsbelöningar och community-evenemang håller servern levande.</p>",
+      "button": "Evenemang"
+    },
+    "announcements": "Meddelanden",
+    "cart_note": "<p>Betalningar hanteras säkert av CrafterPayments.</p>",
+    "product": {
+      "delivery_text": "<p>Efter betalning levereras föremålet automatiskt i spelet.</p>",
+      "before_you_buy": "Innan du köper"
+    },
+    "features": {
+      "heading": "Varför vi?",
+      "instant_delivery": "Direkt leverans",
+      "instant_delivery_text": "Föremål levereras automatiskt i spelet efter betalning.",
+      "secure_payments": "Säkra betalningar",
+      "secure_payments_text": "Betalningar skyddas av CrafterPayments.",
+      "live_support": "Livesupport",
+      "live_support_text": "Vårt team svarar på supportärenden varje dag.",
+      "always_open": "Öppet dygnet runt",
+      "always_open_text": "Butiken är alltid öppen."
+    },
+    "video": {
+      "heading": "Servertrailer"
+    },
+    "help": {
+      "heading": "Hittar du inget svar?",
+      "text": "<p>Du kan skapa ett ärende hos vårt supportteam.</p>",
+      "button": "Skapa ett supportärende"
+    },
+    "contact": {
+      "heading": "Kontakta oss",
+      "support_title": "Supportärende",
+      "support_text": "Skapa ett supportärende om du har frågor om din beställning.",
+      "help_title": "Hjälpcenter",
+      "help_text": "Svar på vanliga frågor."
+    },
+    "blog": {
+      "more_posts": "Fler inlägg"
+    },
+    "order": {
+      "account_label": "Till mitt konto"
+    }
+  },
+  "formats": {
+    "date": "%Y-%m-%d"
+  },
+  "order": {
+    "complete_title": "Tack för din beställning",
+    "complete_text": "Vi har tagit emot din betalning.",
+    "processing_title": "Din betalning behandlas",
+    "processing_text": "Sidan uppdateras automatiskt när betalningen har bekräftats.",
+    "not_completed_title": "Din beställning slutfördes inte",
+    "not_completed_text": "Ingen betalning har dragits. Du kan gå tillbaka till varukorgen och försöka igen.",
+    "invalid_title": "Beställningen hittades inte",
+    "invalid_text": "Den här beställningslänken är ogiltig eller har gått ut.",
+    "test_mode": "Testläge",
+    "test_mode_text": "Det här var en testbeställning; ingen riktig betalning har dragits.",
+    "number": "Ordernummer",
+    "date": "Datum",
+    "items": "Artiklar",
+    "total": "Totalt",
+    "back_to_cart": "Tillbaka till varukorgen",
+    "delivery": {
+      "pending": "Leverans pågår",
+      "delivered": "Levererad",
+      "needs_review": "Leveransen granskas",
+      "failed": "Leveransen misslyckades. Vårt team har meddelats.",
+      "refunded": "Återbetald"
+    }
+  }
+}

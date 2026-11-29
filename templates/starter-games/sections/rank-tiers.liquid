@@ -1,0 +1,111 @@
+{%- comment -%}
+  Ranks and cosmetics as tier cards. Products come from the category picked in the editor (`s.category.products`;
+  the engine turns the picker into the category object). The highlighted product gets the "Most popular" badge.
+  Use one instance for ranks and another for cosmetics (see templates/index.json). Prices go through the `price`
+  snippet (`money` filter); the buy button adds to the cart through the Crafter SDK.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign product_list = s.category.products
+  if product_list == blank
+    assign product_list = catalog.products
+  endif
+  assign shown = 0
+-%}
+<div class="section{% if s.muted_background %} section--muted{% endif %}">
+  <div class="container">
+    <div class="section-heading">
+      {%- if s.heading != blank -%}<h2>{{ s.heading }}</h2>{%- endif -%}
+      {%- if s.category.url != blank -%}
+        <a class="link-arrow" href="{{ s.category.url | locale_url }}">{{ 'general.view_all' | t }}{% render 'icon', name: 'arrow-right' %}</a>
+      {%- endif -%}
+    </div>
+    {%- if s.text != blank -%}<p class="muted">{{ s.text }}</p>{%- endif -%}
+    {%- if product_list.size > 0 -%}
+      <div class="plans">
+        {%- for product in product_list -%}
+          {%- if shown >= s.limit -%}{%- break -%}{%- endif -%}
+          {%- assign shown = shown | plus: 1 -%}
+          {%- assign highlighted = false -%}
+          {%- if s.highlight_product.id != blank and product.id == s.highlight_product.id -%}{%- assign highlighted = true -%}{%- endif -%}
+          {%- assign tier_image = product.images | first | default: product.image -%}
+          <article class="card plan{% if highlighted %} plan--highlight{% endif %}">
+            <div class="plan__head">
+              <h3 class="h3"><a href="{{ product.url | locale_url }}">{{ product.name }}</a></h3>
+              {%- if highlighted -%}<span class="badge badge--accent">{{ 'games.ranks.most_popular' | t }}</span>{%- endif -%}
+            </div>
+            {%- if s.show_images and tier_image != blank -%}
+              <img src="{{ tier_image }}" alt="" loading="lazy" width="320" height="320" class="plan__image">
+            {%- endif -%}
+            {% render 'price', product: product, size: 'large' %}
+            {%- if s.show_description and product.description != blank -%}
+              <p class="muted">{{ product.description | lexical_text | truncate: 140 }}</p>
+            {%- endif -%}
+            {% render 'buy-button', product: product %}
+          </article>
+        {%- endfor -%}
+      </div>
+    {%- else -%}
+      <p class="empty">{{ 'product.empty' | t }}</p>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.rank-tiers.name",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.faq.settings.heading.label",
+      "default": "t:content.games.ranks_heading"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:sections.faq.settings.intro.label"
+    },
+    {
+      "type": "category",
+      "id": "category",
+      "label": "t:sections.featured-products.settings.category.label",
+      "info": "t:sections.rank-tiers.settings.category.info"
+    },
+    {
+      "type": "product",
+      "id": "highlight_product",
+      "label": "t:sections.featured-products.settings.highlight_product.label"
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "label": "t:sections.featured-products.settings.limit.label",
+      "min": 1,
+      "max": 8,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "checkbox",
+      "id": "show_images",
+      "label": "t:sections.rank-tiers.settings.show_images.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_description",
+      "label": "t:sections.rank-tiers.settings.show_description.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "muted_background",
+      "label": "t:sections.shared.muted_background.label",
+      "default": false
+    }
+  ],
+  "presets": [{ "name": "t:sections.rank-tiers.name" }]
+}
+{% endschema %}

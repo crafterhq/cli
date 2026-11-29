@@ -1,0 +1,1003 @@
+{
+  "sections": {
+    "announcement-bar": {
+      "name": "Панель объявлений",
+      "settings": {
+        "text": {
+          "label": "Текст объявления"
+        },
+        "link": {
+          "label": "Ссылка"
+        },
+        "background": {
+          "label": "Цвет фона",
+          "info": "Если пусто, используется основной цвет темы"
+        },
+        "foreground": {
+          "label": "Цвет текста"
+        },
+        "dismissible": {
+          "label": "Можно закрыть"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Панель объявлений"
+        }
+      }
+    },
+    "cookie-banner": {
+      "name": "Уведомление о cookie",
+      "settings": {
+        "policy_link": {
+          "label": "Ссылка на политику"
+        }
+      }
+    },
+    "custom-html": {
+      "name": "Свой HTML",
+      "settings": {
+        "paragraph_0": {
+          "content": "Введённый здесь HTML выводится как есть. Не вставляйте код, которому не доверяете."
+        },
+        "html": {
+          "label": "HTML"
+        },
+        "max_width": {
+          "label": "Макс. ширина (px)"
+        },
+        "padding": {
+          "label": "Вертикальные отступы"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Свой HTML"
+        }
+      }
+    },
+    "faq": {
+      "name": "FAQ",
+      "settings": {
+        "heading": {
+          "label": "Заголовок"
+        },
+        "intro": {
+          "label": "Вступление"
+        },
+        "open_first": {
+          "label": "Раскрыть первый вопрос"
+        }
+      },
+      "blocks": {
+        "question": {
+          "name": "Вопрос",
+          "settings": {
+            "question": {
+              "label": "Вопрос"
+            },
+            "answer": {
+              "label": "Ответ"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "FAQ"
+        }
+      }
+    },
+    "featured-products": {
+      "name": "Рекомендуемые товары",
+      "settings": {
+        "heading": {
+          "label": "Заголовок"
+        },
+        "category": {
+          "label": "Категория"
+        },
+        "highlight_product": {
+          "label": "Выделенный товар"
+        },
+        "limit": {
+          "label": "Количество товаров"
+        },
+        "columns": {
+          "label": "Колонки"
+        },
+        "show_sold_out": {
+          "label": "Показывать товары не в наличии"
+        },
+        "view_all_link": {
+          "label": "Ссылка «Смотреть все»"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Рекомендуемые товары"
+        }
+      }
+    },
+    "footer": {
+      "name": "Подвал",
+      "settings": {
+        "header_0": {
+          "content": "Авторские права"
+        },
+        "copyright": {
+          "label": "Текст об авторских правах",
+          "info": "По умолчанию — название магазина"
+        },
+        "paragraph_2": {
+          "content": "Значок «Сделано на Crafter» добавляется платформой в зависимости от вашего тарифа."
+        },
+        "show_language_selector": {
+          "label": "Показывать выбор языка",
+          "info": "Отображается, если включено больше одного языка (Настройки → Языки)."
+        },
+        "show_currency_selector": {
+          "label": "Показывать выбор валюты",
+          "info": "Отображается, если включены валюты покупателя (Настройки → Платежи)."
+        },
+        "selector_style": {
+          "label": "Вид переключателя",
+          "info": "Выпадающий список сохраняет футер компактным; список в строку показывает все варианты.",
+          "options": {
+            "dropdown": "Выпадающий список",
+            "inline": "Список в строку"
+          }
+        }
+      },
+      "blocks": {
+        "links": {
+          "name": "Список ссылок",
+          "settings": {
+            "heading": {
+              "label": "Заголовок"
+            },
+            "label_1": {
+              "label": "Подпись ссылки 1"
+            },
+            "url_1": {
+              "label": "Ссылка 1"
+            },
+            "label_2": {
+              "label": "Подпись ссылки 2"
+            },
+            "url_2": {
+              "label": "Ссылка 2"
+            },
+            "label_3": {
+              "label": "Подпись ссылки 3"
+            },
+            "url_3": {
+              "label": "Ссылка 3"
+            },
+            "label_4": {
+              "label": "Подпись ссылки 4"
+            },
+            "url_4": {
+              "label": "Ссылка 4"
+            }
+          }
+        },
+        "page_link": {
+          "name": "Ссылка на страницу",
+          "settings": {
+            "heading": {
+              "label": "Заголовок"
+            },
+            "page": {
+              "label": "Страница"
+            },
+            "label": {
+              "label": "Подпись ссылки"
+            }
+          }
+        },
+        "text": {
+          "name": "Текст",
+          "settings": {
+            "heading": {
+              "label": "Заголовок"
+            },
+            "text": {
+              "label": "Текст"
+            }
+          }
+        },
+        "social": {
+          "name": "Ссылки на соцсети",
+          "settings": {
+            "heading": {
+              "label": "Заголовок"
+            },
+            "website": {
+              "label": "Сайт"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Подвал"
+        }
+      }
+    },
+    "header": {
+      "name": "Шапка",
+      "settings": {
+        "logo": {
+          "label": "Логотип",
+          "info": "По умолчанию — логотип магазина, а если его нет — название магазина"
+        },
+        "logo_width": {
+          "label": "Ширина логотипа"
+        },
+        "menu_alignment": {
+          "label": "Выравнивание меню",
+          "options": {
+            "left": "Слева",
+            "center": "По центру",
+            "right": "Справа"
+          }
+        },
+        "sticky": {
+          "label": "Закреплённая шапка"
+        },
+        "show_localization": {
+          "label": "Показывать выбор языка и валюты",
+          "info": "Отображается, только если включено больше одного языка или валюты."
+        },
+        "show_search": {
+          "label": "Кнопка поиска"
+        },
+        "show_theme_toggle": {
+          "label": "Переключатель светлой/тёмной темы"
+        },
+        "show_account": {
+          "label": "Кнопка аккаунта"
+        },
+        "show_cart": {
+          "label": "Кнопка корзины"
+        }
+      },
+      "blocks": {
+        "link": {
+          "name": "Пункт меню",
+          "settings": {
+            "label": {
+              "label": "Подпись"
+            },
+            "url": {
+              "label": "Ссылка"
+            }
+          }
+        },
+        "cta": {
+          "name": "Призыв к действию",
+          "settings": {
+            "label": {
+              "label": "Подпись"
+            },
+            "url": {
+              "label": "Ссылка"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Шапка"
+        }
+      }
+    },
+    "hero": {
+      "name": "Главный баннер",
+      "settings": {
+        "heading": {
+          "label": "Заголовок"
+        },
+        "heading_font": {
+          "label": "Шрифт заголовка",
+          "info": "Если пусто, используется шрифт заголовков темы"
+        },
+        "subheading": {
+          "label": "Подзаголовок"
+        },
+        "image": {
+          "label": "Фоновое изображение"
+        },
+        "overlay": {
+          "label": "Затемнение изображения"
+        },
+        "text_color": {
+          "label": "Цвет текста"
+        },
+        "alignment": {
+          "label": "Выравнивание",
+          "options": {
+            "left": "Слева",
+            "center": "По центру"
+          }
+        },
+        "height": {
+          "label": "Высота",
+          "options": {
+            "small": "Маленькая",
+            "medium": "Средняя",
+            "large": "Большая"
+          }
+        }
+      },
+      "blocks": {
+        "button": {
+          "name": "Кнопка",
+          "settings": {
+            "label": {
+              "label": "Подпись"
+            },
+            "link": {
+              "label": "Ссылка"
+            },
+            "style": {
+              "label": "Стиль",
+              "options": {
+                "primary": "Заливка",
+                "secondary": "Контур"
+              }
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Главный баннер"
+        }
+      }
+    },
+    "image-with-text": {
+      "name": "Изображение с текстом",
+      "settings": {
+        "image": {
+          "label": "Изображение"
+        },
+        "image_position": {
+          "label": "Положение изображения",
+          "options": {
+            "left": "Слева",
+            "right": "Справа"
+          }
+        },
+        "image_width": {
+          "label": "Ширина изображения"
+        },
+        "heading": {
+          "label": "Заголовок"
+        },
+        "text": {
+          "label": "Текст"
+        },
+        "button_label": {
+          "label": "Текст кнопки"
+        },
+        "button_link": {
+          "label": "Ссылка кнопки"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Изображение с текстом"
+        }
+      }
+    },
+    "latest-posts": {
+      "name": "Последние записи",
+      "settings": {
+        "heading": {
+          "label": "Заголовок"
+        },
+        "limit": {
+          "label": "Количество записей"
+        },
+        "show_excerpt": {
+          "label": "Показывать анонс"
+        },
+        "show_date": {
+          "label": "Показывать дату"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Последние записи"
+        }
+      }
+    },
+    "main-article": {
+      "name": "Блог: статья",
+      "settings": {
+        "show_image": {
+          "label": "Обложка"
+        },
+        "show_author": {
+          "label": "Автор"
+        },
+        "show_date": {
+          "label": "Дата"
+        },
+        "narrow": {
+          "label": "Узкая колонка"
+        }
+      }
+    },
+    "main-auth": {
+      "name": "Вход и регистрация",
+      "settings": {
+        "intro": {
+          "label": "Вступительный текст"
+        },
+        "layout": {
+          "label": "Макет",
+          "options": {
+            "centered": "Карточка по центру",
+            "split": "Разделение с изображением"
+          }
+        },
+        "image": {
+          "label": "Боковое изображение",
+          "info": "Только в макете с разделением"
+        },
+        "show_providers": {
+          "label": "Кнопки входа через соцсети"
+        },
+        "show_provider_hints": {
+          "label": "Подсказки под кнопкой Microsoft"
+        }
+      }
+    },
+    "main-blog": {
+      "name": "Блог: список",
+      "settings": {
+        "heading": {
+          "label": "Заголовок"
+        },
+        "show_excerpt": {
+          "label": "Показывать анонс"
+        },
+        "columns": {
+          "label": "Колонки"
+        }
+      }
+    },
+    "main-cart": {
+      "name": "Корзина",
+      "settings": {
+        "heading": {
+          "label": "Заголовок"
+        },
+        "note": {
+          "label": "Примечание к оформлению заказа"
+        },
+        "show_continue": {
+          "label": "Кнопка «Продолжить покупки»"
+        },
+        "continue_link": {
+          "label": "Ссылка «Продолжить покупки»"
+        }
+      }
+    },
+    "main-category": {
+      "name": "Магазин: список товаров",
+      "settings": {
+        "show_breadcrumbs": {
+          "label": "Показывать хлебные крошки"
+        },
+        "show_description": {
+          "label": "Описание категории"
+        },
+        "show_filters": {
+          "label": "Фильтры и сортировка"
+        },
+        "columns": {
+          "label": "Колонки"
+        }
+      }
+    },
+    "main-forum-category": {
+      "name": "Форум: темы",
+      "settings": {
+        "show_counts": {
+          "label": "Число ответов и просмотров"
+        }
+      }
+    },
+    "main-forum-topic": {
+      "name": "Форум: тема",
+      "settings": {
+        "messages_limit": {
+          "label": "Сколько сообщений показывать"
+        }
+      }
+    },
+    "main-forum": {
+      "name": "Форум: категории",
+      "settings": {
+        "heading": {
+          "label": "Заголовок"
+        },
+        "show_statistics": {
+          "label": "Показывать статистику"
+        }
+      }
+    },
+    "main-help-category": {
+      "name": "Помощь: категория",
+      "settings": {
+        "open_first": {
+          "label": "Раскрыть первую статью"
+        }
+      }
+    },
+    "main-help": {
+      "name": "Справочный центр",
+      "settings": {
+        "heading": {
+          "label": "Заголовок"
+        },
+        "show_faqs": {
+          "label": "Показывать FAQ"
+        }
+      }
+    },
+    "main-message": {
+      "name": "Сообщение о состоянии",
+      "settings": {
+        "kind": {
+          "label": "Тип",
+          "options": {
+            "not_found": "Не найдено",
+            "maintenance": "Технические работы"
+          }
+        },
+        "heading": {
+          "label": "Заголовок",
+          "info": "Если пусто, используется текст из языкового файла"
+        },
+        "text": {
+          "label": "Текст"
+        },
+        "show_buttons": {
+          "label": "Показывать кнопки"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Сообщение о состоянии"
+        }
+      }
+    },
+    "main-page": {
+      "name": "Содержимое страницы",
+      "settings": {
+        "show_title": {
+          "label": "Показывать заголовок"
+        },
+        "narrow": {
+          "label": "Узкая колонка"
+        }
+      }
+    },
+    "main-password": {
+      "name": "Пароль",
+      "settings": {
+        "mode": {
+          "label": "Экран",
+          "options": {
+            "forgot": "Забыли пароль",
+            "reset": "Сброс пароля"
+          }
+        }
+      }
+    },
+    "main-product": {
+      "name": "Товар",
+      "settings": {
+        "show_breadcrumbs": {
+          "label": "Показывать хлебные крошки"
+        },
+        "sticky_info": {
+          "label": "Закреплённая информация о товаре"
+        },
+        "media_ratio": {
+          "label": "Соотношение сторон изображения",
+          "options": {
+            "square": "Квадрат",
+            "portrait": "Портретное",
+            "landscape": "Альбомное"
+          }
+        }
+      },
+      "blocks": {
+        "title": {
+          "name": "Заголовок"
+        },
+        "price": {
+          "name": "Цена"
+        },
+        "stock": {
+          "name": "Наличие",
+          "settings": {
+            "show_count": {
+              "label": "Показывать остаток"
+            }
+          }
+        },
+        "buy_buttons": {
+          "name": "Кнопка покупки"
+        },
+        "description": {
+          "name": "Описание",
+          "settings": {
+            "show_heading": {
+              "label": "Показывать заголовок"
+            }
+          }
+        },
+        "features": {
+          "name": "Особенности категории"
+        },
+        "text": {
+          "name": "Текст",
+          "settings": {
+            "text": {
+              "label": "Текст"
+            }
+          }
+        }
+      }
+    },
+    "main-profile": {
+      "name": "Аккаунт",
+      "settings": {
+        "show_balance": {
+          "label": "Показывать баланс"
+        },
+        "show_top_up": {
+          "label": "Показывать кнопку пополнения баланса"
+        },
+        "show_wall": {
+          "label": "Стена профиля"
+        }
+      }
+    },
+    "main-search": {
+      "name": "Поиск",
+      "settings": {
+        "limit": {
+          "label": "Макс. число результатов"
+        }
+      }
+    },
+    "main-server": {
+      "name": "Магазин: категории",
+      "settings": {
+        "show_breadcrumbs": {
+          "label": "Показывать хлебные крошки"
+        },
+        "show_description": {
+          "label": "Описание категории"
+        },
+        "columns": {
+          "label": "Колонки"
+        }
+      }
+    },
+    "main-store": {
+      "name": "Магазин: товары",
+      "settings": {
+        "heading": {
+          "label": "Заголовок"
+        },
+        "show_servers": {
+          "label": "Показывать серверы"
+        },
+        "featured_server": {
+          "label": "Выделенный сервер"
+        },
+        "show_status": {
+          "label": "Показывать число игроков"
+        },
+        "columns": {
+          "label": "Колонки"
+        }
+      }
+    },
+    "multicolumn": {
+      "name": "Несколько колонок",
+      "settings": {
+        "heading": {
+          "label": "Заголовок"
+        },
+        "columns": {
+          "label": "Колонки"
+        },
+        "centered": {
+          "label": "Заголовок по центру"
+        }
+      },
+      "blocks": {
+        "column": {
+          "name": "Колонка",
+          "settings": {
+            "icon": {
+              "label": "Значок",
+              "options": {
+                "zap": "Молния",
+                "shield": "Щит",
+                "clock": "Часы",
+                "star": "Звезда",
+                "chat": "Чат",
+                "server": "Сервер"
+              }
+            },
+            "title": {
+              "label": "Заголовок"
+            },
+            "text": {
+              "label": "Текст"
+            },
+            "link": {
+              "label": "Ссылка"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Несколько колонок"
+        }
+      }
+    },
+    "rich-text": {
+      "name": "Форматированный текст",
+      "settings": {
+        "heading": {
+          "label": "Заголовок"
+        },
+        "text": {
+          "label": "Текст"
+        },
+        "button_label": {
+          "label": "Текст кнопки"
+        },
+        "button_link": {
+          "label": "Ссылка кнопки"
+        },
+        "alignment": {
+          "label": "Выравнивание",
+          "options": {
+            "left": "Слева",
+            "center": "По центру"
+          }
+        },
+        "background": {
+          "label": "Фон",
+          "options": {
+            "none": "Нет",
+            "muted": "Поверхность"
+          }
+        },
+        "narrow": {
+          "label": "Узкая колонка"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Форматированный текст"
+        }
+      }
+    },
+    "stats": {
+      "name": "Статистика",
+      "settings": {
+        "heading": {
+          "label": "Заголовок"
+        },
+        "show_online": {
+          "label": "Игроки онлайн"
+        },
+        "show_members": {
+          "label": "Участники"
+        },
+        "show_sales": {
+          "label": "Продажи"
+        },
+        "show_servers": {
+          "label": "Серверы"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Статистика"
+        }
+      }
+    },
+    "video": {
+      "name": "Видео",
+      "settings": {
+        "heading": {
+          "label": "Заголовок"
+        },
+        "video": {
+          "label": "Ссылка на видео",
+          "info": "Ссылка на YouTube, Vimeo или .mp4"
+        },
+        "caption": {
+          "label": "Подпись"
+        },
+        "narrow": {
+          "label": "Узкая колонка"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Видео"
+        }
+      }
+    },
+    "main-order-complete": {
+      "name": "Результат заказа",
+      "settings": {
+        "show_items": {
+          "label": "Показывать товары заказа"
+        },
+        "account_link": {
+          "label": "Ссылка на следующий шаг",
+          "info": "Где покупатель найдёт покупку, например /chest или /licenses"
+        }
+      }
+    },
+    "shared": {
+      "muted_background": {
+        "label": "Затенённый фон"
+      }
+    }
+  },
+  "settings_schema": {
+    "colors": {
+      "name": "Цвета (светлая)",
+      "settings": {
+        "background": {
+          "label": "Фон"
+        },
+        "surface": {
+          "label": "Поверхность"
+        },
+        "foreground": {
+          "label": "Текст"
+        },
+        "muted": {
+          "label": "Приглушённый текст"
+        },
+        "border": {
+          "label": "Граница"
+        },
+        "primary": {
+          "label": "Основной"
+        },
+        "contrast": {
+          "label": "Текст на основном цвете"
+        },
+        "accent": {
+          "label": "Акцент"
+        },
+        "success": {
+          "label": "Успех"
+        },
+        "danger": {
+          "label": "Опасность"
+        }
+      }
+    },
+    "colors_dark": {
+      "name": "Цвета (тёмная)",
+      "settings": {
+        "background": {
+          "label": "Фон"
+        },
+        "surface": {
+          "label": "Поверхность"
+        },
+        "foreground": {
+          "label": "Текст"
+        },
+        "muted": {
+          "label": "Приглушённый текст"
+        },
+        "border": {
+          "label": "Граница"
+        },
+        "primary": {
+          "label": "Основной"
+        },
+        "contrast": {
+          "label": "Текст на основном цвете"
+        },
+        "accent": {
+          "label": "Акцент"
+        }
+      }
+    },
+    "appearance": {
+      "name": "Внешний вид",
+      "settings": {
+        "color_scheme": {
+          "label": "Цветовая схема",
+          "options": {
+            "auto": "Как на устройстве",
+            "light": "Светлая",
+            "dark": "Тёмная"
+          }
+        }
+      }
+    },
+    "typography": {
+      "name": "Типографика",
+      "settings": {
+        "font_body": {
+          "label": "Шрифт текста",
+          "options": {
+            "system": "Системный шрифт"
+          }
+        },
+        "font_heading": {
+          "label": "Шрифт заголовка",
+          "options": {
+            "same": "Как у текста"
+          }
+        },
+        "base_size": {
+          "label": "Базовый размер (px)"
+        },
+        "heading_scale": {
+          "label": "Масштаб заголовков (%)"
+        }
+      }
+    },
+    "shape": {
+      "name": "Углы",
+      "settings": {
+        "radius": {
+          "label": "Скругление карточек (px)"
+        },
+        "button_radius": {
+          "label": "Скругление кнопок (px)"
+        }
+      }
+    },
+    "spacing": {
+      "name": "Отступы",
+      "settings": {
+        "section": {
+          "label": "Отступ между разделами (px)"
+        },
+        "container": {
+          "label": "Ширина страницы (px)"
+        },
+        "gutter": {
+          "label": "Боковые поля (px)"
+        }
+      }
+    },
+    "home": {
+      "name": "Главная страница",
+      "settings": {
+        "featured_category": {
+          "label": "Рекомендуемая категория",
+          "info": "Раздел «Рекомендуемые товары» показывает эту категорию"
+        }
+      }
+    }
+  }
+}

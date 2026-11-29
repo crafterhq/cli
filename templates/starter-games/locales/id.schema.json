@@ -1,0 +1,78 @@
+{
+  "sections": {
+    "server-list": {
+      "name": "Daftar server",
+      "settings": {
+        "show_address": {
+          "label": "Alamat server dengan tombol salin"
+        },
+        "show_game": {
+          "label": "Tampilkan game"
+        }
+      }
+    },
+    "rank-tiers": {
+      "name": "Rank dan kosmetik",
+      "settings": {
+        "category": {
+          "info": "Kosong: semua produk toko"
+        },
+        "show_images": {
+          "label": "Tampilkan gambar"
+        },
+        "show_description": {
+          "label": "Tampilkan deskripsi"
+        }
+      }
+    },
+    "main-chest": {
+      "name": "Peti",
+      "settings": {
+        "show_used": {
+          "label": "Tampilkan item terpakai"
+        }
+      }
+    },
+    "main-vote": {
+      "name": "Vote"
+    },
+    "main-punishments": {
+      "name": "Hukuman",
+      "settings": {
+        "show_filters": {
+          "label": "Filter jenis"
+        },
+        "show_staff": {
+          "label": "Tampilkan staf"
+        }
+      }
+    },
+    "discord-widget": {
+      "name": "Discord",
+      "settings": {
+        "invite_url": {
+          "label": "Tautan undangan"
+        },
+        "server_id": {
+          "label": "ID server untuk widget",
+          "info": "Aktifkan widget di pengaturan server Discord, lalu tempel ID server. Biarkan kosong untuk menyembunyikannya."
+        },
+        "widget_theme": {
+          "label": "Tema widget",
+          "options": {
+            "dark": "Gelap",
+            "light": "Terang"
+          }
+        }
+      }
+    },
+    "player-account": {
+      "name": "Akun Minecraft",
+      "settings": {
+        "show_uuid": {
+          "label": "Tampilkan UUID dengan tombol salin"
+        }
+      }
+    }
+  }
+}

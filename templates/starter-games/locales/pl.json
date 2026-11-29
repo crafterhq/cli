@@ -1,0 +1,88 @@
+{
+  "games": {
+    "servers": {
+      "address": "Adres serwera",
+      "open_store": "Otwórz sklep",
+      "players_online": "Gracze online: {{ online }}",
+      "servers_online": "Serwery online: {{ online }}"
+    },
+    "ranks": {
+      "most_popular": "Najpopularniejszy"
+    },
+    "chest": {
+      "title": "Skrzynia",
+      "use": "Użyj",
+      "used": "Użyto",
+      "received": "Otrzymano",
+      "empty": "Twoja skrzynia jest pusta.",
+      "login": "Zaloguj się, aby zobaczyć skrzynię.",
+      "use_success": "Wysłano na serwer. Wejdź do gry, aby to odebrać."
+    },
+    "vote": {
+      "title": "Głosuj",
+      "open": "Zagłosuj",
+      "claim": "Odbierz nagrodę",
+      "cooldown": "Odstęp: {{ hours }} godz.",
+      "empty": "Nie ma jeszcze stron do głosowania.",
+      "claimed": "Nagroda odebrana."
+    },
+    "punishments": {
+      "title": "Kary",
+      "player": "Gracz",
+      "type": "Typ",
+      "reason": "Powód",
+      "staff": "Moderator",
+      "date": "Data",
+      "expires": "Koniec",
+      "permanent": "Na stałe",
+      "expired": "Wygasła",
+      "empty": "Brak kar do wyświetlenia.",
+      "types": {
+        "all": "Wszystkie",
+        "ban": "Ban",
+        "mute": "Wyciszenie",
+        "kick": "Wyrzucenie",
+        "warn": "Ostrzeżenie"
+      }
+    },
+    "discord": {
+      "join": "Dołącz do naszego Discorda"
+    },
+    "account": {
+      "minecraft_title": "Konto Minecraft",
+      "verified": "Zweryfikowano przez Microsoft",
+      "edition_java": "Java Edition",
+      "edition_bedrock": "Bedrock Edition",
+      "connect": "Połącz konto Microsoft",
+      "connect_hint": "Nazwa użytkownika w serwisie musi być taka sama jak nick w Minecraft.",
+      "unlink": "Odłącz"
+    }
+  },
+  "content": {
+    "games": {
+      "hero_heading": "Twój serwer, Twoja społeczność",
+      "hero_subheading": "Rangi, kosmetyki i skrzynki trafiają do gry zaraz po płatności.",
+      "vote_button": "Zagłosuj na nas",
+      "servers_heading": "Nasze serwery",
+      "ranks_heading": "Rangi",
+      "ranks_text": "Wesprzyj serwer i odblokuj dodatkowe korzyści.",
+      "cosmetics_heading": "Kosmetyki",
+      "cosmetics_text": "Wyróżnij się zwierzakami, smugami i czapkami.",
+      "discord_heading": "Dołącz do społeczności",
+      "discord_text": "<p>Wydarzenia, konkursy i pomoc znajdziesz na naszym Discordzie.</p>",
+      "discord_button": "Dołącz do Discorda",
+      "faq_join_question": "Jak dołączyć do serwera?",
+      "faq_join_answer": "<p>Skopiuj adres serwera powyżej i dodaj go do listy serwerów w grze.</p>",
+      "faq_chest_question": "Czym jest skrzynia?",
+      "faq_chest_answer": "<p>Kupione przedmioty czekają w skrzyni, aż odbierzesz je w grze, więc nic nie przepada, gdy jesteś offline.</p>",
+      "chest_text": "Kupione lub otrzymane przedmioty czekają tu, aż użyjesz ich w grze.",
+      "vote_text": "Głosuj na nas codziennie na tych stronach i odbieraj nagrodę.",
+      "punishments_text": "Bany, wyciszenia i ostrzeżenia nałożone na naszych serwerach.",
+      "auth_intro": "Zaloguj się kontem gry, aby otrzymać zakupy.",
+      "open_chest": "Otwórz moją skrzynię",
+      "vote": "Głosowanie",
+      "punishments": "Kary",
+      "chest": "Skrzynia"
+    }
+  }
+}

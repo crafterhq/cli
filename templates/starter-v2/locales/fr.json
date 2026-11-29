@@ -1,0 +1,302 @@
+{
+  "general": {
+    "skip_to_content": "Aller au contenu",
+    "menu": "Menu",
+    "main_menu": "Menu principal",
+    "close": "Fermer",
+    "theme_toggle": "Thème clair/sombre",
+    "view_all": "Tout voir",
+    "read_more": "Lire la suite",
+    "back_home": "Retour à l’accueil",
+    "website": "Site web",
+    "video": "Vidéo",
+    "social": {
+      "discord": "Discord",
+      "youtube": "YouTube"
+    },
+    "copy": "Copier",
+    "copied": "Copié"
+  },
+  "product": {
+    "add_to_cart": "Ajouter au panier",
+    "added": "Ajouté au panier",
+    "sold_out": "Épuisé",
+    "in_stock": "En stock",
+    "stock_left": "Restants",
+    "sale": "Promo",
+    "regular_price": "Prix habituel",
+    "description": "Description",
+    "empty": "Aucun produit pour le moment.",
+    "not_found": "Produit introuvable",
+    "delivery_servers": "Livré sur"
+  },
+  "cart": {
+    "title": "Panier",
+    "empty": "Votre panier est vide.",
+    "continue": "Continuer vos achats",
+    "summary": "Récapitulatif de la commande",
+    "subtotal": "Sous-total",
+    "total": "Total",
+    "checkout": "Passer au paiement",
+    "remove": "Retirer",
+    "increase": "Augmenter la quantité",
+    "decrease": "Diminuer la quantité",
+    "estimated": "Montant estimé ; montant définitif au paiement.",
+    "coupon": {
+      "label": "Code promo",
+      "apply": "Appliquer",
+      "applied": "Code promo appliqué",
+      "remove": "Retirer le code promo {{ code }}",
+      "discount": "Réduction ({{ code }})",
+      "free_product": "Un produit offert est ajouté à votre commande.",
+      "removed": "Le code promo {{ code }} n’est plus valide et a été retiré.",
+      "error": "Impossible d’appliquer ce code promo. Réessayez.",
+      "remove_error": "Impossible de retirer le code promo. Réessayez.",
+      "errors": {
+        "not_found": "Ce code promo n’existe pas.",
+        "inactive": "Ce code promo n’est pas actif pour le moment.",
+        "usage_limit_reached": "Ce code promo a atteint sa limite d’utilisation.",
+        "already_used_by_user": "Vous avez déjà utilisé ce code promo.",
+        "not_assigned_to_user": "Ce code promo n’est pas disponible pour votre compte.",
+        "cart_total_below_minimum": "Ce code promo nécessite un panier d’au moins {{ amount }}.",
+        "invalid_for_product": "Ce code promo ne s’applique pas aux articles de votre panier.",
+        "invalid_type": "Ce code promo ne peut pas être utilisé pour cette commande."
+      }
+    }
+  },
+  "store": {
+    "title": "Boutique",
+    "no_servers": "Aucun serveur n’a encore été ajouté.",
+    "no_categories": "Ce serveur n’a pas encore de catégories.",
+    "players_online": "En ligne",
+    "filter": "Filtrer les produits",
+    "sort": "Trier",
+    "sort_default": "Recommandés",
+    "sort_price_asc": "Prix : croissant",
+    "sort_price_desc": "Prix : décroissant",
+    "sort_name": "Nom",
+    "price_min": "Prix min.",
+    "price_max": "Prix max.",
+    "apply": "Appliquer",
+    "reset": "Effacer",
+    "product_count": "Produits",
+    "servers": "Serveurs",
+    "categories": "Catégories",
+    "all_products": "Tous les produits",
+    "sort_newest": "Plus récents",
+    "pagination": "Pages",
+    "previous_page": "Précédent",
+    "next_page": "Suivant"
+  },
+  "auth": {
+    "login_title": "Connexion",
+    "register_title": "Inscription",
+    "username": "Nom d’utilisateur",
+    "email": "E-mail",
+    "password": "Mot de passe",
+    "confirm_password": "Confirmer le mot de passe",
+    "new_password": "Nouveau mot de passe",
+    "submit_login": "Se connecter",
+    "submit_register": "Créer un compte",
+    "no_account": "Pas encore de compte ?",
+    "have_account": "Vous avez déjà un compte ?",
+    "forgot": "Mot de passe oublié",
+    "forgot_title": "Réinitialiser votre mot de passe",
+    "forgot_text": "Saisissez l’e-mail de votre compte et nous vous enverrons un lien de réinitialisation.",
+    "send_link": "Envoyer le lien",
+    "reset_title": "Définir un nouveau mot de passe",
+    "reset_submit": "Enregistrer le mot de passe",
+    "back_to_login": "Retour à la connexion",
+    "or": "ou",
+    "continue_with": "Continuer avec",
+    "success_forgot": "Si cet e-mail est enregistré, un lien de réinitialisation a été envoyé.",
+    "success_reset": "Votre mot de passe a été mis à jour. Redirection vers la connexion.",
+    "error_generic": "Une erreur s’est produite. Vérifiez vos informations et réessayez.",
+    "logout": "Se déconnecter",
+    "microsoft": "Se connecter avec Microsoft",
+    "microsoft_hint": "Utilise ton compte Minecraft: Java Edition. Les achats sont livrés sur ton compte vérifié.",
+    "microsoft_bedrock_hint": "Les joueurs Bedrock peuvent se connecter avec leur compte Xbox.",
+    "connected": "Connecté : {{ username }}"
+  },
+  "account": {
+    "title": "Mon compte",
+    "guest": "Connectez-vous pour voir le profil",
+    "member_since": "Membre depuis",
+    "balance": "Solde",
+    "top_up": "Recharger le solde",
+    "wall": "Mur du profil",
+    "no_wall": "Aucun message pour le moment."
+  },
+  "blog": {
+    "title": "Blog",
+    "empty": "Aucun article pour le moment.",
+    "not_found": "Article introuvable.",
+    "by": "Par",
+    "back": "Tous les articles"
+  },
+  "forum": {
+    "title": "Forum",
+    "topics": "Sujets",
+    "replies": "Réponses",
+    "views": "Vues",
+    "empty": "Aucune catégorie de forum pour le moment.",
+    "no_topics": "Aucun sujet dans cette catégorie pour le moment.",
+    "not_found": "Sujet introuvable.",
+    "pinned": "Épinglé",
+    "locked": "Verrouillé",
+    "login_to_reply": "Connectez-vous pour répondre"
+  },
+  "help": {
+    "title": "Aide",
+    "empty": "Le centre d’aide est vide.",
+    "faq": "Questions fréquentes",
+    "no_articles": "Aucun article dans cette catégorie pour le moment."
+  },
+  "search": {
+    "title": "Recherche",
+    "placeholder": "Rechercher des produits",
+    "submit": "Rechercher",
+    "hint": "Saisissez le nom du produit que vous cherchez.",
+    "empty": "Aucun produit ne correspond à votre recherche."
+  },
+  "stats": {
+    "online": "Joueurs en ligne",
+    "members": "Membres",
+    "sales": "Ventes",
+    "servers": "Serveurs"
+  },
+  "page": {
+    "empty": "Contenu de la page introuvable."
+  },
+  "errors": {
+    "not_found_title": "Page introuvable",
+    "not_found_text": "La page que vous cherchez a peut-être été déplacée ou supprimée.",
+    "server_title": "Une erreur s’est produite",
+    "server_text": "Impossible d’afficher cette page pour le moment. Réessayez dans un instant.",
+    "maintenance_title": "Maintenance en cours",
+    "maintenance_text": "La boutique est brièvement en maintenance. Réessayez bientôt."
+  },
+  "cookie": {
+    "label": "Avis sur les cookies",
+    "text": "Nous utilisons des cookies nécessaires au fonctionnement du site.",
+    "policy": "Détails",
+    "accept": "OK"
+  },
+  "localization": {
+    "language": "Langue",
+    "currency": "Devise",
+    "search_currency": "Rechercher une devise",
+    "no_results": "Aucune devise trouvée"
+  },
+  "content": {
+    "announcement": "-20 % sur tous les grades ce week-end",
+    "custom_html": "<p>Contenu personnalisé</p>",
+    "faq": {
+      "heading": "Questions fréquentes",
+      "delivery_question": "Combien de temps prend la livraison ?",
+      "delivery_answer": "<p>Les articles sont livrés en jeu dès que votre paiement est confirmé.</p>",
+      "refund_question": "Puis-je être remboursé ?",
+      "refund_answer": "<p>Les articles non utilisés peuvent être remboursés sous 14 jours.</p>",
+      "payment_question": "Quels moyens de paiement sont disponibles ?",
+      "payment_answer": "<p>Vous pouvez payer par carte ou avec votre solde.</p>",
+      "when_delivered_question": "Quand l'article est-il livré ?"
+    },
+    "featured_products": "Produits en vedette",
+    "common": {
+      "store": "Boutique",
+      "all_products": "Tous les produits",
+      "cart": "Panier",
+      "search": "Recherche",
+      "blog": "Blog",
+      "forum": "Forum",
+      "help": "Aide",
+      "contact": "Contact"
+    },
+    "footer": {
+      "text": "<p>Une boutique rapide et sécurisée pour les joueurs.</p>",
+      "community": "Communauté",
+      "follow_us": "Suivez-nous"
+    },
+    "about": {
+      "heading": "À propos",
+      "text": "<p>Nous offrons à notre communauté une expérience de jeu équitable, rapide et sécurisée.</p>"
+    },
+    "hero": {
+      "heading": "Bienvenue sur notre serveur",
+      "subheading": "Grades, caisses et plus encore, livrés <strong>instantanément</strong>.",
+      "shop_button": "Aller à la boutique",
+      "join_server": "Rejoindre le serveur",
+      "how_to_join": "Comment rejoindre ?"
+    },
+    "events": {
+      "heading": "De nouveaux événements chaque jour",
+      "text": "<p>Tournois, récompenses de saison et événements communautaires animent le serveur.</p>",
+      "button": "Événements"
+    },
+    "announcements": "Annonces",
+    "cart_note": "<p>Les paiements sont traités en toute sécurité par CrafterPayments.</p>",
+    "product": {
+      "delivery_text": "<p>Après le paiement, l'article est livré automatiquement en jeu.</p>",
+      "before_you_buy": "Avant d'acheter"
+    },
+    "features": {
+      "heading": "Pourquoi nous ?",
+      "instant_delivery": "Livraison instantanée",
+      "instant_delivery_text": "Les articles sont livrés automatiquement en jeu après le paiement.",
+      "secure_payments": "Paiements sécurisés",
+      "secure_payments_text": "Les paiements sont protégés par CrafterPayments.",
+      "live_support": "Support en direct",
+      "live_support_text": "Notre équipe répond aux tickets de support tous les jours.",
+      "always_open": "Accès 24 h/24, 7 j/7",
+      "always_open_text": "La boutique est toujours ouverte."
+    },
+    "video": {
+      "heading": "Bande-annonce du serveur"
+    },
+    "help": {
+      "heading": "Vous ne trouvez pas de réponse ?",
+      "text": "<p>Vous pouvez ouvrir un ticket auprès de notre équipe de support.</p>",
+      "button": "Ouvrir un ticket de support"
+    },
+    "contact": {
+      "heading": "Contactez-nous",
+      "support_title": "Ticket de support",
+      "support_text": "Ouvrez un ticket de support pour toute question sur votre commande.",
+      "help_title": "Centre d'aide",
+      "help_text": "Réponses aux questions fréquentes."
+    },
+    "blog": {
+      "more_posts": "Autres articles"
+    },
+    "order": {
+      "account_label": "Aller à mon compte"
+    }
+  },
+  "formats": {
+    "date": "%d/%m/%Y"
+  },
+  "order": {
+    "complete_title": "Merci pour ta commande",
+    "complete_text": "Ton paiement a bien été reçu.",
+    "processing_title": "Ton paiement est en cours de traitement",
+    "processing_text": "Cette page se met à jour toute seule dès que le paiement est confirmé.",
+    "not_completed_title": "Ta commande n'a pas été finalisée",
+    "not_completed_text": "Aucun paiement n'a été prélevé. Tu peux revenir à ton panier et réessayer.",
+    "invalid_title": "Commande introuvable",
+    "invalid_text": "Ce lien de commande est invalide ou a expiré.",
+    "test_mode": "Mode test",
+    "test_mode_text": "C'était une commande de test ; aucun paiement réel n'a été prélevé.",
+    "number": "Numéro de commande",
+    "date": "Date",
+    "items": "Articles",
+    "total": "Total",
+    "back_to_cart": "Retour au panier",
+    "delivery": {
+      "pending": "Livraison en cours",
+      "delivered": "Livré",
+      "needs_review": "La livraison est en cours de vérification",
+      "failed": "La livraison a échoué. Notre équipe a été prévenue.",
+      "refunded": "Remboursé"
+    }
+  }
+}

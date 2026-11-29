@@ -1,0 +1,78 @@
+{
+  "sections": {
+    "server-list": {
+      "name": "Serverlijst",
+      "settings": {
+        "show_address": {
+          "label": "Serveradres met kopieerknop"
+        },
+        "show_game": {
+          "label": "Spel tonen"
+        }
+      }
+    },
+    "rank-tiers": {
+      "name": "Ranks en cosmetica",
+      "settings": {
+        "category": {
+          "info": "Leeg: alle producten van de winkel"
+        },
+        "show_images": {
+          "label": "Afbeeldingen tonen"
+        },
+        "show_description": {
+          "label": "Beschrijving tonen"
+        }
+      }
+    },
+    "main-chest": {
+      "name": "Kist",
+      "settings": {
+        "show_used": {
+          "label": "Gebruikte items tonen"
+        }
+      }
+    },
+    "main-vote": {
+      "name": "Stemmen"
+    },
+    "main-punishments": {
+      "name": "Straffen",
+      "settings": {
+        "show_filters": {
+          "label": "Filters op soort"
+        },
+        "show_staff": {
+          "label": "Staflid tonen"
+        }
+      }
+    },
+    "discord-widget": {
+      "name": "Discord",
+      "settings": {
+        "invite_url": {
+          "label": "Uitnodigingslink"
+        },
+        "server_id": {
+          "label": "Server-ID voor de widget",
+          "info": "Zet de widget aan in de instellingen van je Discord-server en plak de server-ID. Laat leeg om hem te verbergen."
+        },
+        "widget_theme": {
+          "label": "Widgetthema",
+          "options": {
+            "dark": "Donker",
+            "light": "Licht"
+          }
+        }
+      }
+    },
+    "player-account": {
+      "name": "Minecraft-account",
+      "settings": {
+        "show_uuid": {
+          "label": "UUID met kopieerknop tonen"
+        }
+      }
+    }
+  }
+}

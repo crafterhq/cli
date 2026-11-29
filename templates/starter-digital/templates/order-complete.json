@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-order-complete",
+      "settings": { "show_items": true, "account_link": "/licenses", "account_label": "t:content.digital.view_licenses" }
+    }
+  },
+  "order": ["main"]
+}

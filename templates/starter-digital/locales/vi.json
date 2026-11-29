@@ -1,0 +1,92 @@
+{
+  "digital": {
+    "pricing": {
+      "details": "Xem chi tiết"
+    },
+    "licenses": {
+      "title": "Giấy phép và tải xuống",
+      "empty": "Bạn chưa có giấy phép nào.",
+      "key": "Khóa giấy phép",
+      "status": {
+        "active": "Đang hoạt động",
+        "revoked": "Đã thu hồi",
+        "expired": "Đã hết hạn"
+      },
+      "revoked_reason": "Lý do",
+      "activations": "Lượt kích hoạt",
+      "unlimited": "Không giới hạn",
+      "expires": "Hết hạn",
+      "purchased": "Đã mua",
+      "downloads": "Lượt tải",
+      "download": "Tải xuống",
+      "latest": "Mới nhất",
+      "version": "Phiên bản",
+      "file": "Tệp",
+      "size": "Dung lượng",
+      "download_error": "Không thể bắt đầu tải xuống. Hãy thử lại.",
+      "need_help": "Cần trợ giúp?",
+      "contact_support": "Liên hệ hỗ trợ"
+    },
+    "changelog": {
+      "all": "Tất cả phiên bản",
+      "empty": "Chưa có phiên bản nào.",
+      "version": "Phiên bản {{ version }}"
+    },
+    "units": {
+      "b": "B",
+      "kb": "KB",
+      "mb": "MB",
+      "gb": "GB"
+    }
+  },
+  "content": {
+    "digital": {
+      "hero_heading": "Phần mềm dùng được ngay trong ngày mua",
+      "hero_subheading": "Khóa giấy phép tức thì, tải xuống và cập nhật miễn phí cho mọi gói.",
+      "see_pricing": "Xem bảng giá",
+      "read_docs": "Đọc tài liệu",
+      "features_heading": "Vì sao khách hàng chọn chúng tôi",
+      "feature_instant": "Giao ngay",
+      "feature_instant_text": "Khóa giấy phép và liên kết tải xuống xuất hiện ngay sau khi thanh toán.",
+      "feature_updates": "Cập nhật miễn phí",
+      "feature_updates_text": "Mỗi phiên bản mới đều có trong tài khoản khi giấy phép còn hiệu lực.",
+      "pricing_heading": "Bảng giá",
+      "pricing_text": "Chọn gói phù hợp với bạn. Giá hiển thị theo đơn vị tiền tệ của bạn.",
+      "pricing_note": "Thuế được tính khi thanh toán.",
+      "per_year": "/ năm",
+      "most_popular": "Phổ biến nhất",
+      "plan_starter_features": "1 thiết bị\nMọi tính năng cốt lõi\nHỗ trợ qua email",
+      "plan_pro_features": "3 thiết bị\nMọi tính năng\nHỗ trợ ưu tiên",
+      "plan_team_features": "10 thiết bị\nQuản lý nhóm\nHỗ trợ riêng",
+      "changelog_heading": "Có gì mới",
+      "release_110": "<p>Khởi động nhanh hơn và giao diện tối mới.</p>",
+      "release_100": "<p>Bản phát hành công khai đầu tiên.</p>",
+      "resources_heading": "Tài nguyên",
+      "docs": "Tài liệu",
+      "docs_text": "Hướng dẫn cài đặt và sử dụng sản phẩm.",
+      "my_licenses": "Giấy phép của tôi",
+      "my_licenses_text": "Khóa giấy phép và tệp tải xuống cho các đơn mua của bạn.",
+      "support": "Hỗ trợ",
+      "support_text": "Có câu hỏi về giấy phép? Chúng tôi luôn sẵn sàng hỗ trợ.",
+      "faq_delivery_question": "Tôi nhận sản phẩm như thế nào?",
+      "faq_delivery_answer": "<p>Ngay sau khi thanh toán, khóa giấy phép và tệp tải xuống xuất hiện ở trang Giấy phép và trong email của bạn.</p>",
+      "faq_devices_question": "Tôi có thể dùng trên bao nhiêu thiết bị?",
+      "faq_devices_answer": "<p>Mỗi gói ghi rõ số lượt kích hoạt. Trang Giấy phép cho biết bạn đã dùng bao nhiêu.</p>",
+      "faq_updates_question": "Có bao gồm cập nhật không?",
+      "faq_updates_answer": "<p>Có. Phiên bản mới miễn phí khi giấy phép còn hiệu lực.</p>",
+      "products": "Sản phẩm",
+      "pricing": "Bảng giá",
+      "changelog": "Nhật ký thay đổi",
+      "announcement": "Đã ra mắt phiên bản 1.1: xem có gì mới",
+      "footer_text": "<p>Sản phẩm số giao ngay lập tức.</p>",
+      "licenses_text": "Khóa giấy phép và tệp tải xuống cho mọi thứ bạn đã mua.",
+      "view_licenses": "Xem giấy phép của tôi",
+      "product_delivery_text": "<p>Khóa giấy phép và liên kết tải xuống được giao ngay sau khi thanh toán.</p>",
+      "whats_included": "Bao gồm những gì",
+      "included_key": "Khóa giấy phép",
+      "included_key_text": "Khóa riêng để kích hoạt sản phẩm.",
+      "included_download": "Tải xuống",
+      "included_download_text": "Phiên bản mới nhất, các bản cũ có trong tài khoản của bạn."
+    }
+  }
+}

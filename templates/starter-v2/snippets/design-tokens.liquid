@@ -1,0 +1,105 @@
+{%- comment -%}
+  Design tokens: the global settings in config/settings_schema.json are turned into CSS variables.
+  These variable names are a contract: the theme CSS and app blocks (#410) use only these.
+  The engine applies the "default" value from settings_schema.json to unsaved settings (#433). The `default:` values
+  below are only a fallback for older engines and must be kept in sync with settings_schema.json.
+  Color keys `colors.<name>` → `--color-<name>`: the editor's live color preview (CRAFTER_THEME_UPDATE) writes the same names.
+{%- endcomment -%}
+{%- liquid
+  assign c = settings.colors
+  assign d = settings.colors_dark
+  assign ty = settings.typography
+  assign sh = settings.shape
+  assign sp = settings.spacing
+
+  assign font_body = ty.font_body | default: 'system'
+  assign font_heading = ty.font_heading | default: 'same'
+  if font_heading == 'same'
+    assign font_heading = font_body
+  endif
+
+  assign families = ''
+  assign body_stack = 'ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif'
+  assign heading_stack = body_stack
+  case font_body
+    when 'inter'
+      assign body_stack = 'Inter, ui-sans-serif, system-ui, sans-serif'
+      assign families = families | append: '&family=Inter:wght@400;500;600;700'
+    when 'manrope'
+      assign body_stack = 'Manrope, ui-sans-serif, system-ui, sans-serif'
+      assign families = families | append: '&family=Manrope:wght@400;500;600;700'
+    when 'ibm_plex_sans'
+      assign body_stack = 'IBM Plex Sans, ui-sans-serif, system-ui, sans-serif'
+      assign families = families | append: '&family=IBM+Plex+Sans:wght@400;500;600;700'
+  endcase
+  case font_heading
+    when 'inter'
+      assign heading_stack = 'Inter, ui-sans-serif, system-ui, sans-serif'
+      unless families contains 'Inter'
+        assign families = families | append: '&family=Inter:wght@600;700'
+      endunless
+    when 'manrope'
+      assign heading_stack = 'Manrope, ui-sans-serif, system-ui, sans-serif'
+      unless families contains 'Manrope'
+        assign families = families | append: '&family=Manrope:wght@600;700'
+      endunless
+    when 'ibm_plex_sans'
+      assign heading_stack = 'IBM Plex Sans, ui-sans-serif, system-ui, sans-serif'
+      unless families contains 'Plex'
+        assign families = families | append: '&family=IBM+Plex+Sans:wght@600;700'
+      endunless
+    when 'space_grotesk'
+      assign heading_stack = 'Space Grotesk, ui-sans-serif, system-ui, sans-serif'
+      assign families = families | append: '&family=Space+Grotesk:wght@500;600;700'
+  endcase
+
+  assign base_size = ty.base_size | default: 16
+  assign heading_scale = ty.heading_scale | default: 125 | divided_by: 100.0
+  assign radius = sh.radius | default: 10
+  assign button_radius = sh.button_radius | default: 8
+  assign section_space = sp.section | default: 64
+  assign container = sp.container | default: 1200
+  assign gutter = sp.gutter | default: 20
+-%}
+{%- if families != blank -%}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?{{ families | remove_first: '&' }}&display=swap">
+{%- endif %}
+<style>
+  :root {
+    --color-background: {{ c.background | default: '#ffffff' }};
+    --color-surface: {{ c.surface | default: '#f8f8f9' }};
+    --color-foreground: {{ c.foreground | default: '#0b0b0f' }};
+    --color-muted: {{ c.muted | default: '#6b6b76' }};
+    --color-border: {{ c.border | default: '#e6e6ea' }};
+    --color-primary: {{ c.primary | default: '#18181b' }};
+    --color-contrast: {{ c.contrast | default: '#ffffff' }};
+    --color-accent: {{ c.accent | default: '#635BFF' }};
+    --color-success: {{ c.success | default: '#15803d' }};
+    --color-danger: {{ c.danger | default: '#dc2626' }};
+    --font-body: {{ body_stack }};
+    --font-heading: {{ heading_stack }};
+    --text-base: {{ base_size }}px;
+    --heading-scale: {{ heading_scale }};
+    --radius: {{ radius }}px;
+    --radius-button: {{ button_radius }}px;
+    --space-section: {{ section_space }}px;
+    --container: {{ container }}px;
+    --gutter: {{ gutter }}px;
+  }
+  {%- capture dark_tokens -%}
+    --color-background: {{ d.background | default: '#0b0b0f' }};
+    --color-surface: {{ d.surface | default: '#15151b' }};
+    --color-foreground: {{ d.foreground | default: '#f4f4f6' }};
+    --color-muted: {{ d.muted | default: '#a1a1ab' }};
+    --color-border: {{ d.border | default: '#27272f' }};
+    --color-primary: {{ d.primary | default: '#f4f4f6' }};
+    --color-contrast: {{ d.contrast | default: '#0b0b0f' }};
+    --color-accent: {{ d.accent | default: '#8D87FF' }};
+  {%- endcapture %}
+  @media (prefers-color-scheme: dark) {
+    :root[data-color-scheme="auto"] { {{ dark_tokens | raw }} }
+  }
+  :root[data-color-scheme="dark"] { {{ dark_tokens | raw }} }
+</style>

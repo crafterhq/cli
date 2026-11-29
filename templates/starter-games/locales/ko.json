@@ -1,0 +1,88 @@
+{
+  "games": {
+    "servers": {
+      "address": "서버 주소",
+      "open_store": "상점 열기",
+      "players_online": "접속 중인 플레이어: {{ online }}",
+      "servers_online": "온라인 서버: {{ online }}"
+    },
+    "ranks": {
+      "most_popular": "가장 인기"
+    },
+    "chest": {
+      "title": "상자",
+      "use": "사용",
+      "used": "사용됨",
+      "received": "받은 날짜",
+      "empty": "상자가 비어 있습니다.",
+      "login": "상자를 보려면 로그인하세요.",
+      "use_success": "서버로 보냈습니다. 게임에 접속해 받으세요."
+    },
+    "vote": {
+      "title": "투표",
+      "open": "투표하기",
+      "claim": "보상 받기",
+      "cooldown": "대기 시간: {{ hours }}시간",
+      "empty": "아직 투표 사이트가 없습니다.",
+      "claimed": "보상을 받았습니다."
+    },
+    "punishments": {
+      "title": "처벌",
+      "player": "플레이어",
+      "type": "유형",
+      "reason": "사유",
+      "staff": "운영진",
+      "date": "날짜",
+      "expires": "종료",
+      "permanent": "영구",
+      "expired": "만료됨",
+      "empty": "표시할 처벌이 없습니다.",
+      "types": {
+        "all": "전체",
+        "ban": "차단",
+        "mute": "채팅 금지",
+        "kick": "강퇴",
+        "warn": "경고"
+      }
+    },
+    "discord": {
+      "join": "Discord에 참여하기"
+    },
+    "account": {
+      "minecraft_title": "Minecraft 계정",
+      "verified": "Microsoft로 인증됨",
+      "edition_java": "Java Edition",
+      "edition_bedrock": "Bedrock Edition",
+      "connect": "Microsoft 계정 연결",
+      "connect_hint": "사이트 사용자 이름이 Minecraft 이름과 같아야 합니다.",
+      "unlink": "연결 해제"
+    }
+  },
+  "content": {
+    "games": {
+      "hero_heading": "당신의 서버, 당신의 커뮤니티",
+      "hero_subheading": "등급, 꾸미기 아이템, 상자를 결제 즉시 게임에서 받아 보세요.",
+      "vote_button": "투표로 응원하기",
+      "servers_heading": "서버 목록",
+      "ranks_heading": "등급",
+      "ranks_text": "서버를 후원하고 추가 혜택을 받으세요.",
+      "cosmetics_heading": "꾸미기 아이템",
+      "cosmetics_text": "펫, 이동 효과, 모자로 개성을 드러내세요.",
+      "discord_heading": "커뮤니티에 참여하세요",
+      "discord_text": "<p>이벤트, 경품 행사, 지원은 Discord에서 진행됩니다.</p>",
+      "discord_button": "Discord 참여",
+      "faq_join_question": "서버에 어떻게 접속하나요?",
+      "faq_join_answer": "<p>위의 서버 주소를 복사해 게임의 서버 목록에 추가하세요.</p>",
+      "faq_chest_question": "상자란 무엇인가요?",
+      "faq_chest_answer": "<p>구매한 아이템은 게임에서 받을 때까지 상자에 보관되므로 오프라인이어도 사라지지 않습니다.</p>",
+      "chest_text": "구매하거나 받은 아이템은 게임에서 사용할 때까지 여기에 보관됩니다.",
+      "vote_text": "매일 이 사이트들에서 투표하고 보상을 받으세요.",
+      "punishments_text": "우리 서버에서 내려진 차단, 채팅 금지, 경고입니다.",
+      "auth_intro": "구매 항목을 받으려면 게임 계정으로 로그인하세요.",
+      "open_chest": "내 상자 열기",
+      "vote": "투표",
+      "punishments": "처벌",
+      "chest": "상자"
+    }
+  }
+}

@@ -1,0 +1,245 @@
+{%- assign s = section.settings -%}
+<div class="footer">
+  <div class="container">
+    {%- if section.blocks.size > 0 -%}
+    <div class="footer__grid">
+      {%- for block in section.blocks -%}
+        {%- assign b = block.settings -%}
+        <div {{ block.crafter_attributes }}>
+          {%- case block.type -%}
+            {%- when 'links' -%}
+              {%- if b.heading != blank -%}<h2>{{ b.heading }}</h2>{%- endif -%}
+              <ul>
+                {%- if b.label_1 != blank -%}<li><a href="{{ b.url_1 | default: '/' }}">{{ b.label_1 }}</a></li>{%- endif -%}
+                {%- if b.label_2 != blank -%}<li><a href="{{ b.url_2 | default: '/' }}">{{ b.label_2 }}</a></li>{%- endif -%}
+                {%- if b.label_3 != blank -%}<li><a href="{{ b.url_3 | default: '/' }}">{{ b.label_3 }}</a></li>{%- endif -%}
+                {%- if b.label_4 != blank -%}<li><a href="{{ b.url_4 | default: '/' }}">{{ b.label_4 }}</a></li>{%- endif -%}
+              </ul>
+            {%- when 'page_link' -%}
+              {%- if b.heading != blank -%}<h2>{{ b.heading }}</h2>{%- endif -%}
+              {%- if b.page.url != blank -%}
+                <ul><li><a href="{{ b.page.url | locale_url }}">{{ b.label | default: b.page.title }}</a></li></ul>
+              {%- endif -%}
+            {%- when 'text' -%}
+              {%- if b.heading != blank -%}<h2>{{ b.heading }}</h2>{%- endif -%}
+              <div class="rte muted">{{ b.text | raw }}</div>
+            {%- when 'social' -%}
+              {%- if b.heading != blank -%}<h2>{{ b.heading }}</h2>{%- endif -%}
+              <div class="footer__social">
+                {%- if b.discord != blank -%}<a class="icon-button" href="{{ b.discord }}" rel="noopener" target="_blank" aria-label="{{ 'general.social.discord' | t }}">{% render 'icon', name: 'chat' %}</a>{%- endif -%}
+                {%- if b.youtube != blank -%}<a class="icon-button" href="{{ b.youtube }}" rel="noopener" target="_blank" aria-label="{{ 'general.social.youtube' | t }}">{% render 'icon', name: 'play' %}</a>{%- endif -%}
+                {%- if b.website != blank -%}<a class="icon-button" href="{{ b.website }}" rel="noopener" target="_blank" aria-label="{{ 'general.website' | t }}">{% render 'icon', name: 'globe' %}</a>{%- endif -%}
+              </div>
+          {%- endcase -%}
+        </div>
+      {%- endfor -%}
+    </div>
+    {%- endif -%}
+    <div class="footer__bottom">
+      <span>&copy; {{ 'now' | date: '%Y' }} {{ s.copyright | default: website.name }}</span>
+      {%- comment -%} Language (#427) and currency (#426) selectors: snippets/localization-form.liquid (works without JS) {%- endcomment -%}
+      {%- if s.show_language_selector or s.show_currency_selector -%}
+        <div class="footer__localization">
+          {%- render 'localization-form', id: 'Footer', languages: s.show_language_selector, currencies: s.show_currency_selector, style: s.selector_style, position: 'footer' -%}
+        </div>
+      {%- endif -%}
+      {%- comment -%} Slot for the "Built with Crafter" notice (#323). The platform renders it based on the plan setting. {%- endcomment -%}
+      {% crafter_badge %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.footer.name",
+  "tag": "footer",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:sections.footer.settings.header_0.content"
+    },
+    {
+      "type": "text",
+      "id": "copyright",
+      "label": "t:sections.footer.settings.copyright.label",
+      "info": "t:sections.footer.settings.copyright.info"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:sections.footer.settings.paragraph_2.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_language_selector",
+      "label": "t:sections.footer.settings.show_language_selector.label",
+      "info": "t:sections.footer.settings.show_language_selector.info",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_currency_selector",
+      "label": "t:sections.footer.settings.show_currency_selector.label",
+      "info": "t:sections.footer.settings.show_currency_selector.info",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "selector_style",
+      "label": "t:sections.footer.settings.selector_style.label",
+      "info": "t:sections.footer.settings.selector_style.info",
+      "default": "dropdown",
+      "options": [
+        {
+          "value": "dropdown",
+          "label": "t:sections.footer.settings.selector_style.options.dropdown"
+        },
+        {
+          "value": "inline",
+          "label": "t:sections.footer.settings.selector_style.options.inline"
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "links",
+      "name": "t:sections.footer.blocks.links.name",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:sections.footer.blocks.links.settings.heading.label",
+          "default": "t:content.common.store"
+        },
+        {
+          "type": "text",
+          "id": "label_1",
+          "label": "t:sections.footer.blocks.links.settings.label_1.label"
+        },
+        {
+          "type": "url",
+          "id": "url_1",
+          "label": "t:sections.footer.blocks.links.settings.url_1.label"
+        },
+        {
+          "type": "text",
+          "id": "label_2",
+          "label": "t:sections.footer.blocks.links.settings.label_2.label"
+        },
+        {
+          "type": "url",
+          "id": "url_2",
+          "label": "t:sections.footer.blocks.links.settings.url_2.label"
+        },
+        {
+          "type": "text",
+          "id": "label_3",
+          "label": "t:sections.footer.blocks.links.settings.label_3.label"
+        },
+        {
+          "type": "url",
+          "id": "url_3",
+          "label": "t:sections.footer.blocks.links.settings.url_3.label"
+        },
+        {
+          "type": "text",
+          "id": "label_4",
+          "label": "t:sections.footer.blocks.links.settings.label_4.label"
+        },
+        {
+          "type": "url",
+          "id": "url_4",
+          "label": "t:sections.footer.blocks.links.settings.url_4.label"
+        }
+      ]
+    },
+    {
+      "type": "page_link",
+      "name": "t:sections.footer.blocks.page_link.name",
+      "limit": 2,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:sections.footer.blocks.page_link.settings.heading.label"
+        },
+        {
+          "type": "page",
+          "id": "page",
+          "label": "t:sections.footer.blocks.page_link.settings.page.label"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:sections.footer.blocks.page_link.settings.label.label"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "t:sections.footer.blocks.text.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:sections.footer.blocks.text.settings.heading.label"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "t:sections.footer.blocks.text.settings.text.label",
+          "default": "t:content.footer.text"
+        }
+      ]
+    },
+    {
+      "type": "social",
+      "name": "t:sections.footer.blocks.social.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:sections.footer.blocks.social.settings.heading.label",
+          "default": "t:content.footer.community"
+        },
+        {
+          "type": "url",
+          "id": "discord",
+          "label": "Discord"
+        },
+        {
+          "type": "url",
+          "id": "youtube",
+          "label": "YouTube"
+        },
+        {
+          "type": "url",
+          "id": "website",
+          "label": "t:sections.footer.blocks.social.settings.website.label"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "t:sections.footer.presets.preset_1.name",
+      "blocks": [
+        {
+          "type": "text"
+        },
+        {
+          "type": "links"
+        },
+        {
+          "type": "social"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

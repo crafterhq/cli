@@ -1,0 +1,302 @@
+{
+  "general": {
+    "skip_to_content": "Skip to content",
+    "menu": "Menu",
+    "main_menu": "Main menu",
+    "close": "Close",
+    "theme_toggle": "Light/dark theme",
+    "view_all": "View all",
+    "read_more": "Read more",
+    "back_home": "Back to home",
+    "website": "Website",
+    "video": "Video",
+    "social": {
+      "discord": "Discord",
+      "youtube": "YouTube"
+    },
+    "copy": "Copy",
+    "copied": "Copied"
+  },
+  "product": {
+    "add_to_cart": "Add to cart",
+    "added": "Added to cart",
+    "sold_out": "Sold out",
+    "in_stock": "In stock",
+    "stock_left": "Left",
+    "sale": "Sale",
+    "regular_price": "Regular price",
+    "description": "Description",
+    "empty": "There are no products here yet.",
+    "not_found": "Product not found",
+    "delivery_servers": "Delivered to"
+  },
+  "cart": {
+    "title": "Cart",
+    "empty": "Your cart is empty.",
+    "continue": "Continue shopping",
+    "summary": "Order summary",
+    "subtotal": "Subtotal",
+    "total": "Total",
+    "checkout": "Check out",
+    "remove": "Remove",
+    "increase": "Increase quantity",
+    "decrease": "Decrease quantity",
+    "estimated": "Estimated amount; final at payment.",
+    "coupon": {
+      "label": "Coupon code",
+      "apply": "Apply",
+      "applied": "Applied coupon",
+      "remove": "Remove coupon {{ code }}",
+      "discount": "Discount ({{ code }})",
+      "free_product": "A free gift is added to your order.",
+      "removed": "Coupon {{ code }} is no longer valid, so it was removed.",
+      "error": "We couldn't apply this coupon. Try again.",
+      "remove_error": "We couldn't remove the coupon. Try again.",
+      "errors": {
+        "not_found": "This coupon code doesn't exist.",
+        "inactive": "This coupon isn't active right now.",
+        "usage_limit_reached": "This coupon has reached its usage limit.",
+        "already_used_by_user": "You've already used this coupon.",
+        "not_assigned_to_user": "This coupon isn't available for your account.",
+        "cart_total_below_minimum": "This coupon needs a cart total of at least {{ amount }}.",
+        "invalid_for_product": "This coupon doesn't apply to the items in your cart.",
+        "invalid_type": "This coupon can't be used for this order."
+      }
+    }
+  },
+  "store": {
+    "title": "Store",
+    "no_servers": "No servers have been added yet.",
+    "no_categories": "This server has no categories yet.",
+    "players_online": "Online",
+    "filter": "Filter products",
+    "sort": "Sort",
+    "sort_default": "Recommended",
+    "sort_price_asc": "Price: low to high",
+    "sort_price_desc": "Price: high to low",
+    "sort_name": "Name",
+    "price_min": "Min price",
+    "price_max": "Max price",
+    "apply": "Apply",
+    "reset": "Clear",
+    "product_count": "Products",
+    "servers": "Servers",
+    "categories": "Categories",
+    "all_products": "All products",
+    "sort_newest": "Newest",
+    "pagination": "Pages",
+    "previous_page": "Previous",
+    "next_page": "Next"
+  },
+  "auth": {
+    "login_title": "Log in",
+    "register_title": "Sign up",
+    "username": "Username",
+    "email": "Email",
+    "password": "Password",
+    "confirm_password": "Confirm password",
+    "new_password": "New password",
+    "submit_login": "Log in",
+    "submit_register": "Create account",
+    "no_account": "No account yet?",
+    "have_account": "Already have an account?",
+    "forgot": "Forgot password",
+    "forgot_title": "Reset your password",
+    "forgot_text": "Enter the email on your account and we will send you a reset link.",
+    "send_link": "Send link",
+    "reset_title": "Set a new password",
+    "reset_submit": "Save password",
+    "back_to_login": "Back to log in",
+    "or": "or",
+    "continue_with": "Continue with",
+    "success_forgot": "If the email is registered, a reset link has been sent.",
+    "success_reset": "Your password was updated. Redirecting to log in.",
+    "error_generic": "Something went wrong. Check your details and try again.",
+    "logout": "Log out",
+    "microsoft": "Sign in with Microsoft",
+    "microsoft_hint": "Use your Minecraft: Java Edition account. Purchases are delivered to your verified account.",
+    "microsoft_bedrock_hint": "Bedrock players can sign in with their Xbox account.",
+    "connected": "Connected: {{ username }}"
+  },
+  "account": {
+    "title": "My account",
+    "guest": "Log in to see the profile",
+    "member_since": "Member since",
+    "balance": "Balance",
+    "top_up": "Top up balance",
+    "wall": "Profile wall",
+    "no_wall": "No messages yet."
+  },
+  "blog": {
+    "title": "Blog",
+    "empty": "No posts yet.",
+    "not_found": "Post not found.",
+    "by": "By",
+    "back": "All posts"
+  },
+  "forum": {
+    "title": "Forum",
+    "topics": "Topics",
+    "replies": "Replies",
+    "views": "Views",
+    "empty": "There are no forum categories yet.",
+    "no_topics": "There are no topics in this category yet.",
+    "not_found": "Topic not found.",
+    "pinned": "Pinned",
+    "locked": "Locked",
+    "login_to_reply": "Log in to reply"
+  },
+  "help": {
+    "title": "Help",
+    "empty": "The help center is empty.",
+    "faq": "Frequently asked questions",
+    "no_articles": "There are no articles in this category yet."
+  },
+  "search": {
+    "title": "Search",
+    "placeholder": "Search products",
+    "submit": "Search",
+    "hint": "Type the name of the product you are looking for.",
+    "empty": "No products match your search."
+  },
+  "stats": {
+    "online": "Players online",
+    "members": "Members",
+    "sales": "Sales",
+    "servers": "Servers"
+  },
+  "page": {
+    "empty": "Page content not found."
+  },
+  "errors": {
+    "not_found_title": "Page not found",
+    "not_found_text": "The page you are looking for may have moved or been removed.",
+    "server_title": "Something went wrong",
+    "server_text": "We cannot show this page right now. Try again in a moment.",
+    "maintenance_title": "Down for maintenance",
+    "maintenance_text": "The store is under maintenance for a short while. Try again soon."
+  },
+  "cookie": {
+    "label": "Cookie notice",
+    "text": "We use cookies that are required for the site to work.",
+    "policy": "Details",
+    "accept": "OK"
+  },
+  "localization": {
+    "language": "Language",
+    "currency": "Currency",
+    "search_currency": "Search currencies",
+    "no_results": "No currencies found"
+  },
+  "content": {
+    "announcement": "20% off all ranks this weekend",
+    "custom_html": "<p>Custom content</p>",
+    "faq": {
+      "heading": "Frequently asked questions",
+      "delivery_question": "How long does delivery take?",
+      "delivery_answer": "<p>Items are delivered in-game as soon as your payment is confirmed.</p>",
+      "refund_question": "Can I get a refund?",
+      "refund_answer": "<p>Unused items can be refunded within 14 days.</p>",
+      "payment_question": "Which payment methods are available?",
+      "payment_answer": "<p>You can pay by card or with your balance.</p>",
+      "when_delivered_question": "When is the item delivered?"
+    },
+    "featured_products": "Featured products",
+    "common": {
+      "store": "Store",
+      "all_products": "All products",
+      "cart": "Cart",
+      "search": "Search",
+      "blog": "Blog",
+      "forum": "Forum",
+      "help": "Help",
+      "contact": "Contact"
+    },
+    "footer": {
+      "text": "<p>A fast and secure store for players.</p>",
+      "community": "Community",
+      "follow_us": "Follow us"
+    },
+    "about": {
+      "heading": "About us",
+      "text": "<p>We offer a fair, fast and secure game experience for our community.</p>"
+    },
+    "hero": {
+      "heading": "Welcome to our server",
+      "subheading": "Ranks, crates and more, delivered <strong>instantly</strong>.",
+      "shop_button": "Go to store",
+      "join_server": "Join the server",
+      "how_to_join": "How do I join?"
+    },
+    "events": {
+      "heading": "New events every day",
+      "text": "<p>Tournaments, seasonal rewards and community events keep the server lively.</p>",
+      "button": "Events"
+    },
+    "announcements": "Announcements",
+    "cart_note": "<p>Payments are processed securely by CrafterPayments.</p>",
+    "product": {
+      "delivery_text": "<p>After payment, the item is delivered in-game automatically.</p>",
+      "before_you_buy": "Before you buy"
+    },
+    "features": {
+      "heading": "Why us?",
+      "instant_delivery": "Instant delivery",
+      "instant_delivery_text": "Items are delivered in-game automatically after payment.",
+      "secure_payments": "Secure payments",
+      "secure_payments_text": "Payments are protected by CrafterPayments.",
+      "live_support": "Live support",
+      "live_support_text": "Our team answers support tickets every day.",
+      "always_open": "24/7 access",
+      "always_open_text": "The store is always open."
+    },
+    "video": {
+      "heading": "Server trailer"
+    },
+    "help": {
+      "heading": "Can't find an answer?",
+      "text": "<p>You can open a ticket with our support team.</p>",
+      "button": "Open a support ticket"
+    },
+    "contact": {
+      "heading": "Contact us",
+      "support_title": "Support ticket",
+      "support_text": "Open a support ticket for questions about your order.",
+      "help_title": "Help center",
+      "help_text": "Answers to frequently asked questions."
+    },
+    "blog": {
+      "more_posts": "More posts"
+    },
+    "order": {
+      "account_label": "Go to my account"
+    }
+  },
+  "formats": {
+    "date": "%m/%d/%Y"
+  },
+  "order": {
+    "complete_title": "Thank you for your order",
+    "complete_text": "Your payment was received.",
+    "processing_title": "Your payment is being processed",
+    "processing_text": "This page updates on its own when the payment is confirmed.",
+    "not_completed_title": "Your order was not completed",
+    "not_completed_text": "No payment was taken. You can return to your cart and try again.",
+    "invalid_title": "Order not found",
+    "invalid_text": "This order link is invalid or has expired.",
+    "test_mode": "Test mode",
+    "test_mode_text": "This was a test order; no real payment was taken.",
+    "number": "Order number",
+    "date": "Date",
+    "items": "Items",
+    "total": "Total",
+    "back_to_cart": "Back to cart",
+    "delivery": {
+      "pending": "Delivery in progress",
+      "delivered": "Delivered",
+      "needs_review": "Delivery is being reviewed",
+      "failed": "Delivery failed. Our team has been notified.",
+      "refunded": "Refunded"
+    }
+  }
+}

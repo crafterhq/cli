@@ -1,0 +1,78 @@
+{
+  "sections": {
+    "server-list": {
+      "name": "Serverliste",
+      "settings": {
+        "show_address": {
+          "label": "Serveradresse mit Kopierknopf"
+        },
+        "show_game": {
+          "label": "Spiel anzeigen"
+        }
+      }
+    },
+    "rank-tiers": {
+      "name": "Ränge und Kosmetik",
+      "settings": {
+        "category": {
+          "info": "Leer: alle Produkte des Shops"
+        },
+        "show_images": {
+          "label": "Bilder anzeigen"
+        },
+        "show_description": {
+          "label": "Beschreibung anzeigen"
+        }
+      }
+    },
+    "main-chest": {
+      "name": "Truhe",
+      "settings": {
+        "show_used": {
+          "label": "Verwendete Items anzeigen"
+        }
+      }
+    },
+    "main-vote": {
+      "name": "Abstimmen"
+    },
+    "main-punishments": {
+      "name": "Strafen",
+      "settings": {
+        "show_filters": {
+          "label": "Filter nach Art"
+        },
+        "show_staff": {
+          "label": "Teammitglied anzeigen"
+        }
+      }
+    },
+    "discord-widget": {
+      "name": "Discord",
+      "settings": {
+        "invite_url": {
+          "label": "Einladungslink"
+        },
+        "server_id": {
+          "label": "Server-ID für das Widget",
+          "info": "Aktiviere das Widget in den Einstellungen deines Discord-Servers und füge dann die Server-ID ein. Leer lassen, um es auszublenden."
+        },
+        "widget_theme": {
+          "label": "Widget-Design",
+          "options": {
+            "dark": "Dunkel",
+            "light": "Hell"
+          }
+        }
+      }
+    },
+    "player-account": {
+      "name": "Minecraft-Konto",
+      "settings": {
+        "show_uuid": {
+          "label": "UUID mit Kopierknopf anzeigen"
+        }
+      }
+    }
+  }
+}

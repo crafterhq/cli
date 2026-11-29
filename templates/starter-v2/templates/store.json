@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "main": { "type": "main-store", "settings": { "heading": "t:content.common.store", "columns": "3" } },
+    "features": {
+      "type": "multicolumn",
+      "settings": { "heading": "", "columns": "3" },
+      "blocks": {
+        "delivery": { "type": "column", "settings": { "icon": "zap", "title": "t:content.features.instant_delivery" } },
+        "secure": { "type": "column", "settings": { "icon": "shield", "title": "t:content.features.secure_payments", "text": "t:content.features.secure_payments_text" } },
+        "support": { "type": "column", "settings": { "icon": "clock", "title": "t:content.features.always_open", "text": "t:content.features.always_open_text" } }
+      },
+      "block_order": ["delivery", "secure", "support"]
+    }
+  },
+  "order": ["main", "features"]
+}

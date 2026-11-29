@@ -1,0 +1,1003 @@
+{
+  "sections": {
+    "announcement-bar": {
+      "name": "شريط الإعلانات",
+      "settings": {
+        "text": {
+          "label": "نص الإعلان"
+        },
+        "link": {
+          "label": "الرابط"
+        },
+        "background": {
+          "label": "لون الخلفية",
+          "info": "يُستخدم اللون الأساسي للقالب عند تركه فارغًا"
+        },
+        "foreground": {
+          "label": "لون النص"
+        },
+        "dismissible": {
+          "label": "قابل للإغلاق"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "شريط الإعلانات"
+        }
+      }
+    },
+    "cookie-banner": {
+      "name": "إشعار ملفات تعريف الارتباط",
+      "settings": {
+        "policy_link": {
+          "label": "رابط السياسة"
+        }
+      }
+    },
+    "custom-html": {
+      "name": "HTML مخصص",
+      "settings": {
+        "paragraph_0": {
+          "content": "يُعرض كود HTML المُدخل هنا كما هو. لا تلصق كودًا لا تثق به."
+        },
+        "html": {
+          "label": "HTML"
+        },
+        "max_width": {
+          "label": "أقصى عرض (px)"
+        },
+        "padding": {
+          "label": "الحشو الرأسي"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "HTML مخصص"
+        }
+      }
+    },
+    "faq": {
+      "name": "الأسئلة الشائعة",
+      "settings": {
+        "heading": {
+          "label": "العنوان"
+        },
+        "intro": {
+          "label": "المقدمة"
+        },
+        "open_first": {
+          "label": "فتح السؤال الأول"
+        }
+      },
+      "blocks": {
+        "question": {
+          "name": "السؤال",
+          "settings": {
+            "question": {
+              "label": "السؤال"
+            },
+            "answer": {
+              "label": "الإجابة"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "الأسئلة الشائعة"
+        }
+      }
+    },
+    "featured-products": {
+      "name": "منتجات مميزة",
+      "settings": {
+        "heading": {
+          "label": "العنوان"
+        },
+        "category": {
+          "label": "الفئة"
+        },
+        "highlight_product": {
+          "label": "منتج بارز"
+        },
+        "limit": {
+          "label": "عدد المنتجات"
+        },
+        "columns": {
+          "label": "الأعمدة"
+        },
+        "show_sold_out": {
+          "label": "عرض المنتجات النافدة"
+        },
+        "view_all_link": {
+          "label": "رابط \"عرض الكل\""
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "منتجات مميزة"
+        }
+      }
+    },
+    "footer": {
+      "name": "التذييل",
+      "settings": {
+        "header_0": {
+          "content": "حقوق النشر"
+        },
+        "copyright": {
+          "label": "نص حقوق النشر",
+          "info": "الافتراضي هو اسم المتجر"
+        },
+        "paragraph_2": {
+          "content": "تضيف المنصة شارة \"صُنع باستخدام Crafter\" حسب خطتك."
+        },
+        "show_language_selector": {
+          "label": "عرض محدد اللغة",
+          "info": "يظهر عند تفعيل أكثر من لغة (الإعدادات ← اللغات)."
+        },
+        "show_currency_selector": {
+          "label": "عرض محدد العملة",
+          "info": "يظهر عند تفعيل عملات العملاء (الإعدادات ← المدفوعات)."
+        },
+        "selector_style": {
+          "label": "نمط المحدِّد",
+          "info": "القائمة المنسدلة تُبقي التذييل مضغوطًا؛ القائمة المضمّنة تعرض كل الخيارات.",
+          "options": {
+            "dropdown": "قائمة منسدلة",
+            "inline": "قائمة مضمّنة"
+          }
+        }
+      },
+      "blocks": {
+        "links": {
+          "name": "قائمة الروابط",
+          "settings": {
+            "heading": {
+              "label": "العنوان"
+            },
+            "label_1": {
+              "label": "تسمية الرابط 1"
+            },
+            "url_1": {
+              "label": "الرابط 1"
+            },
+            "label_2": {
+              "label": "تسمية الرابط 2"
+            },
+            "url_2": {
+              "label": "الرابط 2"
+            },
+            "label_3": {
+              "label": "تسمية الرابط 3"
+            },
+            "url_3": {
+              "label": "الرابط 3"
+            },
+            "label_4": {
+              "label": "تسمية الرابط 4"
+            },
+            "url_4": {
+              "label": "الرابط 4"
+            }
+          }
+        },
+        "page_link": {
+          "name": "رابط صفحة",
+          "settings": {
+            "heading": {
+              "label": "العنوان"
+            },
+            "page": {
+              "label": "الصفحة"
+            },
+            "label": {
+              "label": "تسمية الرابط"
+            }
+          }
+        },
+        "text": {
+          "name": "النص",
+          "settings": {
+            "heading": {
+              "label": "العنوان"
+            },
+            "text": {
+              "label": "النص"
+            }
+          }
+        },
+        "social": {
+          "name": "روابط التواصل الاجتماعي",
+          "settings": {
+            "heading": {
+              "label": "العنوان"
+            },
+            "website": {
+              "label": "الموقع الإلكتروني"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "التذييل"
+        }
+      }
+    },
+    "header": {
+      "name": "الرأس",
+      "settings": {
+        "logo": {
+          "label": "الشعار",
+          "info": "يُستخدم شعار المتجر، ثم اسم المتجر إن لم يتوفر"
+        },
+        "logo_width": {
+          "label": "عرض الشعار"
+        },
+        "menu_alignment": {
+          "label": "محاذاة القائمة",
+          "options": {
+            "left": "يسار",
+            "center": "وسط",
+            "right": "يمين"
+          }
+        },
+        "sticky": {
+          "label": "رأس ثابت"
+        },
+        "show_localization": {
+          "label": "إظهار محدِّدَي اللغة والعملة",
+          "info": "يظهر فقط عند تفعيل أكثر من لغة أو عملة."
+        },
+        "show_search": {
+          "label": "زر البحث"
+        },
+        "show_theme_toggle": {
+          "label": "مبدّل الوضع الفاتح/الداكن"
+        },
+        "show_account": {
+          "label": "زر الحساب"
+        },
+        "show_cart": {
+          "label": "زر السلة"
+        }
+      },
+      "blocks": {
+        "link": {
+          "name": "رابط القائمة",
+          "settings": {
+            "label": {
+              "label": "التسمية"
+            },
+            "url": {
+              "label": "الرابط"
+            }
+          }
+        },
+        "cta": {
+          "name": "دعوة إلى إجراء",
+          "settings": {
+            "label": {
+              "label": "التسمية"
+            },
+            "url": {
+              "label": "الرابط"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "الرأس"
+        }
+      }
+    },
+    "hero": {
+      "name": "البانر الرئيسي",
+      "settings": {
+        "heading": {
+          "label": "العنوان"
+        },
+        "heading_font": {
+          "label": "خط العنوان",
+          "info": "يُستخدم خط العناوين في القالب عند تركه فارغًا"
+        },
+        "subheading": {
+          "label": "العنوان الفرعي"
+        },
+        "image": {
+          "label": "صورة الخلفية"
+        },
+        "overlay": {
+          "label": "تراكب الصورة"
+        },
+        "text_color": {
+          "label": "لون النص"
+        },
+        "alignment": {
+          "label": "المحاذاة",
+          "options": {
+            "left": "يسار",
+            "center": "وسط"
+          }
+        },
+        "height": {
+          "label": "الارتفاع",
+          "options": {
+            "small": "صغير",
+            "medium": "متوسط",
+            "large": "كبير"
+          }
+        }
+      },
+      "blocks": {
+        "button": {
+          "name": "الزر",
+          "settings": {
+            "label": {
+              "label": "التسمية"
+            },
+            "link": {
+              "label": "الرابط"
+            },
+            "style": {
+              "label": "النمط",
+              "options": {
+                "primary": "ممتلئ",
+                "secondary": "بإطار"
+              }
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "البانر الرئيسي"
+        }
+      }
+    },
+    "image-with-text": {
+      "name": "صورة مع نص",
+      "settings": {
+        "image": {
+          "label": "الصورة"
+        },
+        "image_position": {
+          "label": "موضع الصورة",
+          "options": {
+            "left": "يسار",
+            "right": "يمين"
+          }
+        },
+        "image_width": {
+          "label": "عرض الصورة"
+        },
+        "heading": {
+          "label": "العنوان"
+        },
+        "text": {
+          "label": "النص"
+        },
+        "button_label": {
+          "label": "نص الزر"
+        },
+        "button_link": {
+          "label": "رابط الزر"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "صورة مع نص"
+        }
+      }
+    },
+    "latest-posts": {
+      "name": "أحدث المقالات",
+      "settings": {
+        "heading": {
+          "label": "العنوان"
+        },
+        "limit": {
+          "label": "عدد المقالات"
+        },
+        "show_excerpt": {
+          "label": "عرض المقتطف"
+        },
+        "show_date": {
+          "label": "عرض التاريخ"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "أحدث المقالات"
+        }
+      }
+    },
+    "main-article": {
+      "name": "المدونة: مقالة",
+      "settings": {
+        "show_image": {
+          "label": "صورة الغلاف"
+        },
+        "show_author": {
+          "label": "الكاتب"
+        },
+        "show_date": {
+          "label": "التاريخ"
+        },
+        "narrow": {
+          "label": "عمود ضيق"
+        }
+      }
+    },
+    "main-auth": {
+      "name": "تسجيل الدخول والتسجيل",
+      "settings": {
+        "intro": {
+          "label": "نص المقدمة"
+        },
+        "layout": {
+          "label": "التخطيط",
+          "options": {
+            "centered": "بطاقة في المنتصف",
+            "split": "مقسّم مع صورة"
+          }
+        },
+        "image": {
+          "label": "الصورة الجانبية",
+          "info": "في التخطيط المقسّم فقط"
+        },
+        "show_providers": {
+          "label": "أزرار تسجيل الدخول عبر الشبكات الاجتماعية"
+        },
+        "show_provider_hints": {
+          "label": "تلميحات تسجيل الدخول أسفل زر Microsoft"
+        }
+      }
+    },
+    "main-blog": {
+      "name": "المدونة: القائمة",
+      "settings": {
+        "heading": {
+          "label": "العنوان"
+        },
+        "show_excerpt": {
+          "label": "عرض المقتطف"
+        },
+        "columns": {
+          "label": "الأعمدة"
+        }
+      }
+    },
+    "main-cart": {
+      "name": "السلة",
+      "settings": {
+        "heading": {
+          "label": "العنوان"
+        },
+        "note": {
+          "label": "ملاحظة إتمام الشراء"
+        },
+        "show_continue": {
+          "label": "زر متابعة التسوق"
+        },
+        "continue_link": {
+          "label": "رابط متابعة التسوق"
+        }
+      }
+    },
+    "main-category": {
+      "name": "المتجر: قائمة المنتجات",
+      "settings": {
+        "show_breadcrumbs": {
+          "label": "عرض مسار التنقل"
+        },
+        "show_description": {
+          "label": "وصف الفئة"
+        },
+        "show_filters": {
+          "label": "التصفية والترتيب"
+        },
+        "columns": {
+          "label": "الأعمدة"
+        }
+      }
+    },
+    "main-forum-category": {
+      "name": "المنتدى: المواضيع",
+      "settings": {
+        "show_counts": {
+          "label": "عدد الردود والمشاهدات"
+        }
+      }
+    },
+    "main-forum-topic": {
+      "name": "المنتدى: موضوع",
+      "settings": {
+        "messages_limit": {
+          "label": "الرسائل المعروضة"
+        }
+      }
+    },
+    "main-forum": {
+      "name": "المنتدى: الفئات",
+      "settings": {
+        "heading": {
+          "label": "العنوان"
+        },
+        "show_statistics": {
+          "label": "عرض الإحصائيات"
+        }
+      }
+    },
+    "main-help-category": {
+      "name": "المساعدة: فئة",
+      "settings": {
+        "open_first": {
+          "label": "فتح المقالة الأولى"
+        }
+      }
+    },
+    "main-help": {
+      "name": "مركز المساعدة",
+      "settings": {
+        "heading": {
+          "label": "العنوان"
+        },
+        "show_faqs": {
+          "label": "عرض الأسئلة الشائعة"
+        }
+      }
+    },
+    "main-message": {
+      "name": "رسالة الحالة",
+      "settings": {
+        "kind": {
+          "label": "النوع",
+          "options": {
+            "not_found": "غير موجود",
+            "maintenance": "الصيانة"
+          }
+        },
+        "heading": {
+          "label": "العنوان",
+          "info": "يُستخدم نص اللغة عند تركه فارغًا"
+        },
+        "text": {
+          "label": "النص"
+        },
+        "show_buttons": {
+          "label": "عرض الأزرار"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "رسالة الحالة"
+        }
+      }
+    },
+    "main-page": {
+      "name": "محتوى الصفحة",
+      "settings": {
+        "show_title": {
+          "label": "عرض العنوان"
+        },
+        "narrow": {
+          "label": "عمود ضيق"
+        }
+      }
+    },
+    "main-password": {
+      "name": "كلمة المرور",
+      "settings": {
+        "mode": {
+          "label": "الشاشة",
+          "options": {
+            "forgot": "نسيت كلمة المرور",
+            "reset": "إعادة تعيين كلمة المرور"
+          }
+        }
+      }
+    },
+    "main-product": {
+      "name": "المنتج",
+      "settings": {
+        "show_breadcrumbs": {
+          "label": "عرض مسار التنقل"
+        },
+        "sticky_info": {
+          "label": "معلومات المنتج الثابتة"
+        },
+        "media_ratio": {
+          "label": "نسبة أبعاد الصورة",
+          "options": {
+            "square": "مربعة",
+            "portrait": "عمودية",
+            "landscape": "أفقية"
+          }
+        }
+      },
+      "blocks": {
+        "title": {
+          "name": "العنوان"
+        },
+        "price": {
+          "name": "السعر"
+        },
+        "stock": {
+          "name": "حالة المخزون",
+          "settings": {
+            "show_count": {
+              "label": "عرض المخزون المتبقي"
+            }
+          }
+        },
+        "buy_buttons": {
+          "name": "زر الشراء"
+        },
+        "description": {
+          "name": "الوصف",
+          "settings": {
+            "show_heading": {
+              "label": "عرض العنوان الرئيسي"
+            }
+          }
+        },
+        "features": {
+          "name": "ميزات الفئة"
+        },
+        "text": {
+          "name": "النص",
+          "settings": {
+            "text": {
+              "label": "النص"
+            }
+          }
+        }
+      }
+    },
+    "main-profile": {
+      "name": "الحساب",
+      "settings": {
+        "show_balance": {
+          "label": "عرض الرصيد"
+        },
+        "show_top_up": {
+          "label": "إظهار زر شحن الرصيد"
+        },
+        "show_wall": {
+          "label": "حائط الملف الشخصي"
+        }
+      }
+    },
+    "main-search": {
+      "name": "البحث",
+      "settings": {
+        "limit": {
+          "label": "أقصى عدد للنتائج"
+        }
+      }
+    },
+    "main-server": {
+      "name": "المتجر: الفئات",
+      "settings": {
+        "show_breadcrumbs": {
+          "label": "عرض مسار التنقل"
+        },
+        "show_description": {
+          "label": "وصف الفئة"
+        },
+        "columns": {
+          "label": "الأعمدة"
+        }
+      }
+    },
+    "main-store": {
+      "name": "المتجر: المنتجات",
+      "settings": {
+        "heading": {
+          "label": "العنوان"
+        },
+        "show_servers": {
+          "label": "إظهار الخوادم"
+        },
+        "featured_server": {
+          "label": "خادم مميز"
+        },
+        "show_status": {
+          "label": "عرض عدد اللاعبين"
+        },
+        "columns": {
+          "label": "الأعمدة"
+        }
+      }
+    },
+    "multicolumn": {
+      "name": "أعمدة متعددة",
+      "settings": {
+        "heading": {
+          "label": "العنوان"
+        },
+        "columns": {
+          "label": "الأعمدة"
+        },
+        "centered": {
+          "label": "توسيط العنوان"
+        }
+      },
+      "blocks": {
+        "column": {
+          "name": "العمود",
+          "settings": {
+            "icon": {
+              "label": "الأيقونة",
+              "options": {
+                "zap": "برق",
+                "shield": "درع",
+                "clock": "ساعة",
+                "star": "نجمة",
+                "chat": "محادثة",
+                "server": "الخادم"
+              }
+            },
+            "title": {
+              "label": "العنوان"
+            },
+            "text": {
+              "label": "النص"
+            },
+            "link": {
+              "label": "الرابط"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "أعمدة متعددة"
+        }
+      }
+    },
+    "rich-text": {
+      "name": "نص منسّق",
+      "settings": {
+        "heading": {
+          "label": "العنوان"
+        },
+        "text": {
+          "label": "النص"
+        },
+        "button_label": {
+          "label": "نص الزر"
+        },
+        "button_link": {
+          "label": "رابط الزر"
+        },
+        "alignment": {
+          "label": "المحاذاة",
+          "options": {
+            "left": "يسار",
+            "center": "وسط"
+          }
+        },
+        "background": {
+          "label": "الخلفية",
+          "options": {
+            "none": "بلا",
+            "muted": "السطح"
+          }
+        },
+        "narrow": {
+          "label": "عمود ضيق"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "نص منسّق"
+        }
+      }
+    },
+    "stats": {
+      "name": "الإحصائيات",
+      "settings": {
+        "heading": {
+          "label": "العنوان"
+        },
+        "show_online": {
+          "label": "اللاعبون المتصلون"
+        },
+        "show_members": {
+          "label": "الأعضاء"
+        },
+        "show_sales": {
+          "label": "المبيعات"
+        },
+        "show_servers": {
+          "label": "الخوادم"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "الإحصائيات"
+        }
+      }
+    },
+    "video": {
+      "name": "فيديو",
+      "settings": {
+        "heading": {
+          "label": "العنوان"
+        },
+        "video": {
+          "label": "رابط الفيديو",
+          "info": "رابط YouTube أو Vimeo أو ملف .mp4"
+        },
+        "caption": {
+          "label": "التعليق"
+        },
+        "narrow": {
+          "label": "عمود ضيق"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "فيديو"
+        }
+      }
+    },
+    "main-order-complete": {
+      "name": "نتيجة الطلب",
+      "settings": {
+        "show_items": {
+          "label": "عرض المنتجات المطلوبة"
+        },
+        "account_link": {
+          "label": "رابط الخطوة التالية",
+          "info": "المكان الذي يجد فيه المشتري مشترياته، مثل /chest أو /licenses"
+        }
+      }
+    },
+    "shared": {
+      "muted_background": {
+        "label": "خلفية مظللة"
+      }
+    }
+  },
+  "settings_schema": {
+    "colors": {
+      "name": "الألوان (فاتح)",
+      "settings": {
+        "background": {
+          "label": "الخلفية"
+        },
+        "surface": {
+          "label": "السطح"
+        },
+        "foreground": {
+          "label": "النص"
+        },
+        "muted": {
+          "label": "نص خافت"
+        },
+        "border": {
+          "label": "الحد"
+        },
+        "primary": {
+          "label": "أساسي"
+        },
+        "contrast": {
+          "label": "النص على اللون الأساسي"
+        },
+        "accent": {
+          "label": "لون التمييز"
+        },
+        "success": {
+          "label": "نجاح"
+        },
+        "danger": {
+          "label": "خطر"
+        }
+      }
+    },
+    "colors_dark": {
+      "name": "الألوان (داكن)",
+      "settings": {
+        "background": {
+          "label": "الخلفية"
+        },
+        "surface": {
+          "label": "السطح"
+        },
+        "foreground": {
+          "label": "النص"
+        },
+        "muted": {
+          "label": "نص خافت"
+        },
+        "border": {
+          "label": "الحد"
+        },
+        "primary": {
+          "label": "أساسي"
+        },
+        "contrast": {
+          "label": "النص على اللون الأساسي"
+        },
+        "accent": {
+          "label": "لون التمييز"
+        }
+      }
+    },
+    "appearance": {
+      "name": "المظهر",
+      "settings": {
+        "color_scheme": {
+          "label": "نظام الألوان",
+          "options": {
+            "auto": "حسب الجهاز",
+            "light": "فاتح",
+            "dark": "داكن"
+          }
+        }
+      }
+    },
+    "typography": {
+      "name": "الخطوط",
+      "settings": {
+        "font_body": {
+          "label": "خط النص",
+          "options": {
+            "system": "خط النظام"
+          }
+        },
+        "font_heading": {
+          "label": "خط العنوان",
+          "options": {
+            "same": "مثل خط النص"
+          }
+        },
+        "base_size": {
+          "label": "الحجم الأساسي (px)"
+        },
+        "heading_scale": {
+          "label": "مقياس العناوين (%)"
+        }
+      }
+    },
+    "shape": {
+      "name": "الزوايا",
+      "settings": {
+        "radius": {
+          "label": "استدارة البطاقة (px)"
+        },
+        "button_radius": {
+          "label": "استدارة الزر (px)"
+        }
+      }
+    },
+    "spacing": {
+      "name": "المسافات",
+      "settings": {
+        "section": {
+          "label": "المسافة بين الأقسام (px)"
+        },
+        "container": {
+          "label": "عرض الصفحة (px)"
+        },
+        "gutter": {
+          "label": "الهامش الجانبي (px)"
+        }
+      }
+    },
+    "home": {
+      "name": "الصفحة الرئيسية",
+      "settings": {
+        "featured_category": {
+          "label": "الفئة المميزة",
+          "info": "يعرض قسم \"منتجات مميزة\" هذه الفئة"
+        }
+      }
+    }
+  }
+}

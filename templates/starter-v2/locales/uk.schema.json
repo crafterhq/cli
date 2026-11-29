@@ -1,0 +1,1003 @@
+{
+  "sections": {
+    "announcement-bar": {
+      "name": "Панель оголошень",
+      "settings": {
+        "text": {
+          "label": "Текст оголошення"
+        },
+        "link": {
+          "label": "Посилання"
+        },
+        "background": {
+          "label": "Колір фону",
+          "info": "Якщо порожньо, використовується основний колір теми"
+        },
+        "foreground": {
+          "label": "Колір тексту"
+        },
+        "dismissible": {
+          "label": "Можна закрити"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Панель оголошень"
+        }
+      }
+    },
+    "cookie-banner": {
+      "name": "Повідомлення про cookie",
+      "settings": {
+        "policy_link": {
+          "label": "Посилання на політику"
+        }
+      }
+    },
+    "custom-html": {
+      "name": "Власний HTML",
+      "settings": {
+        "paragraph_0": {
+          "content": "Введений тут HTML виводиться як є. Не вставляйте код, якому не довіряєте."
+        },
+        "html": {
+          "label": "HTML"
+        },
+        "max_width": {
+          "label": "Макс. ширина (px)"
+        },
+        "padding": {
+          "label": "Вертикальні відступи"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Власний HTML"
+        }
+      }
+    },
+    "faq": {
+      "name": "FAQ",
+      "settings": {
+        "heading": {
+          "label": "Заголовок"
+        },
+        "intro": {
+          "label": "Вступ"
+        },
+        "open_first": {
+          "label": "Розгорнути перше запитання"
+        }
+      },
+      "blocks": {
+        "question": {
+          "name": "Запитання",
+          "settings": {
+            "question": {
+              "label": "Запитання"
+            },
+            "answer": {
+              "label": "Відповідь"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "FAQ"
+        }
+      }
+    },
+    "featured-products": {
+      "name": "Рекомендовані товари",
+      "settings": {
+        "heading": {
+          "label": "Заголовок"
+        },
+        "category": {
+          "label": "Категорія"
+        },
+        "highlight_product": {
+          "label": "Виділений товар"
+        },
+        "limit": {
+          "label": "Кількість товарів"
+        },
+        "columns": {
+          "label": "Колонки"
+        },
+        "show_sold_out": {
+          "label": "Показувати товари, яких немає в наявності"
+        },
+        "view_all_link": {
+          "label": "Посилання «Переглянути всі»"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Рекомендовані товари"
+        }
+      }
+    },
+    "footer": {
+      "name": "Футер",
+      "settings": {
+        "header_0": {
+          "content": "Авторські права"
+        },
+        "copyright": {
+          "label": "Текст про авторські права",
+          "info": "За замовчуванням — назва магазину"
+        },
+        "paragraph_2": {
+          "content": "Значок «Зроблено на Crafter» додається платформою залежно від вашого тарифу."
+        },
+        "show_language_selector": {
+          "label": "Показувати вибір мови",
+          "info": "Відображається, якщо ввімкнено більше однієї мови (Налаштування → Мови)."
+        },
+        "show_currency_selector": {
+          "label": "Показувати вибір валюти",
+          "info": "Відображається, якщо ввімкнено валюти покупця (Налаштування → Платежі)."
+        },
+        "selector_style": {
+          "label": "Вигляд перемикача",
+          "info": "Випадний список зберігає футер компактним; список у рядок показує всі варіанти.",
+          "options": {
+            "dropdown": "Випадний список",
+            "inline": "Список у рядок"
+          }
+        }
+      },
+      "blocks": {
+        "links": {
+          "name": "Список посилань",
+          "settings": {
+            "heading": {
+              "label": "Заголовок"
+            },
+            "label_1": {
+              "label": "Підпис посилання 1"
+            },
+            "url_1": {
+              "label": "Посилання 1"
+            },
+            "label_2": {
+              "label": "Підпис посилання 2"
+            },
+            "url_2": {
+              "label": "Посилання 2"
+            },
+            "label_3": {
+              "label": "Підпис посилання 3"
+            },
+            "url_3": {
+              "label": "Посилання 3"
+            },
+            "label_4": {
+              "label": "Підпис посилання 4"
+            },
+            "url_4": {
+              "label": "Посилання 4"
+            }
+          }
+        },
+        "page_link": {
+          "name": "Посилання на сторінку",
+          "settings": {
+            "heading": {
+              "label": "Заголовок"
+            },
+            "page": {
+              "label": "Сторінка"
+            },
+            "label": {
+              "label": "Підпис посилання"
+            }
+          }
+        },
+        "text": {
+          "name": "Текст",
+          "settings": {
+            "heading": {
+              "label": "Заголовок"
+            },
+            "text": {
+              "label": "Текст"
+            }
+          }
+        },
+        "social": {
+          "name": "Посилання на соцмережі",
+          "settings": {
+            "heading": {
+              "label": "Заголовок"
+            },
+            "website": {
+              "label": "Сайт"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Футер"
+        }
+      }
+    },
+    "header": {
+      "name": "Шапка",
+      "settings": {
+        "logo": {
+          "label": "Логотип",
+          "info": "За замовчуванням — логотип магазину, а якщо його немає — назва магазину"
+        },
+        "logo_width": {
+          "label": "Ширина логотипа"
+        },
+        "menu_alignment": {
+          "label": "Вирівнювання меню",
+          "options": {
+            "left": "Ліворуч",
+            "center": "По центру",
+            "right": "Праворуч"
+          }
+        },
+        "sticky": {
+          "label": "Закріплена шапка"
+        },
+        "show_localization": {
+          "label": "Показувати вибір мови та валюти",
+          "info": "Відображається, лише якщо увімкнено більше однієї мови або валюти."
+        },
+        "show_search": {
+          "label": "Кнопка пошуку"
+        },
+        "show_theme_toggle": {
+          "label": "Перемикач світлої/темної теми"
+        },
+        "show_account": {
+          "label": "Кнопка акаунта"
+        },
+        "show_cart": {
+          "label": "Кнопка кошика"
+        }
+      },
+      "blocks": {
+        "link": {
+          "name": "Пункт меню",
+          "settings": {
+            "label": {
+              "label": "Підпис"
+            },
+            "url": {
+              "label": "Посилання"
+            }
+          }
+        },
+        "cta": {
+          "name": "Заклик до дії",
+          "settings": {
+            "label": {
+              "label": "Підпис"
+            },
+            "url": {
+              "label": "Посилання"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Шапка"
+        }
+      }
+    },
+    "hero": {
+      "name": "Головний банер",
+      "settings": {
+        "heading": {
+          "label": "Заголовок"
+        },
+        "heading_font": {
+          "label": "Шрифт заголовка",
+          "info": "Якщо порожньо, використовується шрифт заголовків теми"
+        },
+        "subheading": {
+          "label": "Підзаголовок"
+        },
+        "image": {
+          "label": "Фонове зображення"
+        },
+        "overlay": {
+          "label": "Затемнення зображення"
+        },
+        "text_color": {
+          "label": "Колір тексту"
+        },
+        "alignment": {
+          "label": "Вирівнювання",
+          "options": {
+            "left": "Ліворуч",
+            "center": "По центру"
+          }
+        },
+        "height": {
+          "label": "Висота",
+          "options": {
+            "small": "Мала",
+            "medium": "Середня",
+            "large": "Велика"
+          }
+        }
+      },
+      "blocks": {
+        "button": {
+          "name": "Кнопка",
+          "settings": {
+            "label": {
+              "label": "Підпис"
+            },
+            "link": {
+              "label": "Посилання"
+            },
+            "style": {
+              "label": "Стиль",
+              "options": {
+                "primary": "Заливка",
+                "secondary": "Контур"
+              }
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Головний банер"
+        }
+      }
+    },
+    "image-with-text": {
+      "name": "Зображення з текстом",
+      "settings": {
+        "image": {
+          "label": "Зображення"
+        },
+        "image_position": {
+          "label": "Розташування зображення",
+          "options": {
+            "left": "Ліворуч",
+            "right": "Праворуч"
+          }
+        },
+        "image_width": {
+          "label": "Ширина зображення"
+        },
+        "heading": {
+          "label": "Заголовок"
+        },
+        "text": {
+          "label": "Текст"
+        },
+        "button_label": {
+          "label": "Текст кнопки"
+        },
+        "button_link": {
+          "label": "Посилання кнопки"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Зображення з текстом"
+        }
+      }
+    },
+    "latest-posts": {
+      "name": "Останні дописи",
+      "settings": {
+        "heading": {
+          "label": "Заголовок"
+        },
+        "limit": {
+          "label": "Кількість дописів"
+        },
+        "show_excerpt": {
+          "label": "Показувати анонс"
+        },
+        "show_date": {
+          "label": "Показувати дату"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Останні дописи"
+        }
+      }
+    },
+    "main-article": {
+      "name": "Блог: стаття",
+      "settings": {
+        "show_image": {
+          "label": "Обкладинка"
+        },
+        "show_author": {
+          "label": "Автор"
+        },
+        "show_date": {
+          "label": "Дата"
+        },
+        "narrow": {
+          "label": "Вузька колонка"
+        }
+      }
+    },
+    "main-auth": {
+      "name": "Вхід і реєстрація",
+      "settings": {
+        "intro": {
+          "label": "Вступний текст"
+        },
+        "layout": {
+          "label": "Макет",
+          "options": {
+            "centered": "Картка по центру",
+            "split": "Поділ із зображенням"
+          }
+        },
+        "image": {
+          "label": "Бічне зображення",
+          "info": "Лише в макеті з поділом"
+        },
+        "show_providers": {
+          "label": "Кнопки входу через соцмережі"
+        },
+        "show_provider_hints": {
+          "label": "Підказки під кнопкою Microsoft"
+        }
+      }
+    },
+    "main-blog": {
+      "name": "Блог: список",
+      "settings": {
+        "heading": {
+          "label": "Заголовок"
+        },
+        "show_excerpt": {
+          "label": "Показувати анонс"
+        },
+        "columns": {
+          "label": "Колонки"
+        }
+      }
+    },
+    "main-cart": {
+      "name": "Кошик",
+      "settings": {
+        "heading": {
+          "label": "Заголовок"
+        },
+        "note": {
+          "label": "Примітка до оформлення замовлення"
+        },
+        "show_continue": {
+          "label": "Кнопка «Продовжити покупки»"
+        },
+        "continue_link": {
+          "label": "Посилання «Продовжити покупки»"
+        }
+      }
+    },
+    "main-category": {
+      "name": "Магазин: список товарів",
+      "settings": {
+        "show_breadcrumbs": {
+          "label": "Показувати навігаційний ланцюжок"
+        },
+        "show_description": {
+          "label": "Опис категорії"
+        },
+        "show_filters": {
+          "label": "Фільтри та сортування"
+        },
+        "columns": {
+          "label": "Колонки"
+        }
+      }
+    },
+    "main-forum-category": {
+      "name": "Форум: теми",
+      "settings": {
+        "show_counts": {
+          "label": "Кількість відповідей і переглядів"
+        }
+      }
+    },
+    "main-forum-topic": {
+      "name": "Форум: тема",
+      "settings": {
+        "messages_limit": {
+          "label": "Скільки повідомлень показувати"
+        }
+      }
+    },
+    "main-forum": {
+      "name": "Форум: категорії",
+      "settings": {
+        "heading": {
+          "label": "Заголовок"
+        },
+        "show_statistics": {
+          "label": "Показувати статистику"
+        }
+      }
+    },
+    "main-help-category": {
+      "name": "Допомога: категорія",
+      "settings": {
+        "open_first": {
+          "label": "Розгорнути першу статтю"
+        }
+      }
+    },
+    "main-help": {
+      "name": "Довідковий центр",
+      "settings": {
+        "heading": {
+          "label": "Заголовок"
+        },
+        "show_faqs": {
+          "label": "Показувати FAQ"
+        }
+      }
+    },
+    "main-message": {
+      "name": "Повідомлення про стан",
+      "settings": {
+        "kind": {
+          "label": "Тип",
+          "options": {
+            "not_found": "Не знайдено",
+            "maintenance": "Технічні роботи"
+          }
+        },
+        "heading": {
+          "label": "Заголовок",
+          "info": "Якщо порожньо, використовується текст із мовного файлу"
+        },
+        "text": {
+          "label": "Текст"
+        },
+        "show_buttons": {
+          "label": "Показувати кнопки"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Повідомлення про стан"
+        }
+      }
+    },
+    "main-page": {
+      "name": "Вміст сторінки",
+      "settings": {
+        "show_title": {
+          "label": "Показувати заголовок"
+        },
+        "narrow": {
+          "label": "Вузька колонка"
+        }
+      }
+    },
+    "main-password": {
+      "name": "Пароль",
+      "settings": {
+        "mode": {
+          "label": "Екран",
+          "options": {
+            "forgot": "Забули пароль",
+            "reset": "Скидання пароля"
+          }
+        }
+      }
+    },
+    "main-product": {
+      "name": "Товар",
+      "settings": {
+        "show_breadcrumbs": {
+          "label": "Показувати навігаційний ланцюжок"
+        },
+        "sticky_info": {
+          "label": "Закріплена інформація про товар"
+        },
+        "media_ratio": {
+          "label": "Співвідношення сторін зображення",
+          "options": {
+            "square": "Квадрат",
+            "portrait": "Портретне",
+            "landscape": "Альбомне"
+          }
+        }
+      },
+      "blocks": {
+        "title": {
+          "name": "Заголовок"
+        },
+        "price": {
+          "name": "Ціна"
+        },
+        "stock": {
+          "name": "Наявність",
+          "settings": {
+            "show_count": {
+              "label": "Показувати залишок"
+            }
+          }
+        },
+        "buy_buttons": {
+          "name": "Кнопка купівлі"
+        },
+        "description": {
+          "name": "Опис",
+          "settings": {
+            "show_heading": {
+              "label": "Показувати заголовок"
+            }
+          }
+        },
+        "features": {
+          "name": "Особливості категорії"
+        },
+        "text": {
+          "name": "Текст",
+          "settings": {
+            "text": {
+              "label": "Текст"
+            }
+          }
+        }
+      }
+    },
+    "main-profile": {
+      "name": "Акаунт",
+      "settings": {
+        "show_balance": {
+          "label": "Показувати баланс"
+        },
+        "show_top_up": {
+          "label": "Показувати кнопку поповнення балансу"
+        },
+        "show_wall": {
+          "label": "Стіна профілю"
+        }
+      }
+    },
+    "main-search": {
+      "name": "Пошук",
+      "settings": {
+        "limit": {
+          "label": "Макс. кількість результатів"
+        }
+      }
+    },
+    "main-server": {
+      "name": "Магазин: категорії",
+      "settings": {
+        "show_breadcrumbs": {
+          "label": "Показувати навігаційний ланцюжок"
+        },
+        "show_description": {
+          "label": "Опис категорії"
+        },
+        "columns": {
+          "label": "Колонки"
+        }
+      }
+    },
+    "main-store": {
+      "name": "Магазин: товари",
+      "settings": {
+        "heading": {
+          "label": "Заголовок"
+        },
+        "show_servers": {
+          "label": "Показувати сервери"
+        },
+        "featured_server": {
+          "label": "Виділений сервер"
+        },
+        "show_status": {
+          "label": "Показувати кількість гравців"
+        },
+        "columns": {
+          "label": "Колонки"
+        }
+      }
+    },
+    "multicolumn": {
+      "name": "Кілька колонок",
+      "settings": {
+        "heading": {
+          "label": "Заголовок"
+        },
+        "columns": {
+          "label": "Колонки"
+        },
+        "centered": {
+          "label": "Заголовок по центру"
+        }
+      },
+      "blocks": {
+        "column": {
+          "name": "Колонка",
+          "settings": {
+            "icon": {
+              "label": "Значок",
+              "options": {
+                "zap": "Блискавка",
+                "shield": "Щит",
+                "clock": "Годинник",
+                "star": "Зірка",
+                "chat": "Чат",
+                "server": "Сервер"
+              }
+            },
+            "title": {
+              "label": "Заголовок"
+            },
+            "text": {
+              "label": "Текст"
+            },
+            "link": {
+              "label": "Посилання"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Кілька колонок"
+        }
+      }
+    },
+    "rich-text": {
+      "name": "Форматований текст",
+      "settings": {
+        "heading": {
+          "label": "Заголовок"
+        },
+        "text": {
+          "label": "Текст"
+        },
+        "button_label": {
+          "label": "Текст кнопки"
+        },
+        "button_link": {
+          "label": "Посилання кнопки"
+        },
+        "alignment": {
+          "label": "Вирівнювання",
+          "options": {
+            "left": "Ліворуч",
+            "center": "По центру"
+          }
+        },
+        "background": {
+          "label": "Фон",
+          "options": {
+            "none": "Немає",
+            "muted": "Поверхня"
+          }
+        },
+        "narrow": {
+          "label": "Вузька колонка"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Форматований текст"
+        }
+      }
+    },
+    "stats": {
+      "name": "Статистика",
+      "settings": {
+        "heading": {
+          "label": "Заголовок"
+        },
+        "show_online": {
+          "label": "Гравці онлайн"
+        },
+        "show_members": {
+          "label": "Учасники"
+        },
+        "show_sales": {
+          "label": "Продажі"
+        },
+        "show_servers": {
+          "label": "Сервери"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Статистика"
+        }
+      }
+    },
+    "video": {
+      "name": "Відео",
+      "settings": {
+        "heading": {
+          "label": "Заголовок"
+        },
+        "video": {
+          "label": "Посилання на відео",
+          "info": "Посилання на YouTube, Vimeo або .mp4"
+        },
+        "caption": {
+          "label": "Підпис"
+        },
+        "narrow": {
+          "label": "Вузька колонка"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Відео"
+        }
+      }
+    },
+    "main-order-complete": {
+      "name": "Результат замовлення",
+      "settings": {
+        "show_items": {
+          "label": "Показувати товари замовлення"
+        },
+        "account_link": {
+          "label": "Посилання на наступний крок",
+          "info": "Де покупець знайде покупку, наприклад /chest або /licenses"
+        }
+      }
+    },
+    "shared": {
+      "muted_background": {
+        "label": "Затінений фон"
+      }
+    }
+  },
+  "settings_schema": {
+    "colors": {
+      "name": "Кольори (світла)",
+      "settings": {
+        "background": {
+          "label": "Фон"
+        },
+        "surface": {
+          "label": "Поверхня"
+        },
+        "foreground": {
+          "label": "Текст"
+        },
+        "muted": {
+          "label": "Приглушений текст"
+        },
+        "border": {
+          "label": "Межа"
+        },
+        "primary": {
+          "label": "Основний"
+        },
+        "contrast": {
+          "label": "Текст на основному кольорі"
+        },
+        "accent": {
+          "label": "Акцент"
+        },
+        "success": {
+          "label": "Успіх"
+        },
+        "danger": {
+          "label": "Небезпека"
+        }
+      }
+    },
+    "colors_dark": {
+      "name": "Кольори (темна)",
+      "settings": {
+        "background": {
+          "label": "Фон"
+        },
+        "surface": {
+          "label": "Поверхня"
+        },
+        "foreground": {
+          "label": "Текст"
+        },
+        "muted": {
+          "label": "Приглушений текст"
+        },
+        "border": {
+          "label": "Межа"
+        },
+        "primary": {
+          "label": "Основний"
+        },
+        "contrast": {
+          "label": "Текст на основному кольорі"
+        },
+        "accent": {
+          "label": "Акцент"
+        }
+      }
+    },
+    "appearance": {
+      "name": "Зовнішній вигляд",
+      "settings": {
+        "color_scheme": {
+          "label": "Колірна схема",
+          "options": {
+            "auto": "Як на пристрої",
+            "light": "Світла",
+            "dark": "Темна"
+          }
+        }
+      }
+    },
+    "typography": {
+      "name": "Типографіка",
+      "settings": {
+        "font_body": {
+          "label": "Шрифт тексту",
+          "options": {
+            "system": "Системний шрифт"
+          }
+        },
+        "font_heading": {
+          "label": "Шрифт заголовка",
+          "options": {
+            "same": "Як у тексту"
+          }
+        },
+        "base_size": {
+          "label": "Базовий розмір (px)"
+        },
+        "heading_scale": {
+          "label": "Масштаб заголовків (%)"
+        }
+      }
+    },
+    "shape": {
+      "name": "Кути",
+      "settings": {
+        "radius": {
+          "label": "Заокруглення карток (px)"
+        },
+        "button_radius": {
+          "label": "Заокруглення кнопок (px)"
+        }
+      }
+    },
+    "spacing": {
+      "name": "Відступи",
+      "settings": {
+        "section": {
+          "label": "Відступ між розділами (px)"
+        },
+        "container": {
+          "label": "Ширина сторінки (px)"
+        },
+        "gutter": {
+          "label": "Бічні поля (px)"
+        }
+      }
+    },
+    "home": {
+      "name": "Головна сторінка",
+      "settings": {
+        "featured_category": {
+          "label": "Рекомендована категорія",
+          "info": "Розділ «Рекомендовані товари» показує цю категорію"
+        }
+      }
+    }
+  }
+}

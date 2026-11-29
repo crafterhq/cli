@@ -1,0 +1,80 @@
+{
+  "sections": {
+    "pricing-plans": {
+      "name": "Cenové tarify",
+      "settings": {
+        "note": {
+          "label": "Poznámka pod tarify"
+        },
+        "show_details_link": {
+          "label": "Odkaz na stránku produktu"
+        }
+      },
+      "blocks": {
+        "plan": {
+          "name": "Tarif",
+          "settings": {
+            "title": {
+              "info": "Prázdné: název produktu"
+            },
+            "period": {
+              "label": "Popisek období"
+            },
+            "features": {
+              "label": "Funkce",
+              "info": "Jedna funkce na řádek"
+            },
+            "badge": {
+              "label": "Štítek"
+            },
+            "highlight": {
+              "label": "Zvýraznit tento tarif"
+            }
+          }
+        }
+      }
+    },
+    "main-licenses": {
+      "name": "Licence a stahování",
+      "settings": {
+        "files_limit": {
+          "label": "Verzí na licenci"
+        },
+        "support_link": {
+          "label": "Odkaz na podporu"
+        }
+      }
+    },
+    "changelog": {
+      "name": "Poznámky k vydání",
+      "settings": {
+        "limit": {
+          "label": "Počet vydání"
+        },
+        "mark_latest": {
+          "label": "Označit nejnovější vydání"
+        },
+        "all_link": {
+          "label": "Odkaz „Všechny verze“"
+        }
+      },
+      "blocks": {
+        "release": {
+          "name": "Vydání",
+          "settings": {
+            "version": {
+              "label": "Verze"
+            },
+            "date": {
+              "label": "Datum vydání",
+              "info": "Zobrazí se tak, jak je napsáno, např. 2026-11-27"
+            },
+            "notes": {
+              "label": "Poznámky k vydání"
+            }
+          }
+        }
+      }
+    }
+  }
+}

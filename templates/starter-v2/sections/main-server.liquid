@@ -1,0 +1,77 @@
+{%- comment -%} /store/<server>: the server categories. Data: `server`, `categories`. {%- endcomment -%}
+{%- assign s = section.settings -%}
+<div class="section">
+  <div class="container">
+    {%- if s.show_breadcrumbs -%}
+      <ol class="breadcrumbs">
+        <li><a href="{{ '/store' | locale_url }}">{{ 'store.title' | t }}</a></li>
+        <li aria-current="page">{{ server.name }}</li>
+      </ol>
+    {%- endif -%}
+    <div class="section-heading"><h1>{{ server.name }}</h1></div>
+    {%- if categories.size > 0 -%}
+      <div class="grid grid--{{ s.columns }}">
+        {%- for category in categories -%}
+          {%- assign category_url = category.url | default: '' -%}
+          {%- if category_url == blank -%}{%- assign category_url = '/store/' | append: server.slug | append: '/' | append: category.slug -%}{%- endif -%}
+          <a class="card card--link" href="{{ category_url | locale_url }}">
+            <div class="card__media">
+              {%- if category.image != blank -%}
+                <img src="{{ category.image }}" alt="" loading="lazy" width="800" height="450">
+              {%- else -%}
+                <span class="placeholder">{% render 'icon', name: 'box' %}</span>
+              {%- endif -%}
+            </div>
+            <div class="card__body">
+              <h2 class="h3">{{ category.name }}</h2>
+              {%- if s.show_description and category.description != blank -%}<p class="muted">{{ category.description | truncate: 120 }}</p>{%- endif -%}
+            </div>
+          </a>
+        {%- endfor -%}
+      </div>
+    {%- else -%}
+      <p class="empty">{{ 'store.no_categories' | t }}</p>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main-server.name",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_breadcrumbs",
+      "label": "t:sections.main-server.settings.show_breadcrumbs.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_description",
+      "label": "t:sections.main-server.settings.show_description.label",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "columns",
+      "label": "t:sections.main-server.settings.columns.label",
+      "default": "3",
+      "options": [
+        {
+          "value": "2",
+          "label": "2"
+        },
+        {
+          "value": "3",
+          "label": "3"
+        },
+        {
+          "value": "4",
+          "label": "4"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

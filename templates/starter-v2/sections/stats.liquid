@@ -1,0 +1,63 @@
+{%- comment -%}
+  Home page statistics: `stats` (fetched by the storefront on the index template). Member count (totalMembers) and
+  server count (serverCount) come from store data. A statistic without a value is not shown (e.g. there is no public
+  data for online players and sales count); no fake 0 is printed.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign members = stats.totalMembers | default: stats.totalUsers
+-%}
+<div class="section section--tight">
+  <div class="container">
+    {%- if s.heading != blank -%}<div class="section-heading"><h2>{{ s.heading }}</h2></div>{%- endif -%}
+    <div class="stats">
+      {%- if s.show_online and stats.onlinePlayers != nil -%}<div class="stat"><div class="stat__value">{{ stats.onlinePlayers }}</div><div class="stat__label">{{ 'stats.online' | t }}</div></div>{%- endif -%}
+      {%- if s.show_members and members != nil -%}<div class="stat"><div class="stat__value">{{ members }}</div><div class="stat__label">{{ 'stats.members' | t }}</div></div>{%- endif -%}
+      {%- if s.show_sales and stats.totalSales != nil -%}<div class="stat"><div class="stat__value">{{ stats.totalSales }}</div><div class="stat__label">{{ 'stats.sales' | t }}</div></div>{%- endif -%}
+      {%- if s.show_servers and stats.serverCount != nil -%}<div class="stat"><div class="stat__value">{{ stats.serverCount }}</div><div class="stat__label">{{ 'stats.servers' | t }}</div></div>{%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.stats.name",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.stats.settings.heading.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_online",
+      "label": "t:sections.stats.settings.show_online.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_members",
+      "label": "t:sections.stats.settings.show_members.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sales",
+      "label": "t:sections.stats.settings.show_sales.label",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_servers",
+      "label": "t:sections.stats.settings.show_servers.label",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.stats.presets.preset_1.name"
+    }
+  ]
+}
+{% endschema %}

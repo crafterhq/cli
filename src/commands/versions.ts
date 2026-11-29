@@ -1,38 +1,32 @@
-import { Command, Flags } from '@oclif/core';
-import { AuthGuard } from '../utils/auth.guard';
-import { resolveThemeId } from '../utils/theme';
-import * as path from 'path';
-import * as fs from 'fs-extra';
 import chalk from 'chalk';
 import Table from 'cli-table3';
-import ora from 'ora';
+import { formatDate, marketplaceThemeFlag, ReviewCommand, versionJson } from '../marketplace/command';
 
-export default class Versions extends Command {
-    static description = 'List the theme versions';
-
-    static flags = {
-        theme: Flags.string({ char: 't', description: 'Theme ID (Opsiyonel)' }),
-    };
+export default class Versions extends ReviewCommand<typeof Versions> {
+    static description = 'List the submitted marketplace versions of a theme with their review status, dates and reviewer comments.';
+    static examples = ['<%= config.bin %> versions', '<%= config.bin %> versions --theme <id> --json'];
+    static flags = { theme: marketplaceThemeFlag };
 
     async run() {
-        await AuthGuard.check();
-        const { flags } = await this.parse(Versions);
-
-        const projectDir = process.cwd();
-        const themeId = await resolveThemeId(projectDir, flags.theme);
-
-        if (!themeId) {
-            this.error(chalk.red('Theme ID not found. Run "npx @crafter-cms/cli init" or pass it with -t.'));
+        const theme = await this.fetchTheme(await this.marketplaceThemeId());
+        if (theme.versions.length === 0) {
+            this.log(`"${theme.name}" has no submitted versions yet. Submit one with "crafter publish --version <x.y.z>".`);
+        } else {
+            const table = new Table({
+                head: ['Version', 'Status', 'Submitted', 'Reviewed', 'Comments'].map((h) => chalk.cyan(h)),
+                colWidths: [null, null, null, null, 50] as any,
+                wordWrap: true,
+            });
+            for (const v of theme.versions) {
+                const live = v.version === theme.latestPublishedVersion ? chalk.green(' (live)') : '';
+                table.push([v.version + live, this.colorState(v.state), formatDate(v.submittedAt), formatDate(v.reviewedAt), v.comments.map((c) => c.body).join('\n') || chalk.dim('-')]);
+            }
+            this.log(chalk.bold(theme.name));
+            this.log(table.toString());
         }
-
-        const spinner = ora('Versiyonlar listeleniyor...').start();
-
-        try {
-            this.log(chalk.yellow('\n[INFO] Theme versioning (versions) is currently under development. Version history in the new Marketplace architecture will be enabled soon.\n'));
-            spinner.stop();
-        } catch (error: any) {
-            spinner.fail(chalk.red('Could not fetch the versions.'));
-            this.error(error.message);
-        }
+        return {
+            theme: { id: theme.id, name: theme.name, status: theme.status, latestPublishedVersion: theme.latestPublishedVersion },
+            versions: theme.versions.map(versionJson),
+        };
     }
 }

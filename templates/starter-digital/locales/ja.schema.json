@@ -1,0 +1,80 @@
+{
+  "sections": {
+    "pricing-plans": {
+      "name": "料金プラン",
+      "settings": {
+        "note": {
+          "label": "プランの下の注記"
+        },
+        "show_details_link": {
+          "label": "商品ページへのリンク"
+        }
+      },
+      "blocks": {
+        "plan": {
+          "name": "プラン",
+          "settings": {
+            "title": {
+              "info": "空欄: 商品名"
+            },
+            "period": {
+              "label": "請求期間の表示"
+            },
+            "features": {
+              "label": "機能",
+              "info": "1 行に 1 つの機能"
+            },
+            "badge": {
+              "label": "バッジ"
+            },
+            "highlight": {
+              "label": "このプランを強調"
+            }
+          }
+        }
+      }
+    },
+    "main-licenses": {
+      "name": "ライセンスとダウンロード",
+      "settings": {
+        "files_limit": {
+          "label": "ライセンスごとに表示するバージョン数"
+        },
+        "support_link": {
+          "label": "サポートへのリンク"
+        }
+      }
+    },
+    "changelog": {
+      "name": "リリースノート",
+      "settings": {
+        "limit": {
+          "label": "表示するリリース数"
+        },
+        "mark_latest": {
+          "label": "最新リリースに印を付ける"
+        },
+        "all_link": {
+          "label": "「すべてのリリース」リンク"
+        }
+      },
+      "blocks": {
+        "release": {
+          "name": "リリース",
+          "settings": {
+            "version": {
+              "label": "バージョン"
+            },
+            "date": {
+              "label": "リリース日",
+              "info": "入力どおりに表示。例: 2026-11-27"
+            },
+            "notes": {
+              "label": "リリースノート"
+            }
+          }
+        }
+      }
+    }
+  }
+}

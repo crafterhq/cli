@@ -1,0 +1,1003 @@
+{
+  "sections": {
+    "announcement-bar": {
+      "name": "Barra de anúncios",
+      "settings": {
+        "text": {
+          "label": "Texto do anúncio"
+        },
+        "link": {
+          "label": "Link"
+        },
+        "background": {
+          "label": "Cor de fundo",
+          "info": "Se vazio, usa a cor primária do tema"
+        },
+        "foreground": {
+          "label": "Cor do texto"
+        },
+        "dismissible": {
+          "label": "Pode ser fechada"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Barra de anúncios"
+        }
+      }
+    },
+    "cookie-banner": {
+      "name": "Aviso de cookies",
+      "settings": {
+        "policy_link": {
+          "label": "Link da política"
+        }
+      }
+    },
+    "custom-html": {
+      "name": "HTML personalizado",
+      "settings": {
+        "paragraph_0": {
+          "content": "O HTML inserido aqui é exibido exatamente como está. Não cole código em que você não confia."
+        },
+        "html": {
+          "label": "HTML"
+        },
+        "max_width": {
+          "label": "Largura máxima (px)"
+        },
+        "padding": {
+          "label": "Espaçamento vertical"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "HTML personalizado"
+        }
+      }
+    },
+    "faq": {
+      "name": "Perguntas frequentes",
+      "settings": {
+        "heading": {
+          "label": "Título"
+        },
+        "intro": {
+          "label": "Introdução"
+        },
+        "open_first": {
+          "label": "Abrir a primeira pergunta"
+        }
+      },
+      "blocks": {
+        "question": {
+          "name": "Pergunta",
+          "settings": {
+            "question": {
+              "label": "Pergunta"
+            },
+            "answer": {
+              "label": "Resposta"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Perguntas frequentes"
+        }
+      }
+    },
+    "featured-products": {
+      "name": "Produtos em destaque",
+      "settings": {
+        "heading": {
+          "label": "Título"
+        },
+        "category": {
+          "label": "Categoria"
+        },
+        "highlight_product": {
+          "label": "Produto destacado"
+        },
+        "limit": {
+          "label": "Número de produtos"
+        },
+        "columns": {
+          "label": "Colunas"
+        },
+        "show_sold_out": {
+          "label": "Mostrar produtos esgotados"
+        },
+        "view_all_link": {
+          "label": "Link \"Ver tudo\""
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Produtos em destaque"
+        }
+      }
+    },
+    "footer": {
+      "name": "Rodapé",
+      "settings": {
+        "header_0": {
+          "content": "Direitos autorais"
+        },
+        "copyright": {
+          "label": "Texto de direitos autorais",
+          "info": "Padrão: nome da loja"
+        },
+        "paragraph_2": {
+          "content": "O selo \"Feito com Crafter\" é adicionado pela plataforma de acordo com o seu plano."
+        },
+        "show_language_selector": {
+          "label": "Mostrar seletor de idioma",
+          "info": "Exibido quando há mais de um idioma ativado (Configurações → Idiomas)."
+        },
+        "show_currency_selector": {
+          "label": "Mostrar seletor de moeda",
+          "info": "Exibido quando as moedas para clientes estão ativadas (Configurações → Pagamentos)."
+        },
+        "selector_style": {
+          "label": "Estilo do seletor",
+          "info": "O menu suspenso mantém o rodapé compacto; a lista em linha mostra todas as opções.",
+          "options": {
+            "dropdown": "Menu suspenso",
+            "inline": "Lista em linha"
+          }
+        }
+      },
+      "blocks": {
+        "links": {
+          "name": "Lista de links",
+          "settings": {
+            "heading": {
+              "label": "Título"
+            },
+            "label_1": {
+              "label": "Rótulo do link 1"
+            },
+            "url_1": {
+              "label": "Link 1"
+            },
+            "label_2": {
+              "label": "Rótulo do link 2"
+            },
+            "url_2": {
+              "label": "Link 2"
+            },
+            "label_3": {
+              "label": "Rótulo do link 3"
+            },
+            "url_3": {
+              "label": "Link 3"
+            },
+            "label_4": {
+              "label": "Rótulo do link 4"
+            },
+            "url_4": {
+              "label": "Link 4"
+            }
+          }
+        },
+        "page_link": {
+          "name": "Link de página",
+          "settings": {
+            "heading": {
+              "label": "Título"
+            },
+            "page": {
+              "label": "Página"
+            },
+            "label": {
+              "label": "Rótulo do link"
+            }
+          }
+        },
+        "text": {
+          "name": "Texto",
+          "settings": {
+            "heading": {
+              "label": "Título"
+            },
+            "text": {
+              "label": "Texto"
+            }
+          }
+        },
+        "social": {
+          "name": "Redes sociais",
+          "settings": {
+            "heading": {
+              "label": "Título"
+            },
+            "website": {
+              "label": "Site"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Rodapé"
+        }
+      }
+    },
+    "header": {
+      "name": "Cabeçalho",
+      "settings": {
+        "logo": {
+          "label": "Logo",
+          "info": "Se vazio, usa o logo da loja e, depois, o nome da loja"
+        },
+        "logo_width": {
+          "label": "Largura do logo"
+        },
+        "menu_alignment": {
+          "label": "Alinhamento do menu",
+          "options": {
+            "left": "Esquerda",
+            "center": "Centro",
+            "right": "Direita"
+          }
+        },
+        "sticky": {
+          "label": "Cabeçalho fixo"
+        },
+        "show_localization": {
+          "label": "Mostrar seletores de idioma e moeda",
+          "info": "Exibido somente quando há mais de um idioma ou moeda ativado."
+        },
+        "show_search": {
+          "label": "Botão de busca"
+        },
+        "show_theme_toggle": {
+          "label": "Alternador claro/escuro"
+        },
+        "show_account": {
+          "label": "Botão da conta"
+        },
+        "show_cart": {
+          "label": "Botão do carrinho"
+        }
+      },
+      "blocks": {
+        "link": {
+          "name": "Link do menu",
+          "settings": {
+            "label": {
+              "label": "Rótulo"
+            },
+            "url": {
+              "label": "Link"
+            }
+          }
+        },
+        "cta": {
+          "name": "Chamada para ação",
+          "settings": {
+            "label": {
+              "label": "Rótulo"
+            },
+            "url": {
+              "label": "Link"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Cabeçalho"
+        }
+      }
+    },
+    "hero": {
+      "name": "Banner principal",
+      "settings": {
+        "heading": {
+          "label": "Título"
+        },
+        "heading_font": {
+          "label": "Fonte dos títulos",
+          "info": "Se vazio, usa a fonte de títulos do tema"
+        },
+        "subheading": {
+          "label": "Subtítulo"
+        },
+        "image": {
+          "label": "Imagem de fundo"
+        },
+        "overlay": {
+          "label": "Sobreposição da imagem"
+        },
+        "text_color": {
+          "label": "Cor do texto"
+        },
+        "alignment": {
+          "label": "Alinhamento",
+          "options": {
+            "left": "Esquerda",
+            "center": "Centro"
+          }
+        },
+        "height": {
+          "label": "Altura",
+          "options": {
+            "small": "Pequena",
+            "medium": "Média",
+            "large": "Grande"
+          }
+        }
+      },
+      "blocks": {
+        "button": {
+          "name": "Botão",
+          "settings": {
+            "label": {
+              "label": "Rótulo"
+            },
+            "link": {
+              "label": "Link"
+            },
+            "style": {
+              "label": "Estilo",
+              "options": {
+                "primary": "Sólido",
+                "secondary": "Contorno"
+              }
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Banner principal"
+        }
+      }
+    },
+    "image-with-text": {
+      "name": "Imagem com texto",
+      "settings": {
+        "image": {
+          "label": "Imagem"
+        },
+        "image_position": {
+          "label": "Posição da imagem",
+          "options": {
+            "left": "Esquerda",
+            "right": "Direita"
+          }
+        },
+        "image_width": {
+          "label": "Largura da imagem"
+        },
+        "heading": {
+          "label": "Título"
+        },
+        "text": {
+          "label": "Texto"
+        },
+        "button_label": {
+          "label": "Rótulo do botão"
+        },
+        "button_link": {
+          "label": "Link do botão"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Imagem com texto"
+        }
+      }
+    },
+    "latest-posts": {
+      "name": "Posts recentes",
+      "settings": {
+        "heading": {
+          "label": "Título"
+        },
+        "limit": {
+          "label": "Número de posts"
+        },
+        "show_excerpt": {
+          "label": "Mostrar resumo"
+        },
+        "show_date": {
+          "label": "Mostrar data"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Posts recentes"
+        }
+      }
+    },
+    "main-article": {
+      "name": "Blog: post",
+      "settings": {
+        "show_image": {
+          "label": "Imagem de capa"
+        },
+        "show_author": {
+          "label": "Autor"
+        },
+        "show_date": {
+          "label": "Data"
+        },
+        "narrow": {
+          "label": "Coluna estreita"
+        }
+      }
+    },
+    "main-auth": {
+      "name": "Login e cadastro",
+      "settings": {
+        "intro": {
+          "label": "Texto de introdução"
+        },
+        "layout": {
+          "label": "Layout",
+          "options": {
+            "centered": "Card centralizado",
+            "split": "Dividido com imagem"
+          }
+        },
+        "image": {
+          "label": "Imagem lateral",
+          "info": "Somente no layout dividido"
+        },
+        "show_providers": {
+          "label": "Botões de login social"
+        },
+        "show_provider_hints": {
+          "label": "Dicas de login abaixo do botão da Microsoft"
+        }
+      }
+    },
+    "main-blog": {
+      "name": "Blog: lista",
+      "settings": {
+        "heading": {
+          "label": "Título"
+        },
+        "show_excerpt": {
+          "label": "Mostrar resumo"
+        },
+        "columns": {
+          "label": "Colunas"
+        }
+      }
+    },
+    "main-cart": {
+      "name": "Carrinho",
+      "settings": {
+        "heading": {
+          "label": "Título"
+        },
+        "note": {
+          "label": "Observação da finalização da compra"
+        },
+        "show_continue": {
+          "label": "Botão Continuar comprando"
+        },
+        "continue_link": {
+          "label": "Link Continuar comprando"
+        }
+      }
+    },
+    "main-category": {
+      "name": "Loja: lista de produtos",
+      "settings": {
+        "show_breadcrumbs": {
+          "label": "Mostrar trilha de navegação"
+        },
+        "show_description": {
+          "label": "Descrição da categoria"
+        },
+        "show_filters": {
+          "label": "Filtros e ordenação"
+        },
+        "columns": {
+          "label": "Colunas"
+        }
+      }
+    },
+    "main-forum-category": {
+      "name": "Fórum: tópicos",
+      "settings": {
+        "show_counts": {
+          "label": "Contagem de respostas e visualizações"
+        }
+      }
+    },
+    "main-forum-topic": {
+      "name": "Fórum: tópico",
+      "settings": {
+        "messages_limit": {
+          "label": "Mensagens exibidas"
+        }
+      }
+    },
+    "main-forum": {
+      "name": "Fórum: categorias",
+      "settings": {
+        "heading": {
+          "label": "Título"
+        },
+        "show_statistics": {
+          "label": "Mostrar estatísticas"
+        }
+      }
+    },
+    "main-help-category": {
+      "name": "Ajuda: categoria",
+      "settings": {
+        "open_first": {
+          "label": "Abrir o primeiro artigo"
+        }
+      }
+    },
+    "main-help": {
+      "name": "Central de ajuda",
+      "settings": {
+        "heading": {
+          "label": "Título"
+        },
+        "show_faqs": {
+          "label": "Mostrar perguntas frequentes"
+        }
+      }
+    },
+    "main-message": {
+      "name": "Mensagem de status",
+      "settings": {
+        "kind": {
+          "label": "Tipo",
+          "options": {
+            "not_found": "Não encontrado",
+            "maintenance": "Manutenção"
+          }
+        },
+        "heading": {
+          "label": "Título",
+          "info": "Se vazio, usa o texto do idioma"
+        },
+        "text": {
+          "label": "Texto"
+        },
+        "show_buttons": {
+          "label": "Mostrar botões"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Mensagem de status"
+        }
+      }
+    },
+    "main-page": {
+      "name": "Conteúdo da página",
+      "settings": {
+        "show_title": {
+          "label": "Mostrar título"
+        },
+        "narrow": {
+          "label": "Coluna estreita"
+        }
+      }
+    },
+    "main-password": {
+      "name": "Senha",
+      "settings": {
+        "mode": {
+          "label": "Tela",
+          "options": {
+            "forgot": "Esqueci a senha",
+            "reset": "Redefinir senha"
+          }
+        }
+      }
+    },
+    "main-product": {
+      "name": "Produto",
+      "settings": {
+        "show_breadcrumbs": {
+          "label": "Mostrar trilha de navegação"
+        },
+        "sticky_info": {
+          "label": "Informações do produto fixas"
+        },
+        "media_ratio": {
+          "label": "Proporção da imagem",
+          "options": {
+            "square": "Quadrada",
+            "portrait": "Retrato",
+            "landscape": "Paisagem"
+          }
+        }
+      },
+      "blocks": {
+        "title": {
+          "name": "Título"
+        },
+        "price": {
+          "name": "Preço"
+        },
+        "stock": {
+          "name": "Status do estoque",
+          "settings": {
+            "show_count": {
+              "label": "Mostrar estoque restante"
+            }
+          }
+        },
+        "buy_buttons": {
+          "name": "Botão de compra"
+        },
+        "description": {
+          "name": "Descrição",
+          "settings": {
+            "show_heading": {
+              "label": "Mostrar título"
+            }
+          }
+        },
+        "features": {
+          "name": "Destaques da categoria"
+        },
+        "text": {
+          "name": "Texto",
+          "settings": {
+            "text": {
+              "label": "Texto"
+            }
+          }
+        }
+      }
+    },
+    "main-profile": {
+      "name": "Conta",
+      "settings": {
+        "show_balance": {
+          "label": "Mostrar saldo"
+        },
+        "show_top_up": {
+          "label": "Mostrar botão de recarga de saldo"
+        },
+        "show_wall": {
+          "label": "Mural do perfil"
+        }
+      }
+    },
+    "main-search": {
+      "name": "Busca",
+      "settings": {
+        "limit": {
+          "label": "Máximo de resultados"
+        }
+      }
+    },
+    "main-server": {
+      "name": "Loja: categorias",
+      "settings": {
+        "show_breadcrumbs": {
+          "label": "Mostrar trilha de navegação"
+        },
+        "show_description": {
+          "label": "Descrição da categoria"
+        },
+        "columns": {
+          "label": "Colunas"
+        }
+      }
+    },
+    "main-store": {
+      "name": "Loja: produtos",
+      "settings": {
+        "heading": {
+          "label": "Título"
+        },
+        "show_servers": {
+          "label": "Mostrar servidores"
+        },
+        "featured_server": {
+          "label": "Servidor em destaque"
+        },
+        "show_status": {
+          "label": "Mostrar número de jogadores"
+        },
+        "columns": {
+          "label": "Colunas"
+        }
+      }
+    },
+    "multicolumn": {
+      "name": "Várias colunas",
+      "settings": {
+        "heading": {
+          "label": "Título"
+        },
+        "columns": {
+          "label": "Colunas"
+        },
+        "centered": {
+          "label": "Centralizar o título"
+        }
+      },
+      "blocks": {
+        "column": {
+          "name": "Coluna",
+          "settings": {
+            "icon": {
+              "label": "Ícone",
+              "options": {
+                "zap": "Raio",
+                "shield": "Escudo",
+                "clock": "Relógio",
+                "star": "Estrela",
+                "chat": "Chat",
+                "server": "Servidor"
+              }
+            },
+            "title": {
+              "label": "Título"
+            },
+            "text": {
+              "label": "Texto"
+            },
+            "link": {
+              "label": "Link"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Várias colunas"
+        }
+      }
+    },
+    "rich-text": {
+      "name": "Texto formatado",
+      "settings": {
+        "heading": {
+          "label": "Título"
+        },
+        "text": {
+          "label": "Texto"
+        },
+        "button_label": {
+          "label": "Rótulo do botão"
+        },
+        "button_link": {
+          "label": "Link do botão"
+        },
+        "alignment": {
+          "label": "Alinhamento",
+          "options": {
+            "left": "Esquerda",
+            "center": "Centro"
+          }
+        },
+        "background": {
+          "label": "Fundo",
+          "options": {
+            "none": "Nenhum",
+            "muted": "Superfície"
+          }
+        },
+        "narrow": {
+          "label": "Coluna estreita"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Texto formatado"
+        }
+      }
+    },
+    "stats": {
+      "name": "Estatísticas",
+      "settings": {
+        "heading": {
+          "label": "Título"
+        },
+        "show_online": {
+          "label": "Jogadores online"
+        },
+        "show_members": {
+          "label": "Membros"
+        },
+        "show_sales": {
+          "label": "Vendas"
+        },
+        "show_servers": {
+          "label": "Servidores"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Estatísticas"
+        }
+      }
+    },
+    "video": {
+      "name": "Vídeo",
+      "settings": {
+        "heading": {
+          "label": "Título"
+        },
+        "video": {
+          "label": "Link do vídeo",
+          "info": "Link do YouTube, Vimeo ou .mp4"
+        },
+        "caption": {
+          "label": "Legenda"
+        },
+        "narrow": {
+          "label": "Coluna estreita"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Vídeo"
+        }
+      }
+    },
+    "main-order-complete": {
+      "name": "Resultado do pedido",
+      "settings": {
+        "show_items": {
+          "label": "Mostrar itens do pedido"
+        },
+        "account_link": {
+          "label": "Link da próxima etapa",
+          "info": "Onde o comprador encontra o que comprou, ex.: /chest ou /licenses"
+        }
+      }
+    },
+    "shared": {
+      "muted_background": {
+        "label": "Fundo sombreado"
+      }
+    }
+  },
+  "settings_schema": {
+    "colors": {
+      "name": "Cores (claro)",
+      "settings": {
+        "background": {
+          "label": "Fundo"
+        },
+        "surface": {
+          "label": "Superfície"
+        },
+        "foreground": {
+          "label": "Texto"
+        },
+        "muted": {
+          "label": "Texto atenuado"
+        },
+        "border": {
+          "label": "Borda"
+        },
+        "primary": {
+          "label": "Primária"
+        },
+        "contrast": {
+          "label": "Texto sobre a primária"
+        },
+        "accent": {
+          "label": "Destaque"
+        },
+        "success": {
+          "label": "Sucesso"
+        },
+        "danger": {
+          "label": "Perigo"
+        }
+      }
+    },
+    "colors_dark": {
+      "name": "Cores (escuro)",
+      "settings": {
+        "background": {
+          "label": "Fundo"
+        },
+        "surface": {
+          "label": "Superfície"
+        },
+        "foreground": {
+          "label": "Texto"
+        },
+        "muted": {
+          "label": "Texto atenuado"
+        },
+        "border": {
+          "label": "Borda"
+        },
+        "primary": {
+          "label": "Primária"
+        },
+        "contrast": {
+          "label": "Texto sobre a primária"
+        },
+        "accent": {
+          "label": "Destaque"
+        }
+      }
+    },
+    "appearance": {
+      "name": "Aparência",
+      "settings": {
+        "color_scheme": {
+          "label": "Esquema de cores",
+          "options": {
+            "auto": "Seguir o dispositivo",
+            "light": "Claro",
+            "dark": "Escuro"
+          }
+        }
+      }
+    },
+    "typography": {
+      "name": "Tipografia",
+      "settings": {
+        "font_body": {
+          "label": "Fonte do texto",
+          "options": {
+            "system": "Fonte do sistema"
+          }
+        },
+        "font_heading": {
+          "label": "Fonte dos títulos",
+          "options": {
+            "same": "Igual ao texto"
+          }
+        },
+        "base_size": {
+          "label": "Tamanho base (px)"
+        },
+        "heading_scale": {
+          "label": "Escala dos títulos (%)"
+        }
+      }
+    },
+    "shape": {
+      "name": "Cantos",
+      "settings": {
+        "radius": {
+          "label": "Raio dos cards (px)"
+        },
+        "button_radius": {
+          "label": "Raio dos botões (px)"
+        }
+      }
+    },
+    "spacing": {
+      "name": "Espaçamento",
+      "settings": {
+        "section": {
+          "label": "Espaçamento entre seções (px)"
+        },
+        "container": {
+          "label": "Largura da página (px)"
+        },
+        "gutter": {
+          "label": "Margem lateral (px)"
+        }
+      }
+    },
+    "home": {
+      "name": "Página inicial",
+      "settings": {
+        "featured_category": {
+          "label": "Categoria em destaque",
+          "info": "A seção \"Produtos em destaque\" lista esta categoria"
+        }
+      }
+    }
+  }
+}

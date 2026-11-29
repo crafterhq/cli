@@ -1,0 +1,1003 @@
+{
+  "sections": {
+    "announcement-bar": {
+      "name": "お知らせバー",
+      "settings": {
+        "text": {
+          "label": "お知らせテキスト"
+        },
+        "link": {
+          "label": "リンク"
+        },
+        "background": {
+          "label": "背景色",
+          "info": "空欄の場合はテーマのプライマリーカラーを使用します"
+        },
+        "foreground": {
+          "label": "テキストの色"
+        },
+        "dismissible": {
+          "label": "閉じるボタンを表示"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "お知らせバー"
+        }
+      }
+    },
+    "cookie-banner": {
+      "name": "Cookie のお知らせ",
+      "settings": {
+        "policy_link": {
+          "label": "ポリシーへのリンク"
+        }
+      }
+    },
+    "custom-html": {
+      "name": "カスタム HTML",
+      "settings": {
+        "paragraph_0": {
+          "content": "ここに入力した HTML はそのまま出力されます。信頼できないコードは貼り付けないでください。"
+        },
+        "html": {
+          "label": "HTML"
+        },
+        "max_width": {
+          "label": "最大幅（px）"
+        },
+        "padding": {
+          "label": "上下の余白"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "カスタム HTML"
+        }
+      }
+    },
+    "faq": {
+      "name": "よくある質問",
+      "settings": {
+        "heading": {
+          "label": "見出し"
+        },
+        "intro": {
+          "label": "導入文"
+        },
+        "open_first": {
+          "label": "最初の質問を開いておく"
+        }
+      },
+      "blocks": {
+        "question": {
+          "name": "質問",
+          "settings": {
+            "question": {
+              "label": "質問"
+            },
+            "answer": {
+              "label": "回答"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "よくある質問"
+        }
+      }
+    },
+    "featured-products": {
+      "name": "おすすめ商品",
+      "settings": {
+        "heading": {
+          "label": "見出し"
+        },
+        "category": {
+          "label": "カテゴリ"
+        },
+        "highlight_product": {
+          "label": "注目の商品"
+        },
+        "limit": {
+          "label": "商品数"
+        },
+        "columns": {
+          "label": "列数"
+        },
+        "show_sold_out": {
+          "label": "売り切れ商品を表示"
+        },
+        "view_all_link": {
+          "label": "「すべて表示」リンク"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "おすすめ商品"
+        }
+      }
+    },
+    "footer": {
+      "name": "フッター",
+      "settings": {
+        "header_0": {
+          "content": "著作権表示"
+        },
+        "copyright": {
+          "label": "著作権表示のテキスト",
+          "info": "初期値はストア名です"
+        },
+        "paragraph_2": {
+          "content": "「Made with Crafter」バッジは、ご利用のプランに応じてプラットフォームが自動で追加します。"
+        },
+        "show_language_selector": {
+          "label": "言語セレクターを表示",
+          "info": "複数の言語が有効な場合に表示されます（設定 → 言語）。"
+        },
+        "show_currency_selector": {
+          "label": "通貨セレクターを表示",
+          "info": "顧客向け通貨が有効な場合に表示されます（設定 → 決済）。"
+        },
+        "selector_style": {
+          "label": "セレクターのスタイル",
+          "info": "ドロップダウンはフッターをすっきり保ち、インラインリストはすべての選択肢を表示します。",
+          "options": {
+            "dropdown": "ドロップダウン",
+            "inline": "インラインリスト"
+          }
+        }
+      },
+      "blocks": {
+        "links": {
+          "name": "リンクリスト",
+          "settings": {
+            "heading": {
+              "label": "見出し"
+            },
+            "label_1": {
+              "label": "リンク 1 のラベル"
+            },
+            "url_1": {
+              "label": "リンク 1"
+            },
+            "label_2": {
+              "label": "リンク 2 のラベル"
+            },
+            "url_2": {
+              "label": "リンク 2"
+            },
+            "label_3": {
+              "label": "リンク 3 のラベル"
+            },
+            "url_3": {
+              "label": "リンク 3"
+            },
+            "label_4": {
+              "label": "リンク 4 のラベル"
+            },
+            "url_4": {
+              "label": "リンク 4"
+            }
+          }
+        },
+        "page_link": {
+          "name": "ページリンク",
+          "settings": {
+            "heading": {
+              "label": "見出し"
+            },
+            "page": {
+              "label": "ページ"
+            },
+            "label": {
+              "label": "リンクのラベル"
+            }
+          }
+        },
+        "text": {
+          "name": "テキスト",
+          "settings": {
+            "heading": {
+              "label": "見出し"
+            },
+            "text": {
+              "label": "テキスト"
+            }
+          }
+        },
+        "social": {
+          "name": "SNS リンク",
+          "settings": {
+            "heading": {
+              "label": "見出し"
+            },
+            "website": {
+              "label": "ウェブサイト"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "フッター"
+        }
+      }
+    },
+    "header": {
+      "name": "ヘッダー",
+      "settings": {
+        "logo": {
+          "label": "ロゴ",
+          "info": "未設定の場合はストアのロゴ、次にストア名を表示します"
+        },
+        "logo_width": {
+          "label": "ロゴの幅"
+        },
+        "menu_alignment": {
+          "label": "メニューの配置",
+          "options": {
+            "left": "左",
+            "center": "中央",
+            "right": "右"
+          }
+        },
+        "sticky": {
+          "label": "ヘッダーを固定"
+        },
+        "show_localization": {
+          "label": "言語と通貨のセレクターを表示",
+          "info": "複数の言語または通貨が有効な場合にのみ表示されます。"
+        },
+        "show_search": {
+          "label": "検索ボタン"
+        },
+        "show_theme_toggle": {
+          "label": "ライト/ダーク切り替え"
+        },
+        "show_account": {
+          "label": "アカウントボタン"
+        },
+        "show_cart": {
+          "label": "カートボタン"
+        }
+      },
+      "blocks": {
+        "link": {
+          "name": "メニューリンク",
+          "settings": {
+            "label": {
+              "label": "ラベル"
+            },
+            "url": {
+              "label": "リンク"
+            }
+          }
+        },
+        "cta": {
+          "name": "コールトゥアクション",
+          "settings": {
+            "label": {
+              "label": "ラベル"
+            },
+            "url": {
+              "label": "リンク"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "ヘッダー"
+        }
+      }
+    },
+    "hero": {
+      "name": "ヒーロー",
+      "settings": {
+        "heading": {
+          "label": "見出し"
+        },
+        "heading_font": {
+          "label": "見出しのフォント",
+          "info": "空欄の場合はテーマの見出しフォントを使用します"
+        },
+        "subheading": {
+          "label": "小見出し"
+        },
+        "image": {
+          "label": "背景画像"
+        },
+        "overlay": {
+          "label": "画像オーバーレイ"
+        },
+        "text_color": {
+          "label": "テキストの色"
+        },
+        "alignment": {
+          "label": "配置",
+          "options": {
+            "left": "左",
+            "center": "中央"
+          }
+        },
+        "height": {
+          "label": "高さ",
+          "options": {
+            "small": "小",
+            "medium": "中",
+            "large": "大"
+          }
+        }
+      },
+      "blocks": {
+        "button": {
+          "name": "ボタン",
+          "settings": {
+            "label": {
+              "label": "ラベル"
+            },
+            "link": {
+              "label": "リンク"
+            },
+            "style": {
+              "label": "スタイル",
+              "options": {
+                "primary": "塗りつぶし",
+                "secondary": "アウトライン"
+              }
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "ヒーロー"
+        }
+      }
+    },
+    "image-with-text": {
+      "name": "画像付きテキスト",
+      "settings": {
+        "image": {
+          "label": "画像"
+        },
+        "image_position": {
+          "label": "画像の位置",
+          "options": {
+            "left": "左",
+            "right": "右"
+          }
+        },
+        "image_width": {
+          "label": "画像の幅"
+        },
+        "heading": {
+          "label": "見出し"
+        },
+        "text": {
+          "label": "テキスト"
+        },
+        "button_label": {
+          "label": "ボタンのラベル"
+        },
+        "button_link": {
+          "label": "ボタンのリンク"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "画像付きテキスト"
+        }
+      }
+    },
+    "latest-posts": {
+      "name": "最新の記事",
+      "settings": {
+        "heading": {
+          "label": "見出し"
+        },
+        "limit": {
+          "label": "記事数"
+        },
+        "show_excerpt": {
+          "label": "抜粋を表示"
+        },
+        "show_date": {
+          "label": "日付を表示"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "最新の記事"
+        }
+      }
+    },
+    "main-article": {
+      "name": "ブログ：記事",
+      "settings": {
+        "show_image": {
+          "label": "カバー画像"
+        },
+        "show_author": {
+          "label": "投稿者"
+        },
+        "show_date": {
+          "label": "日付"
+        },
+        "narrow": {
+          "label": "狭いカラム"
+        }
+      }
+    },
+    "main-auth": {
+      "name": "ログインと新規登録",
+      "settings": {
+        "intro": {
+          "label": "導入テキスト"
+        },
+        "layout": {
+          "label": "レイアウト",
+          "options": {
+            "centered": "中央のカード",
+            "split": "画像付き分割"
+          }
+        },
+        "image": {
+          "label": "サイド画像",
+          "info": "分割レイアウトのみ"
+        },
+        "show_providers": {
+          "label": "ソーシャルログインボタン"
+        },
+        "show_provider_hints": {
+          "label": "Microsoft ボタンの下にサインインのヒント"
+        }
+      }
+    },
+    "main-blog": {
+      "name": "ブログ：一覧",
+      "settings": {
+        "heading": {
+          "label": "見出し"
+        },
+        "show_excerpt": {
+          "label": "抜粋を表示"
+        },
+        "columns": {
+          "label": "列数"
+        }
+      }
+    },
+    "main-cart": {
+      "name": "カート",
+      "settings": {
+        "heading": {
+          "label": "見出し"
+        },
+        "note": {
+          "label": "購入手続きの注記"
+        },
+        "show_continue": {
+          "label": "「買い物を続ける」ボタン"
+        },
+        "continue_link": {
+          "label": "「買い物を続ける」リンク"
+        }
+      }
+    },
+    "main-category": {
+      "name": "ストア：商品一覧",
+      "settings": {
+        "show_breadcrumbs": {
+          "label": "パンくずリストを表示"
+        },
+        "show_description": {
+          "label": "カテゴリの説明"
+        },
+        "show_filters": {
+          "label": "絞り込みと並べ替え"
+        },
+        "columns": {
+          "label": "列数"
+        }
+      }
+    },
+    "main-forum-category": {
+      "name": "フォーラム：トピック一覧",
+      "settings": {
+        "show_counts": {
+          "label": "返信数と閲覧数"
+        }
+      }
+    },
+    "main-forum-topic": {
+      "name": "フォーラム：トピック",
+      "settings": {
+        "messages_limit": {
+          "label": "表示するメッセージ数"
+        }
+      }
+    },
+    "main-forum": {
+      "name": "フォーラム：カテゴリ",
+      "settings": {
+        "heading": {
+          "label": "見出し"
+        },
+        "show_statistics": {
+          "label": "統計を表示"
+        }
+      }
+    },
+    "main-help-category": {
+      "name": "ヘルプ：カテゴリ",
+      "settings": {
+        "open_first": {
+          "label": "最初の記事を開いておく"
+        }
+      }
+    },
+    "main-help": {
+      "name": "ヘルプセンター",
+      "settings": {
+        "heading": {
+          "label": "見出し"
+        },
+        "show_faqs": {
+          "label": "よくある質問を表示"
+        }
+      }
+    },
+    "main-message": {
+      "name": "ステータスメッセージ",
+      "settings": {
+        "kind": {
+          "label": "種類",
+          "options": {
+            "not_found": "見つかりません",
+            "maintenance": "メンテナンス"
+          }
+        },
+        "heading": {
+          "label": "見出し",
+          "info": "空欄の場合は言語ファイルのテキストを使用します"
+        },
+        "text": {
+          "label": "テキスト"
+        },
+        "show_buttons": {
+          "label": "ボタンを表示"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "ステータスメッセージ"
+        }
+      }
+    },
+    "main-page": {
+      "name": "ページのコンテンツ",
+      "settings": {
+        "show_title": {
+          "label": "タイトルを表示"
+        },
+        "narrow": {
+          "label": "狭いカラム"
+        }
+      }
+    },
+    "main-password": {
+      "name": "パスワード",
+      "settings": {
+        "mode": {
+          "label": "画面",
+          "options": {
+            "forgot": "パスワードを忘れた場合",
+            "reset": "パスワードの再設定"
+          }
+        }
+      }
+    },
+    "main-product": {
+      "name": "商品",
+      "settings": {
+        "show_breadcrumbs": {
+          "label": "パンくずリストを表示"
+        },
+        "sticky_info": {
+          "label": "商品情報を固定表示"
+        },
+        "media_ratio": {
+          "label": "画像の比率",
+          "options": {
+            "square": "正方形",
+            "portrait": "縦長",
+            "landscape": "横長"
+          }
+        }
+      },
+      "blocks": {
+        "title": {
+          "name": "タイトル"
+        },
+        "price": {
+          "name": "価格"
+        },
+        "stock": {
+          "name": "在庫状況",
+          "settings": {
+            "show_count": {
+              "label": "残りの在庫数を表示"
+            }
+          }
+        },
+        "buy_buttons": {
+          "name": "購入ボタン"
+        },
+        "description": {
+          "name": "説明",
+          "settings": {
+            "show_heading": {
+              "label": "見出しを表示"
+            }
+          }
+        },
+        "features": {
+          "name": "カテゴリの特長"
+        },
+        "text": {
+          "name": "テキスト",
+          "settings": {
+            "text": {
+              "label": "テキスト"
+            }
+          }
+        }
+      }
+    },
+    "main-profile": {
+      "name": "アカウント",
+      "settings": {
+        "show_balance": {
+          "label": "残高を表示"
+        },
+        "show_top_up": {
+          "label": "残高チャージボタンを表示"
+        },
+        "show_wall": {
+          "label": "プロフィールウォール"
+        }
+      }
+    },
+    "main-search": {
+      "name": "検索",
+      "settings": {
+        "limit": {
+          "label": "最大表示件数"
+        }
+      }
+    },
+    "main-server": {
+      "name": "ストア：カテゴリ",
+      "settings": {
+        "show_breadcrumbs": {
+          "label": "パンくずリストを表示"
+        },
+        "show_description": {
+          "label": "カテゴリの説明"
+        },
+        "columns": {
+          "label": "列数"
+        }
+      }
+    },
+    "main-store": {
+      "name": "ストア：商品",
+      "settings": {
+        "heading": {
+          "label": "見出し"
+        },
+        "show_servers": {
+          "label": "サーバーを表示"
+        },
+        "featured_server": {
+          "label": "注目のサーバー"
+        },
+        "show_status": {
+          "label": "プレイヤー数を表示"
+        },
+        "columns": {
+          "label": "列数"
+        }
+      }
+    },
+    "multicolumn": {
+      "name": "マルチカラム",
+      "settings": {
+        "heading": {
+          "label": "見出し"
+        },
+        "columns": {
+          "label": "列数"
+        },
+        "centered": {
+          "label": "見出しを中央揃え"
+        }
+      },
+      "blocks": {
+        "column": {
+          "name": "カラム",
+          "settings": {
+            "icon": {
+              "label": "アイコン",
+              "options": {
+                "zap": "稲妻",
+                "shield": "盾",
+                "clock": "時計",
+                "star": "星",
+                "chat": "チャット",
+                "server": "サーバー"
+              }
+            },
+            "title": {
+              "label": "タイトル"
+            },
+            "text": {
+              "label": "テキスト"
+            },
+            "link": {
+              "label": "リンク"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "マルチカラム"
+        }
+      }
+    },
+    "rich-text": {
+      "name": "リッチテキスト",
+      "settings": {
+        "heading": {
+          "label": "見出し"
+        },
+        "text": {
+          "label": "テキスト"
+        },
+        "button_label": {
+          "label": "ボタンのラベル"
+        },
+        "button_link": {
+          "label": "ボタンのリンク"
+        },
+        "alignment": {
+          "label": "配置",
+          "options": {
+            "left": "左",
+            "center": "中央"
+          }
+        },
+        "background": {
+          "label": "背景",
+          "options": {
+            "none": "なし",
+            "muted": "サーフェス"
+          }
+        },
+        "narrow": {
+          "label": "狭いカラム"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "リッチテキスト"
+        }
+      }
+    },
+    "stats": {
+      "name": "統計",
+      "settings": {
+        "heading": {
+          "label": "見出し"
+        },
+        "show_online": {
+          "label": "オンラインのプレイヤー"
+        },
+        "show_members": {
+          "label": "メンバー"
+        },
+        "show_sales": {
+          "label": "販売数"
+        },
+        "show_servers": {
+          "label": "サーバー"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "統計"
+        }
+      }
+    },
+    "video": {
+      "name": "動画",
+      "settings": {
+        "heading": {
+          "label": "見出し"
+        },
+        "video": {
+          "label": "動画のリンク",
+          "info": "YouTube、Vimeo、または .mp4 のリンク"
+        },
+        "caption": {
+          "label": "キャプション"
+        },
+        "narrow": {
+          "label": "狭いカラム"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "動画"
+        }
+      }
+    },
+    "main-order-complete": {
+      "name": "注文結果",
+      "settings": {
+        "show_items": {
+          "label": "注文した商品を表示"
+        },
+        "account_link": {
+          "label": "次のステップのリンク",
+          "info": "購入者が購入品を確認する場所。例: /chest、/licenses"
+        }
+      }
+    },
+    "shared": {
+      "muted_background": {
+        "label": "色付きの背景"
+      }
+    }
+  },
+  "settings_schema": {
+    "colors": {
+      "name": "カラー（ライト）",
+      "settings": {
+        "background": {
+          "label": "背景"
+        },
+        "surface": {
+          "label": "サーフェス"
+        },
+        "foreground": {
+          "label": "テキスト"
+        },
+        "muted": {
+          "label": "控えめなテキスト"
+        },
+        "border": {
+          "label": "枠線"
+        },
+        "primary": {
+          "label": "プライマリー"
+        },
+        "contrast": {
+          "label": "プライマリー上のテキスト"
+        },
+        "accent": {
+          "label": "アクセント"
+        },
+        "success": {
+          "label": "成功"
+        },
+        "danger": {
+          "label": "警告"
+        }
+      }
+    },
+    "colors_dark": {
+      "name": "カラー（ダーク）",
+      "settings": {
+        "background": {
+          "label": "背景"
+        },
+        "surface": {
+          "label": "サーフェス"
+        },
+        "foreground": {
+          "label": "テキスト"
+        },
+        "muted": {
+          "label": "控えめなテキスト"
+        },
+        "border": {
+          "label": "枠線"
+        },
+        "primary": {
+          "label": "プライマリー"
+        },
+        "contrast": {
+          "label": "プライマリー上のテキスト"
+        },
+        "accent": {
+          "label": "アクセント"
+        }
+      }
+    },
+    "appearance": {
+      "name": "外観",
+      "settings": {
+        "color_scheme": {
+          "label": "カラースキーム",
+          "options": {
+            "auto": "デバイスの設定に従う",
+            "light": "ライト",
+            "dark": "ダーク"
+          }
+        }
+      }
+    },
+    "typography": {
+      "name": "タイポグラフィ",
+      "settings": {
+        "font_body": {
+          "label": "本文のフォント",
+          "options": {
+            "system": "システムフォント"
+          }
+        },
+        "font_heading": {
+          "label": "見出しのフォント",
+          "options": {
+            "same": "本文と同じ"
+          }
+        },
+        "base_size": {
+          "label": "基本サイズ（px）"
+        },
+        "heading_scale": {
+          "label": "見出しの倍率（%）"
+        }
+      }
+    },
+    "shape": {
+      "name": "角の丸み",
+      "settings": {
+        "radius": {
+          "label": "カードの角丸（px）"
+        },
+        "button_radius": {
+          "label": "ボタンの角丸（px）"
+        }
+      }
+    },
+    "spacing": {
+      "name": "余白",
+      "settings": {
+        "section": {
+          "label": "セクション間の余白（px）"
+        },
+        "container": {
+          "label": "ページ幅（px）"
+        },
+        "gutter": {
+          "label": "左右の余白（px）"
+        }
+      }
+    },
+    "home": {
+      "name": "ホームページ",
+      "settings": {
+        "featured_category": {
+          "label": "おすすめカテゴリ",
+          "info": "「おすすめ商品」セクションにこのカテゴリの商品が表示されます"
+        }
+      }
+    }
+  }
+}

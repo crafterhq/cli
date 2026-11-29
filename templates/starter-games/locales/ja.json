@@ -1,0 +1,88 @@
+{
+  "games": {
+    "servers": {
+      "address": "サーバーアドレス",
+      "open_store": "ストアを開く",
+      "players_online": "オンラインのプレイヤー: {{ online }}",
+      "servers_online": "オンラインのサーバー: {{ online }}"
+    },
+    "ranks": {
+      "most_popular": "一番人気"
+    },
+    "chest": {
+      "title": "チェスト",
+      "use": "使う",
+      "used": "使用済み",
+      "received": "受け取り日",
+      "empty": "チェストは空です。",
+      "login": "チェストを見るにはログインしてください。",
+      "use_success": "サーバーに送信しました。ゲームに参加して受け取ってください。"
+    },
+    "vote": {
+      "title": "投票",
+      "open": "投票する",
+      "claim": "報酬を受け取る",
+      "cooldown": "待機時間: {{ hours }} 時間",
+      "empty": "投票サイトはまだありません。",
+      "claimed": "報酬を受け取りました。"
+    },
+    "punishments": {
+      "title": "処罰",
+      "player": "プレイヤー",
+      "type": "種類",
+      "reason": "理由",
+      "staff": "スタッフ",
+      "date": "日付",
+      "expires": "終了",
+      "permanent": "無期限",
+      "expired": "期限切れ",
+      "empty": "表示する処罰はありません。",
+      "types": {
+        "all": "すべて",
+        "ban": "BAN",
+        "mute": "ミュート",
+        "kick": "キック",
+        "warn": "警告"
+      }
+    },
+    "discord": {
+      "join": "Discord に参加"
+    },
+    "account": {
+      "minecraft_title": "Minecraft アカウント",
+      "verified": "Microsoft で認証済み",
+      "edition_java": "Java Edition",
+      "edition_bedrock": "統合版 (Bedrock)",
+      "connect": "Microsoft アカウントを連携",
+      "connect_hint": "サイトのユーザー名は Minecraft の名前と同じである必要があります。",
+      "unlink": "連携を解除"
+    }
+  },
+  "content": {
+    "games": {
+      "hero_heading": "あなたのサーバー、あなたのコミュニティ",
+      "hero_subheading": "ランク、コスメ、クレートは支払った瞬間にゲーム内へ届きます。",
+      "vote_button": "投票で応援",
+      "servers_heading": "サーバー一覧",
+      "ranks_heading": "ランク",
+      "ranks_text": "サーバーを支援して特典を手に入れよう。",
+      "cosmetics_heading": "コスメ",
+      "cosmetics_text": "ペット、トレイル、帽子で目立とう。",
+      "discord_heading": "コミュニティに参加しよう",
+      "discord_text": "<p>イベント、プレゼント企画、サポートは Discord で行っています。</p>",
+      "discord_button": "Discord に参加",
+      "faq_join_question": "サーバーに参加するには?",
+      "faq_join_answer": "<p>上のサーバーアドレスをコピーして、ゲームのサーバーリストに追加してください。</p>",
+      "faq_chest_question": "チェストとは?",
+      "faq_chest_answer": "<p>購入したアイテムはゲーム内で受け取るまでチェストに保管されるので、オフライン中でも失われません。</p>",
+      "chest_text": "購入または受け取ったアイテムは、ゲームで使うまでここに保管されます。",
+      "vote_text": "毎日これらのサイトで投票して報酬を受け取ろう。",
+      "punishments_text": "当サーバーで出された BAN、ミュート、警告です。",
+      "auth_intro": "購入品を受け取るには、ゲームアカウントでサインインしてください。",
+      "open_chest": "チェストを開く",
+      "vote": "投票",
+      "punishments": "処罰",
+      "chest": "チェスト"
+    }
+  }
+}

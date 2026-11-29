@@ -1,0 +1,78 @@
+{
+  "sections": {
+    "server-list": {
+      "name": "Lista serwerów",
+      "settings": {
+        "show_address": {
+          "label": "Adres serwera z przyciskiem kopiowania"
+        },
+        "show_game": {
+          "label": "Pokaż grę"
+        }
+      }
+    },
+    "rank-tiers": {
+      "name": "Rangi i kosmetyki",
+      "settings": {
+        "category": {
+          "info": "Puste: wszystkie produkty sklepu"
+        },
+        "show_images": {
+          "label": "Pokaż obrazy"
+        },
+        "show_description": {
+          "label": "Pokaż opis"
+        }
+      }
+    },
+    "main-chest": {
+      "name": "Skrzynia",
+      "settings": {
+        "show_used": {
+          "label": "Pokaż użyte przedmioty"
+        }
+      }
+    },
+    "main-vote": {
+      "name": "Głosowanie"
+    },
+    "main-punishments": {
+      "name": "Kary",
+      "settings": {
+        "show_filters": {
+          "label": "Filtry typu"
+        },
+        "show_staff": {
+          "label": "Pokaż moderatora"
+        }
+      }
+    },
+    "discord-widget": {
+      "name": "Discord",
+      "settings": {
+        "invite_url": {
+          "label": "Link z zaproszeniem"
+        },
+        "server_id": {
+          "label": "ID serwera dla widżetu",
+          "info": "Włącz widżet w ustawieniach serwera Discord i wklej ID serwera. Pozostaw puste, aby go ukryć."
+        },
+        "widget_theme": {
+          "label": "Motyw widżetu",
+          "options": {
+            "dark": "Ciemny",
+            "light": "Jasny"
+          }
+        }
+      }
+    },
+    "player-account": {
+      "name": "Konto Minecraft",
+      "settings": {
+        "show_uuid": {
+          "label": "Pokaż UUID z przyciskiem kopiowania"
+        }
+      }
+    }
+  }
+}

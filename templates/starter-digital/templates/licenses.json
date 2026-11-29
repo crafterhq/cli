@@ -1,0 +1,6 @@
+{
+  "sections": {
+    "main": { "type": "main-licenses", "settings": { "files_limit": 5, "support_link": "/help" } }
+  },
+  "order": ["main"]
+}

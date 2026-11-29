@@ -1,0 +1,1003 @@
+{
+  "sections": {
+    "announcement-bar": {
+      "name": "Bilah pengumuman",
+      "settings": {
+        "text": {
+          "label": "Teks pengumuman"
+        },
+        "link": {
+          "label": "Tautan"
+        },
+        "background": {
+          "label": "Warna latar",
+          "info": "Jika kosong, menggunakan warna utama tema"
+        },
+        "foreground": {
+          "label": "Warna teks"
+        },
+        "dismissible": {
+          "label": "Dapat ditutup"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Bilah pengumuman"
+        }
+      }
+    },
+    "cookie-banner": {
+      "name": "Pemberitahuan cookie",
+      "settings": {
+        "policy_link": {
+          "label": "Tautan kebijakan"
+        }
+      }
+    },
+    "custom-html": {
+      "name": "HTML kustom",
+      "settings": {
+        "paragraph_0": {
+          "content": "HTML yang dimasukkan di sini ditampilkan apa adanya. Jangan tempelkan kode yang tidak Anda percayai."
+        },
+        "html": {
+          "label": "HTML"
+        },
+        "max_width": {
+          "label": "Lebar maks. (px)"
+        },
+        "padding": {
+          "label": "Padding vertikal"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "HTML kustom"
+        }
+      }
+    },
+    "faq": {
+      "name": "FAQ",
+      "settings": {
+        "heading": {
+          "label": "Judul"
+        },
+        "intro": {
+          "label": "Pengantar"
+        },
+        "open_first": {
+          "label": "Buka pertanyaan pertama"
+        }
+      },
+      "blocks": {
+        "question": {
+          "name": "Pertanyaan",
+          "settings": {
+            "question": {
+              "label": "Pertanyaan"
+            },
+            "answer": {
+              "label": "Jawaban"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "FAQ"
+        }
+      }
+    },
+    "featured-products": {
+      "name": "Produk unggulan",
+      "settings": {
+        "heading": {
+          "label": "Judul"
+        },
+        "category": {
+          "label": "Kategori"
+        },
+        "highlight_product": {
+          "label": "Produk yang disorot"
+        },
+        "limit": {
+          "label": "Jumlah produk"
+        },
+        "columns": {
+          "label": "Kolom"
+        },
+        "show_sold_out": {
+          "label": "Tampilkan produk yang habis"
+        },
+        "view_all_link": {
+          "label": "Tautan \"Lihat semua\""
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Produk unggulan"
+        }
+      }
+    },
+    "footer": {
+      "name": "Footer",
+      "settings": {
+        "header_0": {
+          "content": "Hak cipta"
+        },
+        "copyright": {
+          "label": "Teks hak cipta",
+          "info": "Default: nama toko"
+        },
+        "paragraph_2": {
+          "content": "Lencana \"Dibuat dengan Crafter\" ditambahkan oleh platform sesuai paket Anda."
+        },
+        "show_language_selector": {
+          "label": "Tampilkan pemilih bahasa",
+          "info": "Ditampilkan jika lebih dari satu bahasa diaktifkan (Pengaturan → Bahasa)."
+        },
+        "show_currency_selector": {
+          "label": "Tampilkan pemilih mata uang",
+          "info": "Ditampilkan jika mata uang pelanggan diaktifkan (Pengaturan → Pembayaran)."
+        },
+        "selector_style": {
+          "label": "Gaya pemilih",
+          "info": "Dropdown menjaga footer tetap ringkas; daftar sebaris menampilkan semua pilihan.",
+          "options": {
+            "dropdown": "Dropdown",
+            "inline": "Daftar sebaris"
+          }
+        }
+      },
+      "blocks": {
+        "links": {
+          "name": "Daftar tautan",
+          "settings": {
+            "heading": {
+              "label": "Judul"
+            },
+            "label_1": {
+              "label": "Label tautan 1"
+            },
+            "url_1": {
+              "label": "Tautan 1"
+            },
+            "label_2": {
+              "label": "Label tautan 2"
+            },
+            "url_2": {
+              "label": "Tautan 2"
+            },
+            "label_3": {
+              "label": "Label tautan 3"
+            },
+            "url_3": {
+              "label": "Tautan 3"
+            },
+            "label_4": {
+              "label": "Label tautan 4"
+            },
+            "url_4": {
+              "label": "Tautan 4"
+            }
+          }
+        },
+        "page_link": {
+          "name": "Tautan halaman",
+          "settings": {
+            "heading": {
+              "label": "Judul"
+            },
+            "page": {
+              "label": "Halaman"
+            },
+            "label": {
+              "label": "Label tautan"
+            }
+          }
+        },
+        "text": {
+          "name": "Teks",
+          "settings": {
+            "heading": {
+              "label": "Judul"
+            },
+            "text": {
+              "label": "Teks"
+            }
+          }
+        },
+        "social": {
+          "name": "Tautan media sosial",
+          "settings": {
+            "heading": {
+              "label": "Judul"
+            },
+            "website": {
+              "label": "Situs web"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Footer"
+        }
+      }
+    },
+    "header": {
+      "name": "Header",
+      "settings": {
+        "logo": {
+          "label": "Logo",
+          "info": "Jika kosong, menggunakan logo toko, lalu nama toko"
+        },
+        "logo_width": {
+          "label": "Lebar logo"
+        },
+        "menu_alignment": {
+          "label": "Perataan menu",
+          "options": {
+            "left": "Kiri",
+            "center": "Tengah",
+            "right": "Kanan"
+          }
+        },
+        "sticky": {
+          "label": "Header tetap terlihat"
+        },
+        "show_localization": {
+          "label": "Tampilkan pemilih bahasa dan mata uang",
+          "info": "Hanya tampil jika lebih dari satu bahasa atau mata uang diaktifkan."
+        },
+        "show_search": {
+          "label": "Tombol pencarian"
+        },
+        "show_theme_toggle": {
+          "label": "Pengalih terang/gelap"
+        },
+        "show_account": {
+          "label": "Tombol akun"
+        },
+        "show_cart": {
+          "label": "Tombol keranjang"
+        }
+      },
+      "blocks": {
+        "link": {
+          "name": "Tautan menu",
+          "settings": {
+            "label": {
+              "label": "Label"
+            },
+            "url": {
+              "label": "Tautan"
+            }
+          }
+        },
+        "cta": {
+          "name": "Ajakan bertindak",
+          "settings": {
+            "label": {
+              "label": "Label"
+            },
+            "url": {
+              "label": "Tautan"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Header"
+        }
+      }
+    },
+    "hero": {
+      "name": "Banner utama",
+      "settings": {
+        "heading": {
+          "label": "Judul"
+        },
+        "heading_font": {
+          "label": "Font judul",
+          "info": "Jika kosong, menggunakan font judul tema"
+        },
+        "subheading": {
+          "label": "Subjudul"
+        },
+        "image": {
+          "label": "Gambar latar"
+        },
+        "overlay": {
+          "label": "Overlay gambar"
+        },
+        "text_color": {
+          "label": "Warna teks"
+        },
+        "alignment": {
+          "label": "Perataan",
+          "options": {
+            "left": "Kiri",
+            "center": "Tengah"
+          }
+        },
+        "height": {
+          "label": "Tinggi",
+          "options": {
+            "small": "Kecil",
+            "medium": "Sedang",
+            "large": "Besar"
+          }
+        }
+      },
+      "blocks": {
+        "button": {
+          "name": "Tombol",
+          "settings": {
+            "label": {
+              "label": "Label"
+            },
+            "link": {
+              "label": "Tautan"
+            },
+            "style": {
+              "label": "Gaya",
+              "options": {
+                "primary": "Solid",
+                "secondary": "Outline"
+              }
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Banner utama"
+        }
+      }
+    },
+    "image-with-text": {
+      "name": "Gambar dengan teks",
+      "settings": {
+        "image": {
+          "label": "Gambar"
+        },
+        "image_position": {
+          "label": "Posisi gambar",
+          "options": {
+            "left": "Kiri",
+            "right": "Kanan"
+          }
+        },
+        "image_width": {
+          "label": "Lebar gambar"
+        },
+        "heading": {
+          "label": "Judul"
+        },
+        "text": {
+          "label": "Teks"
+        },
+        "button_label": {
+          "label": "Label tombol"
+        },
+        "button_link": {
+          "label": "Tautan tombol"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Gambar dengan teks"
+        }
+      }
+    },
+    "latest-posts": {
+      "name": "Postingan terbaru",
+      "settings": {
+        "heading": {
+          "label": "Judul"
+        },
+        "limit": {
+          "label": "Jumlah postingan"
+        },
+        "show_excerpt": {
+          "label": "Tampilkan ringkasan"
+        },
+        "show_date": {
+          "label": "Tampilkan tanggal"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Postingan terbaru"
+        }
+      }
+    },
+    "main-article": {
+      "name": "Blog: artikel",
+      "settings": {
+        "show_image": {
+          "label": "Gambar sampul"
+        },
+        "show_author": {
+          "label": "Penulis"
+        },
+        "show_date": {
+          "label": "Tanggal"
+        },
+        "narrow": {
+          "label": "Kolom sempit"
+        }
+      }
+    },
+    "main-auth": {
+      "name": "Masuk dan daftar",
+      "settings": {
+        "intro": {
+          "label": "Teks pengantar"
+        },
+        "layout": {
+          "label": "Tata letak",
+          "options": {
+            "centered": "Kartu di tengah",
+            "split": "Terbagi dengan gambar"
+          }
+        },
+        "image": {
+          "label": "Gambar samping",
+          "info": "Hanya pada tata letak terbagi"
+        },
+        "show_providers": {
+          "label": "Tombol masuk media sosial"
+        },
+        "show_provider_hints": {
+          "label": "Petunjuk masuk di bawah tombol Microsoft"
+        }
+      }
+    },
+    "main-blog": {
+      "name": "Blog: daftar",
+      "settings": {
+        "heading": {
+          "label": "Judul"
+        },
+        "show_excerpt": {
+          "label": "Tampilkan ringkasan"
+        },
+        "columns": {
+          "label": "Kolom"
+        }
+      }
+    },
+    "main-cart": {
+      "name": "Keranjang",
+      "settings": {
+        "heading": {
+          "label": "Judul"
+        },
+        "note": {
+          "label": "Catatan checkout"
+        },
+        "show_continue": {
+          "label": "Tombol lanjut belanja"
+        },
+        "continue_link": {
+          "label": "Tautan lanjut belanja"
+        }
+      }
+    },
+    "main-category": {
+      "name": "Toko: daftar produk",
+      "settings": {
+        "show_breadcrumbs": {
+          "label": "Tampilkan breadcrumb"
+        },
+        "show_description": {
+          "label": "Deskripsi kategori"
+        },
+        "show_filters": {
+          "label": "Filter dan pengurutan"
+        },
+        "columns": {
+          "label": "Kolom"
+        }
+      }
+    },
+    "main-forum-category": {
+      "name": "Forum: daftar topik",
+      "settings": {
+        "show_counts": {
+          "label": "Jumlah balasan dan dilihat"
+        }
+      }
+    },
+    "main-forum-topic": {
+      "name": "Forum: topik",
+      "settings": {
+        "messages_limit": {
+          "label": "Pesan yang ditampilkan"
+        }
+      }
+    },
+    "main-forum": {
+      "name": "Forum: kategori",
+      "settings": {
+        "heading": {
+          "label": "Judul"
+        },
+        "show_statistics": {
+          "label": "Tampilkan statistik"
+        }
+      }
+    },
+    "main-help-category": {
+      "name": "Bantuan: kategori",
+      "settings": {
+        "open_first": {
+          "label": "Buka artikel pertama"
+        }
+      }
+    },
+    "main-help": {
+      "name": "Pusat bantuan",
+      "settings": {
+        "heading": {
+          "label": "Judul"
+        },
+        "show_faqs": {
+          "label": "Tampilkan FAQ"
+        }
+      }
+    },
+    "main-message": {
+      "name": "Pesan status",
+      "settings": {
+        "kind": {
+          "label": "Jenis",
+          "options": {
+            "not_found": "Tidak ditemukan",
+            "maintenance": "Pemeliharaan"
+          }
+        },
+        "heading": {
+          "label": "Judul",
+          "info": "Jika kosong, menggunakan teks bawaan bahasa"
+        },
+        "text": {
+          "label": "Teks"
+        },
+        "show_buttons": {
+          "label": "Tampilkan tombol"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Pesan status"
+        }
+      }
+    },
+    "main-page": {
+      "name": "Konten halaman",
+      "settings": {
+        "show_title": {
+          "label": "Tampilkan judul"
+        },
+        "narrow": {
+          "label": "Kolom sempit"
+        }
+      }
+    },
+    "main-password": {
+      "name": "Kata sandi",
+      "settings": {
+        "mode": {
+          "label": "Layar",
+          "options": {
+            "forgot": "Lupa kata sandi",
+            "reset": "Atur ulang kata sandi"
+          }
+        }
+      }
+    },
+    "main-product": {
+      "name": "Produk",
+      "settings": {
+        "show_breadcrumbs": {
+          "label": "Tampilkan breadcrumb"
+        },
+        "sticky_info": {
+          "label": "Info produk tetap terlihat"
+        },
+        "media_ratio": {
+          "label": "Rasio gambar",
+          "options": {
+            "square": "Persegi",
+            "portrait": "Potret",
+            "landscape": "Lanskap"
+          }
+        }
+      },
+      "blocks": {
+        "title": {
+          "name": "Judul"
+        },
+        "price": {
+          "name": "Harga"
+        },
+        "stock": {
+          "name": "Status stok",
+          "settings": {
+            "show_count": {
+              "label": "Tampilkan sisa stok"
+            }
+          }
+        },
+        "buy_buttons": {
+          "name": "Tombol beli"
+        },
+        "description": {
+          "name": "Deskripsi",
+          "settings": {
+            "show_heading": {
+              "label": "Tampilkan judul"
+            }
+          }
+        },
+        "features": {
+          "name": "Fitur kategori"
+        },
+        "text": {
+          "name": "Teks",
+          "settings": {
+            "text": {
+              "label": "Teks"
+            }
+          }
+        }
+      }
+    },
+    "main-profile": {
+      "name": "Akun",
+      "settings": {
+        "show_balance": {
+          "label": "Tampilkan saldo"
+        },
+        "show_top_up": {
+          "label": "Tampilkan tombol isi saldo"
+        },
+        "show_wall": {
+          "label": "Dinding profil"
+        }
+      }
+    },
+    "main-search": {
+      "name": "Pencarian",
+      "settings": {
+        "limit": {
+          "label": "Hasil maks."
+        }
+      }
+    },
+    "main-server": {
+      "name": "Toko: kategori",
+      "settings": {
+        "show_breadcrumbs": {
+          "label": "Tampilkan breadcrumb"
+        },
+        "show_description": {
+          "label": "Deskripsi kategori"
+        },
+        "columns": {
+          "label": "Kolom"
+        }
+      }
+    },
+    "main-store": {
+      "name": "Toko: produk",
+      "settings": {
+        "heading": {
+          "label": "Judul"
+        },
+        "show_servers": {
+          "label": "Tampilkan server"
+        },
+        "featured_server": {
+          "label": "Server unggulan"
+        },
+        "show_status": {
+          "label": "Tampilkan jumlah pemain"
+        },
+        "columns": {
+          "label": "Kolom"
+        }
+      }
+    },
+    "multicolumn": {
+      "name": "Multikolom",
+      "settings": {
+        "heading": {
+          "label": "Judul"
+        },
+        "columns": {
+          "label": "Kolom"
+        },
+        "centered": {
+          "label": "Ratakan judul ke tengah"
+        }
+      },
+      "blocks": {
+        "column": {
+          "name": "Kolom",
+          "settings": {
+            "icon": {
+              "label": "Ikon",
+              "options": {
+                "zap": "Petir",
+                "shield": "Perisai",
+                "clock": "Jam",
+                "star": "Bintang",
+                "chat": "Obrolan",
+                "server": "Server"
+              }
+            },
+            "title": {
+              "label": "Judul"
+            },
+            "text": {
+              "label": "Teks"
+            },
+            "link": {
+              "label": "Tautan"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Multikolom"
+        }
+      }
+    },
+    "rich-text": {
+      "name": "Teks berformat",
+      "settings": {
+        "heading": {
+          "label": "Judul"
+        },
+        "text": {
+          "label": "Teks"
+        },
+        "button_label": {
+          "label": "Label tombol"
+        },
+        "button_link": {
+          "label": "Tautan tombol"
+        },
+        "alignment": {
+          "label": "Perataan",
+          "options": {
+            "left": "Kiri",
+            "center": "Tengah"
+          }
+        },
+        "background": {
+          "label": "Latar",
+          "options": {
+            "none": "Tidak ada",
+            "muted": "Permukaan"
+          }
+        },
+        "narrow": {
+          "label": "Kolom sempit"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Teks berformat"
+        }
+      }
+    },
+    "stats": {
+      "name": "Statistik",
+      "settings": {
+        "heading": {
+          "label": "Judul"
+        },
+        "show_online": {
+          "label": "Pemain online"
+        },
+        "show_members": {
+          "label": "Anggota"
+        },
+        "show_sales": {
+          "label": "Penjualan"
+        },
+        "show_servers": {
+          "label": "Server"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Statistik"
+        }
+      }
+    },
+    "video": {
+      "name": "Video",
+      "settings": {
+        "heading": {
+          "label": "Judul"
+        },
+        "video": {
+          "label": "Tautan video",
+          "info": "Tautan YouTube, Vimeo, atau .mp4"
+        },
+        "caption": {
+          "label": "Keterangan"
+        },
+        "narrow": {
+          "label": "Kolom sempit"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Video"
+        }
+      }
+    },
+    "main-order-complete": {
+      "name": "Hasil pesanan",
+      "settings": {
+        "show_items": {
+          "label": "Tampilkan item yang dipesan"
+        },
+        "account_link": {
+          "label": "Tautan langkah berikutnya",
+          "info": "Tempat pembeli menemukan pembeliannya, mis. /chest atau /licenses"
+        }
+      }
+    },
+    "shared": {
+      "muted_background": {
+        "label": "Latar berbayang"
+      }
+    }
+  },
+  "settings_schema": {
+    "colors": {
+      "name": "Warna (terang)",
+      "settings": {
+        "background": {
+          "label": "Latar"
+        },
+        "surface": {
+          "label": "Permukaan"
+        },
+        "foreground": {
+          "label": "Teks"
+        },
+        "muted": {
+          "label": "Teks redup"
+        },
+        "border": {
+          "label": "Garis tepi"
+        },
+        "primary": {
+          "label": "Utama"
+        },
+        "contrast": {
+          "label": "Teks di atas warna utama"
+        },
+        "accent": {
+          "label": "Aksen"
+        },
+        "success": {
+          "label": "Sukses"
+        },
+        "danger": {
+          "label": "Bahaya"
+        }
+      }
+    },
+    "colors_dark": {
+      "name": "Warna (gelap)",
+      "settings": {
+        "background": {
+          "label": "Latar"
+        },
+        "surface": {
+          "label": "Permukaan"
+        },
+        "foreground": {
+          "label": "Teks"
+        },
+        "muted": {
+          "label": "Teks redup"
+        },
+        "border": {
+          "label": "Garis tepi"
+        },
+        "primary": {
+          "label": "Utama"
+        },
+        "contrast": {
+          "label": "Teks di atas warna utama"
+        },
+        "accent": {
+          "label": "Aksen"
+        }
+      }
+    },
+    "appearance": {
+      "name": "Tampilan",
+      "settings": {
+        "color_scheme": {
+          "label": "Skema warna",
+          "options": {
+            "auto": "Ikuti perangkat",
+            "light": "Terang",
+            "dark": "Gelap"
+          }
+        }
+      }
+    },
+    "typography": {
+      "name": "Tipografi",
+      "settings": {
+        "font_body": {
+          "label": "Font isi",
+          "options": {
+            "system": "Font sistem"
+          }
+        },
+        "font_heading": {
+          "label": "Font judul",
+          "options": {
+            "same": "Sama dengan isi"
+          }
+        },
+        "base_size": {
+          "label": "Ukuran dasar (px)"
+        },
+        "heading_scale": {
+          "label": "Skala judul (%)"
+        }
+      }
+    },
+    "shape": {
+      "name": "Sudut",
+      "settings": {
+        "radius": {
+          "label": "Radius kartu (px)"
+        },
+        "button_radius": {
+          "label": "Radius tombol (px)"
+        }
+      }
+    },
+    "spacing": {
+      "name": "Jarak",
+      "settings": {
+        "section": {
+          "label": "Jarak antarbagian (px)"
+        },
+        "container": {
+          "label": "Lebar halaman (px)"
+        },
+        "gutter": {
+          "label": "Gutter (px)"
+        }
+      }
+    },
+    "home": {
+      "name": "Beranda",
+      "settings": {
+        "featured_category": {
+          "label": "Kategori unggulan",
+          "info": "Bagian \"Produk unggulan\" menampilkan kategori ini"
+        }
+      }
+    }
+  }
+}

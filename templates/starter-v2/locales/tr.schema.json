@@ -1,0 +1,1003 @@
+{
+  "sections": {
+    "announcement-bar": {
+      "name": "Duyuru çubuğu",
+      "settings": {
+        "text": {
+          "label": "Duyuru metni"
+        },
+        "link": {
+          "label": "Bağlantı"
+        },
+        "background": {
+          "label": "Arka plan rengi",
+          "info": "Boşsa tema ana rengi kullanılır"
+        },
+        "foreground": {
+          "label": "Yazı rengi"
+        },
+        "dismissible": {
+          "label": "Kapatılabilir"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Duyuru çubuğu"
+        }
+      }
+    },
+    "cookie-banner": {
+      "name": "Çerez bildirimi",
+      "settings": {
+        "policy_link": {
+          "label": "Politika bağlantısı"
+        }
+      }
+    },
+    "custom-html": {
+      "name": "Özel HTML",
+      "settings": {
+        "paragraph_0": {
+          "content": "Bu alana yazılan HTML olduğu gibi basılır. Güvenmediğiniz kodu eklemeyin."
+        },
+        "html": {
+          "label": "HTML"
+        },
+        "max_width": {
+          "label": "En fazla genişlik (px)"
+        },
+        "padding": {
+          "label": "Üst ve alt boşluk"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Özel HTML"
+        }
+      }
+    },
+    "faq": {
+      "name": "Sıkça sorulan sorular",
+      "settings": {
+        "heading": {
+          "label": "Başlık"
+        },
+        "intro": {
+          "label": "Giriş metni"
+        },
+        "open_first": {
+          "label": "İlk soru açık başlasın"
+        }
+      },
+      "blocks": {
+        "question": {
+          "name": "Soru",
+          "settings": {
+            "question": {
+              "label": "Soru"
+            },
+            "answer": {
+              "label": "Cevap"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Sıkça sorulan sorular"
+        }
+      }
+    },
+    "featured-products": {
+      "name": "Öne çıkan ürünler",
+      "settings": {
+        "heading": {
+          "label": "Başlık"
+        },
+        "category": {
+          "label": "Kategori"
+        },
+        "highlight_product": {
+          "label": "Vurgulanan ürün"
+        },
+        "limit": {
+          "label": "Ürün sayısı"
+        },
+        "columns": {
+          "label": "Sütun"
+        },
+        "show_sold_out": {
+          "label": "Tükenen ürünleri göster"
+        },
+        "view_all_link": {
+          "label": "\"Tümü\" bağlantısı"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Öne çıkan ürünler"
+        }
+      }
+    },
+    "footer": {
+      "name": "Alt bilgi",
+      "settings": {
+        "header_0": {
+          "content": "Telif"
+        },
+        "copyright": {
+          "label": "Telif metni",
+          "info": "Boşsa mağaza adı yazılır"
+        },
+        "paragraph_2": {
+          "content": "\"Crafter ile oluşturuldu\" ibaresi paketinize göre platform tarafından eklenir."
+        },
+        "show_language_selector": {
+          "label": "Dil seçiciyi göster",
+          "info": "Mağazada birden fazla dil açıksa görünür (Ayarlar → Diller)."
+        },
+        "show_currency_selector": {
+          "label": "Para birimi seçiciyi göster",
+          "info": "Müşteri para birimleri açıksa görünür (Ayarlar → Ödeme)."
+        },
+        "selector_style": {
+          "label": "Seçici görünümü",
+          "info": "Açılır liste alt bilgiyi sade tutar; satır içi liste bütün seçenekleri gösterir.",
+          "options": {
+            "dropdown": "Açılır liste",
+            "inline": "Satır içi liste"
+          }
+        }
+      },
+      "blocks": {
+        "links": {
+          "name": "Bağlantı listesi",
+          "settings": {
+            "heading": {
+              "label": "Başlık"
+            },
+            "label_1": {
+              "label": "1. bağlantı metni"
+            },
+            "url_1": {
+              "label": "1. bağlantı"
+            },
+            "label_2": {
+              "label": "2. bağlantı metni"
+            },
+            "url_2": {
+              "label": "2. bağlantı"
+            },
+            "label_3": {
+              "label": "3. bağlantı metni"
+            },
+            "url_3": {
+              "label": "3. bağlantı"
+            },
+            "label_4": {
+              "label": "4. bağlantı metni"
+            },
+            "url_4": {
+              "label": "4. bağlantı"
+            }
+          }
+        },
+        "page_link": {
+          "name": "Sayfa bağlantısı",
+          "settings": {
+            "heading": {
+              "label": "Başlık"
+            },
+            "page": {
+              "label": "Sayfa"
+            },
+            "label": {
+              "label": "Bağlantı metni"
+            }
+          }
+        },
+        "text": {
+          "name": "Metin",
+          "settings": {
+            "heading": {
+              "label": "Başlık"
+            },
+            "text": {
+              "label": "Metin"
+            }
+          }
+        },
+        "social": {
+          "name": "Sosyal medya",
+          "settings": {
+            "heading": {
+              "label": "Başlık"
+            },
+            "website": {
+              "label": "Web sitesi"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Alt bilgi"
+        }
+      }
+    },
+    "header": {
+      "name": "Üst bilgi",
+      "settings": {
+        "logo": {
+          "label": "Logo",
+          "info": "Boşsa mağaza logosu, o da yoksa mağaza adı gösterilir"
+        },
+        "logo_width": {
+          "label": "Logo genişliği"
+        },
+        "menu_alignment": {
+          "label": "Menü hizası",
+          "options": {
+            "left": "Sol",
+            "center": "Orta",
+            "right": "Sağ"
+          }
+        },
+        "sticky": {
+          "label": "Sayfayla birlikte kaysın"
+        },
+        "show_localization": {
+          "label": "Dil ve para birimi seçicilerini göster",
+          "info": "Yalnızca birden fazla dil ya da para birimi açıksa görünür."
+        },
+        "show_search": {
+          "label": "Arama düğmesi"
+        },
+        "show_theme_toggle": {
+          "label": "Açık/koyu tema düğmesi"
+        },
+        "show_account": {
+          "label": "Hesap düğmesi"
+        },
+        "show_cart": {
+          "label": "Sepet düğmesi"
+        }
+      },
+      "blocks": {
+        "link": {
+          "name": "Menü bağlantısı",
+          "settings": {
+            "label": {
+              "label": "Metin"
+            },
+            "url": {
+              "label": "Bağlantı"
+            }
+          }
+        },
+        "cta": {
+          "name": "Öne çıkan düğme",
+          "settings": {
+            "label": {
+              "label": "Metin"
+            },
+            "url": {
+              "label": "Bağlantı"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Üst bilgi"
+        }
+      }
+    },
+    "hero": {
+      "name": "Karşılama alanı",
+      "settings": {
+        "heading": {
+          "label": "Başlık"
+        },
+        "heading_font": {
+          "label": "Başlık yazı tipi",
+          "info": "Boşsa tema başlık yazı tipi kullanılır"
+        },
+        "subheading": {
+          "label": "Alt başlık"
+        },
+        "image": {
+          "label": "Arka plan görseli"
+        },
+        "overlay": {
+          "label": "Görsel karartma"
+        },
+        "text_color": {
+          "label": "Yazı rengi"
+        },
+        "alignment": {
+          "label": "Hizalama",
+          "options": {
+            "left": "Sol",
+            "center": "Orta"
+          }
+        },
+        "height": {
+          "label": "Yükseklik",
+          "options": {
+            "small": "Küçük",
+            "medium": "Orta",
+            "large": "Büyük"
+          }
+        }
+      },
+      "blocks": {
+        "button": {
+          "name": "Düğme",
+          "settings": {
+            "label": {
+              "label": "Metin"
+            },
+            "link": {
+              "label": "Bağlantı"
+            },
+            "style": {
+              "label": "Görünüm",
+              "options": {
+                "primary": "Dolu",
+                "secondary": "Çerçeveli"
+              }
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Karşılama alanı"
+        }
+      }
+    },
+    "image-with-text": {
+      "name": "Görsel ve metin",
+      "settings": {
+        "image": {
+          "label": "Görsel"
+        },
+        "image_position": {
+          "label": "Görsel konumu",
+          "options": {
+            "left": "Solda",
+            "right": "Sağda"
+          }
+        },
+        "image_width": {
+          "label": "Görsel genişliği"
+        },
+        "heading": {
+          "label": "Başlık"
+        },
+        "text": {
+          "label": "Metin"
+        },
+        "button_label": {
+          "label": "Düğme metni"
+        },
+        "button_link": {
+          "label": "Düğme bağlantısı"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Görsel ve metin"
+        }
+      }
+    },
+    "latest-posts": {
+      "name": "Son yazılar",
+      "settings": {
+        "heading": {
+          "label": "Başlık"
+        },
+        "limit": {
+          "label": "Yazı sayısı"
+        },
+        "show_excerpt": {
+          "label": "Özet göster"
+        },
+        "show_date": {
+          "label": "Tarih göster"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Son yazılar"
+        }
+      }
+    },
+    "main-article": {
+      "name": "Blog: yazı",
+      "settings": {
+        "show_image": {
+          "label": "Kapak görseli"
+        },
+        "show_author": {
+          "label": "Yazar"
+        },
+        "show_date": {
+          "label": "Tarih"
+        },
+        "narrow": {
+          "label": "Dar sütun"
+        }
+      }
+    },
+    "main-auth": {
+      "name": "Giriş ve kayıt",
+      "settings": {
+        "intro": {
+          "label": "Giriş metni"
+        },
+        "layout": {
+          "label": "Yerleşim",
+          "options": {
+            "centered": "Ortada kart",
+            "split": "Görselle iki sütun"
+          }
+        },
+        "image": {
+          "label": "Yan görsel",
+          "info": "Yalnızca iki sütunlu yerleşimde"
+        },
+        "show_providers": {
+          "label": "Sosyal giriş düğmeleri"
+        },
+        "show_provider_hints": {
+          "label": "Microsoft düğmesinin altında giriş ipuçları"
+        }
+      }
+    },
+    "main-blog": {
+      "name": "Blog: liste",
+      "settings": {
+        "heading": {
+          "label": "Başlık"
+        },
+        "show_excerpt": {
+          "label": "Özet göster"
+        },
+        "columns": {
+          "label": "Sütun"
+        }
+      }
+    },
+    "main-cart": {
+      "name": "Sepet",
+      "settings": {
+        "heading": {
+          "label": "Başlık"
+        },
+        "note": {
+          "label": "Ödeme notu"
+        },
+        "show_continue": {
+          "label": "Alışverişe devam düğmesi"
+        },
+        "continue_link": {
+          "label": "Alışverişe devam bağlantısı"
+        }
+      }
+    },
+    "main-category": {
+      "name": "Mağaza: ürün listesi",
+      "settings": {
+        "show_breadcrumbs": {
+          "label": "Yol göster"
+        },
+        "show_description": {
+          "label": "Kategori açıklaması"
+        },
+        "show_filters": {
+          "label": "Filtre ve sıralama"
+        },
+        "columns": {
+          "label": "Sütun"
+        }
+      }
+    },
+    "main-forum-category": {
+      "name": "Forum: konular",
+      "settings": {
+        "show_counts": {
+          "label": "Cevap ve görüntülenme sayısı"
+        }
+      }
+    },
+    "main-forum-topic": {
+      "name": "Forum: konu",
+      "settings": {
+        "messages_limit": {
+          "label": "Gösterilecek mesaj"
+        }
+      }
+    },
+    "main-forum": {
+      "name": "Forum: kategoriler",
+      "settings": {
+        "heading": {
+          "label": "Başlık"
+        },
+        "show_statistics": {
+          "label": "İstatistikleri göster"
+        }
+      }
+    },
+    "main-help-category": {
+      "name": "Yardım: kategori",
+      "settings": {
+        "open_first": {
+          "label": "İlk makale açık başlasın"
+        }
+      }
+    },
+    "main-help": {
+      "name": "Yardım merkezi",
+      "settings": {
+        "heading": {
+          "label": "Başlık"
+        },
+        "show_faqs": {
+          "label": "Sık sorulan soruları göster"
+        }
+      }
+    },
+    "main-message": {
+      "name": "Durum mesajı",
+      "settings": {
+        "kind": {
+          "label": "Tür",
+          "options": {
+            "not_found": "Sayfa bulunamadı",
+            "maintenance": "Bakım"
+          }
+        },
+        "heading": {
+          "label": "Başlık",
+          "info": "Boşsa dil dosyasındaki metin"
+        },
+        "text": {
+          "label": "Metin"
+        },
+        "show_buttons": {
+          "label": "Düğmeleri göster"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Durum mesajı"
+        }
+      }
+    },
+    "main-page": {
+      "name": "Sayfa içeriği",
+      "settings": {
+        "show_title": {
+          "label": "Başlığı göster"
+        },
+        "narrow": {
+          "label": "Dar sütun"
+        }
+      }
+    },
+    "main-password": {
+      "name": "Şifre işlemleri",
+      "settings": {
+        "mode": {
+          "label": "Ekran",
+          "options": {
+            "forgot": "Şifremi unuttum",
+            "reset": "Yeni şifre"
+          }
+        }
+      }
+    },
+    "main-product": {
+      "name": "Ürün",
+      "settings": {
+        "show_breadcrumbs": {
+          "label": "Yol göster"
+        },
+        "sticky_info": {
+          "label": "Bilgi alanı kaydırmada sabit kalsın"
+        },
+        "media_ratio": {
+          "label": "Görsel oranı",
+          "options": {
+            "square": "Kare",
+            "portrait": "Dikey",
+            "landscape": "Yatay"
+          }
+        }
+      },
+      "blocks": {
+        "title": {
+          "name": "Ürün adı"
+        },
+        "price": {
+          "name": "Fiyat"
+        },
+        "stock": {
+          "name": "Stok durumu",
+          "settings": {
+            "show_count": {
+              "label": "Kalan adedi göster"
+            }
+          }
+        },
+        "buy_buttons": {
+          "name": "Satın alma düğmesi"
+        },
+        "description": {
+          "name": "Açıklama",
+          "settings": {
+            "show_heading": {
+              "label": "Başlık göster"
+            }
+          }
+        },
+        "features": {
+          "name": "Kategori özellikleri"
+        },
+        "text": {
+          "name": "Metin",
+          "settings": {
+            "text": {
+              "label": "Metin"
+            }
+          }
+        }
+      }
+    },
+    "main-profile": {
+      "name": "Hesap",
+      "settings": {
+        "show_balance": {
+          "label": "Bakiyeyi göster"
+        },
+        "show_top_up": {
+          "label": "Bakiye yükleme düğmesini göster"
+        },
+        "show_wall": {
+          "label": "Profil duvarı"
+        }
+      }
+    },
+    "main-search": {
+      "name": "Arama",
+      "settings": {
+        "limit": {
+          "label": "En fazla sonuç"
+        }
+      }
+    },
+    "main-server": {
+      "name": "Mağaza: kategoriler",
+      "settings": {
+        "show_breadcrumbs": {
+          "label": "Yol göster"
+        },
+        "show_description": {
+          "label": "Kategori açıklaması"
+        },
+        "columns": {
+          "label": "Sütun"
+        }
+      }
+    },
+    "main-store": {
+      "name": "Mağaza: ürünler",
+      "settings": {
+        "heading": {
+          "label": "Başlık"
+        },
+        "show_servers": {
+          "label": "Sunucuları göster"
+        },
+        "featured_server": {
+          "label": "Öne çıkan sunucu"
+        },
+        "show_status": {
+          "label": "Oyuncu sayısını göster"
+        },
+        "columns": {
+          "label": "Sütun"
+        }
+      }
+    },
+    "multicolumn": {
+      "name": "Özellik sütunları",
+      "settings": {
+        "heading": {
+          "label": "Başlık"
+        },
+        "columns": {
+          "label": "Sütun"
+        },
+        "centered": {
+          "label": "Başlığı ortala"
+        }
+      },
+      "blocks": {
+        "column": {
+          "name": "Sütun",
+          "settings": {
+            "icon": {
+              "label": "İkon",
+              "options": {
+                "zap": "Şimşek",
+                "shield": "Kalkan",
+                "clock": "Saat",
+                "star": "Yıldız",
+                "chat": "Sohbet",
+                "server": "Sunucu"
+              }
+            },
+            "title": {
+              "label": "Başlık"
+            },
+            "text": {
+              "label": "Metin"
+            },
+            "link": {
+              "label": "Bağlantı"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Özellik sütunları"
+        }
+      }
+    },
+    "rich-text": {
+      "name": "Zengin metin",
+      "settings": {
+        "heading": {
+          "label": "Başlık"
+        },
+        "text": {
+          "label": "Metin"
+        },
+        "button_label": {
+          "label": "Düğme metni"
+        },
+        "button_link": {
+          "label": "Düğme bağlantısı"
+        },
+        "alignment": {
+          "label": "Hizalama",
+          "options": {
+            "left": "Sol",
+            "center": "Orta"
+          }
+        },
+        "background": {
+          "label": "Arka plan",
+          "options": {
+            "none": "Yok",
+            "muted": "Yüzey rengi"
+          }
+        },
+        "narrow": {
+          "label": "Dar sütun"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Zengin metin"
+        }
+      }
+    },
+    "stats": {
+      "name": "İstatistikler",
+      "settings": {
+        "heading": {
+          "label": "Başlık"
+        },
+        "show_online": {
+          "label": "Çevrimiçi oyuncular"
+        },
+        "show_members": {
+          "label": "Üye sayısı"
+        },
+        "show_sales": {
+          "label": "Satış sayısı"
+        },
+        "show_servers": {
+          "label": "Sunucu sayısı"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "İstatistikler"
+        }
+      }
+    },
+    "video": {
+      "name": "Video",
+      "settings": {
+        "heading": {
+          "label": "Başlık"
+        },
+        "video": {
+          "label": "Video bağlantısı",
+          "info": "YouTube, Vimeo ya da .mp4 bağlantısı"
+        },
+        "caption": {
+          "label": "Açıklama"
+        },
+        "narrow": {
+          "label": "Dar sütun"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Video"
+        }
+      }
+    },
+    "main-order-complete": {
+      "name": "Sipariş sonucu",
+      "settings": {
+        "show_items": {
+          "label": "Sipariş edilen ürünleri göster"
+        },
+        "account_link": {
+          "label": "Sonraki adım bağlantısı",
+          "info": "Alıcının satın aldığını bulacağı yer, ör. /chest ya da /licenses"
+        }
+      }
+    },
+    "shared": {
+      "muted_background": {
+        "label": "Gölgeli arka plan"
+      }
+    }
+  },
+  "settings_schema": {
+    "colors": {
+      "name": "Renkler (açık)",
+      "settings": {
+        "background": {
+          "label": "Arka plan"
+        },
+        "surface": {
+          "label": "Yüzey"
+        },
+        "foreground": {
+          "label": "Yazı"
+        },
+        "muted": {
+          "label": "İkincil yazı"
+        },
+        "border": {
+          "label": "Çizgi"
+        },
+        "primary": {
+          "label": "Ana renk"
+        },
+        "contrast": {
+          "label": "Ana renk üstündeki yazı"
+        },
+        "accent": {
+          "label": "Vurgu"
+        },
+        "success": {
+          "label": "Başarı"
+        },
+        "danger": {
+          "label": "Hata"
+        }
+      }
+    },
+    "colors_dark": {
+      "name": "Renkler (koyu)",
+      "settings": {
+        "background": {
+          "label": "Arka plan"
+        },
+        "surface": {
+          "label": "Yüzey"
+        },
+        "foreground": {
+          "label": "Yazı"
+        },
+        "muted": {
+          "label": "İkincil yazı"
+        },
+        "border": {
+          "label": "Çizgi"
+        },
+        "primary": {
+          "label": "Ana renk"
+        },
+        "contrast": {
+          "label": "Ana renk üstündeki yazı"
+        },
+        "accent": {
+          "label": "Vurgu"
+        }
+      }
+    },
+    "appearance": {
+      "name": "Görünüm",
+      "settings": {
+        "color_scheme": {
+          "label": "Renk modu",
+          "options": {
+            "auto": "Cihaza göre",
+            "light": "Açık",
+            "dark": "Koyu"
+          }
+        }
+      }
+    },
+    "typography": {
+      "name": "Yazı",
+      "settings": {
+        "font_body": {
+          "label": "Metin yazı tipi",
+          "options": {
+            "system": "Sistem yazı tipi"
+          }
+        },
+        "font_heading": {
+          "label": "Başlık yazı tipi",
+          "options": {
+            "same": "Metinle aynı"
+          }
+        },
+        "base_size": {
+          "label": "Metin boyutu (px)"
+        },
+        "heading_scale": {
+          "label": "Başlık oranı (%)"
+        }
+      }
+    },
+    "shape": {
+      "name": "Köşeler",
+      "settings": {
+        "radius": {
+          "label": "Kart köşesi (px)"
+        },
+        "button_radius": {
+          "label": "Düğme köşesi (px)"
+        }
+      }
+    },
+    "spacing": {
+      "name": "Boşluklar",
+      "settings": {
+        "section": {
+          "label": "Bölüm aralığı (px)"
+        },
+        "container": {
+          "label": "Sayfa genişliği (px)"
+        },
+        "gutter": {
+          "label": "Kenar boşluğu (px)"
+        }
+      }
+    },
+    "home": {
+      "name": "Ana sayfa",
+      "settings": {
+        "featured_category": {
+          "label": "Öne çıkan kategori",
+          "info": "\"Öne çıkan ürünler\" bölümü bu kategorinin ürünlerini gösterir"
+        }
+      }
+    }
+  }
+}

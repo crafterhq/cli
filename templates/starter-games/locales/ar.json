@@ -1,0 +1,88 @@
+{
+  "games": {
+    "servers": {
+      "address": "عنوان الخادم",
+      "open_store": "فتح المتجر",
+      "players_online": "اللاعبون المتصلون: {{ online }}",
+      "servers_online": "الخوادم المتصلة: {{ online }}"
+    },
+    "ranks": {
+      "most_popular": "الأكثر شيوعًا"
+    },
+    "chest": {
+      "title": "الصندوق",
+      "use": "استخدام",
+      "used": "مُستخدَم",
+      "received": "تاريخ الاستلام",
+      "empty": "صندوقك فارغ.",
+      "login": "سجّل الدخول لعرض صندوقك.",
+      "use_success": "تم الإرسال إلى الخادم. ادخل اللعبة لاستلامه."
+    },
+    "vote": {
+      "title": "التصويت",
+      "open": "صوّت",
+      "claim": "استلام المكافأة",
+      "cooldown": "فترة الانتظار: {{ hours }} س",
+      "empty": "لا توجد مواقع تصويت بعد.",
+      "claimed": "تم استلام المكافأة."
+    },
+    "punishments": {
+      "title": "العقوبات",
+      "player": "اللاعب",
+      "type": "النوع",
+      "reason": "السبب",
+      "staff": "المشرف",
+      "date": "التاريخ",
+      "expires": "ينتهي",
+      "permanent": "دائم",
+      "expired": "منتهية",
+      "empty": "لا توجد عقوبات لعرضها.",
+      "types": {
+        "all": "الكل",
+        "ban": "حظر",
+        "mute": "كتم",
+        "kick": "طرد",
+        "warn": "تحذير"
+      }
+    },
+    "discord": {
+      "join": "انضم إلى Discord الخاص بنا"
+    },
+    "account": {
+      "minecraft_title": "حساب Minecraft",
+      "verified": "موثَّق عبر Microsoft",
+      "edition_java": "Java Edition",
+      "edition_bedrock": "Bedrock Edition",
+      "connect": "ربط حساب Microsoft",
+      "connect_hint": "يجب أن يطابق اسم المستخدم في الموقع اسمك في Minecraft.",
+      "unlink": "إلغاء الربط"
+    }
+  },
+  "content": {
+    "games": {
+      "hero_heading": "خادمك، مجتمعك",
+      "hero_subheading": "الرتب ومستحضرات المظهر والصناديق تصلك داخل اللعبة فور الدفع.",
+      "vote_button": "صوّت لنا",
+      "servers_heading": "خوادمنا",
+      "ranks_heading": "الرتب",
+      "ranks_text": "ادعم الخادم واحصل على مزايا إضافية.",
+      "cosmetics_heading": "مستحضرات المظهر",
+      "cosmetics_text": "تميَّز بالحيوانات الأليفة والمسارات والقبعات.",
+      "discord_heading": "انضم إلى المجتمع",
+      "discord_text": "<p>الفعاليات والمسابقات والدعم على Discord الخاص بنا.</p>",
+      "discord_button": "انضم إلى Discord",
+      "faq_join_question": "كيف أنضم إلى الخادم؟",
+      "faq_join_answer": "<p>انسخ عنوان الخادم أعلاه وأضفه إلى قائمة الخوادم في لعبتك.</p>",
+      "faq_chest_question": "ما هو الصندوق؟",
+      "faq_chest_answer": "<p>تنتظر مشترياتك في صندوقك حتى تستلمها داخل اللعبة، فلا يضيع شيء وأنت غير متصل.</p>",
+      "chest_text": "تنتظر هنا العناصر التي اشتريتها أو استلمتها حتى تستخدمها داخل اللعبة.",
+      "vote_text": "صوّت لنا يوميًا على هذه المواقع واستلم مكافأتك.",
+      "punishments_text": "عمليات الحظر والكتم والتحذيرات على خوادمنا.",
+      "auth_intro": "سجّل الدخول بحساب اللعبة لتصلك مشترياتك.",
+      "open_chest": "افتح صندوقي",
+      "vote": "التصويت",
+      "punishments": "العقوبات",
+      "chest": "الصندوق"
+    }
+  }
+}

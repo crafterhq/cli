@@ -1,0 +1,78 @@
+{
+  "sections": {
+    "server-list": {
+      "name": "Seznam serverů",
+      "settings": {
+        "show_address": {
+          "label": "Adresa serveru s tlačítkem kopírovat"
+        },
+        "show_game": {
+          "label": "Zobrazit hru"
+        }
+      }
+    },
+    "rank-tiers": {
+      "name": "Ranky a kosmetika",
+      "settings": {
+        "category": {
+          "info": "Prázdné: všechny produkty obchodu"
+        },
+        "show_images": {
+          "label": "Zobrazit obrázky"
+        },
+        "show_description": {
+          "label": "Zobrazit popis"
+        }
+      }
+    },
+    "main-chest": {
+      "name": "Truhla",
+      "settings": {
+        "show_used": {
+          "label": "Zobrazit použité předměty"
+        }
+      }
+    },
+    "main-vote": {
+      "name": "Hlasování"
+    },
+    "main-punishments": {
+      "name": "Tresty",
+      "settings": {
+        "show_filters": {
+          "label": "Filtry podle typu"
+        },
+        "show_staff": {
+          "label": "Zobrazit člena týmu"
+        }
+      }
+    },
+    "discord-widget": {
+      "name": "Discord",
+      "settings": {
+        "invite_url": {
+          "label": "Pozvánka"
+        },
+        "server_id": {
+          "label": "ID serveru pro widget",
+          "info": "Zapni widget v nastavení Discord serveru a vlož ID serveru. Nech prázdné, pokud ho nechceš zobrazit."
+        },
+        "widget_theme": {
+          "label": "Motiv widgetu",
+          "options": {
+            "dark": "Tmavé",
+            "light": "Světlé"
+          }
+        }
+      }
+    },
+    "player-account": {
+      "name": "Účet Minecraft",
+      "settings": {
+        "show_uuid": {
+          "label": "Zobrazit UUID s tlačítkem kopírovat"
+        }
+      }
+    }
+  }
+}

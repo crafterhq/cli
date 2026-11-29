@@ -1,0 +1,78 @@
+{%- assign s = section.settings -%}
+<div class="section">
+  <div class="container">
+    <div class="section-heading"><h2>{{ s.heading }}</h2></div>
+    {%- if s.intro != blank -%}<p class="muted">{{ s.intro }}</p>{%- endif -%}
+    <div class="faq">
+      {%- for block in section.blocks -%}
+        <details {{ block.crafter_attributes }}{% if forloop.first and s.open_first %} open{% endif %}>
+          <summary>{{ block.settings.question }}</summary>
+          <div class="rte">{{ block.settings.answer | raw }}</div>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.faq.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.faq.settings.heading.label",
+      "default": "t:content.faq.heading"
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "t:sections.faq.settings.intro.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "open_first",
+      "label": "t:sections.faq.settings.open_first.label",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "t:sections.faq.blocks.question.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "t:sections.faq.blocks.question.settings.question.label",
+          "default": "t:content.faq.delivery_question"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "t:sections.faq.blocks.question.settings.answer.label",
+          "default": "t:content.faq.delivery_answer"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "t:sections.faq.presets.preset_1.name",
+      "blocks": [
+        {
+          "type": "question"
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "t:content.faq.refund_question",
+            "answer": "t:content.faq.refund_answer"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

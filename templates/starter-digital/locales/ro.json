@@ -1,0 +1,92 @@
+{
+  "digital": {
+    "pricing": {
+      "details": "Vezi detalii"
+    },
+    "licenses": {
+      "title": "Licențe și descărcări",
+      "empty": "Nu ai încă nicio licență.",
+      "key": "Cheie de licență",
+      "status": {
+        "active": "Activă",
+        "revoked": "Revocată",
+        "expired": "Expirată"
+      },
+      "revoked_reason": "Motiv",
+      "activations": "Activări",
+      "unlimited": "Nelimitat",
+      "expires": "Expiră",
+      "purchased": "Cumpărat",
+      "downloads": "Descărcări",
+      "download": "Descarcă",
+      "latest": "Cea mai nouă",
+      "version": "Versiune",
+      "file": "Fișier",
+      "size": "Dimensiune",
+      "download_error": "Descărcarea nu a putut porni. Încearcă din nou.",
+      "need_help": "Ai nevoie de ajutor?",
+      "contact_support": "Contactează asistența"
+    },
+    "changelog": {
+      "all": "Toate versiunile",
+      "empty": "Nu există încă versiuni.",
+      "version": "Versiunea {{ version }}"
+    },
+    "units": {
+      "b": "B",
+      "kb": "KB",
+      "mb": "MB",
+      "gb": "GB"
+    }
+  },
+  "content": {
+    "digital": {
+      "hero_heading": "Software care funcționează din ziua cumpărării",
+      "hero_subheading": "Chei de licență imediate, descărcări și actualizări gratuite pentru fiecare plan.",
+      "see_pricing": "Vezi prețurile",
+      "read_docs": "Citește documentația",
+      "features_heading": "De ce ne aleg clienții",
+      "feature_instant": "Livrare imediată",
+      "feature_instant_text": "Cheia de licență și linkul de descărcare apar imediat după plată.",
+      "feature_updates": "Actualizări gratuite",
+      "feature_updates_text": "Fiecare versiune nouă este în contul tău cât timp licența e activă.",
+      "pricing_heading": "Prețuri",
+      "pricing_text": "Alege planul potrivit. Prețurile sunt afișate în moneda ta.",
+      "pricing_note": "Taxele se calculează la plată.",
+      "per_year": "/ an",
+      "most_popular": "Cel mai popular",
+      "plan_starter_features": "1 dispozitiv\nToate funcțiile de bază\nAsistență prin e-mail",
+      "plan_pro_features": "3 dispozitive\nToate funcțiile\nAsistență prioritară",
+      "plan_team_features": "10 dispozitive\nGestionarea echipei\nAsistență dedicată",
+      "changelog_heading": "Noutăți",
+      "release_110": "<p>Pornire mai rapidă și o temă întunecată nouă.</p>",
+      "release_100": "<p>Prima versiune publică.</p>",
+      "resources_heading": "Resurse",
+      "docs": "Documentație",
+      "docs_text": "Ghiduri de instalare și utilizare.",
+      "my_licenses": "Licențele mele",
+      "my_licenses_text": "Chei de licență și descărcări pentru achizițiile tale.",
+      "support": "Asistență",
+      "support_text": "Întrebări despre licență? Suntem aici să te ajutăm.",
+      "faq_delivery_question": "Cum primesc produsul?",
+      "faq_delivery_answer": "<p>Imediat după plată, cheia de licență și descărcarea apar pe pagina Licențe și în e-mail.</p>",
+      "faq_devices_question": "Pe câte dispozitive îl pot folosi?",
+      "faq_devices_answer": "<p>Fiecare plan indică numărul de activări. Pagina Licențe arată câte ai folosit.</p>",
+      "faq_updates_question": "Actualizările sunt incluse?",
+      "faq_updates_answer": "<p>Da. Versiunile noi sunt gratuite cât timp licența e activă.</p>",
+      "products": "Produse",
+      "pricing": "Prețuri",
+      "changelog": "Jurnal de modificări",
+      "announcement": "A apărut versiunea 1.1: vezi noutățile",
+      "footer_text": "<p>Produse digitale cu livrare imediată.</p>",
+      "licenses_text": "Chei de licență și descărcări pentru tot ce ai cumpărat.",
+      "view_licenses": "Vezi licențele mele",
+      "product_delivery_text": "<p>Cheia de licență și linkul de descărcare sunt livrate imediat după plată.</p>",
+      "whats_included": "Ce include",
+      "included_key": "Cheie de licență",
+      "included_key_text": "O cheie personală pentru activarea produsului.",
+      "included_download": "Descărcare",
+      "included_download_text": "Cea mai nouă versiune, iar cele vechi în contul tău."
+    }
+  }
+}

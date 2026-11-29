@@ -1,7 +1,7 @@
 import * as path from 'path';
 
 /**
- * ZIP archive builder fully compatible with different archiver versions (v7 function vs v8 ZipArchive class)
+ * ZIP archive builder compatible with different archiver versions (v7 function vs v8 ZipArchive class)
  * and with CommonJS/ESM environments.
  */
 export function createZipArchive(options: any = { zlib: { level: 6 } }): any {
@@ -21,7 +21,7 @@ export function createZipArchive(options: any = { zlib: { level: 6 } }): any {
             return archiverModule.default('zip', options);
         }
     }
-    throw new Error('Could not initialize the ZIP archiver module.');
+    throw new Error('ZIP arşivleyici modülü başlatılamadı.');
 }
 
 /** Adds the given theme files (relative keys) to the archive */
@@ -31,7 +31,7 @@ export function addThemeFiles(archive: any, projectDir: string, files: string[])
     }
 }
 
-/** ZIPs the given theme files in memory */
+/** Zips the given theme files in memory */
 export function createThemeZipBuffer(projectDir: string, files: string[], level = 6): Promise<Buffer> {
     return new Promise<Buffer>((resolve, reject) => {
         const bufs: Buffer[] = [];

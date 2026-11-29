@@ -1,0 +1,78 @@
+{
+  "sections": {
+    "server-list": {
+      "name": "服务器列表",
+      "settings": {
+        "show_address": {
+          "label": "带复制按钮的服务器地址"
+        },
+        "show_game": {
+          "label": "显示游戏"
+        }
+      }
+    },
+    "rank-tiers": {
+      "name": "等级与装扮",
+      "settings": {
+        "category": {
+          "info": "留空：商店的所有商品"
+        },
+        "show_images": {
+          "label": "显示图片"
+        },
+        "show_description": {
+          "label": "显示描述"
+        }
+      }
+    },
+    "main-chest": {
+      "name": "箱子",
+      "settings": {
+        "show_used": {
+          "label": "显示已使用的物品"
+        }
+      }
+    },
+    "main-vote": {
+      "name": "投票"
+    },
+    "main-punishments": {
+      "name": "处罚",
+      "settings": {
+        "show_filters": {
+          "label": "类型筛选"
+        },
+        "show_staff": {
+          "label": "显示执行人"
+        }
+      }
+    },
+    "discord-widget": {
+      "name": "Discord",
+      "settings": {
+        "invite_url": {
+          "label": "邀请链接"
+        },
+        "server_id": {
+          "label": "小组件使用的服务器 ID",
+          "info": "在 Discord 服务器设置中开启小组件，然后粘贴服务器 ID。留空则不显示。"
+        },
+        "widget_theme": {
+          "label": "小组件主题",
+          "options": {
+            "dark": "深色",
+            "light": "浅色"
+          }
+        }
+      }
+    },
+    "player-account": {
+      "name": "Minecraft 账号",
+      "settings": {
+        "show_uuid": {
+          "label": "显示 UUID 及复制按钮"
+        }
+      }
+    }
+  }
+}

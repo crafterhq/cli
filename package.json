@@ -1,7 +1,24 @@
 {
-  "name": "@crafter-cms/cli",
-  "version": "1.0.7",
-  "description": "Crafter theme CLI",
+  "name": "@crafterhq/cli",
+  "version": "2.0.0",
+  "description": "Crafter theme CLI: develop, check and publish Crafter store themes",
+  "keywords": [
+    "crafter",
+    "theme",
+    "cli",
+    "liquid",
+    "storefront"
+  ],
+  "homepage": "https://docs.crafter.net.tr/en/developers/themes/cli",
+  "author": "Crafter",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/crafterhq/cli.git"
+  },
+  "bugs": {
+    "url": "https://github.com/crafterhq/cli/issues"
+  },
+  "license": "Apache-2.0",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "bin": {
@@ -11,17 +28,19 @@
     "/bin",
     "/dist",
     "/templates",
-    "/oclif.manifest.json"
+    "/oclif.manifest.json",
+    "/CHANGELOG.md",
+    "/NOTICE",
+    "/README.md",
+    "/LICENSE"
   ],
   "scripts": {
     "build": "shx rm -rf dist && tsc -b",
     "postpack": "shx rm -f oclif.manifest.json",
-    "prepack": "npm run build && npx oclif manifest",
+    "prepack": "npm run build && oclif manifest",
     "test": "vitest run",
     "version": "git add README.md"
   },
-  "author": "Crafter CMS",
-  "license": "Apache-2.0",
   "dependencies": {
     "@inquirer/prompts": "^7.0.0",
     "@oclif/core": "^4.1.0",
@@ -30,29 +49,28 @@
     "chalk": "^4.1.2",
     "chokidar": "^5.0.0",
     "cli-table3": "^0.6.5",
-    "form-data": "^4.0.5",
     "fs-extra": "^11.3.0",
-    "glob": "^13.0.6",
-    "http-proxy": "^1.18.1",
-    "jwt-decode": "^4.0.0",
+    "liquidjs": "^10.27.2",
+    "minimatch": "^11.0.9",
     "open": "^11.0.0",
     "ora": "^5.4.1",
-    "semver": "^7.7.1",
+    "smol-toml": "^1.9.1",
     "ws": "^8.21.0"
   },
   "devDependencies": {
     "@oclif/test": "^4.1.0",
     "@types/archiver": "^8.0.0",
-    "@types/form-data": "^2.2.1",
     "@types/fs-extra": "^11.0.4",
-    "@types/http-proxy": "^1.17.17",
     "@types/node": "^20.0.0",
-    "@types/semver": "^7.5.8",
     "@types/ws": "^8.18.1",
+    "oclif": "^4.24.0",
     "shx": "^0.3.4",
     "ts-node": "^10.9.2",
     "typescript": "^5.0.0",
     "vitest": "^3.2.7"
+  },
+  "optionalDependencies": {
+    "@napi-rs/keyring": "^2.1.2"
   },
   "oclif": {
     "bin": "crafter",
@@ -62,7 +80,20 @@
     "topics": {
       "config": {
         "description": "Manage Crafter CLI configuration"
+      },
+      "theme": {
+        "description": "Crafter theme development"
+      },
+      "listing": {
+        "description": "Marketplace store page from listing/*.md"
       }
     }
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }

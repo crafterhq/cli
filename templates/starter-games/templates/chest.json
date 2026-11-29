@@ -1,0 +1,6 @@
+{
+  "sections": {
+    "main": { "type": "main-chest", "settings": { "show_used": true } }
+  },
+  "order": ["main"]
+}

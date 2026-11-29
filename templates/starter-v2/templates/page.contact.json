@@ -1,0 +1,15 @@
+{
+  "sections": {
+    "main": { "type": "main-page", "settings": { "narrow": true } },
+    "channels": {
+      "type": "multicolumn",
+      "settings": { "heading": "t:content.contact.heading", "columns": "2" },
+      "blocks": {
+        "support": { "type": "column", "settings": { "icon": "chat", "title": "t:content.contact.support_title", "text": "t:content.contact.support_text", "link": "/support" } },
+        "help": { "type": "column", "settings": { "icon": "star", "title": "t:content.contact.help_title", "text": "t:content.contact.help_text", "link": "/help" } }
+      },
+      "block_order": ["support", "help"]
+    }
+  },
+  "order": ["main", "channels"]
+}

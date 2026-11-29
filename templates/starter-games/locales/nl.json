@@ -1,0 +1,88 @@
+{
+  "games": {
+    "servers": {
+      "address": "Serveradres",
+      "open_store": "Winkel openen",
+      "players_online": "Spelers online: {{ online }}",
+      "servers_online": "Servers online: {{ online }}"
+    },
+    "ranks": {
+      "most_popular": "Populairst"
+    },
+    "chest": {
+      "title": "Kist",
+      "use": "Gebruiken",
+      "used": "Gebruikt",
+      "received": "Ontvangen op",
+      "empty": "Je kist is leeg.",
+      "login": "Log in om je kist te bekijken.",
+      "use_success": "Naar de server gestuurd. Ga het spel in om het te ontvangen."
+    },
+    "vote": {
+      "title": "Stemmen",
+      "open": "Stemmen",
+      "claim": "Beloning ophalen",
+      "cooldown": "Wachttijd: {{ hours }} u",
+      "empty": "Er zijn nog geen stemsites.",
+      "claimed": "Beloning opgehaald."
+    },
+    "punishments": {
+      "title": "Straffen",
+      "player": "Speler",
+      "type": "Soort",
+      "reason": "Reden",
+      "staff": "Staflid",
+      "date": "Datum",
+      "expires": "Eindigt",
+      "permanent": "Permanent",
+      "expired": "Verlopen",
+      "empty": "Geen straffen om te tonen.",
+      "types": {
+        "all": "Alle",
+        "ban": "Ban",
+        "mute": "Mute",
+        "kick": "Kick",
+        "warn": "Waarschuwing"
+      }
+    },
+    "discord": {
+      "join": "Word lid van onze Discord"
+    },
+    "account": {
+      "minecraft_title": "Minecraft-account",
+      "verified": "Geverifieerd met Microsoft",
+      "edition_java": "Java Edition",
+      "edition_bedrock": "Bedrock Edition",
+      "connect": "Microsoft-account koppelen",
+      "connect_hint": "Je gebruikersnaam op de site moet overeenkomen met je Minecraft-naam.",
+      "unlink": "Ontkoppelen"
+    }
+  },
+  "content": {
+    "games": {
+      "hero_heading": "Jouw server, jouw community",
+      "hero_subheading": "Ranks, cosmetica en kratten worden direct na betaling in het spel geleverd.",
+      "vote_button": "Stem op ons",
+      "servers_heading": "Onze servers",
+      "ranks_heading": "Ranks",
+      "ranks_text": "Steun de server en ontgrendel extra voordelen.",
+      "cosmetics_heading": "Cosmetica",
+      "cosmetics_text": "Val op met huisdieren, sporen en hoeden.",
+      "discord_heading": "Word lid van de community",
+      "discord_text": "<p>Evenementen, giveaways en support vind je op onze Discord.</p>",
+      "discord_button": "Discord joinen",
+      "faq_join_question": "Hoe join ik de server?",
+      "faq_join_answer": "<p>Kopieer het serveradres hierboven en voeg het toe aan de serverlijst in je spel.</p>",
+      "faq_chest_question": "Wat is de kist?",
+      "faq_chest_answer": "<p>Gekochte items wachten in je kist tot je ze in het spel ophaalt, dus je mist niets als je offline bent.</p>",
+      "chest_text": "Gekochte of ontvangen items wachten hier tot je ze in het spel gebruikt.",
+      "vote_text": "Stem elke dag op ons op deze sites en haal je beloning op.",
+      "punishments_text": "Bans, mutes en waarschuwingen op onze servers.",
+      "auth_intro": "Meld je aan met je game-account zodat je aankopen geleverd worden.",
+      "open_chest": "Mijn kist openen",
+      "vote": "Stemmen",
+      "punishments": "Straffen",
+      "chest": "Kist"
+    }
+  }
+}

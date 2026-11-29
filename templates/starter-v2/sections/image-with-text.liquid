@@ -1,0 +1,89 @@
+{%- assign s = section.settings -%}
+<div class="section">
+  <div class="container">
+    <div class="image-with-text image-with-text--{{ s.image_position }}" style="--iwt-media: {{ s.image_width }}%;">
+      <div class="image-with-text__media">
+        {%- if s.image != blank -%}
+          <img src="{{ s.image }}" alt="{{ s.heading }}" loading="lazy" width="800" height="600">
+        {%- else -%}
+          <span class="placeholder">{% render 'icon', name: 'box' %}</span>
+        {%- endif -%}
+      </div>
+      <div class="stack">
+        {%- if s.heading != blank -%}<h2>{{ s.heading }}</h2>{%- endif -%}
+        {%- if s.text != blank -%}<div class="rte">{{ s.text | raw }}</div>{%- endif -%}
+        {%- if s.button_label != blank -%}
+          <p><a class="button button--primary" href="{{ s.button_link | default: '/' }}">{{ s.button_label }}</a></p>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.image-with-text.name",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.image-with-text.settings.image.label"
+    },
+    {
+      "type": "radio",
+      "id": "image_position",
+      "label": "t:sections.image-with-text.settings.image_position.label",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:sections.image-with-text.settings.image_position.options.left"
+        },
+        {
+          "value": "right",
+          "label": "t:sections.image-with-text.settings.image_position.options.right"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "image_width",
+      "label": "t:sections.image-with-text.settings.image_width.label",
+      "min": 30,
+      "max": 70,
+      "step": 5,
+      "unit": "%",
+      "default": 50
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.image-with-text.settings.heading.label",
+      "default": "t:content.events.heading"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:sections.image-with-text.settings.text.label",
+      "default": "t:content.events.text"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:sections.image-with-text.settings.button_label.label",
+      "default": "t:content.events.button"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:sections.image-with-text.settings.button_link.label",
+      "default": "/posts"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.image-with-text.presets.preset_1.name"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,92 @@
+{
+  "digital": {
+    "pricing": {
+      "details": "Ver detalles"
+    },
+    "licenses": {
+      "title": "Licencias y descargas",
+      "empty": "Todavía no tienes licencias.",
+      "key": "Clave de licencia",
+      "status": {
+        "active": "Activa",
+        "revoked": "Revocada",
+        "expired": "Caducada"
+      },
+      "revoked_reason": "Motivo",
+      "activations": "Activaciones",
+      "unlimited": "Ilimitado",
+      "expires": "Caduca",
+      "purchased": "Comprado el",
+      "downloads": "Descargas",
+      "download": "Descargar",
+      "latest": "Más reciente",
+      "version": "Versión",
+      "file": "Archivo",
+      "size": "Tamaño",
+      "download_error": "No se pudo iniciar la descarga. Inténtalo de nuevo.",
+      "need_help": "¿Necesitas ayuda?",
+      "contact_support": "Contactar con soporte"
+    },
+    "changelog": {
+      "all": "Todas las versiones",
+      "empty": "Todavía no hay versiones.",
+      "version": "Versión {{ version }}"
+    },
+    "units": {
+      "b": "B",
+      "kb": "KB",
+      "mb": "MB",
+      "gb": "GB"
+    }
+  },
+  "content": {
+    "digital": {
+      "hero_heading": "Software que funciona desde el día de la compra",
+      "hero_subheading": "Claves de licencia al instante, descargas y actualizaciones gratuitas en todos los planes.",
+      "see_pricing": "Ver precios",
+      "read_docs": "Leer la documentación",
+      "features_heading": "Por qué nos eligen",
+      "feature_instant": "Entrega inmediata",
+      "feature_instant_text": "Tu clave de licencia y tu enlace de descarga aparecen justo después del pago.",
+      "feature_updates": "Actualizaciones gratuitas",
+      "feature_updates_text": "Cada nueva versión está en tu cuenta mientras tu licencia esté activa.",
+      "pricing_heading": "Precios",
+      "pricing_text": "Elige el plan que te encaje. Los precios se muestran en tu moneda.",
+      "pricing_note": "Los impuestos se calculan al pagar.",
+      "per_year": "/ año",
+      "most_popular": "El más popular",
+      "plan_starter_features": "1 dispositivo\nTodas las funciones básicas\nSoporte por correo",
+      "plan_pro_features": "3 dispositivos\nTodas las funciones\nSoporte prioritario",
+      "plan_team_features": "10 dispositivos\nGestión de equipos\nSoporte dedicado",
+      "changelog_heading": "Novedades",
+      "release_110": "<p>Inicio más rápido y un nuevo tema oscuro.</p>",
+      "release_100": "<p>Primera versión pública.</p>",
+      "resources_heading": "Recursos",
+      "docs": "Documentación",
+      "docs_text": "Guías para instalar y usar el producto.",
+      "my_licenses": "Mis licencias",
+      "my_licenses_text": "Claves de licencia y descargas de tus compras.",
+      "support": "Soporte",
+      "support_text": "¿Dudas sobre tu licencia? Estamos aquí para ayudarte.",
+      "faq_delivery_question": "¿Cómo recibo mi producto?",
+      "faq_delivery_answer": "<p>Justo después del pago, tu clave de licencia y la descarga aparecen en la página Licencias y en tu correo.</p>",
+      "faq_devices_question": "¿En cuántos dispositivos puedo usarlo?",
+      "faq_devices_answer": "<p>Cada plan indica su número de activaciones. En la página Licencias ves cuántas has usado.</p>",
+      "faq_updates_question": "¿Las actualizaciones están incluidas?",
+      "faq_updates_answer": "<p>Sí. Las nuevas versiones son gratis mientras tu licencia esté activa.</p>",
+      "products": "Productos",
+      "pricing": "Precios",
+      "changelog": "Registro de cambios",
+      "announcement": "Ya está aquí la versión 1.1: descubre las novedades",
+      "footer_text": "<p>Productos digitales con entrega inmediata.</p>",
+      "licenses_text": "Claves de licencia y descargas de todo lo que compraste.",
+      "view_licenses": "Ver mis licencias",
+      "product_delivery_text": "<p>Tu clave de licencia y el enlace de descarga se entregan al instante tras el pago.</p>",
+      "whats_included": "Qué incluye",
+      "included_key": "Clave de licencia",
+      "included_key_text": "Una clave personal para activar el producto.",
+      "included_download": "Descarga",
+      "included_download_text": "La última versión, y las anteriores en tu cuenta."
+    }
+  }
+}

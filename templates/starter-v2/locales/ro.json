@@ -1,0 +1,302 @@
+{
+  "general": {
+    "skip_to_content": "Salt la conținut",
+    "menu": "Meniu",
+    "main_menu": "Meniu principal",
+    "close": "Închide",
+    "theme_toggle": "Temă luminoasă/întunecată",
+    "view_all": "Vezi tot",
+    "read_more": "Citește mai mult",
+    "back_home": "Înapoi la prima pagină",
+    "website": "Site web",
+    "video": "Video",
+    "social": {
+      "discord": "Discord",
+      "youtube": "YouTube"
+    },
+    "copy": "Copiază",
+    "copied": "Copiat"
+  },
+  "product": {
+    "add_to_cart": "Adaugă în coș",
+    "added": "Adăugat în coș",
+    "sold_out": "Stoc epuizat",
+    "in_stock": "În stoc",
+    "stock_left": "Rămase",
+    "sale": "Reducere",
+    "regular_price": "Preț obișnuit",
+    "description": "Descriere",
+    "empty": "Încă nu există produse aici.",
+    "not_found": "Produsul nu a fost găsit",
+    "delivery_servers": "Livrat pe"
+  },
+  "cart": {
+    "title": "Coș",
+    "empty": "Coșul tău este gol.",
+    "continue": "Continuă cumpărăturile",
+    "summary": "Sumarul comenzii",
+    "subtotal": "Subtotal",
+    "total": "Total",
+    "checkout": "Finalizează comanda",
+    "remove": "Elimină",
+    "increase": "Mărește cantitatea",
+    "decrease": "Micșorează cantitatea",
+    "estimated": "Sumă estimativă; suma finală se stabilește la plată.",
+    "coupon": {
+      "label": "Cod cupon",
+      "apply": "Aplică",
+      "applied": "Cupon aplicat",
+      "remove": "Elimină cuponul {{ code }}",
+      "discount": "Reducere ({{ code }})",
+      "free_product": "Un produs cadou se adaugă la comanda ta.",
+      "removed": "Cuponul {{ code }} nu mai este valabil și a fost eliminat.",
+      "error": "Cuponul nu a putut fi aplicat. Încearcă din nou.",
+      "remove_error": "Cuponul nu a putut fi eliminat. Încearcă din nou.",
+      "errors": {
+        "not_found": "Acest cod de cupon nu există.",
+        "inactive": "Acest cupon nu este activ momentan.",
+        "usage_limit_reached": "Acest cupon a atins limita de utilizări.",
+        "already_used_by_user": "Ai folosit deja acest cupon.",
+        "not_assigned_to_user": "Acest cupon nu este disponibil pentru contul tău.",
+        "cart_total_below_minimum": "Acest cupon necesită un coș de cel puțin {{ amount }}.",
+        "invalid_for_product": "Acest cupon nu se aplică produselor din coșul tău.",
+        "invalid_type": "Acest cupon nu poate fi folosit pentru această comandă."
+      }
+    }
+  },
+  "store": {
+    "title": "Magazin",
+    "no_servers": "Încă nu a fost adăugat niciun server.",
+    "no_categories": "Acest server nu are încă nicio categorie.",
+    "players_online": "Online",
+    "filter": "Filtrează produsele",
+    "sort": "Sortează",
+    "sort_default": "Recomandate",
+    "sort_price_asc": "Preț: crescător",
+    "sort_price_desc": "Preț: descrescător",
+    "sort_name": "Nume",
+    "price_min": "Preț minim",
+    "price_max": "Preț maxim",
+    "apply": "Aplică",
+    "reset": "Resetează",
+    "product_count": "Produse",
+    "servers": "Servere",
+    "categories": "Categorii",
+    "all_products": "Toate produsele",
+    "sort_newest": "Cele mai noi",
+    "pagination": "Pagini",
+    "previous_page": "Anterioara",
+    "next_page": "Următoarea"
+  },
+  "auth": {
+    "login_title": "Autentificare",
+    "register_title": "Înregistrare",
+    "username": "Nume de utilizator",
+    "email": "E-mail",
+    "password": "Parolă",
+    "confirm_password": "Confirmă parola",
+    "new_password": "Parolă nouă",
+    "submit_login": "Autentifică-te",
+    "submit_register": "Creează cont",
+    "no_account": "Nu ai cont?",
+    "have_account": "Ai deja cont?",
+    "forgot": "Ai uitat parola?",
+    "forgot_title": "Resetează parola",
+    "forgot_text": "Introdu adresa de e-mail a contului și îți vom trimite un link de resetare.",
+    "send_link": "Trimite linkul",
+    "reset_title": "Setează o parolă nouă",
+    "reset_submit": "Salvează parola",
+    "back_to_login": "Înapoi la autentificare",
+    "or": "sau",
+    "continue_with": "Continuă cu",
+    "success_forgot": "Dacă adresa de e-mail este înregistrată, am trimis un link de resetare.",
+    "success_reset": "Parola a fost actualizată. Te redirecționăm către autentificare.",
+    "error_generic": "A apărut o eroare. Verifică datele și încearcă din nou.",
+    "logout": "Deconectare",
+    "microsoft": "Conectează-te cu Microsoft",
+    "microsoft_hint": "Folosește contul Minecraft: Java Edition. Achizițiile sunt livrate în contul tău verificat.",
+    "microsoft_bedrock_hint": "Jucătorii Bedrock se pot conecta cu contul Xbox.",
+    "connected": "Conectat: {{ username }}"
+  },
+  "account": {
+    "title": "Contul meu",
+    "guest": "Autentifică-te pentru a vedea profilul",
+    "member_since": "Membru din",
+    "balance": "Sold",
+    "top_up": "Reîncarcă soldul",
+    "wall": "Peretele profilului",
+    "no_wall": "Încă nu există mesaje."
+  },
+  "blog": {
+    "title": "Blog",
+    "empty": "Încă nu există articole.",
+    "not_found": "Articolul nu a fost găsit.",
+    "by": "De",
+    "back": "Toate articolele"
+  },
+  "forum": {
+    "title": "Forum",
+    "topics": "Subiecte",
+    "replies": "Răspunsuri",
+    "views": "Vizualizări",
+    "empty": "Încă nu există categorii în forum.",
+    "no_topics": "Încă nu există subiecte în această categorie.",
+    "not_found": "Subiectul nu a fost găsit.",
+    "pinned": "Fixat",
+    "locked": "Blocat",
+    "login_to_reply": "Autentifică-te pentru a răspunde"
+  },
+  "help": {
+    "title": "Ajutor",
+    "empty": "Centrul de ajutor este gol.",
+    "faq": "Întrebări frecvente",
+    "no_articles": "Încă nu există articole în această categorie."
+  },
+  "search": {
+    "title": "Căutare",
+    "placeholder": "Caută produse",
+    "submit": "Caută",
+    "hint": "Scrie numele produsului pe care îl cauți.",
+    "empty": "Niciun produs nu corespunde căutării."
+  },
+  "stats": {
+    "online": "Jucători online",
+    "members": "Membri",
+    "sales": "Vânzări",
+    "servers": "Servere"
+  },
+  "page": {
+    "empty": "Conținutul paginii nu a fost găsit."
+  },
+  "errors": {
+    "not_found_title": "Pagina nu a fost găsită",
+    "not_found_text": "Pagina pe care o cauți a fost probabil mutată sau ștearsă.",
+    "server_title": "A apărut o eroare",
+    "server_text": "Nu putem afișa această pagină acum. Încearcă din nou în câteva momente.",
+    "maintenance_title": "În mentenanță",
+    "maintenance_text": "Magazinul este în mentenanță pentru scurt timp. Revino în curând."
+  },
+  "cookie": {
+    "label": "Notificare privind cookie-urile",
+    "text": "Folosim cookie-uri necesare pentru funcționarea site-ului.",
+    "policy": "Detalii",
+    "accept": "OK"
+  },
+  "localization": {
+    "language": "Limbă",
+    "currency": "Monedă",
+    "search_currency": "Caută monedă",
+    "no_results": "Nu s-au găsit monede"
+  },
+  "content": {
+    "announcement": "20% reducere la toate rangurile în acest weekend",
+    "custom_html": "<p>Conținut personalizat</p>",
+    "faq": {
+      "heading": "Întrebări frecvente",
+      "delivery_question": "Cât durează livrarea?",
+      "delivery_answer": "<p>Obiectele sunt livrate în joc imediat ce plata este confirmată.</p>",
+      "refund_question": "Pot primi o rambursare?",
+      "refund_answer": "<p>Obiectele nefolosite pot fi rambursate în 14 zile.</p>",
+      "payment_question": "Ce metode de plată sunt disponibile?",
+      "payment_answer": "<p>Poți plăti cu cardul sau din sold.</p>",
+      "when_delivered_question": "Când este livrat obiectul?"
+    },
+    "featured_products": "Produse recomandate",
+    "common": {
+      "store": "Magazin",
+      "all_products": "Toate produsele",
+      "cart": "Coș",
+      "search": "Căutare",
+      "blog": "Blog",
+      "forum": "Forum",
+      "help": "Ajutor",
+      "contact": "Contact"
+    },
+    "footer": {
+      "text": "<p>Un magazin rapid și sigur pentru jucători.</p>",
+      "community": "Comunitate",
+      "follow_us": "Urmărește-ne"
+    },
+    "about": {
+      "heading": "Despre noi",
+      "text": "<p>Oferim comunității noastre o experiență de joc corectă, rapidă și sigură.</p>"
+    },
+    "hero": {
+      "heading": "Bine ai venit pe serverul nostru",
+      "subheading": "Ranguri, cufere și multe altele, livrate <strong>instant</strong>.",
+      "shop_button": "Mergi la magazin",
+      "join_server": "Intră pe server",
+      "how_to_join": "Cum mă alătur?"
+    },
+    "events": {
+      "heading": "Evenimente noi în fiecare zi",
+      "text": "<p>Turneele, recompensele de sezon și evenimentele comunității țin serverul plin de viață.</p>",
+      "button": "Evenimente"
+    },
+    "announcements": "Anunțuri",
+    "cart_note": "<p>Plățile sunt procesate în siguranță de CrafterPayments.</p>",
+    "product": {
+      "delivery_text": "<p>După plată, obiectul este livrat automat în joc.</p>",
+      "before_you_buy": "Înainte să cumperi"
+    },
+    "features": {
+      "heading": "De ce noi?",
+      "instant_delivery": "Livrare instant",
+      "instant_delivery_text": "Obiectele sunt livrate automat în joc după plată.",
+      "secure_payments": "Plăți sigure",
+      "secure_payments_text": "Plățile sunt protejate de CrafterPayments.",
+      "live_support": "Asistență live",
+      "live_support_text": "Echipa noastră răspunde zilnic la tichetele de asistență.",
+      "always_open": "Acces 24/7",
+      "always_open_text": "Magazinul este mereu deschis."
+    },
+    "video": {
+      "heading": "Trailerul serverului"
+    },
+    "help": {
+      "heading": "Nu găsești un răspuns?",
+      "text": "<p>Poți deschide un tichet la echipa noastră de asistență.</p>",
+      "button": "Deschide un tichet de asistență"
+    },
+    "contact": {
+      "heading": "Contactează-ne",
+      "support_title": "Tichet de asistență",
+      "support_text": "Deschide un tichet de asistență pentru întrebări despre comanda ta.",
+      "help_title": "Centru de ajutor",
+      "help_text": "Răspunsuri la întrebările frecvente."
+    },
+    "blog": {
+      "more_posts": "Mai multe articole"
+    },
+    "order": {
+      "account_label": "Mergi la contul meu"
+    }
+  },
+  "formats": {
+    "date": "%d.%m.%Y"
+  },
+  "order": {
+    "complete_title": "Mulțumim pentru comandă",
+    "complete_text": "Plata ta a fost primită.",
+    "processing_title": "Plata ta este în curs de procesare",
+    "processing_text": "Pagina se actualizează singură când plata este confirmată.",
+    "not_completed_title": "Comanda nu a fost finalizată",
+    "not_completed_text": "Nu s-a efectuat nicio plată. Te poți întoarce în coș și poți încerca din nou.",
+    "invalid_title": "Comanda nu a fost găsită",
+    "invalid_text": "Acest link de comandă nu este valid sau a expirat.",
+    "test_mode": "Mod de test",
+    "test_mode_text": "A fost o comandă de test; nu s-a efectuat nicio plată reală.",
+    "number": "Numărul comenzii",
+    "date": "Data",
+    "items": "Produse",
+    "total": "Total",
+    "back_to_cart": "Înapoi la coș",
+    "delivery": {
+      "pending": "Livrare în curs",
+      "delivered": "Livrat",
+      "needs_review": "Livrarea este în verificare",
+      "failed": "Livrarea a eșuat. Echipa noastră a fost anunțată.",
+      "refunded": "Rambursat"
+    }
+  }
+}

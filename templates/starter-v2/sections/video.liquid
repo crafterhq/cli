@@ -1,0 +1,75 @@
+{%- comment -%}
+  video_url setting: YouTube and Vimeo links become an embedded player, .mp4/.webm links a <video> tag.
+  The embedded player loads only if the store owner entered a link.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign video_url = s.video | strip
+  assign embed_url = ''
+  assign video_title = 'general.video' | t
+  if video_url contains 'youtube.com/watch'
+    assign video_id = video_url | split: 'v=' | last | split: '&' | first
+    assign embed_url = 'https://www.youtube-nocookie.com/embed/' | append: video_id
+  elsif video_url contains 'youtu.be/'
+    assign video_id = video_url | split: 'youtu.be/' | last | split: '?' | first
+    assign embed_url = 'https://www.youtube-nocookie.com/embed/' | append: video_id
+  elsif video_url contains 'vimeo.com/'
+    assign video_id = video_url | split: 'vimeo.com/' | last | split: '?' | first
+    assign embed_url = 'https://player.vimeo.com/video/' | append: video_id
+  endif
+-%}
+<div class="section">
+  <div class="container{% if s.narrow %} container--narrow{% endif %}">
+    {%- if s.heading != blank -%}<div class="section-heading"><h2>{{ s.heading }}</h2></div>{%- endif -%}
+    <div class="video">
+      {%- if embed_url != blank -%}
+        <iframe src="{{ embed_url }}" title="{{ s.heading | default: video_title }}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+      {%- elsif video_url != blank -%}
+        <video src="{{ video_url }}" controls playsinline preload="metadata"></video>
+      {%- else -%}
+        <span class="placeholder">{% render 'icon', name: 'play' %}</span>
+      {%- endif -%}
+    </div>
+    {%- if s.caption != blank -%}<p class="muted text-center">{{ s.caption }}</p>{%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.video.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.video.settings.heading.label",
+      "default": "t:content.video.heading"
+    },
+    {
+      "type": "video_url",
+      "id": "video",
+      "label": "t:sections.video.settings.video.label",
+      "accept": [
+        "youtube",
+        "vimeo"
+      ],
+      "info": "t:sections.video.settings.video.info"
+    },
+    {
+      "type": "text",
+      "id": "caption",
+      "label": "t:sections.video.settings.caption.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "narrow",
+      "label": "t:sections.video.settings.narrow.label",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.video.presets.preset_1.name"
+    }
+  ]
+}
+{% endschema %}

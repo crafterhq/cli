@@ -1,0 +1,41 @@
+{%- assign s = section.settings -%}
+<div class="{% if s.padding %}section{% endif %}">
+  <div class="container">
+    <div class="custom-html" style="max-width: {{ s.max_width | default: 1200 }}px;">{{ s.html | raw }}</div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.custom-html.name",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:sections.custom-html.settings.paragraph_0.content"
+    },
+    {
+      "type": "html",
+      "id": "html",
+      "label": "t:sections.custom-html.settings.html.label",
+      "default": "t:content.custom_html"
+    },
+    {
+      "type": "number",
+      "id": "max_width",
+      "label": "t:sections.custom-html.settings.max_width.label",
+      "default": 1200
+    },
+    {
+      "type": "checkbox",
+      "id": "padding",
+      "label": "t:sections.custom-html.settings.padding.label",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.custom-html.presets.preset_1.name"
+    }
+  ]
+}
+{% endschema %}
