@@ -125,7 +125,8 @@
     "balance": "Sold",
     "top_up": "Reîncarcă soldul",
     "wall": "Peretele profilului",
-    "no_wall": "Încă nu există mesaje."
+    "no_wall": "Încă nu există mesaje.",
+    "data_export": "Descarcă datele tale"
   },
   "blog": {
     "title": "Blog",

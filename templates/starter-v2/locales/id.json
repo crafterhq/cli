@@ -125,7 +125,8 @@
     "balance": "Saldo",
     "top_up": "Isi saldo",
     "wall": "Dinding profil",
-    "no_wall": "Belum ada pesan."
+    "no_wall": "Belum ada pesan.",
+    "data_export": "Unduh data Anda"
   },
   "blog": {
     "title": "Blog",

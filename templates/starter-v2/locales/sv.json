@@ -125,7 +125,8 @@
     "balance": "Saldo",
     "top_up": "Fyll på saldo",
     "wall": "Profilvägg",
-    "no_wall": "Inga meddelanden än."
+    "no_wall": "Inga meddelanden än.",
+    "data_export": "Ladda ner dina data"
   },
   "blog": {
     "title": "Blogg",

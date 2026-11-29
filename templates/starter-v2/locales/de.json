@@ -125,7 +125,8 @@
     "balance": "Guthaben",
     "top_up": "Guthaben aufladen",
     "wall": "Pinnwand",
-    "no_wall": "Noch keine Nachrichten."
+    "no_wall": "Noch keine Nachrichten.",
+    "data_export": "Meine Daten herunterladen"
   },
   "blog": {
     "title": "Blog",

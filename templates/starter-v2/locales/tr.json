@@ -125,7 +125,8 @@
     "balance": "Bakiye",
     "top_up": "Bakiye yükle",
     "wall": "Profil duvarı",
-    "no_wall": "Henüz mesaj yok."
+    "no_wall": "Henüz mesaj yok.",
+    "data_export": "Verilerini indir"
   },
   "blog": {
     "title": "Blog",
