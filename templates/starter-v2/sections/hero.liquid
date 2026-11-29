@@ -1,0 +1,178 @@
+{%- comment -%} font settings are free text; characters that would break the CSS are stripped {%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign heading_font = s.heading_font | remove: ';' | remove: '{' | remove: '}' | remove: '<' | remove: '>' | strip
+  assign overlay = s.overlay | default: 0 | divided_by: 100.0
+  assign heading_tag = 'h2'
+  if section.index == 1
+    assign heading_tag = 'h1'
+  endif
+-%}
+<div class="hero hero--{{ s.height }} hero--{{ s.alignment }}{% if s.image != blank %} hero--image{% endif %}" style="--hero-overlay: {{ overlay }};{% if s.text_color != blank %} --hero-fg: {{ s.text_color }};{% endif %}">
+  {%- if s.image != blank -%}
+    {%- comment -%} The image loads eagerly in the first section (section.index), lazily otherwise {%- endcomment -%}
+    <img class="hero__media" src="{{ s.image }}" alt="" {% if section.index == 1 %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+  {%- endif -%}
+  <div class="container hero__content">
+    <div class="hero__inner">
+      <{{ heading_tag }} class="hero__heading h1"{% if heading_font != blank %} style="font-family: {{ heading_font }};"{% endif %}>{{ s.heading }}</{{ heading_tag }}>
+      {%- if s.subheading != blank -%}
+        <p class="hero__text">{{ s.subheading | raw }}</p>
+      {%- endif -%}
+      {%- if section.blocks.size > 0 -%}
+        <div class="hero__actions">
+          {%- for block in section.blocks -%}
+            <a {{ block.crafter_attributes }} class="button button--{{ block.settings.style }}" href="{{ block.settings.link | default: '/store' }}">{{ block.settings.label }}</a>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.hero.name",
+  "tag": "section",
+  "class": "section-hero",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.hero.settings.heading.label",
+      "default": "t:content.hero.heading"
+    },
+    {
+      "type": "font",
+      "id": "heading_font",
+      "label": "t:sections.hero.settings.heading_font.label",
+      "info": "t:sections.hero.settings.heading_font.info"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "subheading",
+      "label": "t:sections.hero.settings.subheading.label",
+      "default": "t:content.hero.subheading"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.hero.settings.image.label"
+    },
+    {
+      "type": "range",
+      "id": "overlay",
+      "label": "t:sections.hero.settings.overlay.label",
+      "min": 0,
+      "max": 90,
+      "step": 10,
+      "unit": "%",
+      "default": 40
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "t:sections.hero.settings.text_color.label"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "t:sections.hero.settings.alignment.label",
+      "default": "center",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:sections.hero.settings.alignment.options.left"
+        },
+        {
+          "value": "center",
+          "label": "t:sections.hero.settings.alignment.options.center"
+        }
+      ]
+    },
+    {
+      "type": "radio",
+      "id": "height",
+      "label": "t:sections.hero.settings.height.label",
+      "default": "medium",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:sections.hero.settings.height.options.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:sections.hero.settings.height.options.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:sections.hero.settings.height.options.large"
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "button",
+      "name": "t:sections.hero.blocks.button.name",
+      "limit": 2,
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:sections.hero.blocks.button.settings.label.label",
+          "default": "t:content.hero.shop_button"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:sections.hero.blocks.button.settings.link.label",
+          "default": "/store"
+        },
+        {
+          "type": "select",
+          "id": "style",
+          "label": "t:sections.hero.blocks.button.settings.style.label",
+          "default": "primary",
+          "options": [
+            {
+              "value": "primary",
+              "label": "t:sections.hero.blocks.button.settings.style.options.primary"
+            },
+            {
+              "value": "secondary",
+              "label": "t:sections.hero.blocks.button.settings.style.options.secondary"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "max_blocks": 2,
+  "presets": [
+    {
+      "name": "t:sections.hero.presets.preset_1.name",
+      "settings": {
+        "height": "large"
+      },
+      "blocks": [
+        {
+          "type": "button",
+          "settings": {
+            "label": "t:content.hero.shop_button",
+            "link": "/store"
+          }
+        },
+        {
+          "type": "button",
+          "settings": {
+            "label": "t:content.hero.join_server",
+            "link": "/help",
+            "style": "secondary"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

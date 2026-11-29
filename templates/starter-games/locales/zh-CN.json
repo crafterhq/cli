@@ -1,0 +1,88 @@
+{
+  "games": {
+    "servers": {
+      "address": "服务器地址",
+      "open_store": "打开商店",
+      "players_online": "在线玩家：{{ online }}",
+      "servers_online": "在线服务器：{{ online }}"
+    },
+    "ranks": {
+      "most_popular": "最受欢迎"
+    },
+    "chest": {
+      "title": "箱子",
+      "use": "使用",
+      "used": "已使用",
+      "received": "领取于",
+      "empty": "你的箱子是空的。",
+      "login": "登录后查看你的箱子。",
+      "use_success": "已发送到服务器。进入游戏即可领取。"
+    },
+    "vote": {
+      "title": "投票",
+      "open": "去投票",
+      "claim": "领取奖励",
+      "cooldown": "冷却时间：{{ hours }} 小时",
+      "empty": "暂无投票网站。",
+      "claimed": "奖励已领取。"
+    },
+    "punishments": {
+      "title": "处罚",
+      "player": "玩家",
+      "type": "类型",
+      "reason": "原因",
+      "staff": "执行人",
+      "date": "日期",
+      "expires": "结束",
+      "permanent": "永久",
+      "expired": "已过期",
+      "empty": "暂无处罚记录。",
+      "types": {
+        "all": "全部",
+        "ban": "封禁",
+        "mute": "禁言",
+        "kick": "踢出",
+        "warn": "警告"
+      }
+    },
+    "discord": {
+      "join": "加入我们的 Discord"
+    },
+    "account": {
+      "minecraft_title": "Minecraft 账号",
+      "verified": "已通过 Microsoft 验证",
+      "edition_java": "Java 版",
+      "edition_bedrock": "基岩版",
+      "connect": "关联 Microsoft 账号",
+      "connect_hint": "网站用户名必须与你的 Minecraft 名称一致。",
+      "unlink": "解除关联"
+    }
+  },
+  "content": {
+    "games": {
+      "hero_heading": "你的服务器，你的社区",
+      "hero_subheading": "等级、装扮和箱子在付款后立即发放到游戏中。",
+      "vote_button": "为我们投票",
+      "servers_heading": "我们的服务器",
+      "ranks_heading": "等级",
+      "ranks_text": "支持服务器，解锁额外特权。",
+      "cosmetics_heading": "装扮",
+      "cosmetics_text": "用宠物、拖尾和帽子展现个性。",
+      "discord_heading": "加入社区",
+      "discord_text": "<p>活动、抽奖和支持都在我们的 Discord。</p>",
+      "discord_button": "加入 Discord",
+      "faq_join_question": "如何加入服务器？",
+      "faq_join_answer": "<p>复制上方的服务器地址，并添加到游戏的服务器列表中。</p>",
+      "faq_chest_question": "什么是箱子？",
+      "faq_chest_answer": "<p>购买的物品会保存在箱子里，直到你在游戏中领取，离线时也不会丢失。</p>",
+      "chest_text": "你购买或收到的物品会保存在这里，直到你在游戏中使用。",
+      "vote_text": "每天在这些网站为我们投票并领取奖励。",
+      "punishments_text": "我们服务器上的封禁、禁言和警告记录。",
+      "auth_intro": "使用游戏账号登录，以便发放你购买的物品。",
+      "open_chest": "打开我的箱子",
+      "vote": "投票",
+      "punishments": "处罚",
+      "chest": "箱子"
+    }
+  }
+}

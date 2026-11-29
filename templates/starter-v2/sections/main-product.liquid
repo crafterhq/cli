@@ -1,0 +1,218 @@
+{%- comment -%}
+  /products/<product> (and the legacy /store/<server>/<category>/<product>); no server required (#446).
+  Data: `product`, `category` (nil if none), `servers` (delivery targets; empty for digital products).
+  Product info is built from blocks: each block type at most once (limit: 1); the text block can be added multiple times.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign images = product.images
+  if images.size == 0 and product.image != blank
+    assign images = product.image | split: '|||'
+  endif
+  assign media_ratio = '1'
+  case s.media_ratio
+    when 'portrait'
+      assign media_ratio = '4 / 5'
+    when 'landscape'
+      assign media_ratio = '16 / 9'
+  endcase
+-%}
+<div class="section">
+  <div class="container">
+    {%- if product -%}
+      {%- if s.show_breadcrumbs -%}
+        <ol class="breadcrumbs">
+          <li><a href="{{ '/store' | locale_url }}">{{ 'store.title' | t }}</a></li>
+          {%- if category.url != blank -%}<li><a href="{{ category.url | locale_url }}">{{ category.name }}</a></li>{%- endif -%}
+          <li aria-current="page">{{ product.name }}</li>
+        </ol>
+      {%- endif -%}
+      <div class="product" style="--media-ratio: {{ media_ratio }};">
+        <div class="product__gallery">
+          <div class="product__media">
+            {%- if images.size > 0 -%}
+              <img src="{{ images.first }}" alt="{{ product.name }}" width="900" height="900" fetchpriority="high">
+            {%- else -%}
+              <span class="placeholder">{% render 'icon', name: 'box' %}</span>
+            {%- endif -%}
+          </div>
+          {%- if images.size > 1 -%}
+            <div class="product__thumbs">
+              {%- for image in images offset: 1 limit: 5 -%}<img src="{{ image }}" alt="" loading="lazy" width="160" height="160">{%- endfor -%}
+            </div>
+          {%- endif -%}
+        </div>
+
+        <div class="product__info{% if s.sticky_info %} product__info--sticky{% endif %}">
+          {%- for block in section.blocks -%}
+            {%- case block.type -%}
+              {%- when 'title' -%}
+                <h1 {{ block.crafter_attributes }}>{{ product.name }}</h1>
+              {%- when 'price' -%}
+                <div {{ block.crafter_attributes }}>{% render 'price', product: product, size: 'large' %}</div>
+              {%- when 'stock' -%}
+                <div {{ block.crafter_attributes }}>
+                  {%- if product.sold_out -%}
+                    <span class="badge badge--danger">{{ 'product.sold_out' | t }}</span>
+                  {%- elsif product.stock == -1 or product.stock == nil -%}
+                    <span class="badge badge--success">{{ 'product.in_stock' | t }}</span>
+                  {%- elsif block.settings.show_count -%}
+                    <span class="badge badge--success">{{ 'product.stock_left' | t }}: {{ product.stock }}</span>
+                  {%- else -%}
+                    <span class="badge badge--success">{{ 'product.in_stock' | t }}</span>
+                  {%- endif -%}
+                </div>
+              {%- when 'buy_buttons' -%}
+                <div {{ block.crafter_attributes }}>
+                  {% render 'buy-button', product: product %}
+                  {%- assign delivery_servers = product.servers | default: servers -%}
+                  {%- if delivery_servers.size > 0 -%}
+                    <p class="muted product__servers">{{ 'product.delivery_servers' | t }}: {{ delivery_servers | map: 'name' | join: ', ' }}</p>
+                  {%- endif -%}
+                </div>
+              {%- when 'description' -%}
+                {%- if product.description != blank -%}
+                  <div class="rte" {{ block.crafter_attributes }}>
+                    {%- if block.settings.show_heading -%}<h2 class="h3">{{ 'product.description' | t }}</h2>{%- endif -%}
+                    {{ product.description | lexical_html }}
+                  </div>
+                {%- endif -%}
+              {%- when 'features' -%}
+                {%- assign addon = category.addons | first -%}
+                {%- if addon.features.size > 0 -%}
+                  <div {{ block.crafter_attributes }}>
+                    <h2 class="h3">{{ addon.title }}</h2>
+                    <ul class="product__features">
+                      {%- for feature in addon.features -%}<li>{% render 'icon', name: 'check' %}{{ feature.title }}</li>{%- endfor -%}
+                    </ul>
+                  </div>
+                {%- endif -%}
+              {%- when 'text' -%}
+                <div class="rte muted" {{ block.crafter_attributes }}>{{ block.settings.text | raw }}</div>
+            {%- endcase -%}
+            {%- comment -%}
+              TODO(#410): app blocks. When the engine accepts the `@app` block type, add
+              { "type": "@app" } to the schema's "blocks" list and enable this branch here:
+                when '@app'
+                  render block
+              App blocks use the theme's design tokens (--color-*, --font-*, --radius*).
+            {%- endcomment -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- else -%}
+      <div class="message-page">
+        <h1>{{ 'product.not_found' | t }}</h1>
+        <p><a class="button button--primary" href="{{ '/store' | locale_url }}">{{ 'store.title' | t }}</a></p>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main-product.name",
+  "tag": "section",
+  "class": "section-product",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_breadcrumbs",
+      "label": "t:sections.main-product.settings.show_breadcrumbs.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky_info",
+      "label": "t:sections.main-product.settings.sticky_info.label",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "media_ratio",
+      "label": "t:sections.main-product.settings.media_ratio.label",
+      "default": "square",
+      "options": [
+        {
+          "value": "square",
+          "label": "t:sections.main-product.settings.media_ratio.options.square"
+        },
+        {
+          "value": "portrait",
+          "label": "t:sections.main-product.settings.media_ratio.options.portrait"
+        },
+        {
+          "value": "landscape",
+          "label": "t:sections.main-product.settings.media_ratio.options.landscape"
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "title",
+      "name": "t:sections.main-product.blocks.title.name",
+      "limit": 1,
+      "settings": []
+    },
+    {
+      "type": "price",
+      "name": "t:sections.main-product.blocks.price.name",
+      "limit": 1,
+      "settings": []
+    },
+    {
+      "type": "stock",
+      "name": "t:sections.main-product.blocks.stock.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_count",
+          "label": "t:sections.main-product.blocks.stock.settings.show_count.label",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "buy_buttons",
+      "name": "t:sections.main-product.blocks.buy_buttons.name",
+      "limit": 1,
+      "settings": []
+    },
+    {
+      "type": "description",
+      "name": "t:sections.main-product.blocks.description.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_heading",
+          "label": "t:sections.main-product.blocks.description.settings.show_heading.label",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "features",
+      "name": "t:sections.main-product.blocks.features.name",
+      "limit": 1,
+      "settings": []
+    },
+    {
+      "type": "text",
+      "name": "t:sections.main-product.blocks.text.name",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "t:sections.main-product.blocks.text.settings.text.label",
+          "default": "t:content.product.delivery_text"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 10
+}
+{% endschema %}

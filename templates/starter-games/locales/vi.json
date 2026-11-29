@@ -1,0 +1,88 @@
+{
+  "games": {
+    "servers": {
+      "address": "Địa chỉ máy chủ",
+      "open_store": "Mở cửa hàng",
+      "players_online": "Người chơi trực tuyến: {{ online }}",
+      "servers_online": "Máy chủ trực tuyến: {{ online }}"
+    },
+    "ranks": {
+      "most_popular": "Phổ biến nhất"
+    },
+    "chest": {
+      "title": "Rương",
+      "use": "Dùng",
+      "used": "Đã dùng",
+      "received": "Đã nhận",
+      "empty": "Rương của bạn đang trống.",
+      "login": "Đăng nhập để xem rương của bạn.",
+      "use_success": "Đã gửi đến máy chủ. Vào trò chơi để nhận."
+    },
+    "vote": {
+      "title": "Bình chọn",
+      "open": "Bình chọn",
+      "claim": "Nhận thưởng",
+      "cooldown": "Thời gian chờ: {{ hours }} giờ",
+      "empty": "Chưa có trang bình chọn nào.",
+      "claimed": "Đã nhận thưởng."
+    },
+    "punishments": {
+      "title": "Hình phạt",
+      "player": "Người chơi",
+      "type": "Loại",
+      "reason": "Lý do",
+      "staff": "Quản trị viên",
+      "date": "Ngày",
+      "expires": "Kết thúc",
+      "permanent": "Vĩnh viễn",
+      "expired": "Đã hết hạn",
+      "empty": "Không có hình phạt nào.",
+      "types": {
+        "all": "Tất cả",
+        "ban": "Cấm",
+        "mute": "Cấm chat",
+        "kick": "Đuổi",
+        "warn": "Cảnh cáo"
+      }
+    },
+    "discord": {
+      "join": "Tham gia Discord của chúng tôi"
+    },
+    "account": {
+      "minecraft_title": "Tài khoản Minecraft",
+      "verified": "Đã xác minh bằng Microsoft",
+      "edition_java": "Java Edition",
+      "edition_bedrock": "Bedrock Edition",
+      "connect": "Liên kết tài khoản Microsoft",
+      "connect_hint": "Tên người dùng trên trang phải trùng với tên Minecraft của bạn.",
+      "unlink": "Hủy liên kết"
+    }
+  },
+  "content": {
+    "games": {
+      "hero_heading": "Máy chủ của bạn, cộng đồng của bạn",
+      "hero_subheading": "Cấp bậc, vật phẩm trang trí và rương được giao vào game ngay khi bạn thanh toán.",
+      "vote_button": "Bình chọn cho chúng tôi",
+      "servers_heading": "Máy chủ của chúng tôi",
+      "ranks_heading": "Cấp bậc",
+      "ranks_text": "Ủng hộ máy chủ và mở khóa thêm đặc quyền.",
+      "cosmetics_heading": "Trang trí",
+      "cosmetics_text": "Nổi bật với thú cưng, hiệu ứng vệt và mũ.",
+      "discord_heading": "Tham gia cộng đồng",
+      "discord_text": "<p>Sự kiện, quà tặng và hỗ trợ đều có trên Discord của chúng tôi.</p>",
+      "discord_button": "Vào Discord",
+      "faq_join_question": "Làm sao để vào máy chủ?",
+      "faq_join_answer": "<p>Sao chép địa chỉ máy chủ ở trên và thêm vào danh sách máy chủ trong game.</p>",
+      "faq_chest_question": "Rương là gì?",
+      "faq_chest_answer": "<p>Vật phẩm đã mua nằm trong rương cho đến khi bạn nhận trong game, nên không mất gì khi bạn ngoại tuyến.</p>",
+      "chest_text": "Vật phẩm bạn mua hoặc được tặng nằm ở đây cho đến khi bạn dùng trong game.",
+      "vote_text": "Bình chọn cho chúng tôi mỗi ngày trên các trang này và nhận thưởng.",
+      "punishments_text": "Lệnh cấm, cấm chat và cảnh cáo trên các máy chủ của chúng tôi.",
+      "auth_intro": "Đăng nhập bằng tài khoản game để nhận vật phẩm đã mua.",
+      "open_chest": "Mở rương của tôi",
+      "vote": "Bình chọn",
+      "punishments": "Hình phạt",
+      "chest": "Rương"
+    }
+  }
+}

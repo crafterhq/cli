@@ -1,0 +1,30 @@
+{
+  "type": "header",
+  "name": "Header group",
+  "sections": {
+    "announcement": {
+      "type": "announcement-bar",
+      "settings": {
+        "text": "t:content.digital.announcement",
+        "link": "/changelog",
+        "dismissible": true
+      }
+    },
+    "header": {
+      "type": "header",
+      "settings": {
+        "menu_alignment": "center",
+        "sticky": true
+      },
+      "blocks": {
+        "products": { "type": "link", "settings": { "label": "t:content.digital.products", "url": "/store" } },
+        "pricing": { "type": "link", "settings": { "label": "t:content.digital.pricing", "url": "/#pricing" } },
+        "changelog": { "type": "link", "settings": { "label": "t:content.digital.changelog", "url": "/changelog" } },
+        "docs": { "type": "link", "settings": { "label": "t:content.digital.docs", "url": "/help" } },
+        "licenses": { "type": "cta", "settings": { "label": "t:content.digital.my_licenses", "url": "/licenses" } }
+      },
+      "block_order": ["products", "pricing", "changelog", "docs", "licenses"]
+    }
+  },
+  "order": ["announcement", "header"]
+}

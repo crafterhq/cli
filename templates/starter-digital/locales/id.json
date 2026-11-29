@@ -1,0 +1,92 @@
+{
+  "digital": {
+    "pricing": {
+      "details": "Lihat detail"
+    },
+    "licenses": {
+      "title": "Lisensi & unduhan",
+      "empty": "Kamu belum punya lisensi.",
+      "key": "Kunci lisensi",
+      "status": {
+        "active": "Aktif",
+        "revoked": "Dicabut",
+        "expired": "Kedaluwarsa"
+      },
+      "revoked_reason": "Alasan",
+      "activations": "Aktivasi",
+      "unlimited": "Tanpa batas",
+      "expires": "Berakhir",
+      "purchased": "Dibeli",
+      "downloads": "Unduhan",
+      "download": "Unduh",
+      "latest": "Terbaru",
+      "version": "Versi",
+      "file": "Berkas",
+      "size": "Ukuran",
+      "download_error": "Unduhan tidak dapat dimulai. Coba lagi.",
+      "need_help": "Butuh bantuan?",
+      "contact_support": "Hubungi dukungan"
+    },
+    "changelog": {
+      "all": "Semua rilis",
+      "empty": "Belum ada rilis.",
+      "version": "Versi {{ version }}"
+    },
+    "units": {
+      "b": "B",
+      "kb": "KB",
+      "mb": "MB",
+      "gb": "GB"
+    }
+  },
+  "content": {
+    "digital": {
+      "hero_heading": "Perangkat lunak yang langsung bisa dipakai hari itu juga",
+      "hero_subheading": "Kunci lisensi instan, unduhan, dan pembaruan gratis di setiap paket.",
+      "see_pricing": "Lihat harga",
+      "read_docs": "Baca dokumentasi",
+      "features_heading": "Mengapa pelanggan memilih kami",
+      "feature_instant": "Pengiriman instan",
+      "feature_instant_text": "Kunci lisensi dan tautan unduhan muncul tepat setelah pembayaran.",
+      "feature_updates": "Pembaruan gratis",
+      "feature_updates_text": "Setiap versi baru tersedia di akunmu selama lisensimu aktif.",
+      "pricing_heading": "Harga",
+      "pricing_text": "Pilih paket yang cocok. Harga ditampilkan dalam mata uangmu.",
+      "pricing_note": "Pajak dihitung saat pembayaran.",
+      "per_year": "/ tahun",
+      "most_popular": "Terpopuler",
+      "plan_starter_features": "1 perangkat\nSemua fitur inti\nDukungan email",
+      "plan_pro_features": "3 perangkat\nSemua fitur\nDukungan prioritas",
+      "plan_team_features": "10 perangkat\nManajemen tim\nDukungan khusus",
+      "changelog_heading": "Yang baru",
+      "release_110": "<p>Mulai lebih cepat dan tema gelap baru.</p>",
+      "release_100": "<p>Rilis publik pertama.</p>",
+      "resources_heading": "Sumber daya",
+      "docs": "Dokumentasi",
+      "docs_text": "Panduan memasang dan menggunakan produk.",
+      "my_licenses": "Lisensi saya",
+      "my_licenses_text": "Kunci lisensi dan unduhan untuk pembelianmu.",
+      "support": "Dukungan",
+      "support_text": "Ada pertanyaan tentang lisensimu? Kami siap membantu.",
+      "faq_delivery_question": "Bagaimana cara menerima produkku?",
+      "faq_delivery_answer": "<p>Segera setelah pembayaran, kunci lisensi dan unduhan muncul di halaman Lisensi dan di email-mu.</p>",
+      "faq_devices_question": "Bisa dipakai di berapa perangkat?",
+      "faq_devices_answer": "<p>Setiap paket mencantumkan jumlah aktivasi. Halaman Lisensi menunjukkan berapa yang sudah kamu pakai.</p>",
+      "faq_updates_question": "Apakah pembaruan sudah termasuk?",
+      "faq_updates_answer": "<p>Ya. Versi baru gratis selama lisensimu aktif.</p>",
+      "products": "Produk",
+      "pricing": "Harga",
+      "changelog": "Catatan rilis",
+      "announcement": "Versi 1.1 sudah rilis: lihat yang baru",
+      "footer_text": "<p>Produk digital dengan pengiriman instan.</p>",
+      "licenses_text": "Kunci lisensi dan unduhan untuk semua yang kamu beli.",
+      "view_licenses": "Lihat lisensi saya",
+      "product_delivery_text": "<p>Kunci lisensi dan tautan unduhan dikirim langsung setelah pembayaran.</p>",
+      "whats_included": "Yang termasuk",
+      "included_key": "Kunci lisensi",
+      "included_key_text": "Kunci pribadi untuk mengaktifkan produk.",
+      "included_download": "Unduhan",
+      "included_download_text": "Versi terbaru, versi sebelumnya ada di akunmu."
+    }
+  }
+}

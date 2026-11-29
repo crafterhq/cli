@@ -1,0 +1,80 @@
+{
+  "sections": {
+    "pricing-plans": {
+      "name": "خطط الأسعار",
+      "settings": {
+        "note": {
+          "label": "ملاحظة أسفل الخطط"
+        },
+        "show_details_link": {
+          "label": "رابط صفحة المنتج"
+        }
+      },
+      "blocks": {
+        "plan": {
+          "name": "خطة",
+          "settings": {
+            "title": {
+              "info": "فارغ: اسم المنتج"
+            },
+            "period": {
+              "label": "تسمية فترة الفوترة"
+            },
+            "features": {
+              "label": "الميزات",
+              "info": "ميزة واحدة في كل سطر"
+            },
+            "badge": {
+              "label": "شارة"
+            },
+            "highlight": {
+              "label": "تمييز هذه الخطة"
+            }
+          }
+        }
+      }
+    },
+    "main-licenses": {
+      "name": "التراخيص والتنزيلات",
+      "settings": {
+        "files_limit": {
+          "label": "عدد الإصدارات لكل ترخيص"
+        },
+        "support_link": {
+          "label": "رابط الدعم"
+        }
+      }
+    },
+    "changelog": {
+      "name": "ملاحظات الإصدار",
+      "settings": {
+        "limit": {
+          "label": "عدد الإصدارات المعروضة"
+        },
+        "mark_latest": {
+          "label": "تمييز أحدث إصدار"
+        },
+        "all_link": {
+          "label": "رابط \"كل الإصدارات\""
+        }
+      },
+      "blocks": {
+        "release": {
+          "name": "إصدار",
+          "settings": {
+            "version": {
+              "label": "الإصدار"
+            },
+            "date": {
+              "label": "تاريخ الإصدار",
+              "info": "تُعرض كما كُتبت، مثل 2026-11-27"
+            },
+            "notes": {
+              "label": "ملاحظات الإصدار"
+            }
+          }
+        }
+      }
+    }
+  }
+}

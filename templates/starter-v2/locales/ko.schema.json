@@ -1,0 +1,1003 @@
+{
+  "sections": {
+    "announcement-bar": {
+      "name": "공지 바",
+      "settings": {
+        "text": {
+          "label": "공지 문구"
+        },
+        "link": {
+          "label": "링크"
+        },
+        "background": {
+          "label": "배경색",
+          "info": "비워 두면 테마의 기본 색상을 사용해요"
+        },
+        "foreground": {
+          "label": "텍스트 색상"
+        },
+        "dismissible": {
+          "label": "닫기 허용"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "공지 바"
+        }
+      }
+    },
+    "cookie-banner": {
+      "name": "쿠키 안내",
+      "settings": {
+        "policy_link": {
+          "label": "정책 링크"
+        }
+      }
+    },
+    "custom-html": {
+      "name": "사용자 지정 HTML",
+      "settings": {
+        "paragraph_0": {
+          "content": "여기에 입력한 HTML은 그대로 출력돼요. 신뢰할 수 없는 코드는 붙여 넣지 마세요."
+        },
+        "html": {
+          "label": "HTML"
+        },
+        "max_width": {
+          "label": "최대 너비(px)"
+        },
+        "padding": {
+          "label": "상하 여백"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "사용자 지정 HTML"
+        }
+      }
+    },
+    "faq": {
+      "name": "자주 묻는 질문",
+      "settings": {
+        "heading": {
+          "label": "제목"
+        },
+        "intro": {
+          "label": "소개"
+        },
+        "open_first": {
+          "label": "첫 번째 질문 펼치기"
+        }
+      },
+      "blocks": {
+        "question": {
+          "name": "질문",
+          "settings": {
+            "question": {
+              "label": "질문"
+            },
+            "answer": {
+              "label": "답변"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "자주 묻는 질문"
+        }
+      }
+    },
+    "featured-products": {
+      "name": "추천 상품",
+      "settings": {
+        "heading": {
+          "label": "제목"
+        },
+        "category": {
+          "label": "카테고리"
+        },
+        "highlight_product": {
+          "label": "강조 상품"
+        },
+        "limit": {
+          "label": "상품 수"
+        },
+        "columns": {
+          "label": "열 수"
+        },
+        "show_sold_out": {
+          "label": "품절 상품 표시"
+        },
+        "view_all_link": {
+          "label": "'전체 보기' 링크"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "추천 상품"
+        }
+      }
+    },
+    "footer": {
+      "name": "푸터",
+      "settings": {
+        "header_0": {
+          "content": "저작권"
+        },
+        "copyright": {
+          "label": "저작권 문구",
+          "info": "기본값은 스토어 이름이에요"
+        },
+        "paragraph_2": {
+          "content": "'Made with Crafter' 배지는 요금제에 따라 플랫폼에서 자동으로 추가돼요."
+        },
+        "show_language_selector": {
+          "label": "언어 선택기 표시",
+          "info": "두 개 이상의 언어가 활성화된 경우에 표시돼요(설정 → 언어)."
+        },
+        "show_currency_selector": {
+          "label": "통화 선택기 표시",
+          "info": "고객 통화가 활성화된 경우에 표시돼요(설정 → 결제)."
+        },
+        "selector_style": {
+          "label": "선택기 스타일",
+          "info": "드롭다운은 푸터를 간결하게 유지하고, 인라인 목록은 모든 옵션을 표시합니다.",
+          "options": {
+            "dropdown": "드롭다운",
+            "inline": "인라인 목록"
+          }
+        }
+      },
+      "blocks": {
+        "links": {
+          "name": "링크 목록",
+          "settings": {
+            "heading": {
+              "label": "제목"
+            },
+            "label_1": {
+              "label": "링크 1 레이블"
+            },
+            "url_1": {
+              "label": "링크 1"
+            },
+            "label_2": {
+              "label": "링크 2 레이블"
+            },
+            "url_2": {
+              "label": "링크 2"
+            },
+            "label_3": {
+              "label": "링크 3 레이블"
+            },
+            "url_3": {
+              "label": "링크 3"
+            },
+            "label_4": {
+              "label": "링크 4 레이블"
+            },
+            "url_4": {
+              "label": "링크 4"
+            }
+          }
+        },
+        "page_link": {
+          "name": "페이지 링크",
+          "settings": {
+            "heading": {
+              "label": "제목"
+            },
+            "page": {
+              "label": "페이지"
+            },
+            "label": {
+              "label": "링크 레이블"
+            }
+          }
+        },
+        "text": {
+          "name": "텍스트",
+          "settings": {
+            "heading": {
+              "label": "제목"
+            },
+            "text": {
+              "label": "텍스트"
+            }
+          }
+        },
+        "social": {
+          "name": "소셜 링크",
+          "settings": {
+            "heading": {
+              "label": "제목"
+            },
+            "website": {
+              "label": "웹사이트"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "푸터"
+        }
+      }
+    },
+    "header": {
+      "name": "헤더",
+      "settings": {
+        "logo": {
+          "label": "로고",
+          "info": "비워 두면 스토어 로고를, 없으면 스토어 이름을 표시해요"
+        },
+        "logo_width": {
+          "label": "로고 너비"
+        },
+        "menu_alignment": {
+          "label": "메뉴 정렬",
+          "options": {
+            "left": "왼쪽",
+            "center": "가운데",
+            "right": "오른쪽"
+          }
+        },
+        "sticky": {
+          "label": "헤더 고정"
+        },
+        "show_localization": {
+          "label": "언어 및 통화 선택기 표시",
+          "info": "둘 이상의 언어 또는 통화가 활성화된 경우에만 표시됩니다."
+        },
+        "show_search": {
+          "label": "검색 버튼"
+        },
+        "show_theme_toggle": {
+          "label": "라이트/다크 전환"
+        },
+        "show_account": {
+          "label": "계정 버튼"
+        },
+        "show_cart": {
+          "label": "장바구니 버튼"
+        }
+      },
+      "blocks": {
+        "link": {
+          "name": "메뉴 링크",
+          "settings": {
+            "label": {
+              "label": "레이블"
+            },
+            "url": {
+              "label": "링크"
+            }
+          }
+        },
+        "cta": {
+          "name": "행동 유도 버튼",
+          "settings": {
+            "label": {
+              "label": "레이블"
+            },
+            "url": {
+              "label": "링크"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "헤더"
+        }
+      }
+    },
+    "hero": {
+      "name": "히어로",
+      "settings": {
+        "heading": {
+          "label": "제목"
+        },
+        "heading_font": {
+          "label": "제목 글꼴",
+          "info": "비워 두면 테마의 제목 글꼴을 사용해요"
+        },
+        "subheading": {
+          "label": "부제목"
+        },
+        "image": {
+          "label": "배경 이미지"
+        },
+        "overlay": {
+          "label": "이미지 오버레이"
+        },
+        "text_color": {
+          "label": "텍스트 색상"
+        },
+        "alignment": {
+          "label": "정렬",
+          "options": {
+            "left": "왼쪽",
+            "center": "가운데"
+          }
+        },
+        "height": {
+          "label": "높이",
+          "options": {
+            "small": "작게",
+            "medium": "보통",
+            "large": "크게"
+          }
+        }
+      },
+      "blocks": {
+        "button": {
+          "name": "버튼",
+          "settings": {
+            "label": {
+              "label": "레이블"
+            },
+            "link": {
+              "label": "링크"
+            },
+            "style": {
+              "label": "스타일",
+              "options": {
+                "primary": "채우기",
+                "secondary": "외곽선"
+              }
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "히어로"
+        }
+      }
+    },
+    "image-with-text": {
+      "name": "이미지와 텍스트",
+      "settings": {
+        "image": {
+          "label": "이미지"
+        },
+        "image_position": {
+          "label": "이미지 위치",
+          "options": {
+            "left": "왼쪽",
+            "right": "오른쪽"
+          }
+        },
+        "image_width": {
+          "label": "이미지 너비"
+        },
+        "heading": {
+          "label": "제목"
+        },
+        "text": {
+          "label": "텍스트"
+        },
+        "button_label": {
+          "label": "버튼 레이블"
+        },
+        "button_link": {
+          "label": "버튼 링크"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "이미지와 텍스트"
+        }
+      }
+    },
+    "latest-posts": {
+      "name": "최신 게시물",
+      "settings": {
+        "heading": {
+          "label": "제목"
+        },
+        "limit": {
+          "label": "게시물 수"
+        },
+        "show_excerpt": {
+          "label": "요약 표시"
+        },
+        "show_date": {
+          "label": "날짜 표시"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "최신 게시물"
+        }
+      }
+    },
+    "main-article": {
+      "name": "블로그: 게시물",
+      "settings": {
+        "show_image": {
+          "label": "커버 이미지"
+        },
+        "show_author": {
+          "label": "작성자"
+        },
+        "show_date": {
+          "label": "날짜"
+        },
+        "narrow": {
+          "label": "좁은 열"
+        }
+      }
+    },
+    "main-auth": {
+      "name": "로그인 및 회원가입",
+      "settings": {
+        "intro": {
+          "label": "소개 문구"
+        },
+        "layout": {
+          "label": "레이아웃",
+          "options": {
+            "centered": "가운데 카드",
+            "split": "이미지 분할"
+          }
+        },
+        "image": {
+          "label": "측면 이미지",
+          "info": "분할 레이아웃에서만 적용돼요"
+        },
+        "show_providers": {
+          "label": "소셜 로그인 버튼"
+        },
+        "show_provider_hints": {
+          "label": "Microsoft 버튼 아래 로그인 안내"
+        }
+      }
+    },
+    "main-blog": {
+      "name": "블로그: 목록",
+      "settings": {
+        "heading": {
+          "label": "제목"
+        },
+        "show_excerpt": {
+          "label": "요약 표시"
+        },
+        "columns": {
+          "label": "열 수"
+        }
+      }
+    },
+    "main-cart": {
+      "name": "장바구니",
+      "settings": {
+        "heading": {
+          "label": "제목"
+        },
+        "note": {
+          "label": "결제 안내 문구"
+        },
+        "show_continue": {
+          "label": "계속 쇼핑하기 버튼"
+        },
+        "continue_link": {
+          "label": "계속 쇼핑하기 링크"
+        }
+      }
+    },
+    "main-category": {
+      "name": "스토어: 상품 목록",
+      "settings": {
+        "show_breadcrumbs": {
+          "label": "이동 경로 표시"
+        },
+        "show_description": {
+          "label": "카테고리 설명"
+        },
+        "show_filters": {
+          "label": "필터 및 정렬"
+        },
+        "columns": {
+          "label": "열 수"
+        }
+      }
+    },
+    "main-forum-category": {
+      "name": "포럼: 주제 목록",
+      "settings": {
+        "show_counts": {
+          "label": "답글 수 및 조회수"
+        }
+      }
+    },
+    "main-forum-topic": {
+      "name": "포럼: 주제",
+      "settings": {
+        "messages_limit": {
+          "label": "표시할 메시지 수"
+        }
+      }
+    },
+    "main-forum": {
+      "name": "포럼: 카테고리",
+      "settings": {
+        "heading": {
+          "label": "제목"
+        },
+        "show_statistics": {
+          "label": "통계 표시"
+        }
+      }
+    },
+    "main-help-category": {
+      "name": "도움말: 카테고리",
+      "settings": {
+        "open_first": {
+          "label": "첫 번째 문서 펼치기"
+        }
+      }
+    },
+    "main-help": {
+      "name": "도움말 센터",
+      "settings": {
+        "heading": {
+          "label": "제목"
+        },
+        "show_faqs": {
+          "label": "자주 묻는 질문 표시"
+        }
+      }
+    },
+    "main-message": {
+      "name": "상태 메시지",
+      "settings": {
+        "kind": {
+          "label": "유형",
+          "options": {
+            "not_found": "찾을 수 없음",
+            "maintenance": "점검"
+          }
+        },
+        "heading": {
+          "label": "제목",
+          "info": "비워 두면 언어 파일의 문구를 사용해요"
+        },
+        "text": {
+          "label": "텍스트"
+        },
+        "show_buttons": {
+          "label": "버튼 표시"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "상태 메시지"
+        }
+      }
+    },
+    "main-page": {
+      "name": "페이지 콘텐츠",
+      "settings": {
+        "show_title": {
+          "label": "제목 표시"
+        },
+        "narrow": {
+          "label": "좁은 열"
+        }
+      }
+    },
+    "main-password": {
+      "name": "비밀번호",
+      "settings": {
+        "mode": {
+          "label": "화면",
+          "options": {
+            "forgot": "비밀번호 찾기",
+            "reset": "비밀번호 재설정"
+          }
+        }
+      }
+    },
+    "main-product": {
+      "name": "상품",
+      "settings": {
+        "show_breadcrumbs": {
+          "label": "이동 경로 표시"
+        },
+        "sticky_info": {
+          "label": "상품 정보 고정"
+        },
+        "media_ratio": {
+          "label": "이미지 비율",
+          "options": {
+            "square": "정사각형",
+            "portrait": "세로형",
+            "landscape": "가로형"
+          }
+        }
+      },
+      "blocks": {
+        "title": {
+          "name": "제목"
+        },
+        "price": {
+          "name": "가격"
+        },
+        "stock": {
+          "name": "재고 상태",
+          "settings": {
+            "show_count": {
+              "label": "남은 재고 표시"
+            }
+          }
+        },
+        "buy_buttons": {
+          "name": "구매 버튼"
+        },
+        "description": {
+          "name": "설명",
+          "settings": {
+            "show_heading": {
+              "label": "제목 표시"
+            }
+          }
+        },
+        "features": {
+          "name": "카테고리 특징"
+        },
+        "text": {
+          "name": "텍스트",
+          "settings": {
+            "text": {
+              "label": "텍스트"
+            }
+          }
+        }
+      }
+    },
+    "main-profile": {
+      "name": "계정",
+      "settings": {
+        "show_balance": {
+          "label": "잔액 표시"
+        },
+        "show_top_up": {
+          "label": "잔액 충전 버튼 표시"
+        },
+        "show_wall": {
+          "label": "프로필 담벼락"
+        }
+      }
+    },
+    "main-search": {
+      "name": "검색",
+      "settings": {
+        "limit": {
+          "label": "최대 결과 수"
+        }
+      }
+    },
+    "main-server": {
+      "name": "스토어: 카테고리",
+      "settings": {
+        "show_breadcrumbs": {
+          "label": "이동 경로 표시"
+        },
+        "show_description": {
+          "label": "카테고리 설명"
+        },
+        "columns": {
+          "label": "열 수"
+        }
+      }
+    },
+    "main-store": {
+      "name": "스토어: 상품",
+      "settings": {
+        "heading": {
+          "label": "제목"
+        },
+        "show_servers": {
+          "label": "서버 표시"
+        },
+        "featured_server": {
+          "label": "추천 서버"
+        },
+        "show_status": {
+          "label": "플레이어 수 표시"
+        },
+        "columns": {
+          "label": "열 수"
+        }
+      }
+    },
+    "multicolumn": {
+      "name": "멀티 열",
+      "settings": {
+        "heading": {
+          "label": "제목"
+        },
+        "columns": {
+          "label": "열 수"
+        },
+        "centered": {
+          "label": "제목 가운데 정렬"
+        }
+      },
+      "blocks": {
+        "column": {
+          "name": "열",
+          "settings": {
+            "icon": {
+              "label": "아이콘",
+              "options": {
+                "zap": "번개",
+                "shield": "방패",
+                "clock": "시계",
+                "star": "별",
+                "chat": "채팅",
+                "server": "서버"
+              }
+            },
+            "title": {
+              "label": "제목"
+            },
+            "text": {
+              "label": "텍스트"
+            },
+            "link": {
+              "label": "링크"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "멀티 열"
+        }
+      }
+    },
+    "rich-text": {
+      "name": "서식 있는 텍스트",
+      "settings": {
+        "heading": {
+          "label": "제목"
+        },
+        "text": {
+          "label": "텍스트"
+        },
+        "button_label": {
+          "label": "버튼 레이블"
+        },
+        "button_link": {
+          "label": "버튼 링크"
+        },
+        "alignment": {
+          "label": "정렬",
+          "options": {
+            "left": "왼쪽",
+            "center": "가운데"
+          }
+        },
+        "background": {
+          "label": "배경",
+          "options": {
+            "none": "없음",
+            "muted": "서피스"
+          }
+        },
+        "narrow": {
+          "label": "좁은 열"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "서식 있는 텍스트"
+        }
+      }
+    },
+    "stats": {
+      "name": "통계",
+      "settings": {
+        "heading": {
+          "label": "제목"
+        },
+        "show_online": {
+          "label": "접속 중인 플레이어"
+        },
+        "show_members": {
+          "label": "회원"
+        },
+        "show_sales": {
+          "label": "판매"
+        },
+        "show_servers": {
+          "label": "서버"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "통계"
+        }
+      }
+    },
+    "video": {
+      "name": "동영상",
+      "settings": {
+        "heading": {
+          "label": "제목"
+        },
+        "video": {
+          "label": "동영상 링크",
+          "info": "YouTube, Vimeo 또는 .mp4 링크"
+        },
+        "caption": {
+          "label": "캡션"
+        },
+        "narrow": {
+          "label": "좁은 열"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "동영상"
+        }
+      }
+    },
+    "main-order-complete": {
+      "name": "주문 결과",
+      "settings": {
+        "show_items": {
+          "label": "주문한 상품 표시"
+        },
+        "account_link": {
+          "label": "다음 단계 링크",
+          "info": "구매자가 구매 항목을 확인하는 곳. 예: /chest, /licenses"
+        }
+      }
+    },
+    "shared": {
+      "muted_background": {
+        "label": "음영 배경"
+      }
+    }
+  },
+  "settings_schema": {
+    "colors": {
+      "name": "색상(라이트)",
+      "settings": {
+        "background": {
+          "label": "배경"
+        },
+        "surface": {
+          "label": "서피스"
+        },
+        "foreground": {
+          "label": "텍스트"
+        },
+        "muted": {
+          "label": "보조 텍스트"
+        },
+        "border": {
+          "label": "테두리"
+        },
+        "primary": {
+          "label": "기본"
+        },
+        "contrast": {
+          "label": "기본 색상 위 텍스트"
+        },
+        "accent": {
+          "label": "강조"
+        },
+        "success": {
+          "label": "성공"
+        },
+        "danger": {
+          "label": "위험"
+        }
+      }
+    },
+    "colors_dark": {
+      "name": "색상(다크)",
+      "settings": {
+        "background": {
+          "label": "배경"
+        },
+        "surface": {
+          "label": "서피스"
+        },
+        "foreground": {
+          "label": "텍스트"
+        },
+        "muted": {
+          "label": "보조 텍스트"
+        },
+        "border": {
+          "label": "테두리"
+        },
+        "primary": {
+          "label": "기본"
+        },
+        "contrast": {
+          "label": "기본 색상 위 텍스트"
+        },
+        "accent": {
+          "label": "강조"
+        }
+      }
+    },
+    "appearance": {
+      "name": "모양",
+      "settings": {
+        "color_scheme": {
+          "label": "색상 모드",
+          "options": {
+            "auto": "기기 설정 따르기",
+            "light": "라이트",
+            "dark": "다크"
+          }
+        }
+      }
+    },
+    "typography": {
+      "name": "타이포그래피",
+      "settings": {
+        "font_body": {
+          "label": "본문 글꼴",
+          "options": {
+            "system": "시스템 글꼴"
+          }
+        },
+        "font_heading": {
+          "label": "제목 글꼴",
+          "options": {
+            "same": "본문과 동일"
+          }
+        },
+        "base_size": {
+          "label": "기본 크기(px)"
+        },
+        "heading_scale": {
+          "label": "제목 배율(%)"
+        }
+      }
+    },
+    "shape": {
+      "name": "모서리",
+      "settings": {
+        "radius": {
+          "label": "카드 모서리 반경(px)"
+        },
+        "button_radius": {
+          "label": "버튼 모서리 반경(px)"
+        }
+      }
+    },
+    "spacing": {
+      "name": "간격",
+      "settings": {
+        "section": {
+          "label": "섹션 간격(px)"
+        },
+        "container": {
+          "label": "페이지 너비(px)"
+        },
+        "gutter": {
+          "label": "좌우 여백(px)"
+        }
+      }
+    },
+    "home": {
+      "name": "홈페이지",
+      "settings": {
+        "featured_category": {
+          "label": "추천 카테고리",
+          "info": "'추천 상품' 섹션에 이 카테고리가 표시돼요"
+        }
+      }
+    }
+  }
+}

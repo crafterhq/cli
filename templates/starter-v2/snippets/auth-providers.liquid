@@ -1,0 +1,22 @@
+{%- comment -%}
+  Sign-in provider buttons (#381). Plain links: the storefront starts the provider flow, no JS needed.
+  Microsoft comes first (primary for Minecraft stores) and follows the Microsoft sign-in button style: the four-square
+  mark and "Sign in with Microsoft". Other providers (Steam, Cfx, Roblox, Discord) use the generic style; no game logos.
+  Usage: {% render 'auth-providers', microsoft: auth.providers.microsoft, hints: true %}
+{%- endcomment -%}
+<div class="auth__providers">
+  {%- if microsoft.isActive and microsoft.url != blank -%}
+    <a class="button button--microsoft button--block" href="{{ microsoft.url }}">
+      <svg class="icon" viewBox="0 0 21 21" width="21" height="21" aria-hidden="true" focusable="false"><rect x="1" y="1" width="9" height="9" fill="#f25022"/><rect x="11" y="1" width="9" height="9" fill="#7fba00"/><rect x="1" y="11" width="9" height="9" fill="#00a4ef"/><rect x="11" y="11" width="9" height="9" fill="#ffb900"/></svg>
+      <span>{{ 'auth.microsoft' | t }}</span>
+    </a>
+    {%- if hints -%}
+      <p class="muted auth__hint">{{ 'auth.microsoft_hint' | t }}{% if microsoft.allowBedrock %} {{ 'auth.microsoft_bedrock_hint' | t }}{% endif %}</p>
+    {%- endif -%}
+  {%- endif -%}
+  {%- for provider in auth.active_providers -%}
+    {%- if provider.key != 'microsoft' and provider.url != blank -%}
+      <a class="button button--secondary button--block" href="{{ provider.url }}">{{ 'auth.continue_with' | t }} {{ provider.name | default: provider.key | capitalize }}</a>
+    {%- endif -%}
+  {%- endfor -%}
+</div>

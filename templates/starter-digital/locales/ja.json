@@ -1,0 +1,92 @@
+{
+  "digital": {
+    "pricing": {
+      "details": "詳細を見る"
+    },
+    "licenses": {
+      "title": "ライセンスとダウンロード",
+      "empty": "ライセンスはまだありません。",
+      "key": "ライセンスキー",
+      "status": {
+        "active": "有効",
+        "revoked": "取り消し済み",
+        "expired": "期限切れ"
+      },
+      "revoked_reason": "理由",
+      "activations": "アクティベーション",
+      "unlimited": "無制限",
+      "expires": "有効期限",
+      "purchased": "購入日",
+      "downloads": "ダウンロード",
+      "download": "ダウンロード",
+      "latest": "最新",
+      "version": "バージョン",
+      "file": "ファイル",
+      "size": "サイズ",
+      "download_error": "ダウンロードを開始できませんでした。もう一度お試しください。",
+      "need_help": "お困りですか?",
+      "contact_support": "サポートに問い合わせる"
+    },
+    "changelog": {
+      "all": "すべてのリリース",
+      "empty": "リリースはまだありません。",
+      "version": "バージョン {{ version }}"
+    },
+    "units": {
+      "b": "B",
+      "kb": "KB",
+      "mb": "MB",
+      "gb": "GB"
+    }
+  },
+  "content": {
+    "digital": {
+      "hero_heading": "購入したその日から使えるソフトウェア",
+      "hero_subheading": "すべてのプランで、ライセンスキーとダウンロードを即時提供、アップデートも無料です。",
+      "see_pricing": "料金を見る",
+      "read_docs": "ドキュメントを読む",
+      "features_heading": "選ばれる理由",
+      "feature_instant": "即時お届け",
+      "feature_instant_text": "支払い後すぐにライセンスキーとダウンロードリンクが表示されます。",
+      "feature_updates": "無料アップデート",
+      "feature_updates_text": "ライセンスが有効な間は、新しいバージョンをアカウントから入手できます。",
+      "pricing_heading": "料金",
+      "pricing_text": "自分に合うプランを選んでください。価格はお使いの通貨で表示されます。",
+      "pricing_note": "税金はお支払い時に計算されます。",
+      "per_year": "/ 年",
+      "most_popular": "一番人気",
+      "plan_starter_features": "1 台\n基本機能すべて\nメールサポート",
+      "plan_pro_features": "3 台\nすべての機能\n優先サポート",
+      "plan_team_features": "10 台\nチーム管理\n専任サポート",
+      "changelog_heading": "新着情報",
+      "release_110": "<p>起動の高速化と新しいダークテーマ。</p>",
+      "release_100": "<p>最初の一般公開リリース。</p>",
+      "resources_heading": "リソース",
+      "docs": "ドキュメント",
+      "docs_text": "製品のインストールと使い方のガイド。",
+      "my_licenses": "マイライセンス",
+      "my_licenses_text": "購入品のライセンスキーとダウンロード。",
+      "support": "サポート",
+      "support_text": "ライセンスについての質問はお気軽にどうぞ。",
+      "faq_delivery_question": "製品はどうやって受け取れますか?",
+      "faq_delivery_answer": "<p>お支払い直後に、ライセンスキーとダウンロードがライセンスページとメールに届きます。</p>",
+      "faq_devices_question": "何台の端末で使えますか?",
+      "faq_devices_answer": "<p>各プランにアクティベーション数が記載されています。使用数はライセンスページで確認できます。</p>",
+      "faq_updates_question": "アップデートは含まれますか?",
+      "faq_updates_answer": "<p>はい。ライセンスが有効な間、新しいバージョンは無料です。</p>",
+      "products": "製品",
+      "pricing": "料金",
+      "changelog": "更新履歴",
+      "announcement": "バージョン 1.1 公開: 新機能をチェック",
+      "footer_text": "<p>すぐに届くデジタル製品。</p>",
+      "licenses_text": "購入したすべての製品のライセンスキーとダウンロード。",
+      "view_licenses": "ライセンスを見る",
+      "product_delivery_text": "<p>お支払い後すぐに、ライセンスキーとダウンロードリンクをお届けします。</p>",
+      "whats_included": "含まれるもの",
+      "included_key": "ライセンスキー",
+      "included_key_text": "製品を有効化するための個人用キー。",
+      "included_download": "ダウンロード",
+      "included_download_text": "最新版。以前のバージョンもアカウントから入手できます。"
+    }
+  }
+}

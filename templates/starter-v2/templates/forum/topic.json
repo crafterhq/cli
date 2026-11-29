@@ -1,0 +1,6 @@
+{
+  "sections": {
+    "main": { "type": "main-forum-topic", "settings": { "messages_limit": 50 } }
+  },
+  "order": ["main"]
+}

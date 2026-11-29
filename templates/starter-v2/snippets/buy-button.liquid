@@ -1,0 +1,22 @@
+{%- comment -%}
+  Add to cart button. On click assets/theme.js adds the item with Crafter.cart.add (SDK, #447); product info comes from data-* attributes.
+  Usage: {% render 'buy-button', product: product, size: 'sm' %}
+{%- endcomment -%}
+{%- assign buy_image = product.images | first | default: product.image -%}
+{%- if product.sold_out -%}
+  <button type="button" class="button button--secondary{% if size == 'sm' %} button--sm{% else %} button--block{% endif %}" disabled>{{ 'product.sold_out' | t }}</button>
+{%- else -%}
+  <button
+    type="button"
+    class="button button--primary{% if size == 'sm' %} button--sm{% else %} button--block{% endif %}"
+    data-add-to-cart
+    data-product-id="{{ product.id }}"
+    data-product-name="{{ product.name }}"
+    data-product-price="{{ product.price | default: 0 }}"
+    data-discount-type="{{ product.discountType }}"
+    data-discount-value="{{ product.discountValue }}"
+    data-product-image="{{ buy_image }}"
+  >
+    {{- 'product.add_to_cart' | t -}}
+  </button>
+{%- endif -%}

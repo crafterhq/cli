@@ -1,48 +1,32 @@
-import { Command } from '@oclif/core';
-import { ApiService } from '../services/api.service';
-import { AuthGuard } from '../utils/auth.guard';
 import chalk from 'chalk';
-import ora from 'ora';
-import Table from 'cli-table3';
+import { BaseCommand } from '../base-command';
+import { StoreSummary } from '../auth/token-store';
+import { m } from '../lib/i18n';
+import { ConfigService } from '../services/config.service';
 
-export default class WhoAmI extends Command {
-    static description = 'Show the logged-in user';
+interface MeResponse {
+    user: { id: string; username: string | null };
+    grant: { id: string; kind: 'cli' | 'developer'; name: string | null; scopes: string[]; expiresAt: string };
+    stores: StoreSummary[];
+}
+
+export default class WhoAmI extends BaseCommand<typeof WhoAmI> {
+    static description = m('Giriş yapan kullanıcıyı, kapsamları ve izinli mağazaları gösterir.', 'Show the logged-in user, scopes and allowed stores.');
 
     async run() {
-        await AuthGuard.check();
+        const env = await this.environment();
+        const me = await (await this.api()).get<MeResponse>('/cli-auth/me');
+        const current = env.store ?? (await ConfigService.getDefaultStore(env.apiUrl));
+        const kind = me.grant.kind === 'developer' ? m(`geliştirici token'ı${me.grant.name ? ` (${me.grant.name})` : ''}`, `developer token${me.grant.name ? ` (${me.grant.name})` : ''}`) : m('CLI girişi', 'CLI login');
 
-        const spinner = ora('Fetching user info...').start();
-
-        try {
-            const api = await ApiService.getInstance();
-            const response = await api.get('/users/me');
-            const user = response.data;
-
-            spinner.stop();
-            
-            const table = new Table({
-                head: [chalk.cyan('Field'), chalk.cyan('Value')],
-                chars: {
-                    'top': '═', 'top-mid': '╤', 'top-left': '╔', 'top-right': '╗',
-                    'bottom': '═', 'bottom-mid': '╧', 'bottom-left': '╚', 'bottom-right': '╝',
-                    'left': '║', 'left-mid': '╟', 'mid': '─', 'mid-mid': '┼',
-                    'right': '║', 'right-mid': '╢', 'middle': '│'
-                }
-            });
-
-            table.push(
-                { 'Ad Soyad': `${user.name} ${user.surname}` },
-                { 'Username': user.username },
-                { 'E-Posta': user.email },
-                { 'User ID': user.id }
-            );
-
-            this.log('\n' + chalk.green.bold('✓ Logged in!') + '\n');
-            this.log(table.toString());
-            this.log(); // Empty line
-        } catch (error: any) {
-            spinner.fail(chalk.red('Could not fetch user info.'));
-            this.error(error.response?.data?.message || error.message);
+        this.log(`${chalk.bold(me.user.username ?? me.user.id)} ${chalk.dim(`(${me.user.id})`)}`);
+        this.log(m(`Giriş: ${kind}, ${new Date(me.grant.expiresAt).toLocaleString()} tarihine kadar`, `Login: ${kind}, until ${new Date(me.grant.expiresAt).toLocaleString()}`));
+        this.log(m(`Kapsamlar: ${me.grant.scopes.join(' ')}`, `Scopes: ${me.grant.scopes.join(' ')}`));
+        this.log(m(`Ortam: ${env.name ?? 'varsayılan'} (${env.apiUrl})`, `Environment: ${env.name ?? 'default'} (${env.apiUrl})`));
+        this.log(m('Mağazalar:', 'Stores:'));
+        for (const s of me.stores) {
+            this.log(`  ${s.id === current ? chalk.green('●') : ' '} ${s.name} ${chalk.dim(`${s.url} (${s.id})`)}`);
         }
+        return { user: me.user, grant: me.grant, stores: me.stores, currentStore: current ?? null, environment: env.name ?? null, apiUrl: env.apiUrl };
     }
 }

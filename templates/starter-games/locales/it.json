@@ -1,0 +1,88 @@
+{
+  "games": {
+    "servers": {
+      "address": "Indirizzo del server",
+      "open_store": "Apri il negozio",
+      "players_online": "Giocatori online: {{ online }}",
+      "servers_online": "Server online: {{ online }}"
+    },
+    "ranks": {
+      "most_popular": "Il più popolare"
+    },
+    "chest": {
+      "title": "Baule",
+      "use": "Usa",
+      "used": "Usato",
+      "received": "Ricevuto il",
+      "empty": "Il tuo baule è vuoto.",
+      "login": "Accedi per vedere il tuo baule.",
+      "use_success": "Inviato al server. Entra nel gioco per riceverlo."
+    },
+    "vote": {
+      "title": "Vota",
+      "open": "Vota",
+      "claim": "Riscatta la ricompensa",
+      "cooldown": "Attesa: {{ hours }} h",
+      "empty": "Non ci sono ancora siti di voto.",
+      "claimed": "Ricompensa riscattata."
+    },
+    "punishments": {
+      "title": "Sanzioni",
+      "player": "Giocatore",
+      "type": "Tipo",
+      "reason": "Motivo",
+      "staff": "Staff",
+      "date": "Data",
+      "expires": "Fine",
+      "permanent": "Permanente",
+      "expired": "Scaduta",
+      "empty": "Nessuna sanzione da mostrare.",
+      "types": {
+        "all": "Tutte",
+        "ban": "Ban",
+        "mute": "Mute",
+        "kick": "Kick",
+        "warn": "Avvertimento"
+      }
+    },
+    "discord": {
+      "join": "Unisciti al nostro Discord"
+    },
+    "account": {
+      "minecraft_title": "Account Minecraft",
+      "verified": "Verificato con Microsoft",
+      "edition_java": "Java Edition",
+      "edition_bedrock": "Bedrock Edition",
+      "connect": "Collega l'account Microsoft",
+      "connect_hint": "Il tuo nome utente sul sito deve corrispondere al tuo nome Minecraft.",
+      "unlink": "Scollega"
+    }
+  },
+  "content": {
+    "games": {
+      "hero_heading": "Il tuo server, la tua community",
+      "hero_subheading": "Gradi, cosmetici e casse consegnati in gioco appena paghi.",
+      "vote_button": "Vota per noi",
+      "servers_heading": "I nostri server",
+      "ranks_heading": "Gradi",
+      "ranks_text": "Sostieni il server e sblocca vantaggi extra.",
+      "cosmetics_heading": "Cosmetici",
+      "cosmetics_text": "Fatti notare con animali, scie e cappelli.",
+      "discord_heading": "Unisciti alla community",
+      "discord_text": "<p>Eventi, giveaway e supporto sul nostro Discord.</p>",
+      "discord_button": "Entra su Discord",
+      "faq_join_question": "Come entro nel server?",
+      "faq_join_answer": "<p>Copia l'indirizzo del server qui sopra e aggiungilo all'elenco dei server del gioco.</p>",
+      "faq_chest_question": "Che cos'è il baule?",
+      "faq_chest_answer": "<p>Gli oggetti acquistati restano nel baule finché non li riscatti in gioco, così non perdi nulla se sei offline.</p>",
+      "chest_text": "Gli oggetti acquistati o ricevuti ti aspettano qui finché non li usi in gioco.",
+      "vote_text": "Vota per noi ogni giorno su questi siti e riscatta la ricompensa.",
+      "punishments_text": "Ban, mute e avvertimenti assegnati sui nostri server.",
+      "auth_intro": "Accedi con il tuo account di gioco per ricevere gli acquisti.",
+      "open_chest": "Apri il mio baule",
+      "vote": "Vota",
+      "punishments": "Sanzioni",
+      "chest": "Baule"
+    }
+  }
+}

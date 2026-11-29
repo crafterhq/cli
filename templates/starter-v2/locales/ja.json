@@ -1,0 +1,302 @@
+{
+  "general": {
+    "skip_to_content": "コンテンツへスキップ",
+    "menu": "メニュー",
+    "main_menu": "メインメニュー",
+    "close": "閉じる",
+    "theme_toggle": "ライト/ダークテーマ",
+    "view_all": "すべて表示",
+    "read_more": "続きを読む",
+    "back_home": "ホームに戻る",
+    "website": "ウェブサイト",
+    "video": "動画",
+    "social": {
+      "discord": "Discord",
+      "youtube": "YouTube"
+    },
+    "copy": "コピー",
+    "copied": "コピーしました"
+  },
+  "product": {
+    "add_to_cart": "カートに追加",
+    "added": "カートに追加しました",
+    "sold_out": "売り切れ",
+    "in_stock": "在庫あり",
+    "stock_left": "残り",
+    "sale": "セール",
+    "regular_price": "通常価格",
+    "description": "説明",
+    "empty": "まだ商品がありません。",
+    "not_found": "商品が見つかりません",
+    "delivery_servers": "配送先サーバー"
+  },
+  "cart": {
+    "title": "カート",
+    "empty": "カートは空です。",
+    "continue": "買い物を続ける",
+    "summary": "注文内容",
+    "subtotal": "小計",
+    "total": "合計",
+    "checkout": "購入手続きへ",
+    "remove": "削除",
+    "increase": "数量を増やす",
+    "decrease": "数量を減らす",
+    "estimated": "概算金額です。最終金額はお支払い時に確定します。",
+    "coupon": {
+      "label": "クーポンコード",
+      "apply": "適用",
+      "applied": "適用中のクーポン",
+      "remove": "クーポン {{ code }} を削除",
+      "discount": "割引（{{ code }}）",
+      "free_product": "ご注文にプレゼント商品が追加されます。",
+      "removed": "クーポン {{ code }} は無効になったため削除されました。",
+      "error": "クーポンを適用できませんでした。もう一度お試しください。",
+      "remove_error": "クーポンを削除できませんでした。もう一度お試しください。",
+      "errors": {
+        "not_found": "このクーポンコードは存在しません。",
+        "inactive": "このクーポンは現在ご利用いただけません。",
+        "usage_limit_reached": "このクーポンは利用上限に達しました。",
+        "already_used_by_user": "このクーポンはすでにご利用済みです。",
+        "not_assigned_to_user": "このクーポンはお客様のアカウントではご利用いただけません。",
+        "cart_total_below_minimum": "このクーポンはカートの合計が {{ amount }} 以上の場合にご利用いただけます。",
+        "invalid_for_product": "このクーポンはカート内の商品には適用できません。",
+        "invalid_type": "このクーポンはこのご注文には使用できません。"
+      }
+    }
+  },
+  "store": {
+    "title": "ストア",
+    "no_servers": "まだサーバーが追加されていません。",
+    "no_categories": "このサーバーにはまだカテゴリがありません。",
+    "players_online": "オンライン",
+    "filter": "商品を絞り込む",
+    "sort": "並べ替え",
+    "sort_default": "おすすめ順",
+    "sort_price_asc": "価格の安い順",
+    "sort_price_desc": "価格の高い順",
+    "sort_name": "名前順",
+    "price_min": "最低価格",
+    "price_max": "最高価格",
+    "apply": "適用",
+    "reset": "クリア",
+    "product_count": "商品",
+    "servers": "サーバー",
+    "categories": "カテゴリ",
+    "all_products": "すべての商品",
+    "sort_newest": "新着順",
+    "pagination": "ページ",
+    "previous_page": "前へ",
+    "next_page": "次へ"
+  },
+  "auth": {
+    "login_title": "ログイン",
+    "register_title": "新規登録",
+    "username": "ユーザー名",
+    "email": "メールアドレス",
+    "password": "パスワード",
+    "confirm_password": "パスワード（確認）",
+    "new_password": "新しいパスワード",
+    "submit_login": "ログイン",
+    "submit_register": "アカウントを作成",
+    "no_account": "アカウントをお持ちでない方",
+    "have_account": "すでにアカウントをお持ちの方",
+    "forgot": "パスワードをお忘れの方",
+    "forgot_title": "パスワードの再設定",
+    "forgot_text": "アカウントに登録したメールアドレスを入力してください。再設定用のリンクをお送りします。",
+    "send_link": "リンクを送信",
+    "reset_title": "新しいパスワードを設定",
+    "reset_submit": "パスワードを保存",
+    "back_to_login": "ログインに戻る",
+    "or": "または",
+    "continue_with": "次の方法で続行",
+    "success_forgot": "メールアドレスが登録されている場合は、再設定用のリンクを送信しました。",
+    "success_reset": "パスワードを更新しました。ログイン画面に移動します。",
+    "error_generic": "問題が発生しました。入力内容を確認して、もう一度お試しください。",
+    "logout": "ログアウト",
+    "microsoft": "Microsoft でサインイン",
+    "microsoft_hint": "Minecraft: Java Edition のアカウントを使います。購入品は認証済みのアカウントに届きます。",
+    "microsoft_bedrock_hint": "Bedrock のプレイヤーは Xbox アカウントでサインインできます。",
+    "connected": "連携済み: {{ username }}"
+  },
+  "account": {
+    "title": "マイアカウント",
+    "guest": "プロフィールを表示するにはログインしてください",
+    "member_since": "登録日",
+    "balance": "残高",
+    "top_up": "残高をチャージ",
+    "wall": "プロフィールウォール",
+    "no_wall": "まだメッセージはありません。"
+  },
+  "blog": {
+    "title": "ブログ",
+    "empty": "まだ記事はありません。",
+    "not_found": "記事が見つかりません。",
+    "by": "投稿者",
+    "back": "すべての記事"
+  },
+  "forum": {
+    "title": "フォーラム",
+    "topics": "トピック",
+    "replies": "返信",
+    "views": "閲覧数",
+    "empty": "まだフォーラムのカテゴリがありません。",
+    "no_topics": "このカテゴリにはまだトピックがありません。",
+    "not_found": "トピックが見つかりません。",
+    "pinned": "固定",
+    "locked": "ロック中",
+    "login_to_reply": "ログインして返信"
+  },
+  "help": {
+    "title": "ヘルプ",
+    "empty": "ヘルプセンターにはまだ記事がありません。",
+    "faq": "よくある質問",
+    "no_articles": "このカテゴリにはまだ記事がありません。"
+  },
+  "search": {
+    "title": "検索",
+    "placeholder": "商品を検索",
+    "submit": "検索",
+    "hint": "お探しの商品名を入力してください。",
+    "empty": "検索条件に一致する商品はありません。"
+  },
+  "stats": {
+    "online": "オンラインのプレイヤー",
+    "members": "メンバー",
+    "sales": "販売数",
+    "servers": "サーバー"
+  },
+  "page": {
+    "empty": "ページのコンテンツが見つかりません。"
+  },
+  "errors": {
+    "not_found_title": "ページが見つかりません",
+    "not_found_text": "お探しのページは移動または削除された可能性があります。",
+    "server_title": "問題が発生しました",
+    "server_text": "現在このページを表示できません。しばらくしてからもう一度お試しください。",
+    "maintenance_title": "メンテナンス中",
+    "maintenance_text": "ストアは現在、一時的にメンテナンス中です。しばらくしてからもう一度お試しください。"
+  },
+  "cookie": {
+    "label": "Cookie に関するお知らせ",
+    "text": "当サイトでは、サイトの動作に必要な Cookie を使用しています。",
+    "policy": "詳細",
+    "accept": "OK"
+  },
+  "localization": {
+    "language": "言語",
+    "currency": "通貨",
+    "search_currency": "通貨を検索",
+    "no_results": "該当する通貨がありません"
+  },
+  "content": {
+    "announcement": "今週末はすべてのランクが20%オフ",
+    "custom_html": "<p>カスタムコンテンツ</p>",
+    "faq": {
+      "heading": "よくある質問",
+      "delivery_question": "配達にはどのくらいかかりますか？",
+      "delivery_answer": "<p>お支払いが確認され次第、アイテムはゲーム内に届きます。</p>",
+      "refund_question": "返金してもらえますか？",
+      "refund_answer": "<p>未使用のアイテムは14日以内であれば返金できます。</p>",
+      "payment_question": "利用できる支払い方法は？",
+      "payment_answer": "<p>カードまたは残高でお支払いいただけます。</p>",
+      "when_delivered_question": "アイテムはいつ届きますか？"
+    },
+    "featured_products": "おすすめ商品",
+    "common": {
+      "store": "ストア",
+      "all_products": "すべての商品",
+      "cart": "カート",
+      "search": "検索",
+      "blog": "ブログ",
+      "forum": "フォーラム",
+      "help": "ヘルプ",
+      "contact": "お問い合わせ"
+    },
+    "footer": {
+      "text": "<p>プレイヤーのための速くて安全なストア。</p>",
+      "community": "コミュニティ",
+      "follow_us": "フォローする"
+    },
+    "about": {
+      "heading": "私たちについて",
+      "text": "<p>コミュニティに公平で速く、安全なゲーム体験をお届けします。</p>"
+    },
+    "hero": {
+      "heading": "サーバーへようこそ",
+      "subheading": "ランク、クレートなどを<strong>すぐに</strong>お届け。",
+      "shop_button": "ストアへ",
+      "join_server": "サーバーに参加",
+      "how_to_join": "参加方法は？"
+    },
+    "events": {
+      "heading": "毎日新しいイベント",
+      "text": "<p>トーナメント、シーズン報酬、コミュニティイベントでサーバーはいつも賑やかです。</p>",
+      "button": "イベント"
+    },
+    "announcements": "お知らせ",
+    "cart_note": "<p>お支払いは CrafterPayments によって安全に処理されます。</p>",
+    "product": {
+      "delivery_text": "<p>お支払い後、アイテムはゲーム内に自動で届きます。</p>",
+      "before_you_buy": "ご購入の前に"
+    },
+    "features": {
+      "heading": "選ばれる理由",
+      "instant_delivery": "即時お届け",
+      "instant_delivery_text": "お支払い後、アイテムはゲーム内に自動で届きます。",
+      "secure_payments": "安全なお支払い",
+      "secure_payments_text": "お支払いは CrafterPayments によって保護されています。",
+      "live_support": "ライブサポート",
+      "live_support_text": "チームが毎日サポートチケットに対応します。",
+      "always_open": "24時間365日アクセス可能",
+      "always_open_text": "ストアはいつでも営業中です。"
+    },
+    "video": {
+      "heading": "サーバートレーラー"
+    },
+    "help": {
+      "heading": "答えが見つかりませんか？",
+      "text": "<p>サポートチームにチケットを送ることができます。</p>",
+      "button": "サポートチケットを作成"
+    },
+    "contact": {
+      "heading": "お問い合わせ",
+      "support_title": "サポートチケット",
+      "support_text": "ご注文に関するご質問はサポートチケットでお問い合わせください。",
+      "help_title": "ヘルプセンター",
+      "help_text": "よくある質問への回答。"
+    },
+    "blog": {
+      "more_posts": "その他の投稿"
+    },
+    "order": {
+      "account_label": "マイアカウントへ"
+    }
+  },
+  "formats": {
+    "date": "%Y/%m/%d"
+  },
+  "order": {
+    "complete_title": "ご注文ありがとうございます",
+    "complete_text": "お支払いを受け付けました。",
+    "processing_title": "お支払いを処理しています",
+    "processing_text": "支払いが確認されると、このページは自動で更新されます。",
+    "not_completed_title": "注文は完了していません",
+    "not_completed_text": "お支払いは発生していません。カートに戻ってもう一度お試しください。",
+    "invalid_title": "注文が見つかりません",
+    "invalid_text": "この注文リンクは無効か、期限が切れています。",
+    "test_mode": "テストモード",
+    "test_mode_text": "これはテスト注文です。実際の支払いは発生していません。",
+    "number": "注文番号",
+    "date": "日付",
+    "items": "商品",
+    "total": "合計",
+    "back_to_cart": "カートに戻る",
+    "delivery": {
+      "pending": "配送処理中",
+      "delivered": "配送済み",
+      "needs_review": "配送を確認しています",
+      "failed": "配送に失敗しました。担当チームに通知済みです。",
+      "refunded": "返金済み"
+    }
+  }
+}

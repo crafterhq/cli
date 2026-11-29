@@ -1,0 +1,88 @@
+{
+  "games": {
+    "servers": {
+      "address": "Alamat server",
+      "open_store": "Buka toko",
+      "players_online": "Pemain online: {{ online }}",
+      "servers_online": "Server online: {{ online }}"
+    },
+    "ranks": {
+      "most_popular": "Terpopuler"
+    },
+    "chest": {
+      "title": "Peti",
+      "use": "Gunakan",
+      "used": "Terpakai",
+      "received": "Diterima",
+      "empty": "Petimu kosong.",
+      "login": "Masuk untuk melihat petimu.",
+      "use_success": "Terkirim ke server. Masuk ke game untuk menerimanya."
+    },
+    "vote": {
+      "title": "Vote",
+      "open": "Vote",
+      "claim": "Klaim hadiah",
+      "cooldown": "Jeda: {{ hours }} jam",
+      "empty": "Belum ada situs vote.",
+      "claimed": "Hadiah diklaim."
+    },
+    "punishments": {
+      "title": "Hukuman",
+      "player": "Pemain",
+      "type": "Jenis",
+      "reason": "Alasan",
+      "staff": "Staf",
+      "date": "Tanggal",
+      "expires": "Berakhir",
+      "permanent": "Permanen",
+      "expired": "Kedaluwarsa",
+      "empty": "Tidak ada hukuman untuk ditampilkan.",
+      "types": {
+        "all": "Semua",
+        "ban": "Ban",
+        "mute": "Bisu",
+        "kick": "Kick",
+        "warn": "Peringatan"
+      }
+    },
+    "discord": {
+      "join": "Gabung ke Discord kami"
+    },
+    "account": {
+      "minecraft_title": "Akun Minecraft",
+      "verified": "Terverifikasi dengan Microsoft",
+      "edition_java": "Java Edition",
+      "edition_bedrock": "Bedrock Edition",
+      "connect": "Hubungkan akun Microsoft",
+      "connect_hint": "Nama pengguna di situs harus sama dengan nama Minecraft-mu.",
+      "unlink": "Putuskan"
+    }
+  },
+  "content": {
+    "games": {
+      "hero_heading": "Servermu, komunitasmu",
+      "hero_subheading": "Rank, kosmetik, dan peti dikirim ke dalam game begitu kamu membayar.",
+      "vote_button": "Vote untuk kami",
+      "servers_heading": "Server kami",
+      "ranks_heading": "Rank",
+      "ranks_text": "Dukung server dan buka keuntungan tambahan.",
+      "cosmetics_heading": "Kosmetik",
+      "cosmetics_text": "Tampil beda dengan peliharaan, jejak, dan topi.",
+      "discord_heading": "Gabung ke komunitas",
+      "discord_text": "<p>Acara, giveaway, dan dukungan ada di Discord kami.</p>",
+      "discord_button": "Gabung Discord",
+      "faq_join_question": "Bagaimana cara masuk ke server?",
+      "faq_join_answer": "<p>Salin alamat server di atas dan tambahkan ke daftar server di game-mu.</p>",
+      "faq_chest_question": "Apa itu peti?",
+      "faq_chest_answer": "<p>Item yang kamu beli menunggu di peti sampai kamu mengambilnya di game, jadi tidak ada yang hilang saat kamu offline.</p>",
+      "chest_text": "Item yang kamu beli atau terima menunggu di sini sampai kamu menggunakannya di game.",
+      "vote_text": "Vote untuk kami setiap hari di situs-situs ini dan klaim hadiahmu.",
+      "punishments_text": "Ban, mute, dan peringatan yang diberikan di server kami.",
+      "auth_intro": "Masuk dengan akun game-mu agar pembelianmu terkirim.",
+      "open_chest": "Buka petiku",
+      "vote": "Vote",
+      "punishments": "Hukuman",
+      "chest": "Peti"
+    }
+  }
+}

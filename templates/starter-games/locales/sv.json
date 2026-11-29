@@ -1,0 +1,88 @@
+{
+  "games": {
+    "servers": {
+      "address": "Serveradress",
+      "open_store": "Öppna butiken",
+      "players_online": "Spelare online: {{ online }}",
+      "servers_online": "Servrar online: {{ online }}"
+    },
+    "ranks": {
+      "most_popular": "Populärast"
+    },
+    "chest": {
+      "title": "Kista",
+      "use": "Använd",
+      "used": "Använd",
+      "received": "Mottagen",
+      "empty": "Din kista är tom.",
+      "login": "Logga in för att se din kista.",
+      "use_success": "Skickat till servern. Gå in i spelet för att få det."
+    },
+    "vote": {
+      "title": "Rösta",
+      "open": "Rösta",
+      "claim": "Hämta belöning",
+      "cooldown": "Väntetid: {{ hours }} h",
+      "empty": "Det finns inga röstsajter än.",
+      "claimed": "Belöningen har hämtats."
+    },
+    "punishments": {
+      "title": "Straff",
+      "player": "Spelare",
+      "type": "Typ",
+      "reason": "Anledning",
+      "staff": "Personal",
+      "date": "Datum",
+      "expires": "Slutar",
+      "permanent": "Permanent",
+      "expired": "Utgången",
+      "empty": "Inga straff att visa.",
+      "types": {
+        "all": "Alla",
+        "ban": "Avstängning",
+        "mute": "Tystning",
+        "kick": "Utkastning",
+        "warn": "Varning"
+      }
+    },
+    "discord": {
+      "join": "Gå med i vår Discord"
+    },
+    "account": {
+      "minecraft_title": "Minecraft-konto",
+      "verified": "Verifierad med Microsoft",
+      "edition_java": "Java Edition",
+      "edition_bedrock": "Bedrock Edition",
+      "connect": "Koppla Microsoft-konto",
+      "connect_hint": "Ditt användarnamn på sajten måste vara samma som ditt Minecraft-namn.",
+      "unlink": "Koppla från"
+    }
+  },
+  "content": {
+    "games": {
+      "hero_heading": "Din server, din community",
+      "hero_subheading": "Ranker, kosmetik och lådor levereras i spelet så fort du betalar.",
+      "vote_button": "Rösta på oss",
+      "servers_heading": "Våra servrar",
+      "ranks_heading": "Ranker",
+      "ranks_text": "Stöd servern och lås upp extra förmåner.",
+      "cosmetics_heading": "Kosmetik",
+      "cosmetics_text": "Sticka ut med husdjur, spår och hattar.",
+      "discord_heading": "Gå med i communityt",
+      "discord_text": "<p>Evenemang, utlottningar och support finns på vår Discord.</p>",
+      "discord_button": "Gå med i Discord",
+      "faq_join_question": "Hur går jag med på servern?",
+      "faq_join_answer": "<p>Kopiera serveradressen ovan och lägg till den i serverlistan i spelet.</p>",
+      "faq_chest_question": "Vad är kistan?",
+      "faq_chest_answer": "<p>Det du köper väntar i din kista tills du hämtar det i spelet, så inget försvinner medan du är offline.</p>",
+      "chest_text": "Det du köpt eller fått väntar här tills du använder det i spelet.",
+      "vote_text": "Rösta på oss varje dag på de här sajterna och hämta din belöning.",
+      "punishments_text": "Avstängningar, tystningar och varningar på våra servrar.",
+      "auth_intro": "Logga in med ditt spelkonto så levereras dina köp.",
+      "open_chest": "Öppna min kista",
+      "vote": "Rösta",
+      "punishments": "Straff",
+      "chest": "Kista"
+    }
+  }
+}

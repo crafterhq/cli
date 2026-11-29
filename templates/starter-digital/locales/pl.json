@@ -1,0 +1,92 @@
+{
+  "digital": {
+    "pricing": {
+      "details": "Zobacz szczegóły"
+    },
+    "licenses": {
+      "title": "Licencje i pobrania",
+      "empty": "Nie masz jeszcze licencji.",
+      "key": "Klucz licencyjny",
+      "status": {
+        "active": "Aktywna",
+        "revoked": "Unieważniona",
+        "expired": "Wygasła"
+      },
+      "revoked_reason": "Powód",
+      "activations": "Aktywacje",
+      "unlimited": "Bez limitu",
+      "expires": "Wygasa",
+      "purchased": "Kupiono",
+      "downloads": "Pobrania",
+      "download": "Pobierz",
+      "latest": "Najnowsza",
+      "version": "Wersja",
+      "file": "Plik",
+      "size": "Rozmiar",
+      "download_error": "Nie udało się rozpocząć pobierania. Spróbuj ponownie.",
+      "need_help": "Potrzebujesz pomocy?",
+      "contact_support": "Skontaktuj się z pomocą"
+    },
+    "changelog": {
+      "all": "Wszystkie wersje",
+      "empty": "Brak wydań.",
+      "version": "Wersja {{ version }}"
+    },
+    "units": {
+      "b": "B",
+      "kb": "KB",
+      "mb": "MB",
+      "gb": "GB"
+    }
+  },
+  "content": {
+    "digital": {
+      "hero_heading": "Oprogramowanie, które działa od dnia zakupu",
+      "hero_subheading": "Natychmiastowe klucze, pobrania i darmowe aktualizacje w każdym planie.",
+      "see_pricing": "Zobacz ceny",
+      "read_docs": "Przeczytaj dokumentację",
+      "features_heading": "Dlaczego klienci nas wybierają",
+      "feature_instant": "Natychmiastowa dostawa",
+      "feature_instant_text": "Klucz licencyjny i link do pobrania pojawiają się zaraz po płatności.",
+      "feature_updates": "Darmowe aktualizacje",
+      "feature_updates_text": "Każda nowa wersja czeka na koncie, dopóki licencja jest aktywna.",
+      "pricing_heading": "Cennik",
+      "pricing_text": "Wybierz plan dla siebie. Ceny są podane w Twojej walucie.",
+      "pricing_note": "Podatki są naliczane przy płatności.",
+      "per_year": "/ rok",
+      "most_popular": "Najpopularniejszy",
+      "plan_starter_features": "1 urządzenie\nWszystkie podstawowe funkcje\nPomoc e-mailowa",
+      "plan_pro_features": "3 urządzenia\nWszystkie funkcje\nPriorytetowa pomoc",
+      "plan_team_features": "10 urządzeń\nZarządzanie zespołem\nDedykowana pomoc",
+      "changelog_heading": "Co nowego",
+      "release_110": "<p>Szybsze uruchamianie i nowy ciemny motyw.</p>",
+      "release_100": "<p>Pierwsze publiczne wydanie.</p>",
+      "resources_heading": "Zasoby",
+      "docs": "Dokumentacja",
+      "docs_text": "Poradniki instalacji i użytkowania.",
+      "my_licenses": "Moje licencje",
+      "my_licenses_text": "Klucze licencyjne i pliki do Twoich zakupów.",
+      "support": "Pomoc",
+      "support_text": "Pytania o licencję? Chętnie pomożemy.",
+      "faq_delivery_question": "Jak otrzymam produkt?",
+      "faq_delivery_answer": "<p>Zaraz po płatności klucz licencyjny i plik pojawią się na stronie Licencje oraz w e-mailu.</p>",
+      "faq_devices_question": "Na ilu urządzeniach mogę z tego korzystać?",
+      "faq_devices_answer": "<p>Każdy plan podaje liczbę aktywacji. Na stronie Licencje zobaczysz, ile już wykorzystano.</p>",
+      "faq_updates_question": "Czy aktualizacje są w cenie?",
+      "faq_updates_answer": "<p>Tak. Nowe wersje są bezpłatne, dopóki licencja jest aktywna.</p>",
+      "products": "Produkty",
+      "pricing": "Cennik",
+      "changelog": "Lista zmian",
+      "announcement": "Wersja 1.1 jest już dostępna: zobacz nowości",
+      "footer_text": "<p>Produkty cyfrowe z natychmiastową dostawą.</p>",
+      "licenses_text": "Klucze licencyjne i pliki do wszystkich zakupów.",
+      "view_licenses": "Zobacz moje licencje",
+      "product_delivery_text": "<p>Klucz licencyjny i link do pobrania dostarczamy zaraz po płatności.</p>",
+      "whats_included": "Co zawiera",
+      "included_key": "Klucz licencyjny",
+      "included_key_text": "Osobisty klucz do aktywacji produktu.",
+      "included_download": "Pobieranie",
+      "included_download_text": "Najnowsza wersja, a starsze na Twoim koncie."
+    }
+  }
+}

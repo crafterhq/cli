@@ -1,0 +1,35 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title": { "type": "title" },
+        "price": { "type": "price" },
+        "buy": { "type": "buy_buttons" },
+        "description": { "type": "description" },
+        "delivery": { "type": "text", "settings": { "text": "t:content.digital.product_delivery_text" } }
+      },
+      "block_order": ["title", "price", "buy", "description", "delivery"]
+    },
+    "features": {
+      "type": "multicolumn",
+      "settings": { "heading": "t:content.digital.whats_included", "columns": "3" },
+      "blocks": {
+        "key": { "type": "column", "settings": { "icon": "shield", "title": "t:content.digital.included_key", "text": "t:content.digital.included_key_text" } },
+        "download": { "type": "column", "settings": { "icon": "zap", "title": "t:content.digital.included_download", "text": "t:content.digital.included_download_text" } },
+        "updates": { "type": "column", "settings": { "icon": "clock", "title": "t:content.digital.feature_updates", "text": "t:content.digital.feature_updates_text" } }
+      },
+      "block_order": ["key", "download", "updates"]
+    },
+    "faq": {
+      "type": "faq",
+      "settings": { "heading": "t:content.product.before_you_buy", "open_first": false },
+      "blocks": {
+        "q1": { "type": "question", "settings": { "question": "t:content.digital.faq_delivery_question", "answer": "t:content.digital.faq_delivery_answer" } },
+        "q2": { "type": "question", "settings": { "question": "t:content.digital.faq_devices_question", "answer": "t:content.digital.faq_devices_answer" } }
+      },
+      "block_order": ["q1", "q2"]
+    }
+  },
+  "order": ["main", "features", "faq"]
+}

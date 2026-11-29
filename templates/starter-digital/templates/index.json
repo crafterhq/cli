@@ -1,0 +1,67 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "heading": "t:content.digital.hero_heading",
+        "subheading": "t:content.digital.hero_subheading",
+        "height": "medium",
+        "alignment": "center"
+      },
+      "blocks": {
+        "pricing": { "type": "button", "settings": { "label": "t:content.digital.see_pricing", "link": "/#pricing", "style": "primary" } },
+        "docs": { "type": "button", "settings": { "label": "t:content.digital.read_docs", "link": "/help", "style": "secondary" } }
+      },
+      "block_order": ["pricing", "docs"]
+    },
+    "features": {
+      "type": "multicolumn",
+      "settings": { "heading": "t:content.digital.features_heading", "columns": "3" },
+      "blocks": {
+        "instant": { "type": "column", "settings": { "icon": "zap", "title": "t:content.digital.feature_instant", "text": "t:content.digital.feature_instant_text" } },
+        "updates": { "type": "column", "settings": { "icon": "clock", "title": "t:content.digital.feature_updates", "text": "t:content.digital.feature_updates_text" } },
+        "secure": { "type": "column", "settings": { "icon": "shield", "title": "t:content.features.secure_payments", "text": "t:content.features.secure_payments_text" } }
+      },
+      "block_order": ["instant", "updates", "secure"]
+    },
+    "pricing": {
+      "type": "pricing-plans",
+      "settings": { "heading": "t:content.digital.pricing_heading", "text": "t:content.digital.pricing_text", "note": "t:content.digital.pricing_note", "muted_background": true },
+      "blocks": {
+        "starter": { "type": "plan", "settings": { "period": "t:content.digital.per_year", "features": "t:content.digital.plan_starter_features" } },
+        "pro": { "type": "plan", "settings": { "period": "t:content.digital.per_year", "features": "t:content.digital.plan_pro_features", "badge": "t:content.digital.most_popular", "highlight": true } },
+        "team": { "type": "plan", "settings": { "period": "t:content.digital.per_year", "features": "t:content.digital.plan_team_features" } }
+      },
+      "block_order": ["starter", "pro", "team"]
+    },
+    "changelog": {
+      "type": "changelog",
+      "settings": { "heading": "t:content.digital.changelog_heading", "limit": 2, "all_link": "/changelog" },
+      "blocks": {
+        "v110": { "type": "release", "settings": { "version": "1.1.0", "notes": "t:content.digital.release_110" } },
+        "v100": { "type": "release", "settings": { "version": "1.0.0", "notes": "t:content.digital.release_100" } }
+      },
+      "block_order": ["v110", "v100"]
+    },
+    "resources": {
+      "type": "multicolumn",
+      "settings": { "heading": "t:content.digital.resources_heading", "columns": "3" },
+      "blocks": {
+        "docs": { "type": "column", "settings": { "icon": "star", "title": "t:content.digital.docs", "text": "t:content.digital.docs_text", "link": "/help" } },
+        "licenses": { "type": "column", "settings": { "icon": "shield", "title": "t:content.digital.my_licenses", "text": "t:content.digital.my_licenses_text", "link": "/licenses" } },
+        "support": { "type": "column", "settings": { "icon": "chat", "title": "t:content.digital.support", "text": "t:content.digital.support_text", "link": "/help" } }
+      },
+      "block_order": ["docs", "licenses", "support"]
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q1": { "type": "question", "settings": { "question": "t:content.digital.faq_delivery_question", "answer": "t:content.digital.faq_delivery_answer" } },
+        "q2": { "type": "question", "settings": { "question": "t:content.digital.faq_devices_question", "answer": "t:content.digital.faq_devices_answer" } },
+        "q3": { "type": "question", "settings": { "question": "t:content.digital.faq_updates_question", "answer": "t:content.digital.faq_updates_answer" } }
+      },
+      "block_order": ["q1", "q2", "q3"]
+    }
+  },
+  "order": ["hero", "features", "pricing", "changelog", "resources", "faq"]
+}

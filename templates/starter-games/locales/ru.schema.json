@@ -1,0 +1,78 @@
+{
+  "sections": {
+    "server-list": {
+      "name": "Список серверов",
+      "settings": {
+        "show_address": {
+          "label": "Адрес сервера с кнопкой копирования"
+        },
+        "show_game": {
+          "label": "Показывать игру"
+        }
+      }
+    },
+    "rank-tiers": {
+      "name": "Ранги и косметика",
+      "settings": {
+        "category": {
+          "info": "Пусто: все товары магазина"
+        },
+        "show_images": {
+          "label": "Показывать изображения"
+        },
+        "show_description": {
+          "label": "Показывать описание"
+        }
+      }
+    },
+    "main-chest": {
+      "name": "Сундук",
+      "settings": {
+        "show_used": {
+          "label": "Показывать использованные"
+        }
+      }
+    },
+    "main-vote": {
+      "name": "Голосование"
+    },
+    "main-punishments": {
+      "name": "Наказания",
+      "settings": {
+        "show_filters": {
+          "label": "Фильтры по типу"
+        },
+        "show_staff": {
+          "label": "Показывать модератора"
+        }
+      }
+    },
+    "discord-widget": {
+      "name": "Discord",
+      "settings": {
+        "invite_url": {
+          "label": "Ссылка-приглашение"
+        },
+        "server_id": {
+          "label": "ID сервера для виджета",
+          "info": "Включи виджет в настройках Discord-сервера и вставь ID сервера. Оставь пустым, чтобы скрыть."
+        },
+        "widget_theme": {
+          "label": "Тема виджета",
+          "options": {
+            "dark": "Тёмная",
+            "light": "Светлая"
+          }
+        }
+      }
+    },
+    "player-account": {
+      "name": "Аккаунт Minecraft",
+      "settings": {
+        "show_uuid": {
+          "label": "Показывать UUID с кнопкой копирования"
+        }
+      }
+    }
+  }
+}

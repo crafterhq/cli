@@ -1,0 +1,92 @@
+{
+  "digital": {
+    "pricing": {
+      "details": "Ayrıntıları gör"
+    },
+    "licenses": {
+      "title": "Lisanslar ve indirmeler",
+      "empty": "Henüz lisansın yok.",
+      "key": "Lisans anahtarı",
+      "status": {
+        "active": "Etkin",
+        "revoked": "İptal edildi",
+        "expired": "Süresi doldu"
+      },
+      "revoked_reason": "Sebep",
+      "activations": "Etkinleştirmeler",
+      "unlimited": "Sınırsız",
+      "expires": "Bitiş",
+      "purchased": "Satın alındı",
+      "downloads": "İndirmeler",
+      "download": "İndir",
+      "latest": "En yeni",
+      "version": "Sürüm",
+      "file": "Dosya",
+      "size": "Boyut",
+      "download_error": "İndirme başlatılamadı. Yeniden dene.",
+      "need_help": "Yardım mı lazım?",
+      "contact_support": "Destekle iletişime geç"
+    },
+    "changelog": {
+      "all": "Bütün sürümler",
+      "empty": "Henüz sürüm yok.",
+      "version": "Sürüm {{ version }}"
+    },
+    "units": {
+      "b": "B",
+      "kb": "KB",
+      "mb": "MB",
+      "gb": "GB"
+    }
+  },
+  "content": {
+    "digital": {
+      "hero_heading": "Satın aldığın gün çalışan yazılım",
+      "hero_subheading": "Her pakette anında lisans anahtarı, indirme ve ücretsiz güncellemeler.",
+      "see_pricing": "Fiyatları gör",
+      "read_docs": "Dokümanları oku",
+      "features_heading": "Müşteriler neden bizi seçiyor",
+      "feature_instant": "Anında teslimat",
+      "feature_instant_text": "Lisans anahtarın ve indirme bağlantın ödemeden hemen sonra görünür.",
+      "feature_updates": "Ücretsiz güncellemeler",
+      "feature_updates_text": "Lisansın etkin olduğu sürece her yeni sürüm hesabında.",
+      "pricing_heading": "Fiyatlar",
+      "pricing_text": "Sana uyan paketi seç. Fiyatlar senin para biriminde gösterilir.",
+      "pricing_note": "Vergiler ödeme adımında hesaplanır.",
+      "per_year": "/ yıl",
+      "most_popular": "En popüler",
+      "plan_starter_features": "1 cihaz\nBütün temel özellikler\nE-posta desteği",
+      "plan_pro_features": "3 cihaz\nBütün özellikler\nÖncelikli destek",
+      "plan_team_features": "10 cihaz\nEkip yönetimi\nÖzel destek",
+      "changelog_heading": "Yenilikler",
+      "release_110": "<p>Daha hızlı açılış ve yeni koyu tema.</p>",
+      "release_100": "<p>İlk herkese açık sürüm.</p>",
+      "resources_heading": "Kaynaklar",
+      "docs": "Dokümanlar",
+      "docs_text": "Ürünü kurma ve kullanma rehberleri.",
+      "my_licenses": "Lisanslarım",
+      "my_licenses_text": "Satın aldıklarının lisans anahtarları ve indirmeleri.",
+      "support": "Destek",
+      "support_text": "Lisansınla ilgili soruların mı var? Yardım için buradayız.",
+      "faq_delivery_question": "Ürünümü nasıl alırım?",
+      "faq_delivery_answer": "<p>Ödemeden hemen sonra lisans anahtarın ve indirme bağlantın Lisanslar sayfasında ve e-postanda olur.</p>",
+      "faq_devices_question": "Kaç cihazda kullanabilirim?",
+      "faq_devices_answer": "<p>Her paket kaç etkinleştirme içerdiğini gösterir. Kaçını kullandığını Lisanslar sayfasında görürsün.</p>",
+      "faq_updates_question": "Güncellemeler dahil mi?",
+      "faq_updates_answer": "<p>Evet. Lisansın etkin olduğu sürece yeni sürümler ücretsiz.</p>",
+      "products": "Ürünler",
+      "pricing": "Fiyatlar",
+      "changelog": "Sürüm notları",
+      "announcement": "Sürüm 1.1 çıktı: yenilikleri gör",
+      "footer_text": "<p>Anında teslim edilen dijital ürünler.</p>",
+      "licenses_text": "Satın aldığın her şeyin lisans anahtarları ve indirmeleri.",
+      "view_licenses": "Lisanslarımı gör",
+      "product_delivery_text": "<p>Lisans anahtarın ve indirme bağlantın ödemeden hemen sonra teslim edilir.</p>",
+      "whats_included": "Neler dahil",
+      "included_key": "Lisans anahtarı",
+      "included_key_text": "Ürünü etkinleştirmek için sana özel bir anahtar.",
+      "included_download": "İndirme",
+      "included_download_text": "En yeni sürüm; eski sürümler de hesabında."
+    }
+  }
+}

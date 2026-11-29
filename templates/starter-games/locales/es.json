@@ -1,0 +1,88 @@
+{
+  "games": {
+    "servers": {
+      "address": "Dirección del servidor",
+      "open_store": "Abrir la tienda",
+      "players_online": "Jugadores en línea: {{ online }}",
+      "servers_online": "Servidores en línea: {{ online }}"
+    },
+    "ranks": {
+      "most_popular": "El más popular"
+    },
+    "chest": {
+      "title": "Cofre",
+      "use": "Usar",
+      "used": "Usado",
+      "received": "Recibido el",
+      "empty": "Tu cofre está vacío.",
+      "login": "Inicia sesión para ver tu cofre.",
+      "use_success": "Enviado al servidor. Entra al juego para recibirlo."
+    },
+    "vote": {
+      "title": "Votar",
+      "open": "Votar",
+      "claim": "Reclamar recompensa",
+      "cooldown": "Espera: {{ hours }} h",
+      "empty": "Todavía no hay sitios de votación.",
+      "claimed": "Recompensa reclamada."
+    },
+    "punishments": {
+      "title": "Sanciones",
+      "player": "Jugador",
+      "type": "Tipo",
+      "reason": "Motivo",
+      "staff": "Moderador",
+      "date": "Fecha",
+      "expires": "Fin",
+      "permanent": "Permanente",
+      "expired": "Expirada",
+      "empty": "No hay sanciones que mostrar.",
+      "types": {
+        "all": "Todas",
+        "ban": "Baneo",
+        "mute": "Silencio",
+        "kick": "Expulsión",
+        "warn": "Advertencia"
+      }
+    },
+    "discord": {
+      "join": "Únete a nuestro Discord"
+    },
+    "account": {
+      "minecraft_title": "Cuenta de Minecraft",
+      "verified": "Verificado con Microsoft",
+      "edition_java": "Java Edition",
+      "edition_bedrock": "Bedrock Edition",
+      "connect": "Vincular cuenta de Microsoft",
+      "connect_hint": "Tu nombre de usuario en el sitio debe coincidir con tu nombre de Minecraft.",
+      "unlink": "Desvincular"
+    }
+  },
+  "content": {
+    "games": {
+      "hero_heading": "Tu servidor, tu comunidad",
+      "hero_subheading": "Rangos, cosméticos y cajas entregados en el juego en cuanto pagas.",
+      "vote_button": "Vota por nosotros",
+      "servers_heading": "Nuestros servidores",
+      "ranks_heading": "Rangos",
+      "ranks_text": "Apoya al servidor y desbloquea ventajas extra.",
+      "cosmetics_heading": "Cosméticos",
+      "cosmetics_text": "Destaca con mascotas, estelas y sombreros.",
+      "discord_heading": "Únete a la comunidad",
+      "discord_text": "<p>Eventos, sorteos y soporte en nuestro Discord.</p>",
+      "discord_button": "Unirse a Discord",
+      "faq_join_question": "¿Cómo entro al servidor?",
+      "faq_join_answer": "<p>Copia la dirección del servidor de arriba y añádela a la lista de servidores de tu juego.</p>",
+      "faq_chest_question": "¿Qué es el cofre?",
+      "faq_chest_answer": "<p>Lo que compras espera en tu cofre hasta que lo reclames en el juego, así no pierdes nada si estás desconectado.</p>",
+      "chest_text": "Lo que compraste o recibiste espera aquí hasta que lo uses en el juego.",
+      "vote_text": "Vota por nosotros cada día en estos sitios y reclama tu recompensa.",
+      "punishments_text": "Baneos, silencios y advertencias aplicados en nuestros servidores.",
+      "auth_intro": "Inicia sesión con tu cuenta de juego para recibir tus compras.",
+      "open_chest": "Abrir mi cofre",
+      "vote": "Votar",
+      "punishments": "Sanciones",
+      "chest": "Cofre"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{%- comment -%}
+  Product price and discount. Discount fields: discountType ('percentage' | 'fixed') + discountValue;
+  discount_price in demo data. Usage: {% render 'price', product: product, size: 'large' %}
+{%- endcomment -%}
+{%- liquid
+  assign price_base = product.price | default: 0
+  assign price_final = price_base
+  if product.discount_price and product.discount_price < price_base
+    assign price_final = product.discount_price
+  elsif product.discountType == 'percentage' and product.discountValue > 0
+    assign price_off = price_base | times: product.discountValue | divided_by: 100.0
+    assign price_final = price_base | minus: price_off
+  elsif product.discountType == 'fixed' and product.discountValue > 0
+    assign price_final = price_base | minus: product.discountValue
+  endif
+  if price_final < 0
+    assign price_final = 0
+  endif
+-%}
+<p class="price{% if size == 'large' %} price--large{% endif %}">
+  {%- if price_final < price_base -%}
+    <span>{% render 'money', amount: price_final %}</span>
+    <s><span class="visually-hidden">{{ 'product.regular_price' | t }}</span>{% render 'money', amount: price_base %}</s>
+    <span class="badge badge--accent">{{ 'product.sale' | t }}</span>
+  {%- else -%}
+    <span>{% render 'money', amount: price_base %}</span>
+  {%- endif -%}
+</p>

@@ -1,0 +1,10 @@
+{
+  "sections": {
+    "main": { "type": "main-help" },
+    "contact": {
+      "type": "rich-text",
+      "settings": { "heading": "t:content.help.heading", "text": "t:content.help.text", "button_label": "t:content.help.button", "button_link": "/support", "alignment": "center", "background": "muted" }
+    }
+  },
+  "order": ["main", "contact"]
+}

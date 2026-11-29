@@ -17,7 +17,7 @@ afterEach(async () => {
     while (dirs.length) await fs.remove(dirs.pop() as string);
 });
 
-describe('isIgnoredPath (shared list for zip and the watcher)', () => {
+describe('isIgnoredPath (shared list for zip and watcher)', () => {
     it('ignores hidden files and folders', () => {
         expect(isIgnoredPath('.env')).toBe(true);
         expect(isIgnoredPath('.env.local')).toBe(true);
@@ -35,7 +35,7 @@ describe('isIgnoredPath (shared list for zip and the watcher)', () => {
         expect(isIgnoredPath('desktop.ini')).toBe(true);
     });
 
-    it('does not ignore normal theme files or files whose name contains "dist"', () => {
+    it('does not ignore regular theme files or files whose name contains "dist"', () => {
         expect(isIgnoredPath('')).toBe(false);
         expect(isIgnoredPath('layout/theme.liquid')).toBe(false);
         expect(isIgnoredPath('assets/distance.css')).toBe(false);
@@ -43,7 +43,7 @@ describe('isIgnoredPath (shared list for zip and the watcher)', () => {
         expect(isIgnoredPath('assets')).toBe(false);
     });
 
-    it('maps absolute paths from the watcher to the same rule', () => {
+    it('applies the same rule to absolute paths from the watcher', () => {
         const root = path.resolve('/tmp/theme');
         expect(isIgnoredPath(toThemeKey(root, path.join(root, '.env')))).toBe(true);
         expect(isIgnoredPath(toThemeKey(root, path.join(root, 'assets', 'a.css')))).toBe(false);
@@ -51,7 +51,7 @@ describe('isIgnoredPath (shared list for zip and the watcher)', () => {
     });
 });
 
-describe('getUploadSkipReason (server allow list)', () => {
+describe('getUploadSkipReason (server allowlist)', () => {
     it('accepts allowed extensions', () => {
         for (const key of ['layout/theme.liquid', 'config/settings_schema.json', 'assets/a.css', 'assets/a.JS', 'assets/logo.svg', 'assets/f.woff2', 'templates/x.html']) {
             expect(getUploadSkipReason(key)).toBeNull();
@@ -69,7 +69,7 @@ describe('getUploadSkipReason (server allow list)', () => {
         expect(getUploadSkipReason('assets/big.png', MAX_THEME_FILE_BYTES + 1)).toBe('size');
     });
 
-    it('rejects paths the server rejects', () => {
+    it('rejects paths the server refuses', () => {
         expect(getUploadSkipReason('assets/a%20b.css')).toBe('path');
         expect(getUploadSkipReason('a'.repeat(510) + '.css')).toBe('path');
     });
@@ -103,7 +103,7 @@ describe('collectThemeFiles', () => {
         expect(pack.files).not.toContain('.env');
     });
 
-    it('the generated ZIP does not contain .env', async () => {
+    it('the generated ZIP contains no .env', async () => {
         const root = await makeTempDir();
         dirs.push(root);
         await writeFiles(root, {

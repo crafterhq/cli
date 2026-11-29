@@ -1,0 +1,156 @@
+{%- comment -%}
+  /licenses: the customer's license keys and downloads (#230/#372 digital delivery). Sign-in required; the storefront
+  redirects guests to /auth. Data: `licenses` (newest first), one row per purchase:
+    id, productId, productName, type ('digital' | 'downloadable' | 'in_game'), licenseKey (nil when the product gives
+    no key), status ('active' | 'revoked' | 'expired'), revokedReason, activations { used, max } (max nil: unlimited),
+    expiresAt, createdAt, hasDownload,
+    files [{ id, version, fileName, fileSize (bytes), notes, current, createdAt }] newest first,
+    downloads { used, limit } (limit nil: unlimited)
+  Download links are short-lived and made on demand: the button calls Crafter.licenses.download(id) or, for an older
+  version, GET /marketplace/licenses/<id>/download?fileId=<file> through Crafter.http (assets/digital.js).
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign default_heading = 'digital.licenses.title' | t
+-%}
+<div class="section">
+  <div class="container container--narrow" data-licenses data-error="{{ 'digital.licenses.download_error' | t }}">
+    <div class="section-heading"><h1>{{ s.heading | default: default_heading }}</h1></div>
+    {%- if s.text != blank -%}<p class="muted">{{ s.text }}</p>{%- endif -%}
+    <p class="form__message form__message--error" data-licenses-message role="alert" hidden></p>
+
+    {%- if licenses.size > 0 -%}
+      <ul class="item-list" role="list">
+        {%- for license in licenses -%}
+          {%- if license.type == 'in_game' -%}{%- continue -%}{%- endif -%}
+          <li class="card account-card stack">
+            <div class="account-card__row">
+              <div>
+                <h2 class="h3">{{ license.productName | default: license.productId }}</h2>
+                <p class="muted">{{ 'digital.licenses.purchased' | t }} {% render 'date', value: license.createdAt %}</p>
+              </div>
+              {%- case license.status -%}
+                {%- when 'active' -%}<span class="badge badge--success">{{ 'digital.licenses.status.active' | t }}</span>
+                {%- when 'revoked' -%}<span class="badge badge--danger">{{ 'digital.licenses.status.revoked' | t }}</span>
+                {%- when 'expired' -%}<span class="badge badge--muted">{{ 'digital.licenses.status.expired' | t }}</span>
+                {%- else -%}<span class="badge">{{ license.status }}</span>
+              {%- endcase -%}
+            </div>
+            {%- if license.status == 'revoked' and license.revokedReason != blank -%}
+              <p class="muted">{{ 'digital.licenses.revoked_reason' | t }}: {{ license.revokedReason }}</p>
+            {%- endif -%}
+
+            {%- if license.licenseKey != blank -%}
+              <div>
+                <p class="muted" id="LicenseKey-{{ license.id }}">{{ 'digital.licenses.key' | t }}</p>
+                <div class="copy-field">
+                  <code aria-labelledby="LicenseKey-{{ license.id }}">{{ license.licenseKey }}</code>
+                  <button type="button" class="button button--secondary button--sm" data-copy="{{ license.licenseKey }}" data-copied="{{ 'general.copied' | t }}">{{ 'general.copy' | t }}</button>
+                </div>
+              </div>
+            {%- endif -%}
+
+            <dl class="order-result__meta license-meta">
+              {%- if license.activations -%}
+                <div>
+                  <dt>{{ 'digital.licenses.activations' | t }}</dt>
+                  <dd>{{ license.activations.used }} / {% if license.activations.max == nil %}{{ 'digital.licenses.unlimited' | t }}{% else %}{{ license.activations.max }}{% endif %}</dd>
+                </div>
+              {%- endif -%}
+              {%- if license.expiresAt != blank -%}
+                <div><dt>{{ 'digital.licenses.expires' | t }}</dt><dd>{% render 'date', value: license.expiresAt %}</dd></div>
+              {%- endif -%}
+              {%- if license.downloads -%}
+                <div>
+                  <dt>{{ 'digital.licenses.downloads' | t }}</dt>
+                  <dd>{{ license.downloads.used }} / {% if license.downloads.limit == nil %}{{ 'digital.licenses.unlimited' | t }}{% else %}{{ license.downloads.limit }}{% endif %}</dd>
+                </div>
+              {%- endif -%}
+            </dl>
+
+            {%- if license.hasDownload and license.status == 'active' -%}
+              {%- if license.files.size > 0 -%}
+                <div class="table-wrap">
+                  <table class="table">
+                    <caption class="visually-hidden">{{ 'digital.licenses.downloads' | t }}</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">{{ 'digital.licenses.version' | t }}</th>
+                        <th scope="col">{{ 'digital.licenses.file' | t }}</th>
+                        <th scope="col" class="table__number">{{ 'digital.licenses.size' | t }}</th>
+                        <th scope="col"><span class="visually-hidden">{{ 'digital.licenses.download' | t }}</span></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {%- for file in license.files limit: s.files_limit -%}
+                        <tr>
+                          <th scope="row">
+                            {{ file.version }}
+                            {%- if file.current %} <span class="badge badge--success">{{ 'digital.licenses.latest' | t }}</span>{% endif -%}
+                            {%- if file.notes != blank -%}<p class="muted">{{ file.notes }}</p>{%- endif -%}
+                          </th>
+                          <td>{{ file.fileName }}{% if file.createdAt != blank %}<br><span class="muted">{% render 'date', value: file.createdAt %}</span>{% endif %}</td>
+                          <td class="table__number">{% render 'file-size', bytes: file.fileSize %}</td>
+                          <td class="table__number">
+                            <button type="button" class="button button--{% if file.current %}primary{% else %}secondary{% endif %} button--sm" data-license-download="{{ license.id }}" data-file-id="{% unless file.current %}{{ file.id }}{% endunless %}">{{ 'digital.licenses.download' | t }}</button>
+                          </td>
+                        </tr>
+                      {%- endfor -%}
+                    </tbody>
+                  </table>
+                </div>
+              {%- else -%}
+                <p><button type="button" class="button button--primary button--sm" data-license-download="{{ license.id }}" data-file-id="">{{ 'digital.licenses.download' | t }}</button></p>
+              {%- endif -%}
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- else -%}
+      <div class="empty">
+        <p>{{ 'digital.licenses.empty' | t }}</p>
+        <a class="button button--secondary" href="{{ '/store' | locale_url }}">{{ 'cart.continue' | t }}</a>
+      </div>
+    {%- endif -%}
+
+    {%- if s.support_link != blank -%}
+      <p class="muted text-center">{{ 'digital.licenses.need_help' | t }} <a href="{{ s.support_link | locale_url }}">{{ 'digital.licenses.contact_support' | t }}</a></p>
+    {%- endif -%}
+  </div>
+</div>
+<script src="{{ 'digital.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "t:sections.main-licenses.name",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.faq.settings.heading.label"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:sections.faq.settings.intro.label",
+      "default": "t:content.digital.licenses_text"
+    },
+    {
+      "type": "range",
+      "id": "files_limit",
+      "label": "t:sections.main-licenses.settings.files_limit.label",
+      "min": 1,
+      "max": 20,
+      "step": 1,
+      "default": 5
+    },
+    {
+      "type": "url",
+      "id": "support_link",
+      "label": "t:sections.main-licenses.settings.support_link.label",
+      "default": "/help"
+    }
+  ]
+}
+{% endschema %}

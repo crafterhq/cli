@@ -1,0 +1,7 @@
+{
+  "sections": {
+    "main": { "type": "main-profile" },
+    "player": { "type": "player-account", "settings": { "show_uuid": true } }
+  },
+  "order": ["main", "player"]
+}

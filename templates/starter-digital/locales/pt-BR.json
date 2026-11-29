@@ -1,0 +1,92 @@
+{
+  "digital": {
+    "pricing": {
+      "details": "Ver detalhes"
+    },
+    "licenses": {
+      "title": "Licenças e downloads",
+      "empty": "Você ainda não tem licenças.",
+      "key": "Chave de licença",
+      "status": {
+        "active": "Ativa",
+        "revoked": "Revogada",
+        "expired": "Expirada"
+      },
+      "revoked_reason": "Motivo",
+      "activations": "Ativações",
+      "unlimited": "Ilimitado",
+      "expires": "Expira em",
+      "purchased": "Comprado em",
+      "downloads": "Downloads",
+      "download": "Baixar",
+      "latest": "Mais recente",
+      "version": "Versão",
+      "file": "Arquivo",
+      "size": "Tamanho",
+      "download_error": "Não foi possível iniciar o download. Tente de novo.",
+      "need_help": "Precisa de ajuda?",
+      "contact_support": "Falar com o suporte"
+    },
+    "changelog": {
+      "all": "Todas as versões",
+      "empty": "Ainda não há versões.",
+      "version": "Versão {{ version }}"
+    },
+    "units": {
+      "b": "B",
+      "kb": "KB",
+      "mb": "MB",
+      "gb": "GB"
+    }
+  },
+  "content": {
+    "digital": {
+      "hero_heading": "Software que funciona no dia da compra",
+      "hero_subheading": "Chaves de licença na hora, downloads e atualizações grátis em todos os planos.",
+      "see_pricing": "Ver preços",
+      "read_docs": "Ler a documentação",
+      "features_heading": "Por que os clientes nos escolhem",
+      "feature_instant": "Entrega imediata",
+      "feature_instant_text": "Sua chave de licença e o link de download aparecem logo após o pagamento.",
+      "feature_updates": "Atualizações grátis",
+      "feature_updates_text": "Cada nova versão fica na sua conta enquanto a licença estiver ativa.",
+      "pricing_heading": "Preços",
+      "pricing_text": "Escolha o plano ideal. Os preços aparecem na sua moeda.",
+      "pricing_note": "Os impostos são calculados no pagamento.",
+      "per_year": "/ ano",
+      "most_popular": "Mais popular",
+      "plan_starter_features": "1 dispositivo\nTodos os recursos básicos\nSuporte por e-mail",
+      "plan_pro_features": "3 dispositivos\nTodos os recursos\nSuporte prioritário",
+      "plan_team_features": "10 dispositivos\nGestão de equipe\nSuporte dedicado",
+      "changelog_heading": "Novidades",
+      "release_110": "<p>Inicialização mais rápida e um novo tema escuro.</p>",
+      "release_100": "<p>Primeira versão pública.</p>",
+      "resources_heading": "Recursos",
+      "docs": "Documentação",
+      "docs_text": "Guias para instalar e usar o produto.",
+      "my_licenses": "Minhas licenças",
+      "my_licenses_text": "Chaves de licença e downloads das suas compras.",
+      "support": "Suporte",
+      "support_text": "Dúvidas sobre sua licença? Estamos aqui para ajudar.",
+      "faq_delivery_question": "Como recebo meu produto?",
+      "faq_delivery_answer": "<p>Logo após o pagamento, a chave de licença e o download aparecem na página Licenças e no seu e-mail.</p>",
+      "faq_devices_question": "Em quantos dispositivos posso usar?",
+      "faq_devices_answer": "<p>Cada plano informa o número de ativações. A página Licenças mostra quantas você já usou.</p>",
+      "faq_updates_question": "As atualizações estão incluídas?",
+      "faq_updates_answer": "<p>Sim. Novas versões são grátis enquanto sua licença estiver ativa.</p>",
+      "products": "Produtos",
+      "pricing": "Preços",
+      "changelog": "Histórico de versões",
+      "announcement": "A versão 1.1 chegou: veja as novidades",
+      "footer_text": "<p>Produtos digitais com entrega imediata.</p>",
+      "licenses_text": "Chaves de licença e downloads de tudo o que você comprou.",
+      "view_licenses": "Ver minhas licenças",
+      "product_delivery_text": "<p>Sua chave de licença e o link de download são entregues logo após o pagamento.</p>",
+      "whats_included": "O que está incluído",
+      "included_key": "Chave de licença",
+      "included_key_text": "Uma chave pessoal para ativar o produto.",
+      "included_download": "Download",
+      "included_download_text": "A versão mais recente, com as anteriores na sua conta."
+    }
+  }
+}

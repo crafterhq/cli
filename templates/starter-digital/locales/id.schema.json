@@ -1,0 +1,80 @@
+{
+  "sections": {
+    "pricing-plans": {
+      "name": "Paket harga",
+      "settings": {
+        "note": {
+          "label": "Catatan di bawah paket"
+        },
+        "show_details_link": {
+          "label": "Tautan ke halaman produk"
+        }
+      },
+      "blocks": {
+        "plan": {
+          "name": "Paket",
+          "settings": {
+            "title": {
+              "info": "Kosong: nama produk"
+            },
+            "period": {
+              "label": "Label periode tagihan"
+            },
+            "features": {
+              "label": "Fitur",
+              "info": "Satu fitur per baris"
+            },
+            "badge": {
+              "label": "Lencana"
+            },
+            "highlight": {
+              "label": "Sorot paket ini"
+            }
+          }
+        }
+      }
+    },
+    "main-licenses": {
+      "name": "Lisensi dan unduhan",
+      "settings": {
+        "files_limit": {
+          "label": "Versi per lisensi"
+        },
+        "support_link": {
+          "label": "Tautan dukungan"
+        }
+      }
+    },
+    "changelog": {
+      "name": "Catatan rilis",
+      "settings": {
+        "limit": {
+          "label": "Jumlah rilis"
+        },
+        "mark_latest": {
+          "label": "Tandai rilis terbaru"
+        },
+        "all_link": {
+          "label": "Tautan \"Semua rilis\""
+        }
+      },
+      "blocks": {
+        "release": {
+          "name": "Rilis",
+          "settings": {
+            "version": {
+              "label": "Versi"
+            },
+            "date": {
+              "label": "Tanggal rilis",
+              "info": "Ditampilkan apa adanya, mis. 2026-11-27"
+            },
+            "notes": {
+              "label": "Catatan rilis"
+            }
+          }
+        }
+      }
+    }
+  }
+}

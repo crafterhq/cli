@@ -1,0 +1,88 @@
+{
+  "games": {
+    "servers": {
+      "address": "Sunucu adresi",
+      "open_store": "Mağazayı aç",
+      "players_online": "Çevrimiçi oyuncu: {{ online }}",
+      "servers_online": "Açık sunucu: {{ online }}"
+    },
+    "ranks": {
+      "most_popular": "En popüler"
+    },
+    "chest": {
+      "title": "Sandık",
+      "use": "Kullan",
+      "used": "Kullanıldı",
+      "received": "Alındı",
+      "empty": "Sandığın boş.",
+      "login": "Sandığını görmek için giriş yap.",
+      "use_success": "Sunucuya gönderildi. Almak için oyuna gir."
+    },
+    "vote": {
+      "title": "Oy ver",
+      "open": "Oy ver",
+      "claim": "Ödülü al",
+      "cooldown": "Bekleme süresi: {{ hours }} sa",
+      "empty": "Henüz oy sitesi yok.",
+      "claimed": "Ödül alındı."
+    },
+    "punishments": {
+      "title": "Cezalar",
+      "player": "Oyuncu",
+      "type": "Tür",
+      "reason": "Sebep",
+      "staff": "Yetkili",
+      "date": "Tarih",
+      "expires": "Bitiş",
+      "permanent": "Kalıcı",
+      "expired": "Süresi doldu",
+      "empty": "Gösterilecek ceza yok.",
+      "types": {
+        "all": "Tümü",
+        "ban": "Yasaklama",
+        "mute": "Susturma",
+        "kick": "Atma",
+        "warn": "Uyarı"
+      }
+    },
+    "discord": {
+      "join": "Discord'umuza katıl"
+    },
+    "account": {
+      "minecraft_title": "Minecraft hesabı",
+      "verified": "Microsoft ile doğrulandı",
+      "edition_java": "Java Edition",
+      "edition_bedrock": "Bedrock Edition",
+      "connect": "Microsoft hesabını bağla",
+      "connect_hint": "Site kullanıcı adın Minecraft adınla aynı olmalı.",
+      "unlink": "Bağlantıyı kaldır"
+    }
+  },
+  "content": {
+    "games": {
+      "hero_heading": "Senin sunucun, senin topluluğun",
+      "hero_subheading": "Rütbeler, kozmetikler ve kasalar ödeme anında oyunda teslim edilir.",
+      "vote_button": "Bize oy ver",
+      "servers_heading": "Sunucularımız",
+      "ranks_heading": "Rütbeler",
+      "ranks_text": "Sunucuyu destekle, ek ayrıcalıkların kilidini aç.",
+      "cosmetics_heading": "Kozmetikler",
+      "cosmetics_text": "Evcil hayvanlar, izler ve şapkalarla öne çık.",
+      "discord_heading": "Topluluğa katıl",
+      "discord_text": "<p>Etkinlikler, çekilişler ve destek Discord sunucumuzda.</p>",
+      "discord_button": "Discord'a katıl",
+      "faq_join_question": "Sunucuya nasıl girerim?",
+      "faq_join_answer": "<p>Yukarıdaki sunucu adresini kopyala ve oyundaki sunucu listesine ekle.</p>",
+      "faq_chest_question": "Sandık nedir?",
+      "faq_chest_answer": "<p>Satın aldıkların oyunda alana kadar sandığında bekler; çevrimdışıyken hiçbir şey kaybolmaz.</p>",
+      "chest_text": "Satın aldığın ya da sana gönderilen ürünler oyunda kullanana kadar burada bekler.",
+      "vote_text": "Bu sitelerde her gün bize oy ver ve ödülünü al.",
+      "punishments_text": "Sunucularımızda verilen yasaklamalar, susturmalar ve uyarılar.",
+      "auth_intro": "Satın aldıklarının teslim edilmesi için oyun hesabınla giriş yap.",
+      "open_chest": "Sandığımı aç",
+      "vote": "Oy ver",
+      "punishments": "Cezalar",
+      "chest": "Sandık"
+    }
+  }
+}

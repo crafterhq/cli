@@ -1,0 +1,80 @@
+{
+  "sections": {
+    "pricing-plans": {
+      "name": "Plany cenowe",
+      "settings": {
+        "note": {
+          "label": "Notatka pod planami"
+        },
+        "show_details_link": {
+          "label": "Link do strony produktu"
+        }
+      },
+      "blocks": {
+        "plan": {
+          "name": "Plan",
+          "settings": {
+            "title": {
+              "info": "Puste: nazwa produktu"
+            },
+            "period": {
+              "label": "Etykieta okresu rozliczeniowego"
+            },
+            "features": {
+              "label": "Funkcje",
+              "info": "Jedna funkcja w wierszu"
+            },
+            "badge": {
+              "label": "Odznaka"
+            },
+            "highlight": {
+              "label": "Wyróżnij ten plan"
+            }
+          }
+        }
+      }
+    },
+    "main-licenses": {
+      "name": "Licencje i pobrania",
+      "settings": {
+        "files_limit": {
+          "label": "Wersje na licencję"
+        },
+        "support_link": {
+          "label": "Link do pomocy"
+        }
+      }
+    },
+    "changelog": {
+      "name": "Informacje o wydaniu",
+      "settings": {
+        "limit": {
+          "label": "Liczba wydań"
+        },
+        "mark_latest": {
+          "label": "Oznacz najnowsze wydanie"
+        },
+        "all_link": {
+          "label": "Link „Wszystkie wersje”"
+        }
+      },
+      "blocks": {
+        "release": {
+          "name": "Wydanie",
+          "settings": {
+            "version": {
+              "label": "Wersja"
+            },
+            "date": {
+              "label": "Data wydania",
+              "info": "Wyświetlana tak, jak wpisano, np. 2026-11-27"
+            },
+            "notes": {
+              "label": "Informacje o wydaniu"
+            }
+          }
+        }
+      }
+    }
+  }
+}

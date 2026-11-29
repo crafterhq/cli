@@ -1,0 +1,80 @@
+{
+  "sections": {
+    "pricing-plans": {
+      "name": "Prisplaner",
+      "settings": {
+        "note": {
+          "label": "Notering under planerna"
+        },
+        "show_details_link": {
+          "label": "Länk till produktsidan"
+        }
+      },
+      "blocks": {
+        "plan": {
+          "name": "Plan",
+          "settings": {
+            "title": {
+              "info": "Tomt: produktnamn"
+            },
+            "period": {
+              "label": "Etikett för period"
+            },
+            "features": {
+              "label": "Funktioner",
+              "info": "En funktion per rad"
+            },
+            "badge": {
+              "label": "Märke"
+            },
+            "highlight": {
+              "label": "Framhäv den här planen"
+            }
+          }
+        }
+      }
+    },
+    "main-licenses": {
+      "name": "Licenser och nedladdningar",
+      "settings": {
+        "files_limit": {
+          "label": "Versioner per licens"
+        },
+        "support_link": {
+          "label": "Supportlänk"
+        }
+      }
+    },
+    "changelog": {
+      "name": "Versionsinformation",
+      "settings": {
+        "limit": {
+          "label": "Antal versioner"
+        },
+        "mark_latest": {
+          "label": "Markera senaste versionen"
+        },
+        "all_link": {
+          "label": "Länk ”Alla versioner”"
+        }
+      },
+      "blocks": {
+        "release": {
+          "name": "Version",
+          "settings": {
+            "version": {
+              "label": "Version"
+            },
+            "date": {
+              "label": "Releasedatum",
+              "info": "Visas som du skriver det, t.ex. 2026-11-27"
+            },
+            "notes": {
+              "label": "Versionsinformation"
+            }
+          }
+        }
+      }
+    }
+  }
+}

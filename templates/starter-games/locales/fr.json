@@ -1,0 +1,88 @@
+{
+  "games": {
+    "servers": {
+      "address": "Adresse du serveur",
+      "open_store": "Ouvrir la boutique",
+      "players_online": "Joueurs en ligne : {{ online }}",
+      "servers_online": "Serveurs en ligne : {{ online }}"
+    },
+    "ranks": {
+      "most_popular": "Le plus populaire"
+    },
+    "chest": {
+      "title": "Coffre",
+      "use": "Utiliser",
+      "used": "Utilisé",
+      "received": "Reçu le",
+      "empty": "Ton coffre est vide.",
+      "login": "Connecte-toi pour voir ton coffre.",
+      "use_success": "Envoyé au serveur. Rejoins le jeu pour le recevoir."
+    },
+    "vote": {
+      "title": "Voter",
+      "open": "Voter",
+      "claim": "Récupérer la récompense",
+      "cooldown": "Délai : {{ hours }} h",
+      "empty": "Il n'y a pas encore de sites de vote.",
+      "claimed": "Récompense récupérée."
+    },
+    "punishments": {
+      "title": "Sanctions",
+      "player": "Joueur",
+      "type": "Type",
+      "reason": "Raison",
+      "staff": "Modérateur",
+      "date": "Date",
+      "expires": "Fin",
+      "permanent": "Définitive",
+      "expired": "Expirée",
+      "empty": "Aucune sanction à afficher.",
+      "types": {
+        "all": "Toutes",
+        "ban": "Bannissement",
+        "mute": "Mute",
+        "kick": "Expulsion",
+        "warn": "Avertissement"
+      }
+    },
+    "discord": {
+      "join": "Rejoins notre Discord"
+    },
+    "account": {
+      "minecraft_title": "Compte Minecraft",
+      "verified": "Vérifié avec Microsoft",
+      "edition_java": "Java Edition",
+      "edition_bedrock": "Bedrock Edition",
+      "connect": "Associer un compte Microsoft",
+      "connect_hint": "Ton nom d'utilisateur sur le site doit correspondre à ton pseudo Minecraft.",
+      "unlink": "Dissocier"
+    }
+  },
+  "content": {
+    "games": {
+      "hero_heading": "Ton serveur, ta communauté",
+      "hero_subheading": "Grades, cosmétiques et caisses livrés en jeu dès le paiement.",
+      "vote_button": "Vote pour nous",
+      "servers_heading": "Nos serveurs",
+      "ranks_heading": "Grades",
+      "ranks_text": "Soutiens le serveur et débloque des avantages.",
+      "cosmetics_heading": "Cosmétiques",
+      "cosmetics_text": "Démarque-toi avec des familiers, des traînées et des chapeaux.",
+      "discord_heading": "Rejoins la communauté",
+      "discord_text": "<p>Événements, concours et support se passent sur notre Discord.</p>",
+      "discord_button": "Rejoindre Discord",
+      "faq_join_question": "Comment rejoindre le serveur ?",
+      "faq_join_answer": "<p>Copie l'adresse du serveur ci-dessus et ajoute-la à la liste des serveurs de ton jeu.</p>",
+      "faq_chest_question": "Qu'est-ce que le coffre ?",
+      "faq_chest_answer": "<p>Tes achats attendent dans ton coffre jusqu'à ce que tu les récupères en jeu : rien n'est perdu si tu es hors ligne.</p>",
+      "chest_text": "Les objets achetés ou reçus t'attendent ici jusqu'à ce que tu les utilises en jeu.",
+      "vote_text": "Vote pour nous chaque jour sur ces sites et récupère ta récompense.",
+      "punishments_text": "Bannissements, mutes et avertissements donnés sur nos serveurs.",
+      "auth_intro": "Connecte-toi avec ton compte de jeu pour recevoir tes achats.",
+      "open_chest": "Ouvrir mon coffre",
+      "vote": "Voter",
+      "punishments": "Sanctions",
+      "chest": "Coffre"
+    }
+  }
+}

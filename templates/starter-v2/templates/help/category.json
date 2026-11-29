@@ -1,0 +1,6 @@
+{
+  "sections": {
+    "main": { "type": "main-help-category", "settings": { "open_first": true } }
+  },
+  "order": ["main"]
+}

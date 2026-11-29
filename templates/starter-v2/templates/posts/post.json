@@ -1,0 +1,7 @@
+{
+  "sections": {
+    "main": { "type": "main-article" },
+    "more": { "type": "latest-posts", "settings": { "heading": "t:content.blog.more_posts", "show_excerpt": false } }
+  },
+  "order": ["main", "more"]
+}

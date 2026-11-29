@@ -1,0 +1,88 @@
+{
+  "games": {
+    "servers": {
+      "address": "Adresa serveru",
+      "open_store": "Otevřít obchod",
+      "players_online": "Hráči online: {{ online }}",
+      "servers_online": "Servery online: {{ online }}"
+    },
+    "ranks": {
+      "most_popular": "Nejoblíbenější"
+    },
+    "chest": {
+      "title": "Truhla",
+      "use": "Použít",
+      "used": "Použito",
+      "received": "Přijato",
+      "empty": "Tvoje truhla je prázdná.",
+      "login": "Přihlas se a uvidíš svou truhlu.",
+      "use_success": "Odesláno na server. Připoj se do hry a převezmi to."
+    },
+    "vote": {
+      "title": "Hlasovat",
+      "open": "Hlasovat",
+      "claim": "Vyzvednout odměnu",
+      "cooldown": "Prodleva: {{ hours }} h",
+      "empty": "Zatím tu nejsou žádné hlasovací weby.",
+      "claimed": "Odměna vyzvednuta."
+    },
+    "punishments": {
+      "title": "Tresty",
+      "player": "Hráč",
+      "type": "Typ",
+      "reason": "Důvod",
+      "staff": "Člen týmu",
+      "date": "Datum",
+      "expires": "Konec",
+      "permanent": "Trvalý",
+      "expired": "Vypršel",
+      "empty": "Žádné tresty k zobrazení.",
+      "types": {
+        "all": "Vše",
+        "ban": "Ban",
+        "mute": "Umlčení",
+        "kick": "Vyhození",
+        "warn": "Varování"
+      }
+    },
+    "discord": {
+      "join": "Připoj se k našemu Discordu"
+    },
+    "account": {
+      "minecraft_title": "Účet Minecraft",
+      "verified": "Ověřeno přes Microsoft",
+      "edition_java": "Java Edition",
+      "edition_bedrock": "Bedrock Edition",
+      "connect": "Propojit účet Microsoft",
+      "connect_hint": "Uživatelské jméno na webu se musí shodovat s tvým jménem v Minecraftu.",
+      "unlink": "Odpojit"
+    }
+  },
+  "content": {
+    "games": {
+      "hero_heading": "Tvůj server, tvoje komunita",
+      "hero_subheading": "Ranky, kosmetika a bedny dorazí do hry hned po zaplacení.",
+      "vote_button": "Hlasuj pro nás",
+      "servers_heading": "Naše servery",
+      "ranks_heading": "Ranky",
+      "ranks_text": "Podpoř server a odemkni výhody navíc.",
+      "cosmetics_heading": "Kosmetika",
+      "cosmetics_text": "Buď vidět s mazlíčky, stopami a klobouky.",
+      "discord_heading": "Přidej se ke komunitě",
+      "discord_text": "<p>Akce, soutěže a podpora probíhají na našem Discordu.</p>",
+      "discord_button": "Připojit se na Discord",
+      "faq_join_question": "Jak se připojím na server?",
+      "faq_join_answer": "<p>Zkopíruj adresu serveru výše a přidej ji do seznamu serverů ve hře.</p>",
+      "faq_chest_question": "Co je truhla?",
+      "faq_chest_answer": "<p>Zakoupené předměty čekají v truhle, dokud si je nevyzvedneš ve hře, takže se nic neztratí, když jsi offline.</p>",
+      "chest_text": "Zakoupené nebo přijaté předměty tu čekají, dokud je nepoužiješ ve hře.",
+      "vote_text": "Hlasuj pro nás každý den na těchto webech a vyzvedni si odměnu.",
+      "punishments_text": "Bany, umlčení a varování udělená na našich serverech.",
+      "auth_intro": "Přihlas se herním účtem, aby ti dorazily nákupy.",
+      "open_chest": "Otevřít mou truhlu",
+      "vote": "Hlasování",
+      "punishments": "Tresty",
+      "chest": "Truhla"
+    }
+  }
+}

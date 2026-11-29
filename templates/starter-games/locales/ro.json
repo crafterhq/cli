@@ -1,0 +1,88 @@
+{
+  "games": {
+    "servers": {
+      "address": "Adresa serverului",
+      "open_store": "Deschide magazinul",
+      "players_online": "Jucători online: {{ online }}",
+      "servers_online": "Servere online: {{ online }}"
+    },
+    "ranks": {
+      "most_popular": "Cel mai popular"
+    },
+    "chest": {
+      "title": "Cufăr",
+      "use": "Folosește",
+      "used": "Folosit",
+      "received": "Primit",
+      "empty": "Cufărul tău este gol.",
+      "login": "Conectează-te ca să-ți vezi cufărul.",
+      "use_success": "Trimis pe server. Intră în joc ca să-l primești."
+    },
+    "vote": {
+      "title": "Votează",
+      "open": "Votează",
+      "claim": "Revendică recompensa",
+      "cooldown": "Pauză: {{ hours }} h",
+      "empty": "Nu există încă site-uri de vot.",
+      "claimed": "Recompensa a fost revendicată."
+    },
+    "punishments": {
+      "title": "Sancțiuni",
+      "player": "Jucător",
+      "type": "Tip",
+      "reason": "Motiv",
+      "staff": "Moderator",
+      "date": "Data",
+      "expires": "Se încheie",
+      "permanent": "Permanent",
+      "expired": "Expirată",
+      "empty": "Nu există sancțiuni de afișat.",
+      "types": {
+        "all": "Toate",
+        "ban": "Ban",
+        "mute": "Mute",
+        "kick": "Kick",
+        "warn": "Avertisment"
+      }
+    },
+    "discord": {
+      "join": "Alătură-te Discord-ului nostru"
+    },
+    "account": {
+      "minecraft_title": "Cont Minecraft",
+      "verified": "Verificat cu Microsoft",
+      "edition_java": "Java Edition",
+      "edition_bedrock": "Bedrock Edition",
+      "connect": "Conectează contul Microsoft",
+      "connect_hint": "Numele de utilizator de pe site trebuie să fie același cu numele din Minecraft.",
+      "unlink": "Deconectează"
+    }
+  },
+  "content": {
+    "games": {
+      "hero_heading": "Serverul tău, comunitatea ta",
+      "hero_subheading": "Ranguri, cosmetice și cufere livrate în joc imediat după plată.",
+      "vote_button": "Votează-ne",
+      "servers_heading": "Serverele noastre",
+      "ranks_heading": "Ranguri",
+      "ranks_text": "Susține serverul și deblochează beneficii în plus.",
+      "cosmetics_heading": "Cosmetice",
+      "cosmetics_text": "Ieși în evidență cu animăluțe, urme și pălării.",
+      "discord_heading": "Alătură-te comunității",
+      "discord_text": "<p>Evenimente, concursuri și suport pe Discord-ul nostru.</p>",
+      "discord_button": "Intră pe Discord",
+      "faq_join_question": "Cum intru pe server?",
+      "faq_join_answer": "<p>Copiază adresa serverului de mai sus și adaug-o în lista de servere din joc.</p>",
+      "faq_chest_question": "Ce este cufărul?",
+      "faq_chest_answer": "<p>Produsele cumpărate așteaptă în cufăr până le revendici în joc, deci nu se pierde nimic cât ești offline.</p>",
+      "chest_text": "Produsele cumpărate sau primite te așteaptă aici până le folosești în joc.",
+      "vote_text": "Votează-ne zilnic pe aceste site-uri și revendică recompensa.",
+      "punishments_text": "Ban-uri, mute-uri și avertismente date pe serverele noastre.",
+      "auth_intro": "Conectează-te cu contul de joc ca să primești achizițiile.",
+      "open_chest": "Deschide cufărul meu",
+      "vote": "Votează",
+      "punishments": "Sancțiuni",
+      "chest": "Cufăr"
+    }
+  }
+}

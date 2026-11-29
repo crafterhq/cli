@@ -1,0 +1,61 @@
+{%- liquid
+  assign s = section.settings
+  assign announcement_bg = s.background | default: 'var(--color-primary)'
+  assign announcement_fg = s.foreground | default: 'var(--color-contrast)'
+-%}
+{%- if s.text != blank -%}
+<div class="announcement" style="--announcement-bg: {{ announcement_bg }}; --announcement-fg: {{ announcement_fg }};" data-announcement="{{ section.id }}"{% if s.dismissible %} data-dismissible{% endif %}>
+  <div class="container announcement__inner">
+    {%- if s.link != blank -%}
+      <a href="{{ s.link }}">{{ s.text }}</a>
+    {%- else -%}
+      <p>{{ s.text }}</p>
+    {%- endif -%}
+    {%- if s.dismissible -%}
+      <button type="button" class="icon-button" data-dismiss aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'x' %}</button>
+    {%- endif -%}
+  </div>
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.announcement-bar.name",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "text",
+      "id": "text",
+      "label": "t:sections.announcement-bar.settings.text.label",
+      "default": "t:content.announcement"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "t:sections.announcement-bar.settings.link.label"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "t:sections.announcement-bar.settings.background.label",
+      "info": "t:sections.announcement-bar.settings.background.info"
+    },
+    {
+      "type": "color",
+      "id": "foreground",
+      "label": "t:sections.announcement-bar.settings.foreground.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "dismissible",
+      "label": "t:sections.announcement-bar.settings.dismissible.label",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.announcement-bar.presets.preset_1.name"
+    }
+  ]
+}
+{% endschema %}

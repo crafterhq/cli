@@ -1,0 +1,1003 @@
+{
+  "sections": {
+    "announcement-bar": {
+      "name": "Meddelandefält",
+      "settings": {
+        "text": {
+          "label": "Meddelandetext"
+        },
+        "link": {
+          "label": "Länk"
+        },
+        "background": {
+          "label": "Bakgrundsfärg",
+          "info": "Använder temats primärfärg om fältet är tomt"
+        },
+        "foreground": {
+          "label": "Textfärg"
+        },
+        "dismissible": {
+          "label": "Kan stängas"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Meddelandefält"
+        }
+      }
+    },
+    "cookie-banner": {
+      "name": "Cookiemeddelande",
+      "settings": {
+        "policy_link": {
+          "label": "Länk till policy"
+        }
+      }
+    },
+    "custom-html": {
+      "name": "Anpassad HTML",
+      "settings": {
+        "paragraph_0": {
+          "content": "HTML som anges här skrivs ut oförändrad. Klistra inte in kod du inte litar på."
+        },
+        "html": {
+          "label": "HTML"
+        },
+        "max_width": {
+          "label": "Maxbredd (px)"
+        },
+        "padding": {
+          "label": "Vertikal utfyllnad"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Anpassad HTML"
+        }
+      }
+    },
+    "faq": {
+      "name": "Vanliga frågor",
+      "settings": {
+        "heading": {
+          "label": "Rubrik"
+        },
+        "intro": {
+          "label": "Ingress"
+        },
+        "open_first": {
+          "label": "Öppna första frågan"
+        }
+      },
+      "blocks": {
+        "question": {
+          "name": "Fråga",
+          "settings": {
+            "question": {
+              "label": "Fråga"
+            },
+            "answer": {
+              "label": "Svar"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Vanliga frågor"
+        }
+      }
+    },
+    "featured-products": {
+      "name": "Utvalda produkter",
+      "settings": {
+        "heading": {
+          "label": "Rubrik"
+        },
+        "category": {
+          "label": "Kategori"
+        },
+        "highlight_product": {
+          "label": "Framhävd produkt"
+        },
+        "limit": {
+          "label": "Antal produkter"
+        },
+        "columns": {
+          "label": "Kolumner"
+        },
+        "show_sold_out": {
+          "label": "Visa slutsålda produkter"
+        },
+        "view_all_link": {
+          "label": "Länken ”Visa alla”"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Utvalda produkter"
+        }
+      }
+    },
+    "footer": {
+      "name": "Sidfot",
+      "settings": {
+        "header_0": {
+          "content": "Upphovsrätt"
+        },
+        "copyright": {
+          "label": "Upphovsrättstext",
+          "info": "Butikens namn som standard"
+        },
+        "paragraph_2": {
+          "content": "Märket ”Skapad med Crafter” läggs till av plattformen beroende på din plan."
+        },
+        "show_language_selector": {
+          "label": "Visa språkväljare",
+          "info": "Visas när mer än ett språk är aktiverat (Inställningar → Språk)."
+        },
+        "show_currency_selector": {
+          "label": "Visa valutaväljare",
+          "info": "Visas när kundvalutor är aktiverade (Inställningar → Betalningar)."
+        },
+        "selector_style": {
+          "label": "Väljarens stil",
+          "info": "Rullgardinsmenyn håller sidfoten kompakt; den radvisa listan visar alla alternativ.",
+          "options": {
+            "dropdown": "Rullgardinsmeny",
+            "inline": "Radvis lista"
+          }
+        }
+      },
+      "blocks": {
+        "links": {
+          "name": "Länklista",
+          "settings": {
+            "heading": {
+              "label": "Rubrik"
+            },
+            "label_1": {
+              "label": "Etikett för länk 1"
+            },
+            "url_1": {
+              "label": "Länk 1"
+            },
+            "label_2": {
+              "label": "Etikett för länk 2"
+            },
+            "url_2": {
+              "label": "Länk 2"
+            },
+            "label_3": {
+              "label": "Etikett för länk 3"
+            },
+            "url_3": {
+              "label": "Länk 3"
+            },
+            "label_4": {
+              "label": "Etikett för länk 4"
+            },
+            "url_4": {
+              "label": "Länk 4"
+            }
+          }
+        },
+        "page_link": {
+          "name": "Sidlänk",
+          "settings": {
+            "heading": {
+              "label": "Rubrik"
+            },
+            "page": {
+              "label": "Sida"
+            },
+            "label": {
+              "label": "Länketikett"
+            }
+          }
+        },
+        "text": {
+          "name": "Text",
+          "settings": {
+            "heading": {
+              "label": "Rubrik"
+            },
+            "text": {
+              "label": "Text"
+            }
+          }
+        },
+        "social": {
+          "name": "Sociala länkar",
+          "settings": {
+            "heading": {
+              "label": "Rubrik"
+            },
+            "website": {
+              "label": "Webbplats"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Sidfot"
+        }
+      }
+    },
+    "header": {
+      "name": "Sidhuvud",
+      "settings": {
+        "logo": {
+          "label": "Logotyp",
+          "info": "Använder butikens logotyp, annars butikens namn"
+        },
+        "logo_width": {
+          "label": "Logotypbredd"
+        },
+        "menu_alignment": {
+          "label": "Menyjustering",
+          "options": {
+            "left": "Vänster",
+            "center": "Centrerad",
+            "right": "Höger"
+          }
+        },
+        "sticky": {
+          "label": "Fast sidhuvud"
+        },
+        "show_localization": {
+          "label": "Visa språk- och valutaväljare",
+          "info": "Visas bara när fler än ett språk eller en valuta är aktiverade."
+        },
+        "show_search": {
+          "label": "Sökknapp"
+        },
+        "show_theme_toggle": {
+          "label": "Växla ljust/mörkt"
+        },
+        "show_account": {
+          "label": "Kontoknapp"
+        },
+        "show_cart": {
+          "label": "Varukorgsknapp"
+        }
+      },
+      "blocks": {
+        "link": {
+          "name": "Menylänk",
+          "settings": {
+            "label": {
+              "label": "Etikett"
+            },
+            "url": {
+              "label": "Länk"
+            }
+          }
+        },
+        "cta": {
+          "name": "Uppmaning till handling",
+          "settings": {
+            "label": {
+              "label": "Etikett"
+            },
+            "url": {
+              "label": "Länk"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Sidhuvud"
+        }
+      }
+    },
+    "hero": {
+      "name": "Hero",
+      "settings": {
+        "heading": {
+          "label": "Rubrik"
+        },
+        "heading_font": {
+          "label": "Rubrikteckensnitt",
+          "info": "Använder temats rubrikteckensnitt om fältet är tomt"
+        },
+        "subheading": {
+          "label": "Underrubrik"
+        },
+        "image": {
+          "label": "Bakgrundsbild"
+        },
+        "overlay": {
+          "label": "Bildöverlägg"
+        },
+        "text_color": {
+          "label": "Textfärg"
+        },
+        "alignment": {
+          "label": "Justering",
+          "options": {
+            "left": "Vänster",
+            "center": "Centrerad"
+          }
+        },
+        "height": {
+          "label": "Höjd",
+          "options": {
+            "small": "Liten",
+            "medium": "Mellan",
+            "large": "Stor"
+          }
+        }
+      },
+      "blocks": {
+        "button": {
+          "name": "Knapp",
+          "settings": {
+            "label": {
+              "label": "Etikett"
+            },
+            "link": {
+              "label": "Länk"
+            },
+            "style": {
+              "label": "Stil",
+              "options": {
+                "primary": "Fylld",
+                "secondary": "Kontur"
+              }
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Hero"
+        }
+      }
+    },
+    "image-with-text": {
+      "name": "Bild med text",
+      "settings": {
+        "image": {
+          "label": "Bild"
+        },
+        "image_position": {
+          "label": "Bildposition",
+          "options": {
+            "left": "Vänster",
+            "right": "Höger"
+          }
+        },
+        "image_width": {
+          "label": "Bildbredd"
+        },
+        "heading": {
+          "label": "Rubrik"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "button_label": {
+          "label": "Knapptext"
+        },
+        "button_link": {
+          "label": "Knapplänk"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Bild med text"
+        }
+      }
+    },
+    "latest-posts": {
+      "name": "Senaste inläggen",
+      "settings": {
+        "heading": {
+          "label": "Rubrik"
+        },
+        "limit": {
+          "label": "Antal inlägg"
+        },
+        "show_excerpt": {
+          "label": "Visa utdrag"
+        },
+        "show_date": {
+          "label": "Visa datum"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Senaste inläggen"
+        }
+      }
+    },
+    "main-article": {
+      "name": "Blogg: inlägg",
+      "settings": {
+        "show_image": {
+          "label": "Omslagsbild"
+        },
+        "show_author": {
+          "label": "Författare"
+        },
+        "show_date": {
+          "label": "Datum"
+        },
+        "narrow": {
+          "label": "Smal kolumn"
+        }
+      }
+    },
+    "main-auth": {
+      "name": "Inloggning och registrering",
+      "settings": {
+        "intro": {
+          "label": "Ingresstext"
+        },
+        "layout": {
+          "label": "Layout",
+          "options": {
+            "centered": "Centrerat kort",
+            "split": "Delad med bild"
+          }
+        },
+        "image": {
+          "label": "Sidobild",
+          "info": "Endast i den delade layouten"
+        },
+        "show_providers": {
+          "label": "Knappar för social inloggning"
+        },
+        "show_provider_hints": {
+          "label": "Inloggningstips under Microsoft-knappen"
+        }
+      }
+    },
+    "main-blog": {
+      "name": "Blogg: lista",
+      "settings": {
+        "heading": {
+          "label": "Rubrik"
+        },
+        "show_excerpt": {
+          "label": "Visa utdrag"
+        },
+        "columns": {
+          "label": "Kolumner"
+        }
+      }
+    },
+    "main-cart": {
+      "name": "Varukorg",
+      "settings": {
+        "heading": {
+          "label": "Rubrik"
+        },
+        "note": {
+          "label": "Notering i kassan"
+        },
+        "show_continue": {
+          "label": "Knappen Fortsätt handla"
+        },
+        "continue_link": {
+          "label": "Länk för Fortsätt handla"
+        }
+      }
+    },
+    "main-category": {
+      "name": "Butik: produktlista",
+      "settings": {
+        "show_breadcrumbs": {
+          "label": "Visa brödsmulor"
+        },
+        "show_description": {
+          "label": "Kategoribeskrivning"
+        },
+        "show_filters": {
+          "label": "Filter och sortering"
+        },
+        "columns": {
+          "label": "Kolumner"
+        }
+      }
+    },
+    "main-forum-category": {
+      "name": "Forum: ämnen",
+      "settings": {
+        "show_counts": {
+          "label": "Antal svar och visningar"
+        }
+      }
+    },
+    "main-forum-topic": {
+      "name": "Forum: ämne",
+      "settings": {
+        "messages_limit": {
+          "label": "Antal meddelanden att visa"
+        }
+      }
+    },
+    "main-forum": {
+      "name": "Forum: kategorier",
+      "settings": {
+        "heading": {
+          "label": "Rubrik"
+        },
+        "show_statistics": {
+          "label": "Visa statistik"
+        }
+      }
+    },
+    "main-help-category": {
+      "name": "Hjälp: kategori",
+      "settings": {
+        "open_first": {
+          "label": "Öppna första artikeln"
+        }
+      }
+    },
+    "main-help": {
+      "name": "Hjälpcenter",
+      "settings": {
+        "heading": {
+          "label": "Rubrik"
+        },
+        "show_faqs": {
+          "label": "Visa vanliga frågor"
+        }
+      }
+    },
+    "main-message": {
+      "name": "Statusmeddelande",
+      "settings": {
+        "kind": {
+          "label": "Typ",
+          "options": {
+            "not_found": "Hittades inte",
+            "maintenance": "Underhåll"
+          }
+        },
+        "heading": {
+          "label": "Rubrik",
+          "info": "Använder språkfilens text om fältet är tomt"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "show_buttons": {
+          "label": "Visa knappar"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Statusmeddelande"
+        }
+      }
+    },
+    "main-page": {
+      "name": "Sidinnehåll",
+      "settings": {
+        "show_title": {
+          "label": "Visa titel"
+        },
+        "narrow": {
+          "label": "Smal kolumn"
+        }
+      }
+    },
+    "main-password": {
+      "name": "Lösenord",
+      "settings": {
+        "mode": {
+          "label": "Vy",
+          "options": {
+            "forgot": "Glömt lösenord",
+            "reset": "Återställ lösenord"
+          }
+        }
+      }
+    },
+    "main-product": {
+      "name": "Produkt",
+      "settings": {
+        "show_breadcrumbs": {
+          "label": "Visa brödsmulor"
+        },
+        "sticky_info": {
+          "label": "Fast produktinfo"
+        },
+        "media_ratio": {
+          "label": "Bildförhållande",
+          "options": {
+            "square": "Kvadratisk",
+            "portrait": "Stående",
+            "landscape": "Liggande"
+          }
+        }
+      },
+      "blocks": {
+        "title": {
+          "name": "Titel"
+        },
+        "price": {
+          "name": "Pris"
+        },
+        "stock": {
+          "name": "Lagerstatus",
+          "settings": {
+            "show_count": {
+              "label": "Visa antal kvar i lager"
+            }
+          }
+        },
+        "buy_buttons": {
+          "name": "Köpknapp"
+        },
+        "description": {
+          "name": "Beskrivning",
+          "settings": {
+            "show_heading": {
+              "label": "Visa rubrik"
+            }
+          }
+        },
+        "features": {
+          "name": "Kategorifördelar"
+        },
+        "text": {
+          "name": "Text",
+          "settings": {
+            "text": {
+              "label": "Text"
+            }
+          }
+        }
+      }
+    },
+    "main-profile": {
+      "name": "Konto",
+      "settings": {
+        "show_balance": {
+          "label": "Visa saldo"
+        },
+        "show_top_up": {
+          "label": "Visa knapp för att fylla på saldo"
+        },
+        "show_wall": {
+          "label": "Profilvägg"
+        }
+      }
+    },
+    "main-search": {
+      "name": "Sök",
+      "settings": {
+        "limit": {
+          "label": "Max antal resultat"
+        }
+      }
+    },
+    "main-server": {
+      "name": "Butik: kategorier",
+      "settings": {
+        "show_breadcrumbs": {
+          "label": "Visa brödsmulor"
+        },
+        "show_description": {
+          "label": "Kategoribeskrivning"
+        },
+        "columns": {
+          "label": "Kolumner"
+        }
+      }
+    },
+    "main-store": {
+      "name": "Butik: produkter",
+      "settings": {
+        "heading": {
+          "label": "Rubrik"
+        },
+        "show_servers": {
+          "label": "Visa servrar"
+        },
+        "featured_server": {
+          "label": "Utvald server"
+        },
+        "show_status": {
+          "label": "Visa antal spelare"
+        },
+        "columns": {
+          "label": "Kolumner"
+        }
+      }
+    },
+    "multicolumn": {
+      "name": "Flera kolumner",
+      "settings": {
+        "heading": {
+          "label": "Rubrik"
+        },
+        "columns": {
+          "label": "Kolumner"
+        },
+        "centered": {
+          "label": "Centrera rubriken"
+        }
+      },
+      "blocks": {
+        "column": {
+          "name": "Kolumn",
+          "settings": {
+            "icon": {
+              "label": "Ikon",
+              "options": {
+                "zap": "Blixt",
+                "shield": "Sköld",
+                "clock": "Klocka",
+                "star": "Stjärna",
+                "chat": "Chatt",
+                "server": "Server"
+              }
+            },
+            "title": {
+              "label": "Titel"
+            },
+            "text": {
+              "label": "Text"
+            },
+            "link": {
+              "label": "Länk"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Flera kolumner"
+        }
+      }
+    },
+    "rich-text": {
+      "name": "Formaterad text",
+      "settings": {
+        "heading": {
+          "label": "Rubrik"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "button_label": {
+          "label": "Knapptext"
+        },
+        "button_link": {
+          "label": "Knapplänk"
+        },
+        "alignment": {
+          "label": "Justering",
+          "options": {
+            "left": "Vänster",
+            "center": "Centrerad"
+          }
+        },
+        "background": {
+          "label": "Bakgrund",
+          "options": {
+            "none": "Ingen",
+            "muted": "Yta"
+          }
+        },
+        "narrow": {
+          "label": "Smal kolumn"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Formaterad text"
+        }
+      }
+    },
+    "stats": {
+      "name": "Statistik",
+      "settings": {
+        "heading": {
+          "label": "Rubrik"
+        },
+        "show_online": {
+          "label": "Spelare online"
+        },
+        "show_members": {
+          "label": "Medlemmar"
+        },
+        "show_sales": {
+          "label": "Försäljningar"
+        },
+        "show_servers": {
+          "label": "Servrar"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Statistik"
+        }
+      }
+    },
+    "video": {
+      "name": "Video",
+      "settings": {
+        "heading": {
+          "label": "Rubrik"
+        },
+        "video": {
+          "label": "Videolänk",
+          "info": "Länk till YouTube, Vimeo eller .mp4"
+        },
+        "caption": {
+          "label": "Bildtext"
+        },
+        "narrow": {
+          "label": "Smal kolumn"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Video"
+        }
+      }
+    },
+    "main-order-complete": {
+      "name": "Orderresultat",
+      "settings": {
+        "show_items": {
+          "label": "Visa beställda artiklar"
+        },
+        "account_link": {
+          "label": "Länk till nästa steg",
+          "info": "Där köparen hittar sitt köp, t.ex. /chest eller /licenses"
+        }
+      }
+    },
+    "shared": {
+      "muted_background": {
+        "label": "Tonad bakgrund"
+      }
+    }
+  },
+  "settings_schema": {
+    "colors": {
+      "name": "Färger (ljust)",
+      "settings": {
+        "background": {
+          "label": "Bakgrund"
+        },
+        "surface": {
+          "label": "Yta"
+        },
+        "foreground": {
+          "label": "Text"
+        },
+        "muted": {
+          "label": "Dämpad text"
+        },
+        "border": {
+          "label": "Kantlinje"
+        },
+        "primary": {
+          "label": "Primär"
+        },
+        "contrast": {
+          "label": "Text på primär"
+        },
+        "accent": {
+          "label": "Accent"
+        },
+        "success": {
+          "label": "Lyckad"
+        },
+        "danger": {
+          "label": "Fara"
+        }
+      }
+    },
+    "colors_dark": {
+      "name": "Färger (mörkt)",
+      "settings": {
+        "background": {
+          "label": "Bakgrund"
+        },
+        "surface": {
+          "label": "Yta"
+        },
+        "foreground": {
+          "label": "Text"
+        },
+        "muted": {
+          "label": "Dämpad text"
+        },
+        "border": {
+          "label": "Kantlinje"
+        },
+        "primary": {
+          "label": "Primär"
+        },
+        "contrast": {
+          "label": "Text på primär"
+        },
+        "accent": {
+          "label": "Accent"
+        }
+      }
+    },
+    "appearance": {
+      "name": "Utseende",
+      "settings": {
+        "color_scheme": {
+          "label": "Färgschema",
+          "options": {
+            "auto": "Följ enheten",
+            "light": "Ljust",
+            "dark": "Mörkt"
+          }
+        }
+      }
+    },
+    "typography": {
+      "name": "Typografi",
+      "settings": {
+        "font_body": {
+          "label": "Teckensnitt för brödtext",
+          "options": {
+            "system": "Systemteckensnitt"
+          }
+        },
+        "font_heading": {
+          "label": "Rubrikteckensnitt",
+          "options": {
+            "same": "Samma som brödtext"
+          }
+        },
+        "base_size": {
+          "label": "Basstorlek (px)"
+        },
+        "heading_scale": {
+          "label": "Rubrikskala (%)"
+        }
+      }
+    },
+    "shape": {
+      "name": "Hörn",
+      "settings": {
+        "radius": {
+          "label": "Hörnradie för kort (px)"
+        },
+        "button_radius": {
+          "label": "Hörnradie för knappar (px)"
+        }
+      }
+    },
+    "spacing": {
+      "name": "Avstånd",
+      "settings": {
+        "section": {
+          "label": "Avstånd mellan sektioner (px)"
+        },
+        "container": {
+          "label": "Sidbredd (px)"
+        },
+        "gutter": {
+          "label": "Mellanrum (px)"
+        }
+      }
+    },
+    "home": {
+      "name": "Startsida",
+      "settings": {
+        "featured_category": {
+          "label": "Utvald kategori",
+          "info": "Sektionen ”Utvalda produkter” visar den här kategorin"
+        }
+      }
+    }
+  }
+}

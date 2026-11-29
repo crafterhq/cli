@@ -1,0 +1,78 @@
+{
+  "sections": {
+    "server-list": {
+      "name": "Server list",
+      "settings": {
+        "show_address": {
+          "label": "Server address with copy button"
+        },
+        "show_game": {
+          "label": "Show game"
+        }
+      }
+    },
+    "rank-tiers": {
+      "name": "Ranks and cosmetics",
+      "settings": {
+        "category": {
+          "info": "Empty: all products of the store"
+        },
+        "show_images": {
+          "label": "Show images"
+        },
+        "show_description": {
+          "label": "Show description"
+        }
+      }
+    },
+    "main-chest": {
+      "name": "Chest",
+      "settings": {
+        "show_used": {
+          "label": "Show used items"
+        }
+      }
+    },
+    "main-vote": {
+      "name": "Vote"
+    },
+    "main-punishments": {
+      "name": "Punishments",
+      "settings": {
+        "show_filters": {
+          "label": "Type filters"
+        },
+        "show_staff": {
+          "label": "Show staff member"
+        }
+      }
+    },
+    "discord-widget": {
+      "name": "Discord",
+      "settings": {
+        "invite_url": {
+          "label": "Invite link"
+        },
+        "server_id": {
+          "label": "Server ID for the widget",
+          "info": "Turn on the widget in your Discord server settings, then paste the server ID. Leave empty to hide the widget."
+        },
+        "widget_theme": {
+          "label": "Widget theme",
+          "options": {
+            "dark": "Dark",
+            "light": "Light"
+          }
+        }
+      }
+    },
+    "player-account": {
+      "name": "Minecraft account",
+      "settings": {
+        "show_uuid": {
+          "label": "Show UUID with copy button"
+        }
+      }
+    }
+  }
+}

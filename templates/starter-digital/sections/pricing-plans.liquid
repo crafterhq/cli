@@ -1,0 +1,158 @@
+{%- comment -%}
+  Pricing plans. Each plan block picks a product (the engine turns the picker into the product object), so the price
+  always comes from the store (`price` snippet → `money` filter, customer currency) and the button adds that product
+  to the cart. The block adds what a product does not have: a period label ("/ month"), a short description, the
+  feature list (one per line) and a highlight badge. A plan without a product is not shown; when no plan has a product
+  yet (a fresh store, the marketplace preview) the first products of the store are shown as plain plans.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign plan_count = 0
+  for block in section.blocks
+    if block.settings.product.id != blank
+      assign plan_count = plan_count | plus: 1
+    endif
+  endfor
+-%}
+<div class="section{% if s.muted_background %} section--muted{% endif %}" id="pricing">
+  <div class="container">
+    {%- if s.heading != blank or s.text != blank -%}
+      <div class="section-heading section-heading--center">
+        {%- if s.heading != blank -%}<h2>{{ s.heading }}</h2>{%- endif -%}
+      </div>
+      {%- if s.text != blank -%}<p class="muted text-center">{{ s.text }}</p>{%- endif -%}
+    {%- endif -%}
+    <div class="plans">
+      {%- for block in section.blocks -%}
+        {%- assign plan = block.settings.product -%}
+        {%- if plan.id == blank -%}{%- continue -%}{%- endif -%}
+        <article class="card plan{% if block.settings.highlight %} plan--highlight{% endif %}" {{ block.crafter_attributes }}>
+          <div class="plan__head">
+            <h3 class="h3">{{ block.settings.title | default: plan.name }}</h3>
+            {%- if block.settings.badge != blank -%}<span class="badge badge--accent">{{ block.settings.badge }}</span>{%- endif -%}
+          </div>
+          <div class="plan__price">
+            {% render 'price', product: plan, size: 'large' %}
+            {%- if block.settings.period != blank -%}<span class="muted">{{ block.settings.period }}</span>{%- endif -%}
+          </div>
+          {%- if block.settings.description != blank -%}<p class="muted">{{ block.settings.description }}</p>{%- endif -%}
+          {%- assign features = block.settings.features | newline_to_br | split: '<br />' -%}
+          {%- if block.settings.features != blank -%}
+            <ul class="plan__features">
+              {%- for feature in features -%}
+                {%- assign feature_text = feature | strip -%}
+                {%- if feature_text != blank -%}<li>{% render 'icon', name: 'check' %}<span>{{ feature_text }}</span></li>{%- endif -%}
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+          {% render 'buy-button', product: plan %}
+          {%- if s.show_details_link -%}
+            <a class="link-arrow" href="{{ plan.url | locale_url }}">{{ 'digital.pricing.details' | t }}{% render 'icon', name: 'arrow-right' %}</a>
+          {%- endif -%}
+        </article>
+      {%- endfor -%}
+      {%- if plan_count == 0 -%}
+        {%- for plan in catalog.products limit: 3 -%}
+          <article class="card plan{% if forloop.index == 2 %} plan--highlight{% endif %}">
+            <div class="plan__head"><h3 class="h3">{{ plan.name }}</h3></div>
+            <div class="plan__price">{% render 'price', product: plan, size: 'large' %}</div>
+            {%- if plan.description != blank -%}<p class="muted">{{ plan.description | lexical_text | truncate: 140 }}</p>{%- endif -%}
+            {% render 'buy-button', product: plan %}
+            <a class="link-arrow" href="{{ plan.url | locale_url }}">{{ 'digital.pricing.details' | t }}{% render 'icon', name: 'arrow-right' %}</a>
+          </article>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+    {%- if s.note != blank -%}<p class="muted text-center">{{ s.note }}</p>{%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.pricing-plans.name",
+  "tag": "section",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.faq.settings.heading.label",
+      "default": "t:content.digital.pricing_heading"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:sections.faq.settings.intro.label"
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "t:sections.pricing-plans.settings.note.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_details_link",
+      "label": "t:sections.pricing-plans.settings.show_details_link.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "muted_background",
+      "label": "t:sections.shared.muted_background.label",
+      "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "type": "plan",
+      "name": "t:sections.pricing-plans.blocks.plan.name",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "t:sections.main-product.name"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:sections.main-product.blocks.title.name",
+          "info": "t:sections.pricing-plans.blocks.plan.settings.title.info"
+        },
+        {
+          "type": "text",
+          "id": "period",
+          "label": "t:sections.pricing-plans.blocks.plan.settings.period.label"
+        },
+        {
+          "type": "text",
+          "id": "description",
+          "label": "t:sections.main-product.blocks.description.name"
+        },
+        {
+          "type": "textarea",
+          "id": "features",
+          "label": "t:sections.pricing-plans.blocks.plan.settings.features.label",
+          "info": "t:sections.pricing-plans.blocks.plan.settings.features.info"
+        },
+        {
+          "type": "text",
+          "id": "badge",
+          "label": "t:sections.pricing-plans.blocks.plan.settings.badge.label"
+        },
+        {
+          "type": "checkbox",
+          "id": "highlight",
+          "label": "t:sections.pricing-plans.blocks.plan.settings.highlight.label",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.pricing-plans.name",
+      "blocks": [{ "type": "plan" }, { "type": "plan", "settings": { "highlight": true } }, { "type": "plan" }]
+    }
+  ]
+}
+{% endschema %}

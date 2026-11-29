@@ -1,0 +1,45 @@
+{%- comment -%} /forum/<category>: topic list. Data: `forumCategory`, `forumTopics`. {%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign topics = forumTopics.topics | default: forumTopics.items | default: forumTopics
+-%}
+<div class="section">
+  <div class="container">
+    <ol class="breadcrumbs"><li><a href="{{ '/forum' | locale_url }}">{{ 'forum.title' | t }}</a></li><li aria-current="page">{{ forumCategory.name }}</li></ol>
+    <div class="section-heading"><h1>{{ forumCategory.name }}</h1></div>
+    {%- if topics.size > 0 -%}
+      <ul class="list">
+        {%- for topic in topics -%}
+          <li class="list__item">
+            <div>
+              <a href="/forum/{{ forumCategory.id }}/{{ topic.id }}">{{ topic.title }}</a>
+              {%- if topic.isPinned -%} <span class="badge">{{ 'forum.pinned' | t }}</span>{%- endif -%}
+              {%- if topic.isLocked -%} <span class="badge">{{ 'forum.locked' | t }}</span>{%- endif -%}
+              <div class="list__meta">
+                {%- if topic.authorName != blank -%}<span>{{ topic.authorName }}</span>{%- endif -%}
+                {%- if s.show_counts -%}<span>{{ 'forum.replies' | t }}: {{ topic.replyCount | default: 0 }}</span><span>{{ 'forum.views' | t }}: {{ topic.viewCount | default: 0 }}</span>{%- endif -%}
+              </div>
+            </div>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- else -%}
+      <p class="empty">{{ 'forum.no_topics' | t }}</p>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main-forum-category.name",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_counts",
+      "label": "t:sections.main-forum-category.settings.show_counts.label",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

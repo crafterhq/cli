@@ -1,0 +1,37 @@
+{%- comment -%} /help/category/<id>: category articles. Data: `categoryDetail`. {%- endcomment -%}
+{%- liquid
+  assign help_category = categoryDetail.category | default: categoryDetail
+  assign articles = categoryDetail.items | default: categoryDetail.articles | default: help_category.items
+-%}
+<div class="section">
+  <div class="container container--narrow">
+    <ol class="breadcrumbs"><li><a href="{{ '/help' | locale_url }}">{{ 'help.title' | t }}</a></li><li aria-current="page">{{ help_category.name }}</li></ol>
+    <h1>{{ help_category.name }}</h1>
+    {%- if articles.size > 0 -%}
+      <div class="faq">
+        {%- for article in articles -%}
+          {%- if article.isActive != false -%}
+            <details{% if forloop.first and section.settings.open_first %} open{% endif %}><summary>{{ article.title }}</summary><div class="rte">{{ article.content | lexical_html }}</div></details>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- else -%}
+      <p class="empty">{{ 'help.no_articles' | t }}</p>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main-help-category.name",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "open_first",
+      "label": "t:sections.main-help-category.settings.open_first.label",
+      "default": false
+    }
+  ]
+}
+{% endschema %}

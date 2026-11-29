@@ -1,0 +1,88 @@
+{
+  "games": {
+    "servers": {
+      "address": "Server address",
+      "open_store": "Open store",
+      "players_online": "Players online: {{ online }}",
+      "servers_online": "Servers online: {{ online }}"
+    },
+    "ranks": {
+      "most_popular": "Most popular"
+    },
+    "chest": {
+      "title": "Chest",
+      "use": "Use",
+      "used": "Used",
+      "received": "Received",
+      "empty": "Your chest is empty.",
+      "login": "Log in to see your chest.",
+      "use_success": "Sent to the server. Join the game to receive it."
+    },
+    "vote": {
+      "title": "Vote",
+      "open": "Vote",
+      "claim": "Claim reward",
+      "cooldown": "Cooldown: {{ hours }} h",
+      "empty": "There are no vote sites yet.",
+      "claimed": "Reward claimed."
+    },
+    "punishments": {
+      "title": "Punishments",
+      "player": "Player",
+      "type": "Type",
+      "reason": "Reason",
+      "staff": "Staff",
+      "date": "Date",
+      "expires": "Ends",
+      "permanent": "Permanent",
+      "expired": "Expired",
+      "empty": "No punishments to show.",
+      "types": {
+        "all": "All",
+        "ban": "Ban",
+        "mute": "Mute",
+        "kick": "Kick",
+        "warn": "Warning"
+      }
+    },
+    "discord": {
+      "join": "Join our Discord"
+    },
+    "account": {
+      "minecraft_title": "Minecraft account",
+      "verified": "Verified with Microsoft",
+      "edition_java": "Java Edition",
+      "edition_bedrock": "Bedrock Edition",
+      "connect": "Connect Microsoft account",
+      "connect_hint": "Your site username must match your Minecraft name.",
+      "unlink": "Disconnect"
+    }
+  },
+  "content": {
+    "games": {
+      "hero_heading": "Your server, your community",
+      "hero_subheading": "Ranks, cosmetics and crates delivered in-game the moment you pay.",
+      "vote_button": "Vote for us",
+      "servers_heading": "Our servers",
+      "ranks_heading": "Ranks",
+      "ranks_text": "Support the server and unlock extra perks.",
+      "cosmetics_heading": "Cosmetics",
+      "cosmetics_text": "Stand out with pets, trails and hats.",
+      "discord_heading": "Join the community",
+      "discord_text": "<p>Events, giveaways and support happen on our Discord.</p>",
+      "discord_button": "Join Discord",
+      "faq_join_question": "How do I join the server?",
+      "faq_join_answer": "<p>Copy the server address above and add it to the server list in your game.</p>",
+      "faq_chest_question": "What is the chest?",
+      "faq_chest_answer": "<p>Items you buy wait in your chest until you claim them in-game, so nothing is lost while you are offline.</p>",
+      "chest_text": "Items you bought or received wait here until you use them in-game.",
+      "vote_text": "Vote for us on these sites every day and claim your reward.",
+      "punishments_text": "Bans, mutes and warnings issued on our servers.",
+      "auth_intro": "Sign in with your game account to get your purchases delivered.",
+      "open_chest": "Open my chest",
+      "vote": "Vote",
+      "punishments": "Punishments",
+      "chest": "Chest"
+    }
+  }
+}

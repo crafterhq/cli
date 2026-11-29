@@ -1,0 +1,302 @@
+{
+  "general": {
+    "skip_to_content": "Přeskočit na obsah",
+    "menu": "Menu",
+    "main_menu": "Hlavní menu",
+    "close": "Zavřít",
+    "theme_toggle": "Světlý/tmavý motiv",
+    "view_all": "Zobrazit vše",
+    "read_more": "Číst dál",
+    "back_home": "Zpět na úvodní stránku",
+    "website": "Web",
+    "video": "Video",
+    "social": {
+      "discord": "Discord",
+      "youtube": "YouTube"
+    },
+    "copy": "Kopírovat",
+    "copied": "Zkopírováno"
+  },
+  "product": {
+    "add_to_cart": "Do košíku",
+    "added": "Přidáno do košíku",
+    "sold_out": "Vyprodáno",
+    "in_stock": "Skladem",
+    "stock_left": "Zbývá",
+    "sale": "Sleva",
+    "regular_price": "Běžná cena",
+    "description": "Popis",
+    "empty": "Zatím zde nejsou žádné produkty.",
+    "not_found": "Produkt nebyl nalezen",
+    "delivery_servers": "Doručováno na"
+  },
+  "cart": {
+    "title": "Košík",
+    "empty": "Váš košík je prázdný.",
+    "continue": "Pokračovat v nákupu",
+    "summary": "Souhrn objednávky",
+    "subtotal": "Mezisoučet",
+    "total": "Celkem",
+    "checkout": "K pokladně",
+    "remove": "Odebrat",
+    "increase": "Zvýšit množství",
+    "decrease": "Snížit množství",
+    "estimated": "Odhadovaná částka, konečná se určí při platbě.",
+    "coupon": {
+      "label": "Slevový kód",
+      "apply": "Použít",
+      "applied": "Použitý slevový kód",
+      "remove": "Odebrat slevový kód {{ code }}",
+      "discount": "Sleva ({{ code }})",
+      "free_product": "K objednávce bude přidán dárek zdarma.",
+      "removed": "Slevový kód {{ code }} už není platný, a proto byl odebrán.",
+      "error": "Slevový kód se nepodařilo použít. Zkuste to znovu.",
+      "remove_error": "Slevový kód se nepodařilo odebrat. Zkuste to znovu.",
+      "errors": {
+        "not_found": "Tento slevový kód neexistuje.",
+        "inactive": "Tento slevový kód teď není aktivní.",
+        "usage_limit_reached": "Tento slevový kód už dosáhl limitu použití.",
+        "already_used_by_user": "Tento slevový kód jste už použili.",
+        "not_assigned_to_user": "Tento slevový kód není určen pro váš účet.",
+        "cart_total_below_minimum": "Tento slevový kód vyžaduje košík v hodnotě alespoň {{ amount }}.",
+        "invalid_for_product": "Tento slevový kód neplatí pro produkty ve vašem košíku.",
+        "invalid_type": "Tento slevový kód nelze u této objednávky použít."
+      }
+    }
+  },
+  "store": {
+    "title": "Obchod",
+    "no_servers": "Zatím nebyly přidány žádné servery.",
+    "no_categories": "Tento server zatím nemá žádné kategorie.",
+    "players_online": "Online",
+    "filter": "Filtrovat produkty",
+    "sort": "Řadit",
+    "sort_default": "Doporučené",
+    "sort_price_asc": "Cena: od nejnižší",
+    "sort_price_desc": "Cena: od nejvyšší",
+    "sort_name": "Název",
+    "price_min": "Min. cena",
+    "price_max": "Max. cena",
+    "apply": "Použít",
+    "reset": "Vymazat",
+    "product_count": "Produkty",
+    "servers": "Servery",
+    "categories": "Kategorie",
+    "all_products": "Všechny produkty",
+    "sort_newest": "Nejnovější",
+    "pagination": "Stránky",
+    "previous_page": "Předchozí",
+    "next_page": "Další"
+  },
+  "auth": {
+    "login_title": "Přihlášení",
+    "register_title": "Registrace",
+    "username": "Uživatelské jméno",
+    "email": "E-mail",
+    "password": "Heslo",
+    "confirm_password": "Potvrzení hesla",
+    "new_password": "Nové heslo",
+    "submit_login": "Přihlásit se",
+    "submit_register": "Vytvořit účet",
+    "no_account": "Ještě nemáte účet?",
+    "have_account": "Už máte účet?",
+    "forgot": "Zapomenuté heslo",
+    "forgot_title": "Obnovení hesla",
+    "forgot_text": "Zadejte e-mail svého účtu a pošleme vám odkaz pro obnovení hesla.",
+    "send_link": "Odeslat odkaz",
+    "reset_title": "Nastavení nového hesla",
+    "reset_submit": "Uložit heslo",
+    "back_to_login": "Zpět na přihlášení",
+    "or": "nebo",
+    "continue_with": "Pokračovat přes",
+    "success_forgot": "Pokud je e-mail registrován, odeslali jsme odkaz pro obnovení hesla.",
+    "success_reset": "Vaše heslo bylo změněno. Přesměrováváme vás na přihlášení.",
+    "error_generic": "Něco se pokazilo. Zkontrolujte své údaje a zkuste to znovu.",
+    "logout": "Odhlásit se",
+    "microsoft": "Přihlásit se přes Microsoft",
+    "microsoft_hint": "Použij svůj účet Minecraft: Java Edition. Nákupy se doručí na tvůj ověřený účet.",
+    "microsoft_bedrock_hint": "Hráči Bedrock se mohou přihlásit účtem Xbox.",
+    "connected": "Propojeno: {{ username }}"
+  },
+  "account": {
+    "title": "Můj účet",
+    "guest": "Pro zobrazení profilu se přihlaste",
+    "member_since": "Členem od",
+    "balance": "Zůstatek",
+    "top_up": "Dobít zůstatek",
+    "wall": "Profilová zeď",
+    "no_wall": "Zatím žádné zprávy."
+  },
+  "blog": {
+    "title": "Blog",
+    "empty": "Zatím žádné příspěvky.",
+    "not_found": "Příspěvek nebyl nalezen.",
+    "by": "Autor:",
+    "back": "Všechny příspěvky"
+  },
+  "forum": {
+    "title": "Fórum",
+    "topics": "Témata",
+    "replies": "Odpovědi",
+    "views": "Zobrazení",
+    "empty": "Fórum zatím nemá žádné kategorie.",
+    "no_topics": "V této kategorii zatím nejsou žádná témata.",
+    "not_found": "Téma nebylo nalezeno.",
+    "pinned": "Připnuto",
+    "locked": "Zamčeno",
+    "login_to_reply": "Pro odpověď se přihlaste"
+  },
+  "help": {
+    "title": "Nápověda",
+    "empty": "Centrum nápovědy je prázdné.",
+    "faq": "Časté dotazy",
+    "no_articles": "V této kategorii zatím nejsou žádné články."
+  },
+  "search": {
+    "title": "Hledat",
+    "placeholder": "Hledat produkty",
+    "submit": "Hledat",
+    "hint": "Zadejte název produktu, který hledáte.",
+    "empty": "Vašemu hledání neodpovídají žádné produkty."
+  },
+  "stats": {
+    "online": "Hráči online",
+    "members": "Členové",
+    "sales": "Prodeje",
+    "servers": "Servery"
+  },
+  "page": {
+    "empty": "Obsah stránky nebyl nalezen."
+  },
+  "errors": {
+    "not_found_title": "Stránka nenalezena",
+    "not_found_text": "Stránka, kterou hledáte, mohla být přesunuta nebo odstraněna.",
+    "server_title": "Něco se pokazilo",
+    "server_text": "Tuto stránku teď nemůžeme zobrazit. Zkuste to znovu za chvíli.",
+    "maintenance_title": "Probíhá údržba",
+    "maintenance_text": "Obchod je krátce mimo provoz kvůli údržbě. Zkuste to brzy znovu."
+  },
+  "cookie": {
+    "label": "Informace o cookies",
+    "text": "Používáme cookies nezbytné pro fungování webu.",
+    "policy": "Podrobnosti",
+    "accept": "OK"
+  },
+  "localization": {
+    "language": "Jazyk",
+    "currency": "Měna",
+    "search_currency": "Hledat měnu",
+    "no_results": "Žádné měny nenalezeny"
+  },
+  "content": {
+    "announcement": "Tento víkend sleva 20 % na všechny ranky",
+    "custom_html": "<p>Vlastní obsah</p>",
+    "faq": {
+      "heading": "Časté dotazy",
+      "delivery_question": "Jak dlouho trvá doručení?",
+      "delivery_answer": "<p>Předměty jsou doručeny do hry hned po potvrzení platby.</p>",
+      "refund_question": "Mohu získat vrácení peněz?",
+      "refund_answer": "<p>Nepoužité předměty lze vrátit do 14 dnů.</p>",
+      "payment_question": "Jaké platební metody jsou k dispozici?",
+      "payment_answer": "<p>Můžete platit kartou nebo ze svého zůstatku.</p>",
+      "when_delivered_question": "Kdy bude předmět doručen?"
+    },
+    "featured_products": "Doporučené produkty",
+    "common": {
+      "store": "Obchod",
+      "all_products": "Všechny produkty",
+      "cart": "Košík",
+      "search": "Hledat",
+      "blog": "Blog",
+      "forum": "Fórum",
+      "help": "Nápověda",
+      "contact": "Kontakt"
+    },
+    "footer": {
+      "text": "<p>Rychlý a bezpečný obchod pro hráče.</p>",
+      "community": "Komunita",
+      "follow_us": "Sledujte nás"
+    },
+    "about": {
+      "heading": "O nás",
+      "text": "<p>Naší komunitě nabízíme férový, rychlý a bezpečný herní zážitek.</p>"
+    },
+    "hero": {
+      "heading": "Vítejte na našem serveru",
+      "subheading": "Ranky, bedny a další, doručené <strong>okamžitě</strong>.",
+      "shop_button": "Přejít do obchodu",
+      "join_server": "Připojit se k serveru",
+      "how_to_join": "Jak se připojit?"
+    },
+    "events": {
+      "heading": "Nové akce každý den",
+      "text": "<p>Turnaje, sezónní odměny a komunitní akce udržují server živý.</p>",
+      "button": "Akce"
+    },
+    "announcements": "Oznámení",
+    "cart_note": "<p>Platby bezpečně zpracovává CrafterPayments.</p>",
+    "product": {
+      "delivery_text": "<p>Po zaplacení je předmět automaticky doručen do hry.</p>",
+      "before_you_buy": "Před nákupem"
+    },
+    "features": {
+      "heading": "Proč my?",
+      "instant_delivery": "Okamžité doručení",
+      "instant_delivery_text": "Předměty jsou po zaplacení automaticky doručeny do hry.",
+      "secure_payments": "Bezpečné platby",
+      "secure_payments_text": "Platby jsou chráněny službou CrafterPayments.",
+      "live_support": "Živá podpora",
+      "live_support_text": "Náš tým odpovídá na tikety každý den.",
+      "always_open": "Přístup 24/7",
+      "always_open_text": "Obchod je stále otevřený."
+    },
+    "video": {
+      "heading": "Trailer serveru"
+    },
+    "help": {
+      "heading": "Nenašli jste odpověď?",
+      "text": "<p>Můžete založit tiket u našeho týmu podpory.</p>",
+      "button": "Založit tiket podpory"
+    },
+    "contact": {
+      "heading": "Kontaktujte nás",
+      "support_title": "Tiket podpory",
+      "support_text": "Založte tiket podpory, pokud máte dotaz k objednávce.",
+      "help_title": "Centrum nápovědy",
+      "help_text": "Odpovědi na časté dotazy."
+    },
+    "blog": {
+      "more_posts": "Další příspěvky"
+    },
+    "order": {
+      "account_label": "Přejít na můj účet"
+    }
+  },
+  "formats": {
+    "date": "%d. %m. %Y"
+  },
+  "order": {
+    "complete_title": "Děkujeme za objednávku",
+    "complete_text": "Platba byla přijata.",
+    "processing_title": "Platba se zpracovává",
+    "processing_text": "Stránka se sama aktualizuje, jakmile bude platba potvrzena.",
+    "not_completed_title": "Objednávka nebyla dokončena",
+    "not_completed_text": "Nebyla stržena žádná platba. Můžeš se vrátit do košíku a zkusit to znovu.",
+    "invalid_title": "Objednávka nenalezena",
+    "invalid_text": "Tento odkaz na objednávku je neplatný nebo vypršel.",
+    "test_mode": "Testovací režim",
+    "test_mode_text": "Šlo o testovací objednávku; skutečná platba nebyla stržena.",
+    "number": "Číslo objednávky",
+    "date": "Datum",
+    "items": "Položky",
+    "total": "Celkem",
+    "back_to_cart": "Zpět do košíku",
+    "delivery": {
+      "pending": "Doručování probíhá",
+      "delivered": "Doručeno",
+      "needs_review": "Doručení se kontroluje",
+      "failed": "Doručení se nezdařilo. Náš tým byl informován.",
+      "refunded": "Vráceno"
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "sections": {
+    "server-list": {
+      "name": "Lista de servidores",
+      "settings": {
+        "show_address": {
+          "label": "Dirección del servidor con botón de copiar"
+        },
+        "show_game": {
+          "label": "Mostrar el juego"
+        }
+      }
+    },
+    "rank-tiers": {
+      "name": "Rangos y cosméticos",
+      "settings": {
+        "category": {
+          "info": "Vacío: todos los productos de la tienda"
+        },
+        "show_images": {
+          "label": "Mostrar imágenes"
+        },
+        "show_description": {
+          "label": "Mostrar descripción"
+        }
+      }
+    },
+    "main-chest": {
+      "name": "Cofre",
+      "settings": {
+        "show_used": {
+          "label": "Mostrar objetos usados"
+        }
+      }
+    },
+    "main-vote": {
+      "name": "Votación"
+    },
+    "main-punishments": {
+      "name": "Sanciones",
+      "settings": {
+        "show_filters": {
+          "label": "Filtros por tipo"
+        },
+        "show_staff": {
+          "label": "Mostrar moderador"
+        }
+      }
+    },
+    "discord-widget": {
+      "name": "Discord",
+      "settings": {
+        "invite_url": {
+          "label": "Enlace de invitación"
+        },
+        "server_id": {
+          "label": "ID del servidor para el widget",
+          "info": "Activa el widget en los ajustes de tu servidor de Discord y pega el ID del servidor. Déjalo vacío para ocultarlo."
+        },
+        "widget_theme": {
+          "label": "Tema del widget",
+          "options": {
+            "dark": "Oscuro",
+            "light": "Claro"
+          }
+        }
+      }
+    },
+    "player-account": {
+      "name": "Cuenta de Minecraft",
+      "settings": {
+        "show_uuid": {
+          "label": "Mostrar UUID con botón de copiar"
+        }
+      }
+    }
+  }
+}

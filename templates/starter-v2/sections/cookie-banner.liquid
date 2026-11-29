@@ -1,0 +1,25 @@
+{%- comment -%}
+  Static section: rendered in the layout with {% section 'cookie-banner' %}. The engine looks for settings in the section
+  group with the same name (sections/cookie-banner.json or the store's saved data); otherwise it uses the schema's first
+  preset, then the defaults (#433). section.index is 1. Use a section group for fields editable in the editor.
+{%- endcomment -%}
+<div class="cookie-banner" data-cookie-banner hidden role="region" aria-label="{{ 'cookie.label' | t }}">
+  <p>{{ 'cookie.text' | t }} <a href="{{ section.settings.policy_link }}">{{ 'cookie.policy' | t }}</a></p>
+  <button type="button" class="button button--primary button--sm" data-cookie-accept>{{ 'cookie.accept' | t }}</button>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.cookie-banner.name",
+  "tag": "aside",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "url",
+      "id": "policy_link",
+      "label": "t:sections.cookie-banner.settings.policy_link.label",
+      "default": "/legal"
+    }
+  ]
+}
+{% endschema %}

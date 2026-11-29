@@ -1,0 +1,20 @@
+# Crafter Game Server Starter
+
+> Crafter theme v2 starter for game server stores: player sign-in (Minecraft Java/Bedrock with Microsoft, Steam and other providers), server list, ranks and cosmetics, chest, vote, punishments, forum and Discord. Rules for changing it are in AGENTS.md.
+
+## Docs
+
+- [Theme v2 guide](https://docs.crafter.net.tr/en/developers/themes): sections, {% schema %}, JSON templates, section groups, Liquid objects, locales, output escaping
+- [Crafter CLI](https://docs.crafter.net.tr/en/developers/themes/cli): crafter theme init, check, dev, push, publish
+- [Crafter SDK](https://docs.crafter.net.tr/en/developers/sdk): window.Crafter in the browser (cart, money, localization, chest, vote, licenses)
+- [Developer docs](https://docs.crafter.net.tr/en/developers)
+
+## In this theme
+
+- [AGENTS.md](AGENTS.md): structure, section and block conventions, hard rules, commands
+- [schemas/section.schema.json](schemas/section.schema.json): JSON Schema for {% schema %}
+- [schemas/template.schema.json](schemas/template.schema.json): JSON Schema for templates/*.json and section groups
+- [schemas/settings_schema.schema.json](schemas/settings_schema.schema.json): JSON Schema for config/settings_schema.json
+- [locales/en.default.json](locales/en.default.json): every storefront text (default language)
+- [listing/en.md](listing/en.md): marketplace listing
+- [CHANGELOG.md](CHANGELOG.md): release notes

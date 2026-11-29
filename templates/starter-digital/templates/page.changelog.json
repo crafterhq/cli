@@ -1,0 +1,15 @@
+{
+  "sections": {
+    "main": { "type": "main-page" },
+    "changelog": {
+      "type": "changelog",
+      "settings": { "heading": "t:content.digital.changelog_heading", "limit": 30, "all_link": "" },
+      "blocks": {
+        "v110": { "type": "release", "settings": { "version": "1.1.0", "notes": "t:content.digital.release_110" } },
+        "v100": { "type": "release", "settings": { "version": "1.0.0", "notes": "t:content.digital.release_100" } }
+      },
+      "block_order": ["v110", "v100"]
+    }
+  },
+  "order": ["main", "changelog"]
+}

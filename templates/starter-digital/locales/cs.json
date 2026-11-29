@@ -1,0 +1,92 @@
+{
+  "digital": {
+    "pricing": {
+      "details": "Zobrazit podrobnosti"
+    },
+    "licenses": {
+      "title": "Licence a stahování",
+      "empty": "Zatím nemáš žádné licence.",
+      "key": "Licenční klíč",
+      "status": {
+        "active": "Aktivní",
+        "revoked": "Zrušená",
+        "expired": "Vypršela"
+      },
+      "revoked_reason": "Důvod",
+      "activations": "Aktivace",
+      "unlimited": "Neomezeně",
+      "expires": "Vyprší",
+      "purchased": "Zakoupeno",
+      "downloads": "Stahování",
+      "download": "Stáhnout",
+      "latest": "Nejnovější",
+      "version": "Verze",
+      "file": "Soubor",
+      "size": "Velikost",
+      "download_error": "Stahování se nepodařilo spustit. Zkus to znovu.",
+      "need_help": "Potřebuješ pomoc?",
+      "contact_support": "Kontaktovat podporu"
+    },
+    "changelog": {
+      "all": "Všechny verze",
+      "empty": "Zatím žádné verze.",
+      "version": "Verze {{ version }}"
+    },
+    "units": {
+      "b": "B",
+      "kb": "KB",
+      "mb": "MB",
+      "gb": "GB"
+    }
+  },
+  "content": {
+    "digital": {
+      "hero_heading": "Software, který funguje hned v den nákupu",
+      "hero_subheading": "Okamžité licenční klíče, stahování a bezplatné aktualizace v každém tarifu.",
+      "see_pricing": "Zobrazit ceny",
+      "read_docs": "Přečíst dokumentaci",
+      "features_heading": "Proč si nás zákazníci vybírají",
+      "feature_instant": "Okamžité doručení",
+      "feature_instant_text": "Licenční klíč a odkaz ke stažení se zobrazí hned po zaplacení.",
+      "feature_updates": "Aktualizace zdarma",
+      "feature_updates_text": "Každá nová verze je ve tvém účtu, dokud je licence aktivní.",
+      "pricing_heading": "Ceník",
+      "pricing_text": "Vyber si tarif, který ti sedí. Ceny jsou ve tvé měně.",
+      "pricing_note": "Daně se vypočítají při placení.",
+      "per_year": "/ rok",
+      "most_popular": "Nejoblíbenější",
+      "plan_starter_features": "1 zařízení\nVšechny základní funkce\nPodpora e-mailem",
+      "plan_pro_features": "3 zařízení\nVšechny funkce\nPřednostní podpora",
+      "plan_team_features": "10 zařízení\nSpráva týmu\nVyhrazená podpora",
+      "changelog_heading": "Novinky",
+      "release_110": "<p>Rychlejší spuštění a nový tmavý motiv.</p>",
+      "release_100": "<p>První veřejná verze.</p>",
+      "resources_heading": "Zdroje",
+      "docs": "Dokumentace",
+      "docs_text": "Návody k instalaci a používání.",
+      "my_licenses": "Moje licence",
+      "my_licenses_text": "Licenční klíče a stahování k tvým nákupům.",
+      "support": "Podpora",
+      "support_text": "Máš dotaz k licenci? Rádi pomůžeme.",
+      "faq_delivery_question": "Jak produkt dostanu?",
+      "faq_delivery_answer": "<p>Hned po zaplacení najdeš licenční klíč a stažení na stránce Licence a v e-mailu.</p>",
+      "faq_devices_question": "Na kolika zařízeních ho můžu používat?",
+      "faq_devices_answer": "<p>Každý tarif uvádí počet aktivací. Na stránce Licence uvidíš, kolik jsi jich využil.</p>",
+      "faq_updates_question": "Jsou aktualizace v ceně?",
+      "faq_updates_answer": "<p>Ano. Nové verze jsou zdarma, dokud je licence aktivní.</p>",
+      "products": "Produkty",
+      "pricing": "Ceník",
+      "changelog": "Seznam změn",
+      "announcement": "Vyšla verze 1.1: podívej se na novinky",
+      "footer_text": "<p>Digitální produkty s okamžitým doručením.</p>",
+      "licenses_text": "Licenční klíče a stahování ke všemu, co sis koupil.",
+      "view_licenses": "Zobrazit moje licence",
+      "product_delivery_text": "<p>Licenční klíč a odkaz ke stažení dostaneš hned po zaplacení.</p>",
+      "whats_included": "Co je součástí",
+      "included_key": "Licenční klíč",
+      "included_key_text": "Osobní klíč k aktivaci produktu.",
+      "included_download": "Stažení",
+      "included_download_text": "Nejnovější verze, starší najdeš ve svém účtu."
+    }
+  }
+}

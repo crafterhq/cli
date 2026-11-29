@@ -1,0 +1,15 @@
+{
+  "sections": {
+    "main": { "type": "main-profile", "settings": { "show_balance": false, "show_wall": false } },
+    "links": {
+      "type": "multicolumn",
+      "settings": { "heading": "", "columns": "2" },
+      "blocks": {
+        "licenses": { "type": "column", "settings": { "icon": "shield", "title": "t:content.digital.my_licenses", "text": "t:content.digital.my_licenses_text", "link": "/licenses" } },
+        "support": { "type": "column", "settings": { "icon": "chat", "title": "t:content.digital.support", "text": "t:content.digital.support_text", "link": "/help" } }
+      },
+      "block_order": ["licenses", "support"]
+    }
+  },
+  "order": ["main", "links"]
+}

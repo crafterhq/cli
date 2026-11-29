@@ -1,0 +1,78 @@
+{
+  "sections": {
+    "server-list": {
+      "name": "서버 목록",
+      "settings": {
+        "show_address": {
+          "label": "복사 버튼이 있는 서버 주소"
+        },
+        "show_game": {
+          "label": "게임 표시"
+        }
+      }
+    },
+    "rank-tiers": {
+      "name": "등급과 꾸미기 아이템",
+      "settings": {
+        "category": {
+          "info": "비워 두면 상점의 모든 상품"
+        },
+        "show_images": {
+          "label": "이미지 표시"
+        },
+        "show_description": {
+          "label": "설명 표시"
+        }
+      }
+    },
+    "main-chest": {
+      "name": "상자",
+      "settings": {
+        "show_used": {
+          "label": "사용한 아이템 표시"
+        }
+      }
+    },
+    "main-vote": {
+      "name": "투표"
+    },
+    "main-punishments": {
+      "name": "처벌",
+      "settings": {
+        "show_filters": {
+          "label": "유형 필터"
+        },
+        "show_staff": {
+          "label": "운영진 표시"
+        }
+      }
+    },
+    "discord-widget": {
+      "name": "Discord",
+      "settings": {
+        "invite_url": {
+          "label": "초대 링크"
+        },
+        "server_id": {
+          "label": "위젯용 서버 ID",
+          "info": "Discord 서버 설정에서 위젯을 켠 뒤 서버 ID를 붙여 넣으세요. 비워 두면 표시되지 않습니다."
+        },
+        "widget_theme": {
+          "label": "위젯 테마",
+          "options": {
+            "dark": "어둡게",
+            "light": "밝게"
+          }
+        }
+      }
+    },
+    "player-account": {
+      "name": "Minecraft 계정",
+      "settings": {
+        "show_uuid": {
+          "label": "복사 버튼과 함께 UUID 표시"
+        }
+      }
+    }
+  }
+}

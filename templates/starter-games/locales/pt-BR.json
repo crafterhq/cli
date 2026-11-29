@@ -1,0 +1,88 @@
+{
+  "games": {
+    "servers": {
+      "address": "Endereço do servidor",
+      "open_store": "Abrir loja",
+      "players_online": "Jogadores online: {{ online }}",
+      "servers_online": "Servidores online: {{ online }}"
+    },
+    "ranks": {
+      "most_popular": "Mais popular"
+    },
+    "chest": {
+      "title": "Baú",
+      "use": "Usar",
+      "used": "Usado",
+      "received": "Recebido em",
+      "empty": "Seu baú está vazio.",
+      "login": "Entre para ver seu baú.",
+      "use_success": "Enviado ao servidor. Entre no jogo para receber."
+    },
+    "vote": {
+      "title": "Votar",
+      "open": "Votar",
+      "claim": "Resgatar recompensa",
+      "cooldown": "Intervalo: {{ hours }} h",
+      "empty": "Ainda não há sites de votação.",
+      "claimed": "Recompensa resgatada."
+    },
+    "punishments": {
+      "title": "Punições",
+      "player": "Jogador",
+      "type": "Tipo",
+      "reason": "Motivo",
+      "staff": "Equipe",
+      "date": "Data",
+      "expires": "Término",
+      "permanent": "Permanente",
+      "expired": "Expirada",
+      "empty": "Nenhuma punição para mostrar.",
+      "types": {
+        "all": "Todas",
+        "ban": "Banimento",
+        "mute": "Silenciamento",
+        "kick": "Expulsão",
+        "warn": "Advertência"
+      }
+    },
+    "discord": {
+      "join": "Entre no nosso Discord"
+    },
+    "account": {
+      "minecraft_title": "Conta do Minecraft",
+      "verified": "Verificado com a Microsoft",
+      "edition_java": "Java Edition",
+      "edition_bedrock": "Bedrock Edition",
+      "connect": "Conectar conta da Microsoft",
+      "connect_hint": "Seu nome de usuário no site precisa ser igual ao seu nome no Minecraft.",
+      "unlink": "Desconectar"
+    }
+  },
+  "content": {
+    "games": {
+      "hero_heading": "Seu servidor, sua comunidade",
+      "hero_subheading": "Ranks, cosméticos e caixas entregues no jogo assim que você paga.",
+      "vote_button": "Vote em nós",
+      "servers_heading": "Nossos servidores",
+      "ranks_heading": "Ranks",
+      "ranks_text": "Apoie o servidor e desbloqueie vantagens extras.",
+      "cosmetics_heading": "Cosméticos",
+      "cosmetics_text": "Destaque-se com pets, rastros e chapéus.",
+      "discord_heading": "Junte-se à comunidade",
+      "discord_text": "<p>Eventos, sorteios e suporte acontecem no nosso Discord.</p>",
+      "discord_button": "Entrar no Discord",
+      "faq_join_question": "Como entro no servidor?",
+      "faq_join_answer": "<p>Copie o endereço do servidor acima e adicione-o à lista de servidores do jogo.</p>",
+      "faq_chest_question": "O que é o baú?",
+      "faq_chest_answer": "<p>Os itens comprados ficam no seu baú até você resgatá-los no jogo, então nada se perde enquanto você está offline.</p>",
+      "chest_text": "Os itens comprados ou recebidos ficam aqui até você usá-los no jogo.",
+      "vote_text": "Vote em nós todos os dias nestes sites e resgate sua recompensa.",
+      "punishments_text": "Banimentos, silenciamentos e advertências aplicados nos nossos servidores.",
+      "auth_intro": "Entre com sua conta do jogo para receber suas compras.",
+      "open_chest": "Abrir meu baú",
+      "vote": "Votar",
+      "punishments": "Punições",
+      "chest": "Baú"
+    }
+  }
+}

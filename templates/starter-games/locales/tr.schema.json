@@ -1,0 +1,78 @@
+{
+  "sections": {
+    "server-list": {
+      "name": "Sunucu listesi",
+      "settings": {
+        "show_address": {
+          "label": "Kopyalama düğmeli sunucu adresi"
+        },
+        "show_game": {
+          "label": "Oyunu göster"
+        }
+      }
+    },
+    "rank-tiers": {
+      "name": "Rütbeler ve kozmetikler",
+      "settings": {
+        "category": {
+          "info": "Boş: mağazanın bütün ürünleri"
+        },
+        "show_images": {
+          "label": "Görselleri göster"
+        },
+        "show_description": {
+          "label": "Açıklamayı göster"
+        }
+      }
+    },
+    "main-chest": {
+      "name": "Sandık",
+      "settings": {
+        "show_used": {
+          "label": "Kullanılmış ürünleri göster"
+        }
+      }
+    },
+    "main-vote": {
+      "name": "Oy ver"
+    },
+    "main-punishments": {
+      "name": "Cezalar",
+      "settings": {
+        "show_filters": {
+          "label": "Tür filtreleri"
+        },
+        "show_staff": {
+          "label": "Yetkiliyi göster"
+        }
+      }
+    },
+    "discord-widget": {
+      "name": "Discord",
+      "settings": {
+        "invite_url": {
+          "label": "Davet bağlantısı"
+        },
+        "server_id": {
+          "label": "Pencere öğesi için sunucu kimliği",
+          "info": "Discord sunucu ayarlarında pencere öğesini aç, sonra sunucu kimliğini yapıştır. Boş bırakırsan gösterilmez."
+        },
+        "widget_theme": {
+          "label": "Pencere öğesi teması",
+          "options": {
+            "dark": "Koyu",
+            "light": "Açık"
+          }
+        }
+      }
+    },
+    "player-account": {
+      "name": "Minecraft hesabı",
+      "settings": {
+        "show_uuid": {
+          "label": "Kopyalama düğmeli UUID'yi göster"
+        }
+      }
+    }
+  }
+}

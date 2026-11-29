@@ -1,0 +1,6 @@
+{
+  "sections": {
+    "main": { "type": "main-punishments", "settings": { "text": "t:content.games.punishments_text", "show_filters": true, "show_staff": true } }
+  },
+  "order": ["main"]
+}

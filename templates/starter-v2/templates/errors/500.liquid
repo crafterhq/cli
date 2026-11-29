@@ -1,0 +1,14 @@
+{%- comment -%}
+  Intentionally a .liquid template: in v2 themes, pages without a JSON template are rendered with templates/<name>.liquid.
+  This page is shown on render errors, so it uses no sections (the section itself may be the one failing).
+{%- endcomment -%}
+<div class="section">
+  <div class="container">
+    <div class="message-page">
+      <div class="message-page__code" aria-hidden="true">500</div>
+      <h1 class="h2">{{ 'errors.server_title' | t }}</h1>
+      <p class="muted">{{ 'errors.server_text' | t }}</p>
+      <p><a class="button button--primary" href="/">{{ 'general.back_home' | t }}</a></p>
+    </div>
+  </div>
+</div>

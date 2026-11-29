@@ -1,0 +1,1003 @@
+{
+  "sections": {
+    "announcement-bar": {
+      "name": "Aankondigingsbalk",
+      "settings": {
+        "text": {
+          "label": "Aankondigingstekst"
+        },
+        "link": {
+          "label": "Link"
+        },
+        "background": {
+          "label": "Achtergrondkleur",
+          "info": "Gebruikt de primaire themakleur als dit leeg is"
+        },
+        "foreground": {
+          "label": "Tekstkleur"
+        },
+        "dismissible": {
+          "label": "Wegklikbaar"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Aankondigingsbalk"
+        }
+      }
+    },
+    "cookie-banner": {
+      "name": "Cookiemelding",
+      "settings": {
+        "policy_link": {
+          "label": "Link naar beleid"
+        }
+      }
+    },
+    "custom-html": {
+      "name": "Aangepaste HTML",
+      "settings": {
+        "paragraph_0": {
+          "content": "HTML die je hier invoert, wordt ongewijzigd weergegeven. Plak geen code die je niet vertrouwt."
+        },
+        "html": {
+          "label": "HTML"
+        },
+        "max_width": {
+          "label": "Maximale breedte (px)"
+        },
+        "padding": {
+          "label": "Verticale opvulling"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Aangepaste HTML"
+        }
+      }
+    },
+    "faq": {
+      "name": "FAQ",
+      "settings": {
+        "heading": {
+          "label": "Kop"
+        },
+        "intro": {
+          "label": "Intro"
+        },
+        "open_first": {
+          "label": "Eerste vraag openen"
+        }
+      },
+      "blocks": {
+        "question": {
+          "name": "Vraag",
+          "settings": {
+            "question": {
+              "label": "Vraag"
+            },
+            "answer": {
+              "label": "Antwoord"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "FAQ"
+        }
+      }
+    },
+    "featured-products": {
+      "name": "Uitgelichte producten",
+      "settings": {
+        "heading": {
+          "label": "Kop"
+        },
+        "category": {
+          "label": "Categorie"
+        },
+        "highlight_product": {
+          "label": "Uitgelicht product"
+        },
+        "limit": {
+          "label": "Aantal producten"
+        },
+        "columns": {
+          "label": "Kolommen"
+        },
+        "show_sold_out": {
+          "label": "Uitverkochte producten tonen"
+        },
+        "view_all_link": {
+          "label": "Link \"Alles bekijken\""
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Uitgelichte producten"
+        }
+      }
+    },
+    "footer": {
+      "name": "Footer",
+      "settings": {
+        "header_0": {
+          "content": "Copyright"
+        },
+        "copyright": {
+          "label": "Copyrighttekst",
+          "info": "Standaard de winkelnaam"
+        },
+        "paragraph_2": {
+          "content": "De badge \"Gemaakt met Crafter\" wordt door het platform toegevoegd, afhankelijk van je abonnement."
+        },
+        "show_language_selector": {
+          "label": "Taalkiezer tonen",
+          "info": "Zichtbaar als er meer dan één taal is ingeschakeld (Instellingen → Talen)."
+        },
+        "show_currency_selector": {
+          "label": "Valutakiezer tonen",
+          "info": "Zichtbaar als klantvaluta's zijn ingeschakeld (Instellingen → Betalingen)."
+        },
+        "selector_style": {
+          "label": "Stijl van de kiezer",
+          "info": "De dropdown houdt de footer compact; de inline lijst toont alle opties.",
+          "options": {
+            "dropdown": "Dropdown",
+            "inline": "Inline lijst"
+          }
+        }
+      },
+      "blocks": {
+        "links": {
+          "name": "Linklijst",
+          "settings": {
+            "heading": {
+              "label": "Kop"
+            },
+            "label_1": {
+              "label": "Label link 1"
+            },
+            "url_1": {
+              "label": "Link 1"
+            },
+            "label_2": {
+              "label": "Label link 2"
+            },
+            "url_2": {
+              "label": "Link 2"
+            },
+            "label_3": {
+              "label": "Label link 3"
+            },
+            "url_3": {
+              "label": "Link 3"
+            },
+            "label_4": {
+              "label": "Label link 4"
+            },
+            "url_4": {
+              "label": "Link 4"
+            }
+          }
+        },
+        "page_link": {
+          "name": "Paginalink",
+          "settings": {
+            "heading": {
+              "label": "Kop"
+            },
+            "page": {
+              "label": "Pagina"
+            },
+            "label": {
+              "label": "Linklabel"
+            }
+          }
+        },
+        "text": {
+          "name": "Tekst",
+          "settings": {
+            "heading": {
+              "label": "Kop"
+            },
+            "text": {
+              "label": "Tekst"
+            }
+          }
+        },
+        "social": {
+          "name": "Sociale links",
+          "settings": {
+            "heading": {
+              "label": "Kop"
+            },
+            "website": {
+              "label": "Website"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Footer"
+        }
+      }
+    },
+    "header": {
+      "name": "Header",
+      "settings": {
+        "logo": {
+          "label": "Logo",
+          "info": "Valt terug op het winkellogo en daarna op de winkelnaam"
+        },
+        "logo_width": {
+          "label": "Logobreedte"
+        },
+        "menu_alignment": {
+          "label": "Menu-uitlijning",
+          "options": {
+            "left": "Links",
+            "center": "Midden",
+            "right": "Rechts"
+          }
+        },
+        "sticky": {
+          "label": "Vaste header"
+        },
+        "show_localization": {
+          "label": "Taal- en valutakiezer tonen",
+          "info": "Alleen zichtbaar als er meer dan één taal of valuta is ingeschakeld."
+        },
+        "show_search": {
+          "label": "Zoekknop"
+        },
+        "show_theme_toggle": {
+          "label": "Schakelaar licht/donker"
+        },
+        "show_account": {
+          "label": "Accountknop"
+        },
+        "show_cart": {
+          "label": "Winkelwagenknop"
+        }
+      },
+      "blocks": {
+        "link": {
+          "name": "Menulink",
+          "settings": {
+            "label": {
+              "label": "Label"
+            },
+            "url": {
+              "label": "Link"
+            }
+          }
+        },
+        "cta": {
+          "name": "Call-to-action",
+          "settings": {
+            "label": {
+              "label": "Label"
+            },
+            "url": {
+              "label": "Link"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Header"
+        }
+      }
+    },
+    "hero": {
+      "name": "Hero",
+      "settings": {
+        "heading": {
+          "label": "Kop"
+        },
+        "heading_font": {
+          "label": "Lettertype koppen",
+          "info": "Gebruikt het koplettertype van het thema als dit leeg is"
+        },
+        "subheading": {
+          "label": "Subkop"
+        },
+        "image": {
+          "label": "Achtergrondafbeelding"
+        },
+        "overlay": {
+          "label": "Overlay op afbeelding"
+        },
+        "text_color": {
+          "label": "Tekstkleur"
+        },
+        "alignment": {
+          "label": "Uitlijning",
+          "options": {
+            "left": "Links",
+            "center": "Midden"
+          }
+        },
+        "height": {
+          "label": "Hoogte",
+          "options": {
+            "small": "Klein",
+            "medium": "Middel",
+            "large": "Groot"
+          }
+        }
+      },
+      "blocks": {
+        "button": {
+          "name": "Knop",
+          "settings": {
+            "label": {
+              "label": "Label"
+            },
+            "link": {
+              "label": "Link"
+            },
+            "style": {
+              "label": "Stijl",
+              "options": {
+                "primary": "Gevuld",
+                "secondary": "Omlijnd"
+              }
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Hero"
+        }
+      }
+    },
+    "image-with-text": {
+      "name": "Afbeelding met tekst",
+      "settings": {
+        "image": {
+          "label": "Afbeelding"
+        },
+        "image_position": {
+          "label": "Positie afbeelding",
+          "options": {
+            "left": "Links",
+            "right": "Rechts"
+          }
+        },
+        "image_width": {
+          "label": "Breedte afbeelding"
+        },
+        "heading": {
+          "label": "Kop"
+        },
+        "text": {
+          "label": "Tekst"
+        },
+        "button_label": {
+          "label": "Knoplabel"
+        },
+        "button_link": {
+          "label": "Knoplink"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Afbeelding met tekst"
+        }
+      }
+    },
+    "latest-posts": {
+      "name": "Nieuwste berichten",
+      "settings": {
+        "heading": {
+          "label": "Kop"
+        },
+        "limit": {
+          "label": "Aantal berichten"
+        },
+        "show_excerpt": {
+          "label": "Samenvatting tonen"
+        },
+        "show_date": {
+          "label": "Datum tonen"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Nieuwste berichten"
+        }
+      }
+    },
+    "main-article": {
+      "name": "Blog: bericht",
+      "settings": {
+        "show_image": {
+          "label": "Omslagafbeelding"
+        },
+        "show_author": {
+          "label": "Auteur"
+        },
+        "show_date": {
+          "label": "Datum"
+        },
+        "narrow": {
+          "label": "Smalle kolom"
+        }
+      }
+    },
+    "main-auth": {
+      "name": "Inloggen en registreren",
+      "settings": {
+        "intro": {
+          "label": "Introtekst"
+        },
+        "layout": {
+          "label": "Lay-out",
+          "options": {
+            "centered": "Gecentreerde kaart",
+            "split": "Gesplitst met afbeelding"
+          }
+        },
+        "image": {
+          "label": "Zijafbeelding",
+          "info": "Alleen in de gesplitste lay-out"
+        },
+        "show_providers": {
+          "label": "Knoppen voor social login"
+        },
+        "show_provider_hints": {
+          "label": "Aanmeldtips onder de Microsoft-knop"
+        }
+      }
+    },
+    "main-blog": {
+      "name": "Blog: overzicht",
+      "settings": {
+        "heading": {
+          "label": "Kop"
+        },
+        "show_excerpt": {
+          "label": "Samenvatting tonen"
+        },
+        "columns": {
+          "label": "Kolommen"
+        }
+      }
+    },
+    "main-cart": {
+      "name": "Winkelwagen",
+      "settings": {
+        "heading": {
+          "label": "Kop"
+        },
+        "note": {
+          "label": "Opmerking bij afrekenen"
+        },
+        "show_continue": {
+          "label": "Knop Verder winkelen"
+        },
+        "continue_link": {
+          "label": "Link Verder winkelen"
+        }
+      }
+    },
+    "main-category": {
+      "name": "Winkel: productoverzicht",
+      "settings": {
+        "show_breadcrumbs": {
+          "label": "Kruimelpad tonen"
+        },
+        "show_description": {
+          "label": "Categoriebeschrijving"
+        },
+        "show_filters": {
+          "label": "Filters en sorteren"
+        },
+        "columns": {
+          "label": "Kolommen"
+        }
+      }
+    },
+    "main-forum-category": {
+      "name": "Forum: topics",
+      "settings": {
+        "show_counts": {
+          "label": "Aantal reacties en weergaven"
+        }
+      }
+    },
+    "main-forum-topic": {
+      "name": "Forum: topic",
+      "settings": {
+        "messages_limit": {
+          "label": "Te tonen berichten"
+        }
+      }
+    },
+    "main-forum": {
+      "name": "Forum: categorieën",
+      "settings": {
+        "heading": {
+          "label": "Kop"
+        },
+        "show_statistics": {
+          "label": "Statistieken tonen"
+        }
+      }
+    },
+    "main-help-category": {
+      "name": "Help: categorie",
+      "settings": {
+        "open_first": {
+          "label": "Eerste artikel openen"
+        }
+      }
+    },
+    "main-help": {
+      "name": "Helpcentrum",
+      "settings": {
+        "heading": {
+          "label": "Kop"
+        },
+        "show_faqs": {
+          "label": "FAQ tonen"
+        }
+      }
+    },
+    "main-message": {
+      "name": "Statusmelding",
+      "settings": {
+        "kind": {
+          "label": "Soort",
+          "options": {
+            "not_found": "Niet gevonden",
+            "maintenance": "Onderhoud"
+          }
+        },
+        "heading": {
+          "label": "Kop",
+          "info": "Gebruikt de tekst van de taal als dit leeg is"
+        },
+        "text": {
+          "label": "Tekst"
+        },
+        "show_buttons": {
+          "label": "Knoppen tonen"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Statusmelding"
+        }
+      }
+    },
+    "main-page": {
+      "name": "Pagina-inhoud",
+      "settings": {
+        "show_title": {
+          "label": "Titel tonen"
+        },
+        "narrow": {
+          "label": "Smalle kolom"
+        }
+      }
+    },
+    "main-password": {
+      "name": "Wachtwoord",
+      "settings": {
+        "mode": {
+          "label": "Scherm",
+          "options": {
+            "forgot": "Wachtwoord vergeten",
+            "reset": "Wachtwoord opnieuw instellen"
+          }
+        }
+      }
+    },
+    "main-product": {
+      "name": "Product",
+      "settings": {
+        "show_breadcrumbs": {
+          "label": "Kruimelpad tonen"
+        },
+        "sticky_info": {
+          "label": "Vaste productinfo"
+        },
+        "media_ratio": {
+          "label": "Beeldverhouding",
+          "options": {
+            "square": "Vierkant",
+            "portrait": "Staand",
+            "landscape": "Liggend"
+          }
+        }
+      },
+      "blocks": {
+        "title": {
+          "name": "Titel"
+        },
+        "price": {
+          "name": "Prijs"
+        },
+        "stock": {
+          "name": "Voorraadstatus",
+          "settings": {
+            "show_count": {
+              "label": "Resterende voorraad tonen"
+            }
+          }
+        },
+        "buy_buttons": {
+          "name": "Koopknop"
+        },
+        "description": {
+          "name": "Beschrijving",
+          "settings": {
+            "show_heading": {
+              "label": "Kop tonen"
+            }
+          }
+        },
+        "features": {
+          "name": "Categoriekenmerken"
+        },
+        "text": {
+          "name": "Tekst",
+          "settings": {
+            "text": {
+              "label": "Tekst"
+            }
+          }
+        }
+      }
+    },
+    "main-profile": {
+      "name": "Account",
+      "settings": {
+        "show_balance": {
+          "label": "Saldo tonen"
+        },
+        "show_top_up": {
+          "label": "Knop voor saldo opwaarderen tonen"
+        },
+        "show_wall": {
+          "label": "Profielprikbord"
+        }
+      }
+    },
+    "main-search": {
+      "name": "Zoeken",
+      "settings": {
+        "limit": {
+          "label": "Maximaal aantal resultaten"
+        }
+      }
+    },
+    "main-server": {
+      "name": "Winkel: categorieën",
+      "settings": {
+        "show_breadcrumbs": {
+          "label": "Kruimelpad tonen"
+        },
+        "show_description": {
+          "label": "Categoriebeschrijving"
+        },
+        "columns": {
+          "label": "Kolommen"
+        }
+      }
+    },
+    "main-store": {
+      "name": "Winkel: producten",
+      "settings": {
+        "heading": {
+          "label": "Kop"
+        },
+        "show_servers": {
+          "label": "Servers tonen"
+        },
+        "featured_server": {
+          "label": "Uitgelichte server"
+        },
+        "show_status": {
+          "label": "Aantal spelers tonen"
+        },
+        "columns": {
+          "label": "Kolommen"
+        }
+      }
+    },
+    "multicolumn": {
+      "name": "Meerdere kolommen",
+      "settings": {
+        "heading": {
+          "label": "Kop"
+        },
+        "columns": {
+          "label": "Kolommen"
+        },
+        "centered": {
+          "label": "Kop centreren"
+        }
+      },
+      "blocks": {
+        "column": {
+          "name": "Kolom",
+          "settings": {
+            "icon": {
+              "label": "Pictogram",
+              "options": {
+                "zap": "Bliksem",
+                "shield": "Schild",
+                "clock": "Klok",
+                "star": "Ster",
+                "chat": "Chat",
+                "server": "Server"
+              }
+            },
+            "title": {
+              "label": "Titel"
+            },
+            "text": {
+              "label": "Tekst"
+            },
+            "link": {
+              "label": "Link"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Meerdere kolommen"
+        }
+      }
+    },
+    "rich-text": {
+      "name": "Opgemaakte tekst",
+      "settings": {
+        "heading": {
+          "label": "Kop"
+        },
+        "text": {
+          "label": "Tekst"
+        },
+        "button_label": {
+          "label": "Knoplabel"
+        },
+        "button_link": {
+          "label": "Knoplink"
+        },
+        "alignment": {
+          "label": "Uitlijning",
+          "options": {
+            "left": "Links",
+            "center": "Midden"
+          }
+        },
+        "background": {
+          "label": "Achtergrond",
+          "options": {
+            "none": "Geen",
+            "muted": "Oppervlak"
+          }
+        },
+        "narrow": {
+          "label": "Smalle kolom"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Opgemaakte tekst"
+        }
+      }
+    },
+    "stats": {
+      "name": "Statistieken",
+      "settings": {
+        "heading": {
+          "label": "Kop"
+        },
+        "show_online": {
+          "label": "Spelers online"
+        },
+        "show_members": {
+          "label": "Leden"
+        },
+        "show_sales": {
+          "label": "Verkopen"
+        },
+        "show_servers": {
+          "label": "Servers"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Statistieken"
+        }
+      }
+    },
+    "video": {
+      "name": "Video",
+      "settings": {
+        "heading": {
+          "label": "Kop"
+        },
+        "video": {
+          "label": "Videolink",
+          "info": "Link naar YouTube, Vimeo of .mp4"
+        },
+        "caption": {
+          "label": "Bijschrift"
+        },
+        "narrow": {
+          "label": "Smalle kolom"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Video"
+        }
+      }
+    },
+    "main-order-complete": {
+      "name": "Bestelresultaat",
+      "settings": {
+        "show_items": {
+          "label": "Bestelde artikelen tonen"
+        },
+        "account_link": {
+          "label": "Link voor de volgende stap",
+          "info": "Waar kopers hun aankoop vinden, bijv. /chest of /licenses"
+        }
+      }
+    },
+    "shared": {
+      "muted_background": {
+        "label": "Gekleurde achtergrond"
+      }
+    }
+  },
+  "settings_schema": {
+    "colors": {
+      "name": "Kleuren (licht)",
+      "settings": {
+        "background": {
+          "label": "Achtergrond"
+        },
+        "surface": {
+          "label": "Oppervlak"
+        },
+        "foreground": {
+          "label": "Tekst"
+        },
+        "muted": {
+          "label": "Gedempte tekst"
+        },
+        "border": {
+          "label": "Rand"
+        },
+        "primary": {
+          "label": "Primair"
+        },
+        "contrast": {
+          "label": "Tekst op primair"
+        },
+        "accent": {
+          "label": "Accent"
+        },
+        "success": {
+          "label": "Succes"
+        },
+        "danger": {
+          "label": "Gevaar"
+        }
+      }
+    },
+    "colors_dark": {
+      "name": "Kleuren (donker)",
+      "settings": {
+        "background": {
+          "label": "Achtergrond"
+        },
+        "surface": {
+          "label": "Oppervlak"
+        },
+        "foreground": {
+          "label": "Tekst"
+        },
+        "muted": {
+          "label": "Gedempte tekst"
+        },
+        "border": {
+          "label": "Rand"
+        },
+        "primary": {
+          "label": "Primair"
+        },
+        "contrast": {
+          "label": "Tekst op primair"
+        },
+        "accent": {
+          "label": "Accent"
+        }
+      }
+    },
+    "appearance": {
+      "name": "Weergave",
+      "settings": {
+        "color_scheme": {
+          "label": "Kleurenschema",
+          "options": {
+            "auto": "Apparaat volgen",
+            "light": "Licht",
+            "dark": "Donker"
+          }
+        }
+      }
+    },
+    "typography": {
+      "name": "Typografie",
+      "settings": {
+        "font_body": {
+          "label": "Lettertype tekst",
+          "options": {
+            "system": "Systeemlettertype"
+          }
+        },
+        "font_heading": {
+          "label": "Lettertype koppen",
+          "options": {
+            "same": "Zelfde als tekst"
+          }
+        },
+        "base_size": {
+          "label": "Basisgrootte (px)"
+        },
+        "heading_scale": {
+          "label": "Schaal koppen (%)"
+        }
+      }
+    },
+    "shape": {
+      "name": "Hoeken",
+      "settings": {
+        "radius": {
+          "label": "Radius kaarten (px)"
+        },
+        "button_radius": {
+          "label": "Radius knoppen (px)"
+        }
+      }
+    },
+    "spacing": {
+      "name": "Witruimte",
+      "settings": {
+        "section": {
+          "label": "Ruimte tussen secties (px)"
+        },
+        "container": {
+          "label": "Paginabreedte (px)"
+        },
+        "gutter": {
+          "label": "Zijmarge (px)"
+        }
+      }
+    },
+    "home": {
+      "name": "Startpagina",
+      "settings": {
+        "featured_category": {
+          "label": "Uitgelichte categorie",
+          "info": "De sectie \"Uitgelichte producten\" toont deze categorie"
+        }
+      }
+    }
+  }
+}

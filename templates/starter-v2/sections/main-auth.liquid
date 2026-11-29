@@ -1,0 +1,137 @@
+{%- comment -%}
+  Sign-in and sign-up screens (/auth, /auth/sign-in, /auth/sign-up, /login, /register …); the mode comes from the path.
+  The forms post JSON to /api/storefront/v2/auth/{signin,signup} (assets/theme.js); the storefront stores the token in
+  an httpOnly cookie. In single-provider modes the storefront redirects to the provider without showing this page.
+
+  Providers (#380/#381 contract), all without JS:
+    auth.providers.microsoft.isActive / .url / .allowBedrock   "Sign in with Microsoft" (Minecraft Java, Bedrock)
+    auth.active_providers   [{ key, name, url }] only the enabled ones (steam, cfx, roblox, discord, microsoft)
+    auth.error              { provider, code, message } message is already translated; never print raw query params
+    auth.status             { provider, code: 'connected', username }
+  A theme that leaves the button out keeps working; with the provider off nothing changes.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign mode = 'login'
+  if request.path contains 'sign-up' or request.path contains 'signup' or request.path contains 'register'
+    assign mode = 'register'
+  endif
+  assign return_to = request.searchParams.return | default: request.searchParams.redirect | default: '/'
+  assign classic = true
+  if auth.allowClassic == false
+    assign classic = false
+  endif
+  assign microsoft = auth.providers.microsoft
+  assign has_providers = false
+  if s.show_providers and auth.active_providers.size > 0
+    assign has_providers = true
+  endif
+  assign classic_first = false
+  if auth.error.code == 'ACCOUNT_EXISTS_LINK_REQUIRED'
+    assign classic_first = true
+  endif
+-%}
+<div class="section">
+  <div class="container auth{% if s.layout == 'split' and s.image != blank %} auth--split{% endif %}">
+    {%- if s.layout == 'split' and s.image != blank -%}
+      <div class="auth__media"><img src="{{ s.image }}" alt="" width="800" height="900"></div>
+    {%- endif -%}
+    <div class="card auth__card stack">
+      {%- if mode == 'register' -%}
+        <h1 class="h2">{{ 'auth.register_title' | t }}</h1>
+      {%- else -%}
+        <h1 class="h2">{{ 'auth.login_title' | t }}</h1>
+      {%- endif -%}
+      {%- if s.intro != blank -%}<p class="muted">{{ s.intro }}</p>{%- endif -%}
+
+      {%- if auth.error -%}
+        <p class="form__message form__message--error" role="alert">{{ auth.error.message }}</p>
+      {%- elsif auth.status and auth.status.code == 'connected' -%}
+        <p class="form__message form__message--success" role="status">{{ 'auth.connected' | t: username: auth.status.username }}</p>
+      {%- endif -%}
+
+      {%- if has_providers and classic_first == false -%}
+        {% render 'auth-providers', microsoft: microsoft, hints: s.show_provider_hints %}
+      {%- endif -%}
+
+      {%- if classic -%}
+        {%- if has_providers and classic_first == false -%}<div class="divider">{{ 'auth.or' | t }}</div>{%- endif -%}
+        {%- if mode == 'register' -%}
+          <form class="form" data-auth-form action="/api/storefront/v2/auth/signup" data-redirect="{{ return_to }}" novalidate>
+            <div class="field"><label for="Username">{{ 'auth.username' | t }}</label><input class="input" id="Username" name="username" autocomplete="username" minlength="3" required></div>
+            <div class="field"><label for="Email">{{ 'auth.email' | t }}</label><input class="input" id="Email" type="email" name="email" autocomplete="email" required></div>
+            <div class="field"><label for="Password">{{ 'auth.password' | t }}</label><input class="input" id="Password" type="password" name="password" autocomplete="new-password" minlength="8" required></div>
+            <div class="field"><label for="ConfirmPassword">{{ 'auth.confirm_password' | t }}</label><input class="input" id="ConfirmPassword" type="password" name="confirm_password" autocomplete="new-password" minlength="8" required></div>
+            {% render 'turnstile' %}
+            <p class="form__message form__message--error" data-form-error role="alert" hidden></p>
+            <button class="button button--primary button--block" type="submit">{{ 'auth.submit_register' | t }}</button>
+          </form>
+          <p class="auth__switch">{{ 'auth.have_account' | t }} <a href="{{ '/auth/sign-in' | locale_url }}">{{ 'auth.login_title' | t }}</a></p>
+        {%- else -%}
+          <form class="form" data-auth-form action="/api/storefront/v2/auth/signin" data-redirect="{{ return_to }}" novalidate>
+            <div class="field"><label for="Username">{{ 'auth.username' | t }}</label><input class="input" id="Username" name="username" autocomplete="username" required></div>
+            <div class="field"><label for="Password">{{ 'auth.password' | t }}</label><input class="input" id="Password" type="password" name="password" autocomplete="current-password" required></div>
+            {% render 'turnstile' %}
+            <p class="form__message form__message--error" data-form-error role="alert" hidden></p>
+            <button class="button button--primary button--block" type="submit">{{ 'auth.submit_login' | t }}</button>
+          </form>
+          <p class="auth__switch"><a href="{{ '/auth/password/forgot' | locale_url }}">{{ 'auth.forgot' | t }}</a></p>
+          <p class="auth__switch">{{ 'auth.no_account' | t }} <a href="{{ '/auth/sign-up' | locale_url }}">{{ 'auth.register_title' | t }}</a></p>
+        {%- endif -%}
+      {%- endif -%}
+
+      {%- if has_providers and classic_first -%}
+        <div class="divider">{{ 'auth.or' | t }}</div>
+        {% render 'auth-providers', microsoft: microsoft, hints: s.show_provider_hints %}
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main-auth.name",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "t:sections.main-auth.settings.intro.label"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:sections.main-auth.settings.layout.label",
+      "default": "centered",
+      "options": [
+        {
+          "value": "centered",
+          "label": "t:sections.main-auth.settings.layout.options.centered"
+        },
+        {
+          "value": "split",
+          "label": "t:sections.main-auth.settings.layout.options.split"
+        }
+      ]
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.main-auth.settings.image.label",
+      "info": "t:sections.main-auth.settings.image.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_providers",
+      "label": "t:sections.main-auth.settings.show_providers.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_provider_hints",
+      "label": "t:sections.main-auth.settings.show_provider_hints.label",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

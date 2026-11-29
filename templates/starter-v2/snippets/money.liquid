@@ -1,0 +1,14 @@
+{%- comment -%}
+  Money formatting in one place. The theme never writes a currency symbol (₺, $); all amounts go through this snippet.
+  Usage:    {% render 'money', amount: product.price %}                 in the customer's currency (money filter)
+            {% render 'money', amount: customer.balance, store: true %}  in the store currency, unconverted (balance)
+            {% render 'money', format: 'currency' %}                      only the customer's currency code
+
+  Amounts are given in the store currency; the `money` filter converts them to the customer currency chosen by the
+  server (selection, country or store currency) and formats them in the page language. The final amount is set at checkout.
+{%- endcomment -%}
+{%- if format == 'currency' -%}{{ localization.currency.iso_code | default: website.currency }}{%- elsif store -%}
+<span class="money">{{ amount | default: 0 | store_money }}</span>
+{%- else -%}
+<span class="money">{{ amount | default: 0 | money }}</span>
+{%- endif -%}

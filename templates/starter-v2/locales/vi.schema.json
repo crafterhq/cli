@@ -1,0 +1,1003 @@
+{
+  "sections": {
+    "announcement-bar": {
+      "name": "Thanh thông báo",
+      "settings": {
+        "text": {
+          "label": "Nội dung thông báo"
+        },
+        "link": {
+          "label": "Liên kết"
+        },
+        "background": {
+          "label": "Màu nền",
+          "info": "Để trống sẽ dùng màu chính của giao diện"
+        },
+        "foreground": {
+          "label": "Màu chữ"
+        },
+        "dismissible": {
+          "label": "Cho phép đóng"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Thanh thông báo"
+        }
+      }
+    },
+    "cookie-banner": {
+      "name": "Thông báo cookie",
+      "settings": {
+        "policy_link": {
+          "label": "Liên kết chính sách"
+        }
+      }
+    },
+    "custom-html": {
+      "name": "HTML tùy chỉnh",
+      "settings": {
+        "paragraph_0": {
+          "content": "HTML nhập ở đây sẽ được hiển thị nguyên trạng. Đừng dán mã mà bạn không tin tưởng."
+        },
+        "html": {
+          "label": "HTML"
+        },
+        "max_width": {
+          "label": "Chiều rộng tối đa (px)"
+        },
+        "padding": {
+          "label": "Khoảng đệm dọc"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "HTML tùy chỉnh"
+        }
+      }
+    },
+    "faq": {
+      "name": "Câu hỏi thường gặp",
+      "settings": {
+        "heading": {
+          "label": "Tiêu đề"
+        },
+        "intro": {
+          "label": "Giới thiệu"
+        },
+        "open_first": {
+          "label": "Mở sẵn câu hỏi đầu tiên"
+        }
+      },
+      "blocks": {
+        "question": {
+          "name": "Câu hỏi",
+          "settings": {
+            "question": {
+              "label": "Câu hỏi"
+            },
+            "answer": {
+              "label": "Câu trả lời"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Câu hỏi thường gặp"
+        }
+      }
+    },
+    "featured-products": {
+      "name": "Sản phẩm nổi bật",
+      "settings": {
+        "heading": {
+          "label": "Tiêu đề"
+        },
+        "category": {
+          "label": "Danh mục"
+        },
+        "highlight_product": {
+          "label": "Sản phẩm làm nổi bật"
+        },
+        "limit": {
+          "label": "Số lượng sản phẩm"
+        },
+        "columns": {
+          "label": "Số cột"
+        },
+        "show_sold_out": {
+          "label": "Hiển thị sản phẩm hết hàng"
+        },
+        "view_all_link": {
+          "label": "Liên kết \"Xem tất cả\""
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Sản phẩm nổi bật"
+        }
+      }
+    },
+    "footer": {
+      "name": "Chân trang",
+      "settings": {
+        "header_0": {
+          "content": "Bản quyền"
+        },
+        "copyright": {
+          "label": "Nội dung bản quyền",
+          "info": "Mặc định là tên cửa hàng"
+        },
+        "paragraph_2": {
+          "content": "Huy hiệu \"Tạo bằng Crafter\" do nền tảng tự thêm tùy theo gói của bạn."
+        },
+        "show_language_selector": {
+          "label": "Hiển thị bộ chọn ngôn ngữ",
+          "info": "Hiển thị khi bật nhiều hơn một ngôn ngữ (Cài đặt → Ngôn ngữ)."
+        },
+        "show_currency_selector": {
+          "label": "Hiển thị bộ chọn tiền tệ",
+          "info": "Hiển thị khi bật tiền tệ cho khách hàng (Cài đặt → Thanh toán)."
+        },
+        "selector_style": {
+          "label": "Kiểu bộ chọn",
+          "info": "Danh sách thả xuống giúp chân trang gọn gàng; danh sách nội dòng hiển thị mọi lựa chọn.",
+          "options": {
+            "dropdown": "Danh sách thả xuống",
+            "inline": "Danh sách nội dòng"
+          }
+        }
+      },
+      "blocks": {
+        "links": {
+          "name": "Danh sách liên kết",
+          "settings": {
+            "heading": {
+              "label": "Tiêu đề"
+            },
+            "label_1": {
+              "label": "Nhãn liên kết 1"
+            },
+            "url_1": {
+              "label": "Liên kết 1"
+            },
+            "label_2": {
+              "label": "Nhãn liên kết 2"
+            },
+            "url_2": {
+              "label": "Liên kết 2"
+            },
+            "label_3": {
+              "label": "Nhãn liên kết 3"
+            },
+            "url_3": {
+              "label": "Liên kết 3"
+            },
+            "label_4": {
+              "label": "Nhãn liên kết 4"
+            },
+            "url_4": {
+              "label": "Liên kết 4"
+            }
+          }
+        },
+        "page_link": {
+          "name": "Liên kết trang",
+          "settings": {
+            "heading": {
+              "label": "Tiêu đề"
+            },
+            "page": {
+              "label": "Trang"
+            },
+            "label": {
+              "label": "Nhãn liên kết"
+            }
+          }
+        },
+        "text": {
+          "name": "Văn bản",
+          "settings": {
+            "heading": {
+              "label": "Tiêu đề"
+            },
+            "text": {
+              "label": "Văn bản"
+            }
+          }
+        },
+        "social": {
+          "name": "Liên kết mạng xã hội",
+          "settings": {
+            "heading": {
+              "label": "Tiêu đề"
+            },
+            "website": {
+              "label": "Trang web"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Chân trang"
+        }
+      }
+    },
+    "header": {
+      "name": "Đầu trang",
+      "settings": {
+        "logo": {
+          "label": "Logo",
+          "info": "Nếu để trống sẽ dùng logo cửa hàng, sau đó là tên cửa hàng"
+        },
+        "logo_width": {
+          "label": "Chiều rộng logo"
+        },
+        "menu_alignment": {
+          "label": "Căn chỉnh menu",
+          "options": {
+            "left": "Trái",
+            "center": "Giữa",
+            "right": "Phải"
+          }
+        },
+        "sticky": {
+          "label": "Cố định đầu trang"
+        },
+        "show_localization": {
+          "label": "Hiển thị bộ chọn ngôn ngữ và tiền tệ",
+          "info": "Chỉ hiển thị khi bật nhiều hơn một ngôn ngữ hoặc tiền tệ."
+        },
+        "show_search": {
+          "label": "Nút tìm kiếm"
+        },
+        "show_theme_toggle": {
+          "label": "Nút chuyển sáng/tối"
+        },
+        "show_account": {
+          "label": "Nút tài khoản"
+        },
+        "show_cart": {
+          "label": "Nút giỏ hàng"
+        }
+      },
+      "blocks": {
+        "link": {
+          "name": "Liên kết menu",
+          "settings": {
+            "label": {
+              "label": "Nhãn"
+            },
+            "url": {
+              "label": "Liên kết"
+            }
+          }
+        },
+        "cta": {
+          "name": "Kêu gọi hành động",
+          "settings": {
+            "label": {
+              "label": "Nhãn"
+            },
+            "url": {
+              "label": "Liên kết"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Đầu trang"
+        }
+      }
+    },
+    "hero": {
+      "name": "Banner chính",
+      "settings": {
+        "heading": {
+          "label": "Tiêu đề"
+        },
+        "heading_font": {
+          "label": "Phông chữ tiêu đề",
+          "info": "Để trống sẽ dùng phông chữ tiêu đề của giao diện"
+        },
+        "subheading": {
+          "label": "Tiêu đề phụ"
+        },
+        "image": {
+          "label": "Ảnh nền"
+        },
+        "overlay": {
+          "label": "Lớp phủ ảnh"
+        },
+        "text_color": {
+          "label": "Màu chữ"
+        },
+        "alignment": {
+          "label": "Căn chỉnh",
+          "options": {
+            "left": "Trái",
+            "center": "Giữa"
+          }
+        },
+        "height": {
+          "label": "Chiều cao",
+          "options": {
+            "small": "Nhỏ",
+            "medium": "Vừa",
+            "large": "Lớn"
+          }
+        }
+      },
+      "blocks": {
+        "button": {
+          "name": "Nút",
+          "settings": {
+            "label": {
+              "label": "Nhãn"
+            },
+            "link": {
+              "label": "Liên kết"
+            },
+            "style": {
+              "label": "Kiểu",
+              "options": {
+                "primary": "Nền đặc",
+                "secondary": "Chỉ viền"
+              }
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Banner chính"
+        }
+      }
+    },
+    "image-with-text": {
+      "name": "Ảnh kèm văn bản",
+      "settings": {
+        "image": {
+          "label": "Hình ảnh"
+        },
+        "image_position": {
+          "label": "Vị trí ảnh",
+          "options": {
+            "left": "Trái",
+            "right": "Phải"
+          }
+        },
+        "image_width": {
+          "label": "Chiều rộng ảnh"
+        },
+        "heading": {
+          "label": "Tiêu đề"
+        },
+        "text": {
+          "label": "Văn bản"
+        },
+        "button_label": {
+          "label": "Nhãn nút"
+        },
+        "button_link": {
+          "label": "Liên kết nút"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Ảnh kèm văn bản"
+        }
+      }
+    },
+    "latest-posts": {
+      "name": "Bài viết mới nhất",
+      "settings": {
+        "heading": {
+          "label": "Tiêu đề"
+        },
+        "limit": {
+          "label": "Số lượng bài viết"
+        },
+        "show_excerpt": {
+          "label": "Hiển thị đoạn trích"
+        },
+        "show_date": {
+          "label": "Hiển thị ngày"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Bài viết mới nhất"
+        }
+      }
+    },
+    "main-article": {
+      "name": "Blog: bài viết",
+      "settings": {
+        "show_image": {
+          "label": "Ảnh bìa"
+        },
+        "show_author": {
+          "label": "Tác giả"
+        },
+        "show_date": {
+          "label": "Ngày"
+        },
+        "narrow": {
+          "label": "Cột hẹp"
+        }
+      }
+    },
+    "main-auth": {
+      "name": "Đăng nhập và đăng ký",
+      "settings": {
+        "intro": {
+          "label": "Văn bản giới thiệu"
+        },
+        "layout": {
+          "label": "Bố cục",
+          "options": {
+            "centered": "Thẻ căn giữa",
+            "split": "Chia đôi kèm ảnh"
+          }
+        },
+        "image": {
+          "label": "Ảnh bên cạnh",
+          "info": "Chỉ áp dụng cho bố cục chia đôi"
+        },
+        "show_providers": {
+          "label": "Nút đăng nhập mạng xã hội"
+        },
+        "show_provider_hints": {
+          "label": "Gợi ý đăng nhập bên dưới nút Microsoft"
+        }
+      }
+    },
+    "main-blog": {
+      "name": "Blog: danh sách",
+      "settings": {
+        "heading": {
+          "label": "Tiêu đề"
+        },
+        "show_excerpt": {
+          "label": "Hiển thị đoạn trích"
+        },
+        "columns": {
+          "label": "Số cột"
+        }
+      }
+    },
+    "main-cart": {
+      "name": "Giỏ hàng",
+      "settings": {
+        "heading": {
+          "label": "Tiêu đề"
+        },
+        "note": {
+          "label": "Ghi chú thanh toán"
+        },
+        "show_continue": {
+          "label": "Nút tiếp tục mua sắm"
+        },
+        "continue_link": {
+          "label": "Liên kết tiếp tục mua sắm"
+        }
+      }
+    },
+    "main-category": {
+      "name": "Cửa hàng: danh sách sản phẩm",
+      "settings": {
+        "show_breadcrumbs": {
+          "label": "Hiển thị đường dẫn điều hướng"
+        },
+        "show_description": {
+          "label": "Mô tả danh mục"
+        },
+        "show_filters": {
+          "label": "Bộ lọc và sắp xếp"
+        },
+        "columns": {
+          "label": "Số cột"
+        }
+      }
+    },
+    "main-forum-category": {
+      "name": "Diễn đàn: danh sách chủ đề",
+      "settings": {
+        "show_counts": {
+          "label": "Số lượt trả lời và lượt xem"
+        }
+      }
+    },
+    "main-forum-topic": {
+      "name": "Diễn đàn: chủ đề",
+      "settings": {
+        "messages_limit": {
+          "label": "Số tin nhắn hiển thị"
+        }
+      }
+    },
+    "main-forum": {
+      "name": "Diễn đàn: danh mục",
+      "settings": {
+        "heading": {
+          "label": "Tiêu đề"
+        },
+        "show_statistics": {
+          "label": "Hiển thị thống kê"
+        }
+      }
+    },
+    "main-help-category": {
+      "name": "Trợ giúp: danh mục",
+      "settings": {
+        "open_first": {
+          "label": "Mở sẵn bài viết đầu tiên"
+        }
+      }
+    },
+    "main-help": {
+      "name": "Trung tâm trợ giúp",
+      "settings": {
+        "heading": {
+          "label": "Tiêu đề"
+        },
+        "show_faqs": {
+          "label": "Hiển thị câu hỏi thường gặp"
+        }
+      }
+    },
+    "main-message": {
+      "name": "Thông báo trạng thái",
+      "settings": {
+        "kind": {
+          "label": "Loại",
+          "options": {
+            "not_found": "Không tìm thấy",
+            "maintenance": "Bảo trì"
+          }
+        },
+        "heading": {
+          "label": "Tiêu đề",
+          "info": "Để trống sẽ dùng văn bản theo ngôn ngữ"
+        },
+        "text": {
+          "label": "Văn bản"
+        },
+        "show_buttons": {
+          "label": "Hiển thị các nút"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Thông báo trạng thái"
+        }
+      }
+    },
+    "main-page": {
+      "name": "Nội dung trang",
+      "settings": {
+        "show_title": {
+          "label": "Hiển thị tiêu đề"
+        },
+        "narrow": {
+          "label": "Cột hẹp"
+        }
+      }
+    },
+    "main-password": {
+      "name": "Mật khẩu",
+      "settings": {
+        "mode": {
+          "label": "Màn hình",
+          "options": {
+            "forgot": "Quên mật khẩu",
+            "reset": "Đặt lại mật khẩu"
+          }
+        }
+      }
+    },
+    "main-product": {
+      "name": "Sản phẩm",
+      "settings": {
+        "show_breadcrumbs": {
+          "label": "Hiển thị đường dẫn điều hướng"
+        },
+        "sticky_info": {
+          "label": "Cố định thông tin sản phẩm"
+        },
+        "media_ratio": {
+          "label": "Tỷ lệ ảnh",
+          "options": {
+            "square": "Vuông",
+            "portrait": "Dọc",
+            "landscape": "Ngang"
+          }
+        }
+      },
+      "blocks": {
+        "title": {
+          "name": "Tiêu đề"
+        },
+        "price": {
+          "name": "Giá"
+        },
+        "stock": {
+          "name": "Tình trạng kho",
+          "settings": {
+            "show_count": {
+              "label": "Hiển thị số lượng còn lại"
+            }
+          }
+        },
+        "buy_buttons": {
+          "name": "Nút mua"
+        },
+        "description": {
+          "name": "Mô tả",
+          "settings": {
+            "show_heading": {
+              "label": "Hiển thị tiêu đề"
+            }
+          }
+        },
+        "features": {
+          "name": "Đặc điểm danh mục"
+        },
+        "text": {
+          "name": "Văn bản",
+          "settings": {
+            "text": {
+              "label": "Văn bản"
+            }
+          }
+        }
+      }
+    },
+    "main-profile": {
+      "name": "Tài khoản",
+      "settings": {
+        "show_balance": {
+          "label": "Hiển thị số dư"
+        },
+        "show_top_up": {
+          "label": "Hiển thị nút nạp số dư"
+        },
+        "show_wall": {
+          "label": "Tường hồ sơ"
+        }
+      }
+    },
+    "main-search": {
+      "name": "Tìm kiếm",
+      "settings": {
+        "limit": {
+          "label": "Số kết quả tối đa"
+        }
+      }
+    },
+    "main-server": {
+      "name": "Cửa hàng: danh mục",
+      "settings": {
+        "show_breadcrumbs": {
+          "label": "Hiển thị đường dẫn điều hướng"
+        },
+        "show_description": {
+          "label": "Mô tả danh mục"
+        },
+        "columns": {
+          "label": "Số cột"
+        }
+      }
+    },
+    "main-store": {
+      "name": "Cửa hàng: sản phẩm",
+      "settings": {
+        "heading": {
+          "label": "Tiêu đề"
+        },
+        "show_servers": {
+          "label": "Hiển thị máy chủ"
+        },
+        "featured_server": {
+          "label": "Máy chủ nổi bật"
+        },
+        "show_status": {
+          "label": "Hiển thị số người chơi"
+        },
+        "columns": {
+          "label": "Số cột"
+        }
+      }
+    },
+    "multicolumn": {
+      "name": "Nhiều cột",
+      "settings": {
+        "heading": {
+          "label": "Tiêu đề"
+        },
+        "columns": {
+          "label": "Số cột"
+        },
+        "centered": {
+          "label": "Căn giữa tiêu đề"
+        }
+      },
+      "blocks": {
+        "column": {
+          "name": "Cột",
+          "settings": {
+            "icon": {
+              "label": "Biểu tượng",
+              "options": {
+                "zap": "Tia chớp",
+                "shield": "Khiên",
+                "clock": "Đồng hồ",
+                "star": "Ngôi sao",
+                "chat": "Trò chuyện",
+                "server": "Máy chủ"
+              }
+            },
+            "title": {
+              "label": "Tiêu đề"
+            },
+            "text": {
+              "label": "Văn bản"
+            },
+            "link": {
+              "label": "Liên kết"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Nhiều cột"
+        }
+      }
+    },
+    "rich-text": {
+      "name": "Văn bản định dạng",
+      "settings": {
+        "heading": {
+          "label": "Tiêu đề"
+        },
+        "text": {
+          "label": "Văn bản"
+        },
+        "button_label": {
+          "label": "Nhãn nút"
+        },
+        "button_link": {
+          "label": "Liên kết nút"
+        },
+        "alignment": {
+          "label": "Căn chỉnh",
+          "options": {
+            "left": "Trái",
+            "center": "Giữa"
+          }
+        },
+        "background": {
+          "label": "Nền",
+          "options": {
+            "none": "Không có",
+            "muted": "Bề mặt"
+          }
+        },
+        "narrow": {
+          "label": "Cột hẹp"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Văn bản định dạng"
+        }
+      }
+    },
+    "stats": {
+      "name": "Thống kê",
+      "settings": {
+        "heading": {
+          "label": "Tiêu đề"
+        },
+        "show_online": {
+          "label": "Người chơi trực tuyến"
+        },
+        "show_members": {
+          "label": "Thành viên"
+        },
+        "show_sales": {
+          "label": "Lượt bán"
+        },
+        "show_servers": {
+          "label": "Máy chủ"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Thống kê"
+        }
+      }
+    },
+    "video": {
+      "name": "Video",
+      "settings": {
+        "heading": {
+          "label": "Tiêu đề"
+        },
+        "video": {
+          "label": "Liên kết video",
+          "info": "Liên kết YouTube, Vimeo hoặc .mp4"
+        },
+        "caption": {
+          "label": "Chú thích"
+        },
+        "narrow": {
+          "label": "Cột hẹp"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Video"
+        }
+      }
+    },
+    "main-order-complete": {
+      "name": "Kết quả đơn hàng",
+      "settings": {
+        "show_items": {
+          "label": "Hiển thị sản phẩm đã đặt"
+        },
+        "account_link": {
+          "label": "Liên kết bước tiếp theo",
+          "info": "Nơi người mua tìm thấy món đã mua, ví dụ /chest hoặc /licenses"
+        }
+      }
+    },
+    "shared": {
+      "muted_background": {
+        "label": "Nền tô màu"
+      }
+    }
+  },
+  "settings_schema": {
+    "colors": {
+      "name": "Màu sắc (sáng)",
+      "settings": {
+        "background": {
+          "label": "Nền"
+        },
+        "surface": {
+          "label": "Bề mặt"
+        },
+        "foreground": {
+          "label": "Văn bản"
+        },
+        "muted": {
+          "label": "Chữ mờ"
+        },
+        "border": {
+          "label": "Đường viền"
+        },
+        "primary": {
+          "label": "Màu chính"
+        },
+        "contrast": {
+          "label": "Chữ trên màu chính"
+        },
+        "accent": {
+          "label": "Màu nhấn"
+        },
+        "success": {
+          "label": "Thành công"
+        },
+        "danger": {
+          "label": "Nguy hiểm"
+        }
+      }
+    },
+    "colors_dark": {
+      "name": "Màu sắc (tối)",
+      "settings": {
+        "background": {
+          "label": "Nền"
+        },
+        "surface": {
+          "label": "Bề mặt"
+        },
+        "foreground": {
+          "label": "Văn bản"
+        },
+        "muted": {
+          "label": "Chữ mờ"
+        },
+        "border": {
+          "label": "Đường viền"
+        },
+        "primary": {
+          "label": "Màu chính"
+        },
+        "contrast": {
+          "label": "Chữ trên màu chính"
+        },
+        "accent": {
+          "label": "Màu nhấn"
+        }
+      }
+    },
+    "appearance": {
+      "name": "Kiểu hiển thị",
+      "settings": {
+        "color_scheme": {
+          "label": "Bảng màu",
+          "options": {
+            "auto": "Theo thiết bị",
+            "light": "Sáng",
+            "dark": "Tối"
+          }
+        }
+      }
+    },
+    "typography": {
+      "name": "Kiểu chữ",
+      "settings": {
+        "font_body": {
+          "label": "Phông chữ nội dung",
+          "options": {
+            "system": "Phông chữ hệ thống"
+          }
+        },
+        "font_heading": {
+          "label": "Phông chữ tiêu đề",
+          "options": {
+            "same": "Giống phông chữ nội dung"
+          }
+        },
+        "base_size": {
+          "label": "Cỡ chữ cơ bản (px)"
+        },
+        "heading_scale": {
+          "label": "Tỷ lệ tiêu đề (%)"
+        }
+      }
+    },
+    "shape": {
+      "name": "Bo góc",
+      "settings": {
+        "radius": {
+          "label": "Bo góc thẻ (px)"
+        },
+        "button_radius": {
+          "label": "Bo góc nút (px)"
+        }
+      }
+    },
+    "spacing": {
+      "name": "Khoảng cách",
+      "settings": {
+        "section": {
+          "label": "Khoảng cách giữa các phần (px)"
+        },
+        "container": {
+          "label": "Chiều rộng trang (px)"
+        },
+        "gutter": {
+          "label": "Lề hai bên (px)"
+        }
+      }
+    },
+    "home": {
+      "name": "Trang chủ",
+      "settings": {
+        "featured_category": {
+          "label": "Danh mục nổi bật",
+          "info": "Phần \"Sản phẩm nổi bật\" hiển thị danh mục này"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1003 @@
+{
+  "sections": {
+    "announcement-bar": {
+      "name": "Oznamovací lišta",
+      "settings": {
+        "text": {
+          "label": "Text oznámení"
+        },
+        "link": {
+          "label": "Odkaz"
+        },
+        "background": {
+          "label": "Barva pozadí",
+          "info": "Pokud je prázdné, použije se primární barva motivu"
+        },
+        "foreground": {
+          "label": "Barva textu"
+        },
+        "dismissible": {
+          "label": "Lze zavřít"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Oznamovací lišta"
+        }
+      }
+    },
+    "cookie-banner": {
+      "name": "Informace o cookies",
+      "settings": {
+        "policy_link": {
+          "label": "Odkaz na zásady"
+        }
+      }
+    },
+    "custom-html": {
+      "name": "Vlastní HTML",
+      "settings": {
+        "paragraph_0": {
+          "content": "Zde zadané HTML se vypíše beze změn. Nevkládejte kód, kterému nedůvěřujete."
+        },
+        "html": {
+          "label": "HTML"
+        },
+        "max_width": {
+          "label": "Max. šířka (px)"
+        },
+        "padding": {
+          "label": "Svislé odsazení"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Vlastní HTML"
+        }
+      }
+    },
+    "faq": {
+      "name": "Časté dotazy",
+      "settings": {
+        "heading": {
+          "label": "Nadpis"
+        },
+        "intro": {
+          "label": "Úvod"
+        },
+        "open_first": {
+          "label": "Rozbalit první otázku"
+        }
+      },
+      "blocks": {
+        "question": {
+          "name": "Otázka",
+          "settings": {
+            "question": {
+              "label": "Otázka"
+            },
+            "answer": {
+              "label": "Odpověď"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Časté dotazy"
+        }
+      }
+    },
+    "featured-products": {
+      "name": "Doporučené produkty",
+      "settings": {
+        "heading": {
+          "label": "Nadpis"
+        },
+        "category": {
+          "label": "Kategorie"
+        },
+        "highlight_product": {
+          "label": "Zvýrazněný produkt"
+        },
+        "limit": {
+          "label": "Počet produktů"
+        },
+        "columns": {
+          "label": "Sloupce"
+        },
+        "show_sold_out": {
+          "label": "Zobrazit vyprodané produkty"
+        },
+        "view_all_link": {
+          "label": "Odkaz „Zobrazit vše“"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Doporučené produkty"
+        }
+      }
+    },
+    "footer": {
+      "name": "Patička",
+      "settings": {
+        "header_0": {
+          "content": "Autorská práva"
+        },
+        "copyright": {
+          "label": "Text autorských práv",
+          "info": "Výchozí je název obchodu"
+        },
+        "paragraph_2": {
+          "content": "Odznak „Vytvořeno pomocí Crafter“ přidává platforma podle vašeho tarifu."
+        },
+        "show_language_selector": {
+          "label": "Zobrazit výběr jazyka",
+          "info": "Zobrazí se, když je zapnuto více jazyků (Nastavení → Jazyky)."
+        },
+        "show_currency_selector": {
+          "label": "Zobrazit výběr měny",
+          "info": "Zobrazí se, když jsou zapnuty zákaznické měny (Nastavení → Platby)."
+        },
+        "selector_style": {
+          "label": "Styl výběru",
+          "info": "Rozbalovací nabídka šetří místo v patičce; seznam v řádku zobrazí všechny možnosti.",
+          "options": {
+            "dropdown": "Rozbalovací nabídka",
+            "inline": "Seznam v řádku"
+          }
+        }
+      },
+      "blocks": {
+        "links": {
+          "name": "Seznam odkazů",
+          "settings": {
+            "heading": {
+              "label": "Nadpis"
+            },
+            "label_1": {
+              "label": "Popisek odkazu 1"
+            },
+            "url_1": {
+              "label": "Odkaz 1"
+            },
+            "label_2": {
+              "label": "Popisek odkazu 2"
+            },
+            "url_2": {
+              "label": "Odkaz 2"
+            },
+            "label_3": {
+              "label": "Popisek odkazu 3"
+            },
+            "url_3": {
+              "label": "Odkaz 3"
+            },
+            "label_4": {
+              "label": "Popisek odkazu 4"
+            },
+            "url_4": {
+              "label": "Odkaz 4"
+            }
+          }
+        },
+        "page_link": {
+          "name": "Odkaz na stránku",
+          "settings": {
+            "heading": {
+              "label": "Nadpis"
+            },
+            "page": {
+              "label": "Stránka"
+            },
+            "label": {
+              "label": "Popisek odkazu"
+            }
+          }
+        },
+        "text": {
+          "name": "Text",
+          "settings": {
+            "heading": {
+              "label": "Nadpis"
+            },
+            "text": {
+              "label": "Text"
+            }
+          }
+        },
+        "social": {
+          "name": "Sociální sítě",
+          "settings": {
+            "heading": {
+              "label": "Nadpis"
+            },
+            "website": {
+              "label": "Web"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Patička"
+        }
+      }
+    },
+    "header": {
+      "name": "Záhlaví",
+      "settings": {
+        "logo": {
+          "label": "Logo",
+          "info": "Pokud chybí, použije se logo obchodu, případně jeho název"
+        },
+        "logo_width": {
+          "label": "Šířka loga"
+        },
+        "menu_alignment": {
+          "label": "Zarovnání menu",
+          "options": {
+            "left": "Vlevo",
+            "center": "Na střed",
+            "right": "Vpravo"
+          }
+        },
+        "sticky": {
+          "label": "Připnuté záhlaví"
+        },
+        "show_localization": {
+          "label": "Zobrazit výběr jazyka a měny",
+          "info": "Zobrazí se, jen pokud je zapnutý více než jeden jazyk nebo měna."
+        },
+        "show_search": {
+          "label": "Tlačítko hledání"
+        },
+        "show_theme_toggle": {
+          "label": "Přepínač světlého/tmavého režimu"
+        },
+        "show_account": {
+          "label": "Tlačítko účtu"
+        },
+        "show_cart": {
+          "label": "Tlačítko košíku"
+        }
+      },
+      "blocks": {
+        "link": {
+          "name": "Odkaz v menu",
+          "settings": {
+            "label": {
+              "label": "Popisek"
+            },
+            "url": {
+              "label": "Odkaz"
+            }
+          }
+        },
+        "cta": {
+          "name": "Výzva k akci",
+          "settings": {
+            "label": {
+              "label": "Popisek"
+            },
+            "url": {
+              "label": "Odkaz"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Záhlaví"
+        }
+      }
+    },
+    "hero": {
+      "name": "Úvodní banner",
+      "settings": {
+        "heading": {
+          "label": "Nadpis"
+        },
+        "heading_font": {
+          "label": "Písmo nadpisu",
+          "info": "Pokud je prázdné, použije se písmo nadpisů motivu"
+        },
+        "subheading": {
+          "label": "Podnadpis"
+        },
+        "image": {
+          "label": "Obrázek na pozadí"
+        },
+        "overlay": {
+          "label": "Překryv obrázku"
+        },
+        "text_color": {
+          "label": "Barva textu"
+        },
+        "alignment": {
+          "label": "Zarovnání",
+          "options": {
+            "left": "Vlevo",
+            "center": "Na střed"
+          }
+        },
+        "height": {
+          "label": "Výška",
+          "options": {
+            "small": "Malá",
+            "medium": "Střední",
+            "large": "Velká"
+          }
+        }
+      },
+      "blocks": {
+        "button": {
+          "name": "Tlačítko",
+          "settings": {
+            "label": {
+              "label": "Popisek"
+            },
+            "link": {
+              "label": "Odkaz"
+            },
+            "style": {
+              "label": "Styl",
+              "options": {
+                "primary": "Plné",
+                "secondary": "Obrys"
+              }
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Úvodní banner"
+        }
+      }
+    },
+    "image-with-text": {
+      "name": "Obrázek s textem",
+      "settings": {
+        "image": {
+          "label": "Obrázek"
+        },
+        "image_position": {
+          "label": "Pozice obrázku",
+          "options": {
+            "left": "Vlevo",
+            "right": "Vpravo"
+          }
+        },
+        "image_width": {
+          "label": "Šířka obrázku"
+        },
+        "heading": {
+          "label": "Nadpis"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "button_label": {
+          "label": "Text tlačítka"
+        },
+        "button_link": {
+          "label": "Odkaz tlačítka"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Obrázek s textem"
+        }
+      }
+    },
+    "latest-posts": {
+      "name": "Nejnovější příspěvky",
+      "settings": {
+        "heading": {
+          "label": "Nadpis"
+        },
+        "limit": {
+          "label": "Počet příspěvků"
+        },
+        "show_excerpt": {
+          "label": "Zobrazit úryvek"
+        },
+        "show_date": {
+          "label": "Zobrazit datum"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Nejnovější příspěvky"
+        }
+      }
+    },
+    "main-article": {
+      "name": "Blog: příspěvek",
+      "settings": {
+        "show_image": {
+          "label": "Titulní obrázek"
+        },
+        "show_author": {
+          "label": "Autor"
+        },
+        "show_date": {
+          "label": "Datum"
+        },
+        "narrow": {
+          "label": "Úzký sloupec"
+        }
+      }
+    },
+    "main-auth": {
+      "name": "Přihlášení a registrace",
+      "settings": {
+        "intro": {
+          "label": "Úvodní text"
+        },
+        "layout": {
+          "label": "Rozvržení",
+          "options": {
+            "centered": "Karta na středu",
+            "split": "Rozdělené s obrázkem"
+          }
+        },
+        "image": {
+          "label": "Boční obrázek",
+          "info": "Pouze v rozděleném rozvržení"
+        },
+        "show_providers": {
+          "label": "Tlačítka přihlášení přes sociální sítě"
+        },
+        "show_provider_hints": {
+          "label": "Nápověda k přihlášení pod tlačítkem Microsoft"
+        }
+      }
+    },
+    "main-blog": {
+      "name": "Blog: seznam",
+      "settings": {
+        "heading": {
+          "label": "Nadpis"
+        },
+        "show_excerpt": {
+          "label": "Zobrazit úryvek"
+        },
+        "columns": {
+          "label": "Sloupce"
+        }
+      }
+    },
+    "main-cart": {
+      "name": "Košík",
+      "settings": {
+        "heading": {
+          "label": "Nadpis"
+        },
+        "note": {
+          "label": "Poznámka k pokladně"
+        },
+        "show_continue": {
+          "label": "Tlačítko Pokračovat v nákupu"
+        },
+        "continue_link": {
+          "label": "Odkaz Pokračovat v nákupu"
+        }
+      }
+    },
+    "main-category": {
+      "name": "Obchod: seznam produktů",
+      "settings": {
+        "show_breadcrumbs": {
+          "label": "Zobrazit drobečkovou navigaci"
+        },
+        "show_description": {
+          "label": "Popis kategorie"
+        },
+        "show_filters": {
+          "label": "Filtry a řazení"
+        },
+        "columns": {
+          "label": "Sloupce"
+        }
+      }
+    },
+    "main-forum-category": {
+      "name": "Fórum: témata",
+      "settings": {
+        "show_counts": {
+          "label": "Počty odpovědí a zobrazení"
+        }
+      }
+    },
+    "main-forum-topic": {
+      "name": "Fórum: téma",
+      "settings": {
+        "messages_limit": {
+          "label": "Počet zobrazených zpráv"
+        }
+      }
+    },
+    "main-forum": {
+      "name": "Fórum: kategorie",
+      "settings": {
+        "heading": {
+          "label": "Nadpis"
+        },
+        "show_statistics": {
+          "label": "Zobrazit statistiky"
+        }
+      }
+    },
+    "main-help-category": {
+      "name": "Nápověda: kategorie",
+      "settings": {
+        "open_first": {
+          "label": "Rozbalit první článek"
+        }
+      }
+    },
+    "main-help": {
+      "name": "Centrum nápovědy",
+      "settings": {
+        "heading": {
+          "label": "Nadpis"
+        },
+        "show_faqs": {
+          "label": "Zobrazit časté dotazy"
+        }
+      }
+    },
+    "main-message": {
+      "name": "Stavová zpráva",
+      "settings": {
+        "kind": {
+          "label": "Typ",
+          "options": {
+            "not_found": "Nenalezeno",
+            "maintenance": "Údržba"
+          }
+        },
+        "heading": {
+          "label": "Nadpis",
+          "info": "Pokud je prázdné, použije se text z jazykového souboru"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "show_buttons": {
+          "label": "Zobrazit tlačítka"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Stavová zpráva"
+        }
+      }
+    },
+    "main-page": {
+      "name": "Obsah stránky",
+      "settings": {
+        "show_title": {
+          "label": "Zobrazit název"
+        },
+        "narrow": {
+          "label": "Úzký sloupec"
+        }
+      }
+    },
+    "main-password": {
+      "name": "Heslo",
+      "settings": {
+        "mode": {
+          "label": "Obrazovka",
+          "options": {
+            "forgot": "Zapomenuté heslo",
+            "reset": "Obnovení hesla"
+          }
+        }
+      }
+    },
+    "main-product": {
+      "name": "Produkt",
+      "settings": {
+        "show_breadcrumbs": {
+          "label": "Zobrazit drobečkovou navigaci"
+        },
+        "sticky_info": {
+          "label": "Připnuté informace o produktu"
+        },
+        "media_ratio": {
+          "label": "Poměr stran obrázku",
+          "options": {
+            "square": "Čtverec",
+            "portrait": "Na výšku",
+            "landscape": "Na šířku"
+          }
+        }
+      },
+      "blocks": {
+        "title": {
+          "name": "Název"
+        },
+        "price": {
+          "name": "Cena"
+        },
+        "stock": {
+          "name": "Stav skladu",
+          "settings": {
+            "show_count": {
+              "label": "Zobrazit zbývající počet kusů"
+            }
+          }
+        },
+        "buy_buttons": {
+          "name": "Tlačítko nákupu"
+        },
+        "description": {
+          "name": "Popis",
+          "settings": {
+            "show_heading": {
+              "label": "Zobrazit nadpis"
+            }
+          }
+        },
+        "features": {
+          "name": "Výhody kategorie"
+        },
+        "text": {
+          "name": "Text",
+          "settings": {
+            "text": {
+              "label": "Text"
+            }
+          }
+        }
+      }
+    },
+    "main-profile": {
+      "name": "Účet",
+      "settings": {
+        "show_balance": {
+          "label": "Zobrazit zůstatek"
+        },
+        "show_top_up": {
+          "label": "Zobrazit tlačítko pro dobití zůstatku"
+        },
+        "show_wall": {
+          "label": "Profilová zeď"
+        }
+      }
+    },
+    "main-search": {
+      "name": "Hledání",
+      "settings": {
+        "limit": {
+          "label": "Max. počet výsledků"
+        }
+      }
+    },
+    "main-server": {
+      "name": "Obchod: kategorie",
+      "settings": {
+        "show_breadcrumbs": {
+          "label": "Zobrazit drobečkovou navigaci"
+        },
+        "show_description": {
+          "label": "Popis kategorie"
+        },
+        "columns": {
+          "label": "Sloupce"
+        }
+      }
+    },
+    "main-store": {
+      "name": "Obchod: produkty",
+      "settings": {
+        "heading": {
+          "label": "Nadpis"
+        },
+        "show_servers": {
+          "label": "Zobrazit servery"
+        },
+        "featured_server": {
+          "label": "Doporučený server"
+        },
+        "show_status": {
+          "label": "Zobrazit počet hráčů"
+        },
+        "columns": {
+          "label": "Sloupce"
+        }
+      }
+    },
+    "multicolumn": {
+      "name": "Více sloupců",
+      "settings": {
+        "heading": {
+          "label": "Nadpis"
+        },
+        "columns": {
+          "label": "Sloupce"
+        },
+        "centered": {
+          "label": "Nadpis na střed"
+        }
+      },
+      "blocks": {
+        "column": {
+          "name": "Sloupec",
+          "settings": {
+            "icon": {
+              "label": "Ikona",
+              "options": {
+                "zap": "Blesk",
+                "shield": "Štít",
+                "clock": "Hodiny",
+                "star": "Hvězda",
+                "chat": "Chat",
+                "server": "Server"
+              }
+            },
+            "title": {
+              "label": "Název"
+            },
+            "text": {
+              "label": "Text"
+            },
+            "link": {
+              "label": "Odkaz"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Více sloupců"
+        }
+      }
+    },
+    "rich-text": {
+      "name": "Formátovaný text",
+      "settings": {
+        "heading": {
+          "label": "Nadpis"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "button_label": {
+          "label": "Text tlačítka"
+        },
+        "button_link": {
+          "label": "Odkaz tlačítka"
+        },
+        "alignment": {
+          "label": "Zarovnání",
+          "options": {
+            "left": "Vlevo",
+            "center": "Na střed"
+          }
+        },
+        "background": {
+          "label": "Pozadí",
+          "options": {
+            "none": "Žádné",
+            "muted": "Plocha"
+          }
+        },
+        "narrow": {
+          "label": "Úzký sloupec"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Formátovaný text"
+        }
+      }
+    },
+    "stats": {
+      "name": "Statistiky",
+      "settings": {
+        "heading": {
+          "label": "Nadpis"
+        },
+        "show_online": {
+          "label": "Hráči online"
+        },
+        "show_members": {
+          "label": "Členové"
+        },
+        "show_sales": {
+          "label": "Prodeje"
+        },
+        "show_servers": {
+          "label": "Servery"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Statistiky"
+        }
+      }
+    },
+    "video": {
+      "name": "Video",
+      "settings": {
+        "heading": {
+          "label": "Nadpis"
+        },
+        "video": {
+          "label": "Odkaz na video",
+          "info": "Odkaz na YouTube, Vimeo nebo .mp4"
+        },
+        "caption": {
+          "label": "Popisek"
+        },
+        "narrow": {
+          "label": "Úzký sloupec"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Video"
+        }
+      }
+    },
+    "main-order-complete": {
+      "name": "Výsledek objednávky",
+      "settings": {
+        "show_items": {
+          "label": "Zobrazit objednané položky"
+        },
+        "account_link": {
+          "label": "Odkaz na další krok",
+          "info": "Kde kupující najde nákup, např. /chest nebo /licenses"
+        }
+      }
+    },
+    "shared": {
+      "muted_background": {
+        "label": "Stínované pozadí"
+      }
+    }
+  },
+  "settings_schema": {
+    "colors": {
+      "name": "Barvy (světlý režim)",
+      "settings": {
+        "background": {
+          "label": "Pozadí"
+        },
+        "surface": {
+          "label": "Plocha"
+        },
+        "foreground": {
+          "label": "Text"
+        },
+        "muted": {
+          "label": "Tlumený text"
+        },
+        "border": {
+          "label": "Ohraničení"
+        },
+        "primary": {
+          "label": "Primární"
+        },
+        "contrast": {
+          "label": "Text na primární barvě"
+        },
+        "accent": {
+          "label": "Akcent"
+        },
+        "success": {
+          "label": "Úspěch"
+        },
+        "danger": {
+          "label": "Nebezpečí"
+        }
+      }
+    },
+    "colors_dark": {
+      "name": "Barvy (tmavý režim)",
+      "settings": {
+        "background": {
+          "label": "Pozadí"
+        },
+        "surface": {
+          "label": "Plocha"
+        },
+        "foreground": {
+          "label": "Text"
+        },
+        "muted": {
+          "label": "Tlumený text"
+        },
+        "border": {
+          "label": "Ohraničení"
+        },
+        "primary": {
+          "label": "Primární"
+        },
+        "contrast": {
+          "label": "Text na primární barvě"
+        },
+        "accent": {
+          "label": "Akcent"
+        }
+      }
+    },
+    "appearance": {
+      "name": "Vzhled",
+      "settings": {
+        "color_scheme": {
+          "label": "Barevné schéma",
+          "options": {
+            "auto": "Podle zařízení",
+            "light": "Světlé",
+            "dark": "Tmavé"
+          }
+        }
+      }
+    },
+    "typography": {
+      "name": "Typografie",
+      "settings": {
+        "font_body": {
+          "label": "Písmo textu",
+          "options": {
+            "system": "Systémové písmo"
+          }
+        },
+        "font_heading": {
+          "label": "Písmo nadpisu",
+          "options": {
+            "same": "Stejné jako text"
+          }
+        },
+        "base_size": {
+          "label": "Základní velikost (px)"
+        },
+        "heading_scale": {
+          "label": "Měřítko nadpisů (%)"
+        }
+      }
+    },
+    "shape": {
+      "name": "Rohy",
+      "settings": {
+        "radius": {
+          "label": "Zaoblení karet (px)"
+        },
+        "button_radius": {
+          "label": "Zaoblení tlačítek (px)"
+        }
+      }
+    },
+    "spacing": {
+      "name": "Rozestupy",
+      "settings": {
+        "section": {
+          "label": "Rozestup sekcí (px)"
+        },
+        "container": {
+          "label": "Šířka stránky (px)"
+        },
+        "gutter": {
+          "label": "Mezera (px)"
+        }
+      }
+    },
+    "home": {
+      "name": "Domovská stránka",
+      "settings": {
+        "featured_category": {
+          "label": "Doporučená kategorie",
+          "info": "Sekce „Doporučené produkty“ zobrazuje tuto kategorii"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title": { "type": "title" },
+        "price": { "type": "price" },
+        "stock": { "type": "stock", "settings": { "show_count": true } },
+        "buy": { "type": "buy_buttons" },
+        "description": { "type": "description" },
+        "features": { "type": "features" },
+        "delivery": { "type": "text", "settings": { "text": "t:content.product.delivery_text" } }
+      },
+      "block_order": ["title", "price", "stock", "buy", "description", "features", "delivery"]
+    },
+    "faq": {
+      "type": "faq",
+      "settings": { "heading": "t:content.product.before_you_buy", "open_first": false },
+      "blocks": {
+        "q1": { "type": "question", "settings": { "question": "t:content.faq.when_delivered_question", "answer": "t:content.faq.delivery_answer" } }
+      },
+      "block_order": ["q1"]
+    }
+  },
+  "order": ["main", "faq"]
+}

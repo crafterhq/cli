@@ -1,0 +1,6 @@
+{
+  "sections": {
+    "main": { "type": "main-store", "settings": { "heading": "t:content.digital.products", "columns": "3", "show_servers": false } }
+  },
+  "order": ["main"]
+}

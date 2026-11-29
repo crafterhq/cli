@@ -1,0 +1,85 @@
+{%- assign s = section.settings -%}
+<div class="section rich-text rich-text--{{ s.alignment }}{% if s.background == 'muted' %} section--muted{% endif %}">
+  <div class="container{% if s.narrow %} container--narrow{% endif %}">
+    <div class="rich-text__inner">
+      {%- if s.heading != blank -%}<h2>{{ s.heading }}</h2>{%- endif -%}
+      {%- if s.text != blank -%}<div class="rte">{{ s.text | raw }}</div>{%- endif -%}
+      {%- if s.button_label != blank -%}
+        <p><a class="button button--secondary" href="{{ s.button_link | default: '/' }}">{{ s.button_label }}</a></p>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.rich-text.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.rich-text.settings.heading.label",
+      "default": "t:content.about.heading"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:sections.rich-text.settings.text.label",
+      "default": "t:content.about.text"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:sections.rich-text.settings.button_label.label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:sections.rich-text.settings.button_link.label"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "t:sections.rich-text.settings.alignment.label",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:sections.rich-text.settings.alignment.options.left"
+        },
+        {
+          "value": "center",
+          "label": "t:sections.rich-text.settings.alignment.options.center"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "t:sections.rich-text.settings.background.label",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.rich-text.settings.background.options.none"
+        },
+        {
+          "value": "muted",
+          "label": "t:sections.rich-text.settings.background.options.muted"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "narrow",
+      "label": "t:sections.rich-text.settings.narrow.label",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.rich-text.presets.preset_1.name"
+    }
+  ]
+}
+{% endschema %}

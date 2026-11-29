@@ -1,0 +1,80 @@
+{
+  "sections": {
+    "pricing-plans": {
+      "name": "Planes de precios",
+      "settings": {
+        "note": {
+          "label": "Nota bajo los planes"
+        },
+        "show_details_link": {
+          "label": "Enlace a la página del producto"
+        }
+      },
+      "blocks": {
+        "plan": {
+          "name": "Plan",
+          "settings": {
+            "title": {
+              "info": "Vacío: nombre del producto"
+            },
+            "period": {
+              "label": "Etiqueta del periodo de pago"
+            },
+            "features": {
+              "label": "Funciones",
+              "info": "Una función por línea"
+            },
+            "badge": {
+              "label": "Insignia"
+            },
+            "highlight": {
+              "label": "Destacar este plan"
+            }
+          }
+        }
+      }
+    },
+    "main-licenses": {
+      "name": "Licencias y descargas",
+      "settings": {
+        "files_limit": {
+          "label": "Versiones por licencia"
+        },
+        "support_link": {
+          "label": "Enlace de soporte"
+        }
+      }
+    },
+    "changelog": {
+      "name": "Notas de la versión",
+      "settings": {
+        "limit": {
+          "label": "Versiones a mostrar"
+        },
+        "mark_latest": {
+          "label": "Marcar la versión más reciente"
+        },
+        "all_link": {
+          "label": "Enlace «Todas las versiones»"
+        }
+      },
+      "blocks": {
+        "release": {
+          "name": "Versión",
+          "settings": {
+            "version": {
+              "label": "Versión"
+            },
+            "date": {
+              "label": "Fecha de lanzamiento",
+              "info": "Se muestra tal cual, p. ej. 2026-11-27"
+            },
+            "notes": {
+              "label": "Notas de la versión"
+            }
+          }
+        }
+      }
+    }
+  }
+}

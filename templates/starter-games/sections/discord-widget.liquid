@@ -1,0 +1,99 @@
+{%- comment -%}
+  Discord community block: text, invite button and the Discord server widget (iframe, only when a server ID is set).
+  The widget must be enabled in the Discord server settings (Server Settings > Widget). No Discord logo is used.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign default_label = 'games.discord.join' | t
+  assign widget_theme = 'dark'
+  if s.widget_theme == 'light'
+    assign widget_theme = 'light'
+  endif
+-%}
+<div class="section{% if s.muted_background %} section--muted{% endif %}">
+  <div class="container">
+    <div class="community{% if s.server_id != blank %} community--widget{% endif %}">
+      <div class="stack">
+        {%- if s.heading != blank -%}<h2>{{ s.heading }}</h2>{%- endif -%}
+        {%- if s.text != blank -%}<div class="rte muted">{{ s.text | raw }}</div>{%- endif -%}
+        {%- if s.invite_url != blank -%}
+          <p><a class="button button--primary" href="{{ s.invite_url }}" target="_blank" rel="noopener noreferrer">{% render 'icon', name: 'chat' %}{{ s.button_label | default: default_label }}</a></p>
+        {%- endif -%}
+      </div>
+      {%- if s.server_id != blank -%}
+        <iframe
+          class="embed"
+          src="https://discord.com/widget?id={{ s.server_id | url_encode }}&theme={{ widget_theme }}"
+          title="{{ 'general.social.discord' | t }}"
+          height="{{ s.height }}"
+          loading="lazy"
+          sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"
+        ></iframe>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.discord-widget.name",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.faq.settings.heading.label",
+      "default": "t:content.games.discord_heading"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:sections.footer.blocks.text.name",
+      "default": "t:content.games.discord_text"
+    },
+    {
+      "type": "url",
+      "id": "invite_url",
+      "label": "t:sections.discord-widget.settings.invite_url.label"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:sections.image-with-text.settings.button_label.label",
+      "default": "t:content.games.discord_button"
+    },
+    {
+      "type": "text",
+      "id": "server_id",
+      "label": "t:sections.discord-widget.settings.server_id.label",
+      "info": "t:sections.discord-widget.settings.server_id.info"
+    },
+    {
+      "type": "select",
+      "id": "widget_theme",
+      "label": "t:sections.discord-widget.settings.widget_theme.label",
+      "default": "dark",
+      "options": [
+        { "value": "dark", "label": "t:sections.discord-widget.settings.widget_theme.options.dark" },
+        { "value": "light", "label": "t:sections.discord-widget.settings.widget_theme.options.light" }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "height",
+      "label": "t:sections.hero.settings.height.label",
+      "min": 300,
+      "max": 600,
+      "step": 20,
+      "default": 400
+    },
+    {
+      "type": "checkbox",
+      "id": "muted_background",
+      "label": "t:sections.shared.muted_background.label",
+      "default": true
+    }
+  ],
+  "presets": [{ "name": "t:sections.discord-widget.name" }]
+}
+{% endschema %}

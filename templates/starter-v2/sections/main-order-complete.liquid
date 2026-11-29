@@ -1,0 +1,127 @@
+{%- comment -%}
+  /order/complete: the page the hosted checkout returns to after payment (#465). The storefront verifies the signed
+  return parameters and gives `order_result` (no personal data):
+    status            'complete' | 'processing' | 'not_completed' | 'invalid'
+    test_mode         true for a test-mode order (#499): the page shows a "Test mode" badge
+    order             { id, items[{ name, quantity, unit_price, line_price }], item_count, total_price, completed_at }
+                      unit_price, line_price and total_price are already formatted by the server in the currency that
+                      was charged, so they are printed as they are (no `money` filter: that would convert them again)
+    delivery_status   'pending' | 'delivered' | 'needs_review' | 'failed' | 'refunded' | nil
+    poll, poll_url, poll_interval_ms, poll_timeout_ms   assets/theme.js reloads the page when the status changes
+  The theme never collects payment data and never builds checkout itself; payment happens on the hosted checkout.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign result = order_result
+  assign status = result.status | default: 'invalid'
+  assign order = result.order
+-%}
+<div class="section">
+  <div class="container container--narrow">
+    <div
+      class="card order-result stack"
+      data-order-result
+      data-status="{{ status }}"
+      data-delivery="{{ result.delivery_status }}"
+      {% if result.poll and result.poll_url %}data-poll-url="{{ result.poll_url }}" data-poll-interval="{{ result.poll_interval_ms }}" data-poll-timeout="{{ result.poll_timeout_ms }}"{% endif %}
+    >
+      <div class="order-result__head">
+        <span class="order-result__icon order-result__icon--{{ status }}" aria-hidden="true">
+          {%- case status -%}
+            {%- when 'complete' -%}{% render 'icon', name: 'check' %}
+            {%- when 'processing' -%}{% render 'icon', name: 'clock' %}
+            {%- else -%}{% render 'icon', name: 'x' %}
+          {%- endcase -%}
+        </span>
+        {%- if result.test_mode -%}<span class="badge badge--warning" data-test-mode>{{ 'order.test_mode' | t }}</span>{%- endif -%}
+      </div>
+
+      <h1 class="h2">
+        {%- case status -%}
+          {%- when 'complete' -%}{{ 'order.complete_title' | t }}
+          {%- when 'processing' -%}{{ 'order.processing_title' | t }}
+          {%- when 'not_completed' -%}{{ 'order.not_completed_title' | t }}
+          {%- else -%}{{ 'order.invalid_title' | t }}
+        {%- endcase -%}
+      </h1>
+      <p class="muted" role="status">
+        {%- case status -%}
+          {%- when 'complete' -%}{{ 'order.complete_text' | t }}
+          {%- when 'processing' -%}{{ 'order.processing_text' | t }}
+          {%- when 'not_completed' -%}{{ 'order.not_completed_text' | t }}
+          {%- else -%}{{ 'order.invalid_text' | t }}
+        {%- endcase -%}
+      </p>
+      {%- if result.test_mode -%}<p class="muted">{{ 'order.test_mode_text' | t }}</p>{%- endif -%}
+
+      {%- if status == 'complete' and result.delivery_status != blank -%}
+        <p class="order-result__delivery order-result__delivery--{{ result.delivery_status }}">
+          {%- case result.delivery_status -%}
+            {%- when 'delivered' -%}{{ 'order.delivery.delivered' | t }}
+            {%- when 'needs_review' -%}{{ 'order.delivery.needs_review' | t }}
+            {%- when 'failed' -%}{{ 'order.delivery.failed' | t }}
+            {%- when 'refunded' -%}{{ 'order.delivery.refunded' | t }}
+            {%- else -%}{{ 'order.delivery.pending' | t }}
+          {%- endcase -%}
+        </p>
+      {%- endif -%}
+
+      {%- if order and s.show_items and order.items.size > 0 -%}
+        <dl class="order-result__meta">
+          {%- if order.id != blank -%}<div><dt>{{ 'order.number' | t }}</dt><dd><code>{{ order.id }}</code></dd></div>{%- endif -%}
+          {%- if order.completed_at != blank -%}<div><dt>{{ 'order.date' | t }}</dt><dd>{% render 'date', value: order.completed_at %}</dd></div>{%- endif -%}
+        </dl>
+        <table class="table">
+          <caption class="visually-hidden">{{ 'order.items' | t }}</caption>
+          <tbody>
+            {%- for item in order.items -%}
+              <tr>
+                <th scope="row">{{ item.name }} <span class="muted">&times; {{ item.quantity }}</span></th>
+                <td class="table__number">{{ item.line_price }}</td>
+              </tr>
+            {%- endfor -%}
+          </tbody>
+          <tfoot>
+            <tr><th scope="row">{{ 'order.total' | t }}</th><td class="table__number"><strong>{{ order.total_price }}</strong></td></tr>
+          </tfoot>
+        </table>
+      {%- endif -%}
+
+      <p class="hero__actions">
+        {%- if status == 'not_completed' -%}
+          <a class="button button--primary" href="{{ '/cart' | locale_url }}">{{ 'order.back_to_cart' | t }}</a>
+        {%- elsif status != 'invalid' and s.account_link != blank -%}
+          {%- assign account_label = s.account_label | default: s.account_link -%}
+          <a class="button button--primary" href="{{ s.account_link | locale_url }}">{{ account_label }}</a>
+        {%- endif -%}
+        <a class="button button--secondary" href="{{ '/store' | locale_url }}">{{ 'cart.continue' | t }}</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main-order-complete.name",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_items",
+      "label": "t:sections.main-order-complete.settings.show_items.label",
+      "default": true
+    },
+    {
+      "type": "url",
+      "id": "account_link",
+      "label": "t:sections.main-order-complete.settings.account_link.label",
+      "info": "t:sections.main-order-complete.settings.account_link.info"
+    },
+    {
+      "type": "text",
+      "id": "account_label",
+      "label": "t:sections.image-with-text.settings.button_label.label"
+    }
+  ]
+}
+{% endschema %}

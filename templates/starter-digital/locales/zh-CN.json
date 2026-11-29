@@ -1,0 +1,92 @@
+{
+  "digital": {
+    "pricing": {
+      "details": "查看详情"
+    },
+    "licenses": {
+      "title": "许可证与下载",
+      "empty": "你还没有任何许可证。",
+      "key": "许可证密钥",
+      "status": {
+        "active": "有效",
+        "revoked": "已吊销",
+        "expired": "已过期"
+      },
+      "revoked_reason": "原因",
+      "activations": "激活次数",
+      "unlimited": "不限",
+      "expires": "到期时间",
+      "purchased": "购买于",
+      "downloads": "下载",
+      "download": "下载",
+      "latest": "最新",
+      "version": "版本",
+      "file": "文件",
+      "size": "大小",
+      "download_error": "无法开始下载，请重试。",
+      "need_help": "需要帮助？",
+      "contact_support": "联系支持"
+    },
+    "changelog": {
+      "all": "全部版本",
+      "empty": "暂无版本。",
+      "version": "版本 {{ version }}"
+    },
+    "units": {
+      "b": "B",
+      "kb": "KB",
+      "mb": "MB",
+      "gb": "GB"
+    }
+  },
+  "content": {
+    "digital": {
+      "hero_heading": "购买当天即可使用的软件",
+      "hero_subheading": "所有方案均即时提供许可证密钥和下载，并免费更新。",
+      "see_pricing": "查看价格",
+      "read_docs": "阅读文档",
+      "features_heading": "客户为何选择我们",
+      "feature_instant": "即时交付",
+      "feature_instant_text": "付款后立即显示许可证密钥和下载链接。",
+      "feature_updates": "免费更新",
+      "feature_updates_text": "许可证有效期内，每个新版本都会出现在你的账户中。",
+      "pricing_heading": "价格",
+      "pricing_text": "选择适合你的方案。价格以你的货币显示。",
+      "pricing_note": "税费在结账时计算。",
+      "per_year": "/ 年",
+      "most_popular": "最受欢迎",
+      "plan_starter_features": "1 台设备\n全部核心功能\n邮件支持",
+      "plan_pro_features": "3 台设备\n全部功能\n优先支持",
+      "plan_team_features": "10 台设备\n团队管理\n专属支持",
+      "changelog_heading": "更新内容",
+      "release_110": "<p>启动更快，并新增深色主题。</p>",
+      "release_100": "<p>首个公开版本。</p>",
+      "resources_heading": "资源",
+      "docs": "文档",
+      "docs_text": "产品安装与使用指南。",
+      "my_licenses": "我的许可证",
+      "my_licenses_text": "你所购商品的许可证密钥和下载。",
+      "support": "支持",
+      "support_text": "对许可证有疑问？我们随时为你提供帮助。",
+      "faq_delivery_question": "如何获取我的产品？",
+      "faq_delivery_answer": "<p>付款后，许可证密钥和下载会立即显示在许可证页面并发送到你的邮箱。</p>",
+      "faq_devices_question": "可以在多少台设备上使用？",
+      "faq_devices_answer": "<p>每个方案都注明了可激活次数，已使用次数可在许可证页面查看。</p>",
+      "faq_updates_question": "包含更新吗？",
+      "faq_updates_answer": "<p>是的。许可证有效期内，新版本均免费。</p>",
+      "products": "产品",
+      "pricing": "价格",
+      "changelog": "更新日志",
+      "announcement": "1.1 版现已发布：查看更新内容",
+      "footer_text": "<p>即时交付的数字产品。</p>",
+      "licenses_text": "你购买的所有商品的许可证密钥和下载。",
+      "view_licenses": "查看我的许可证",
+      "product_delivery_text": "<p>付款后立即发放许可证密钥和下载链接。</p>",
+      "whats_included": "包含内容",
+      "included_key": "许可证密钥",
+      "included_key_text": "用于激活产品的专属密钥。",
+      "included_download": "下载",
+      "included_download_text": "最新版本，旧版本也在你的账户中。"
+    }
+  }
+}

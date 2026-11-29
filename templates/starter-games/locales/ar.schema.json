@@ -1,0 +1,78 @@
+{
+  "sections": {
+    "server-list": {
+      "name": "قائمة الخوادم",
+      "settings": {
+        "show_address": {
+          "label": "عنوان الخادم مع زر النسخ"
+        },
+        "show_game": {
+          "label": "عرض اللعبة"
+        }
+      }
+    },
+    "rank-tiers": {
+      "name": "الرتب ومستحضرات المظهر",
+      "settings": {
+        "category": {
+          "info": "فارغ: كل منتجات المتجر"
+        },
+        "show_images": {
+          "label": "عرض الصور"
+        },
+        "show_description": {
+          "label": "عرض الوصف"
+        }
+      }
+    },
+    "main-chest": {
+      "name": "الصندوق",
+      "settings": {
+        "show_used": {
+          "label": "عرض العناصر المستخدمة"
+        }
+      }
+    },
+    "main-vote": {
+      "name": "التصويت"
+    },
+    "main-punishments": {
+      "name": "العقوبات",
+      "settings": {
+        "show_filters": {
+          "label": "عوامل تصفية النوع"
+        },
+        "show_staff": {
+          "label": "عرض المشرف"
+        }
+      }
+    },
+    "discord-widget": {
+      "name": "Discord",
+      "settings": {
+        "invite_url": {
+          "label": "رابط الدعوة"
+        },
+        "server_id": {
+          "label": "معرّف الخادم للأداة",
+          "info": "فعّل الأداة في إعدادات خادم Discord ثم الصق معرّف الخادم. اتركه فارغًا لإخفائها."
+        },
+        "widget_theme": {
+          "label": "سمة الأداة",
+          "options": {
+            "dark": "داكن",
+            "light": "فاتح"
+          }
+        }
+      }
+    },
+    "player-account": {
+      "name": "حساب Minecraft",
+      "settings": {
+        "show_uuid": {
+          "label": "عرض UUID مع زر النسخ"
+        }
+      }
+    }
+  }
+}

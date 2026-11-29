@@ -1,0 +1,80 @@
+{
+  "sections": {
+    "pricing-plans": {
+      "name": "Planuri de preț",
+      "settings": {
+        "note": {
+          "label": "Notă sub planuri"
+        },
+        "show_details_link": {
+          "label": "Link către pagina produsului"
+        }
+      },
+      "blocks": {
+        "plan": {
+          "name": "Plan",
+          "settings": {
+            "title": {
+              "info": "Gol: numele produsului"
+            },
+            "period": {
+              "label": "Eticheta perioadei"
+            },
+            "features": {
+              "label": "Funcții",
+              "info": "O funcție pe rând"
+            },
+            "badge": {
+              "label": "Insignă"
+            },
+            "highlight": {
+              "label": "Evidențiază acest plan"
+            }
+          }
+        }
+      }
+    },
+    "main-licenses": {
+      "name": "Licențe și descărcări",
+      "settings": {
+        "files_limit": {
+          "label": "Versiuni per licență"
+        },
+        "support_link": {
+          "label": "Link către asistență"
+        }
+      }
+    },
+    "changelog": {
+      "name": "Note de lansare",
+      "settings": {
+        "limit": {
+          "label": "Versiuni afișate"
+        },
+        "mark_latest": {
+          "label": "Marchează cea mai nouă versiune"
+        },
+        "all_link": {
+          "label": "Link „Toate versiunile”"
+        }
+      },
+      "blocks": {
+        "release": {
+          "name": "Versiune",
+          "settings": {
+            "version": {
+              "label": "Versiune"
+            },
+            "date": {
+              "label": "Data lansării",
+              "info": "Afișată așa cum e scrisă, de ex. 2026-11-27"
+            },
+            "notes": {
+              "label": "Note de lansare"
+            }
+          }
+        }
+      }
+    }
+  }
+}

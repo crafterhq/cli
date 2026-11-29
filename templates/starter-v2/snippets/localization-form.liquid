@@ -1,0 +1,115 @@
+{%- comment -%}
+  Language (#427) and currency (#426) selector. Used in the footer and (when the setting is on) in the header.
+  Usage: {% render 'localization-form', id: 'Footer', languages: true, currencies: true, style: 'dropdown', position: 'footer' %}
+    id         → prefix unique on the page (e.g. 'Footer', 'Header')
+    languages  → show the language selector (rendered if the store has more than 1 language enabled)
+    currencies → show the currency selector (rendered if there is more than 1 customer currency)
+    style      → 'dropdown' (default) | 'inline' (all options side by side)
+    position   → 'footer' (list opens upwards) | 'header' (opens downwards)
+
+  No JS required: each option is a submit button of the same form (name="language" / name="currency");
+  POST /localization stores the choice in a cookie and returns to return_to (the page in the selected language).
+  The dropdown is built on <details>/<summary> and opens without JS. assets/theme.js adds keyboard support (arrows,
+  Home/End, Esc), close on outside click, aria-expanded and search for more than 8 currencies to [data-disclosure].
+{%- endcomment -%}
+{%- liquid
+  assign prefix = id | default: 'localization-'
+  assign style = style | default: 'dropdown'
+  assign position = position | default: 'footer'
+
+  assign show_languages = false
+  if languages and localization.available_languages.size > 1
+    assign show_languages = true
+  endif
+  assign show_currencies = false
+  if currencies and localization.available_currencies.size > 1
+    assign show_currencies = true
+  endif
+
+  assign current_language = localization.language
+  for language in localization.available_languages
+    if language.current
+      assign current_language = language
+    endif
+  endfor
+  assign current_currency = localization.currency
+  for currency in localization.available_currencies
+    if currency.current
+      assign current_currency = currency
+    endif
+  endfor
+-%}
+{%- if show_languages or show_currencies -%}
+<form class="localization localization--{{ style }} localization--{{ position }}" method="post" action="{{ localization.form_action }}" data-localization>
+  <input type="hidden" name="return_to" value="{{ localization.return_to }}">
+
+  {%- if show_languages -%}
+    {%- capture language_options -%}
+      {%- for language in localization.available_languages -%}
+        <li>
+          <button class="localization__option" type="submit" name="language" value="{{ language.iso_code }}" lang="{{ language.iso_code }}"{% if language.current %} aria-current="true"{% endif %}>
+            <span class="localization__option-label">{{ language.name }}</span>
+            {%- render 'icon', name: 'check' -%}
+          </button>
+        </li>
+      {%- endfor -%}
+    {%- endcapture -%}
+    {%- if style == 'inline' -%}
+      <div class="localization__inline">
+        <span class="localization__inline-label" id="{{ prefix }}LanguageLabel">{% render 'icon', name: 'globe' %}<span class="visually-hidden">{{ 'localization.language' | t }}</span></span>
+        <ul class="localization__inline-list" role="list" aria-labelledby="{{ prefix }}LanguageLabel">{{ language_options | raw }}</ul>
+      </div>
+    {%- else -%}
+      <details class="disclosure" data-disclosure>
+        <summary class="disclosure__toggle" aria-controls="{{ prefix }}LanguageList">
+          <span class="visually-hidden">{{ 'localization.language' | t }}:</span>
+          {%- render 'icon', name: 'globe' -%}
+          <span class="disclosure__value" lang="{{ current_language.iso_code }}">{{ current_language.name | default: current_language.iso_code }}</span>
+          {%- render 'icon', name: 'chevron-down' -%}
+        </summary>
+        <div class="disclosure__panel" id="{{ prefix }}LanguageList">
+          <ul class="disclosure__list" role="list" aria-label="{{ 'localization.language' | t }}">{{ language_options | raw }}</ul>
+        </div>
+      </details>
+    {%- endif -%}
+  {%- endif -%}
+
+  {%- if show_currencies -%}
+    {%- capture currency_options -%}
+      {%- for currency in localization.available_currencies -%}
+        <li>
+          <button class="localization__option" type="submit" name="currency" value="{{ currency.iso_code }}"{% if currency.current %} aria-current="true"{% endif %}>
+            <span class="localization__option-label"><span class="localization__code">{{ currency.iso_code }}{% if currency.symbol != blank and currency.symbol != currency.iso_code %} {{ currency.symbol }}{% endif %}</span>{% if style != 'inline' and currency.name != blank %}<span class="localization__name">{{ currency.name }}</span>{% endif %}</span>
+            {%- render 'icon', name: 'check' -%}
+          </button>
+        </li>
+      {%- endfor -%}
+    {%- endcapture -%}
+    {%- if style == 'inline' -%}
+      <div class="localization__inline">
+        <span class="visually-hidden" id="{{ prefix }}CurrencyLabel">{{ 'localization.currency' | t }}</span>
+        <ul class="localization__inline-list" role="list" aria-labelledby="{{ prefix }}CurrencyLabel">{{ currency_options | raw }}</ul>
+      </div>
+    {%- else -%}
+      <details class="disclosure" data-disclosure>
+        <summary class="disclosure__toggle" aria-controls="{{ prefix }}CurrencyList">
+          <span class="visually-hidden">{{ 'localization.currency' | t }}:</span>
+          <span class="disclosure__value">{{ current_currency.iso_code }}{% if current_currency.symbol != blank and current_currency.symbol != current_currency.iso_code %} {{ current_currency.symbol }}{% endif %}</span>
+          {%- render 'icon', name: 'chevron-down' -%}
+        </summary>
+        <div class="disclosure__panel" id="{{ prefix }}CurrencyList">
+          {%- if localization.available_currencies.size > 8 -%}
+            <div class="disclosure__search" data-disclosure-search hidden>
+              <label class="visually-hidden" for="{{ prefix }}CurrencySearch">{{ 'localization.search_currency' | t }}</label>
+              {%- render 'icon', name: 'search' -%}
+              <input class="disclosure__search-input" type="search" id="{{ prefix }}CurrencySearch" placeholder="{{ 'localization.search_currency' | t }}" autocomplete="off" spellcheck="false" aria-controls="{{ prefix }}CurrencyOptions" disabled>
+            </div>
+          {%- endif -%}
+          <ul class="disclosure__list" id="{{ prefix }}CurrencyOptions" role="list" aria-label="{{ 'localization.currency' | t }}">{{ currency_options | raw }}</ul>
+          <p class="disclosure__empty" role="status" data-disclosure-empty hidden>{{ 'localization.no_results' | t }}</p>
+        </div>
+      </details>
+    {%- endif -%}
+  {%- endif -%}
+</form>
+{%- endif -%}

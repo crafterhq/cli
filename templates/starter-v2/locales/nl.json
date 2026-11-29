@@ -1,0 +1,302 @@
+{
+  "general": {
+    "skip_to_content": "Naar inhoud",
+    "menu": "Menu",
+    "main_menu": "Hoofdmenu",
+    "close": "Sluiten",
+    "theme_toggle": "Licht/donker thema",
+    "view_all": "Alles bekijken",
+    "read_more": "Lees meer",
+    "back_home": "Terug naar home",
+    "website": "Website",
+    "video": "Video",
+    "social": {
+      "discord": "Discord",
+      "youtube": "YouTube"
+    },
+    "copy": "Kopiëren",
+    "copied": "Gekopieerd"
+  },
+  "product": {
+    "add_to_cart": "In winkelwagen",
+    "added": "Toegevoegd aan winkelwagen",
+    "sold_out": "Uitverkocht",
+    "in_stock": "Op voorraad",
+    "stock_left": "Nog",
+    "sale": "Aanbieding",
+    "regular_price": "Normale prijs",
+    "description": "Beschrijving",
+    "empty": "Er zijn hier nog geen producten.",
+    "not_found": "Product niet gevonden",
+    "delivery_servers": "Geleverd op"
+  },
+  "cart": {
+    "title": "Winkelwagen",
+    "empty": "Je winkelwagen is leeg.",
+    "continue": "Verder winkelen",
+    "summary": "Overzicht bestelling",
+    "subtotal": "Subtotaal",
+    "total": "Totaal",
+    "checkout": "Afrekenen",
+    "remove": "Verwijderen",
+    "increase": "Aantal verhogen",
+    "decrease": "Aantal verlagen",
+    "estimated": "Geschat bedrag; het definitieve bedrag zie je bij het betalen.",
+    "coupon": {
+      "label": "Kortingscode",
+      "apply": "Toepassen",
+      "applied": "Toegepaste kortingscode",
+      "remove": "Kortingscode {{ code }} verwijderen",
+      "discount": "Korting ({{ code }})",
+      "free_product": "Er wordt een gratis product aan je bestelling toegevoegd.",
+      "removed": "Kortingscode {{ code }} is niet meer geldig en is verwijderd.",
+      "error": "De kortingscode kon niet worden toegepast. Probeer het opnieuw.",
+      "remove_error": "De kortingscode kon niet worden verwijderd. Probeer het opnieuw.",
+      "errors": {
+        "not_found": "Deze kortingscode bestaat niet.",
+        "inactive": "Deze kortingscode is op dit moment niet actief.",
+        "usage_limit_reached": "Deze kortingscode is al het maximale aantal keren gebruikt.",
+        "already_used_by_user": "Je hebt deze kortingscode al gebruikt.",
+        "not_assigned_to_user": "Deze kortingscode is niet beschikbaar voor je account.",
+        "cart_total_below_minimum": "Voor deze kortingscode moet je winkelwagen minstens {{ amount }} zijn.",
+        "invalid_for_product": "Deze kortingscode geldt niet voor de producten in je winkelwagen.",
+        "invalid_type": "Deze kortingscode kan niet voor deze bestelling worden gebruikt."
+      }
+    }
+  },
+  "store": {
+    "title": "Winkel",
+    "no_servers": "Er zijn nog geen servers toegevoegd.",
+    "no_categories": "Deze server heeft nog geen categorieën.",
+    "players_online": "Online",
+    "filter": "Producten filteren",
+    "sort": "Sorteren",
+    "sort_default": "Aanbevolen",
+    "sort_price_asc": "Prijs: laag naar hoog",
+    "sort_price_desc": "Prijs: hoog naar laag",
+    "sort_name": "Naam",
+    "price_min": "Min. prijs",
+    "price_max": "Max. prijs",
+    "apply": "Toepassen",
+    "reset": "Wissen",
+    "product_count": "Producten",
+    "servers": "Servers",
+    "categories": "Categorieën",
+    "all_products": "Alle producten",
+    "sort_newest": "Nieuwste",
+    "pagination": "Pagina's",
+    "previous_page": "Vorige",
+    "next_page": "Volgende"
+  },
+  "auth": {
+    "login_title": "Inloggen",
+    "register_title": "Registreren",
+    "username": "Gebruikersnaam",
+    "email": "E-mail",
+    "password": "Wachtwoord",
+    "confirm_password": "Wachtwoord bevestigen",
+    "new_password": "Nieuw wachtwoord",
+    "submit_login": "Inloggen",
+    "submit_register": "Account aanmaken",
+    "no_account": "Nog geen account?",
+    "have_account": "Heb je al een account?",
+    "forgot": "Wachtwoord vergeten",
+    "forgot_title": "Wachtwoord opnieuw instellen",
+    "forgot_text": "Vul het e-mailadres van je account in en we sturen je een link om je wachtwoord opnieuw in te stellen.",
+    "send_link": "Link versturen",
+    "reset_title": "Nieuw wachtwoord instellen",
+    "reset_submit": "Wachtwoord opslaan",
+    "back_to_login": "Terug naar inloggen",
+    "or": "of",
+    "continue_with": "Doorgaan met",
+    "success_forgot": "Als dit e-mailadres geregistreerd is, hebben we een resetlink verstuurd.",
+    "success_reset": "Je wachtwoord is bijgewerkt. Je wordt doorgestuurd naar inloggen.",
+    "error_generic": "Er ging iets mis. Controleer je gegevens en probeer het opnieuw.",
+    "logout": "Uitloggen",
+    "microsoft": "Aanmelden met Microsoft",
+    "microsoft_hint": "Gebruik je Minecraft: Java Edition-account. Aankopen worden geleverd op je geverifieerde account.",
+    "microsoft_bedrock_hint": "Bedrock-spelers kunnen zich aanmelden met hun Xbox-account.",
+    "connected": "Gekoppeld: {{ username }}"
+  },
+  "account": {
+    "title": "Mijn account",
+    "guest": "Log in om het profiel te bekijken",
+    "member_since": "Lid sinds",
+    "balance": "Saldo",
+    "top_up": "Saldo opwaarderen",
+    "wall": "Profielprikbord",
+    "no_wall": "Nog geen berichten."
+  },
+  "blog": {
+    "title": "Blog",
+    "empty": "Nog geen berichten.",
+    "not_found": "Bericht niet gevonden.",
+    "by": "Door",
+    "back": "Alle berichten"
+  },
+  "forum": {
+    "title": "Forum",
+    "topics": "Topics",
+    "replies": "Reacties",
+    "views": "Weergaven",
+    "empty": "Er zijn nog geen forumcategorieën.",
+    "no_topics": "Er zijn nog geen topics in deze categorie.",
+    "not_found": "Topic niet gevonden.",
+    "pinned": "Vastgezet",
+    "locked": "Gesloten",
+    "login_to_reply": "Log in om te reageren"
+  },
+  "help": {
+    "title": "Help",
+    "empty": "Het helpcentrum is leeg.",
+    "faq": "Veelgestelde vragen",
+    "no_articles": "Er zijn nog geen artikelen in deze categorie."
+  },
+  "search": {
+    "title": "Zoeken",
+    "placeholder": "Producten zoeken",
+    "submit": "Zoeken",
+    "hint": "Typ de naam van het product dat je zoekt.",
+    "empty": "Geen producten gevonden voor je zoekopdracht."
+  },
+  "stats": {
+    "online": "Spelers online",
+    "members": "Leden",
+    "sales": "Verkopen",
+    "servers": "Servers"
+  },
+  "page": {
+    "empty": "Pagina-inhoud niet gevonden."
+  },
+  "errors": {
+    "not_found_title": "Pagina niet gevonden",
+    "not_found_text": "De pagina die je zoekt is mogelijk verplaatst of verwijderd.",
+    "server_title": "Er ging iets mis",
+    "server_text": "We kunnen deze pagina nu niet tonen. Probeer het zo opnieuw.",
+    "maintenance_title": "In onderhoud",
+    "maintenance_text": "De winkel is even in onderhoud. Probeer het binnenkort opnieuw."
+  },
+  "cookie": {
+    "label": "Cookiemelding",
+    "text": "We gebruiken cookies die nodig zijn om de site te laten werken.",
+    "policy": "Details",
+    "accept": "OK"
+  },
+  "localization": {
+    "language": "Taal",
+    "currency": "Valuta",
+    "search_currency": "Valuta zoeken",
+    "no_results": "Geen valuta gevonden"
+  },
+  "content": {
+    "announcement": "Dit weekend 20% korting op alle rangen",
+    "custom_html": "<p>Eigen inhoud</p>",
+    "faq": {
+      "heading": "Veelgestelde vragen",
+      "delivery_question": "Hoe lang duurt de levering?",
+      "delivery_answer": "<p>Items worden in de game geleverd zodra je betaling is bevestigd.</p>",
+      "refund_question": "Kan ik mijn geld terugkrijgen?",
+      "refund_answer": "<p>Ongebruikte items kunnen binnen 14 dagen worden terugbetaald.</p>",
+      "payment_question": "Welke betaalmethoden zijn er?",
+      "payment_answer": "<p>Je kunt betalen met een kaart of met je saldo.</p>",
+      "when_delivered_question": "Wanneer wordt het item geleverd?"
+    },
+    "featured_products": "Uitgelichte producten",
+    "common": {
+      "store": "Winkel",
+      "all_products": "Alle producten",
+      "cart": "Winkelwagen",
+      "search": "Zoeken",
+      "blog": "Blog",
+      "forum": "Forum",
+      "help": "Hulp",
+      "contact": "Contact"
+    },
+    "footer": {
+      "text": "<p>Een snelle en veilige winkel voor spelers.</p>",
+      "community": "Community",
+      "follow_us": "Volg ons"
+    },
+    "about": {
+      "heading": "Over ons",
+      "text": "<p>We bieden onze community een eerlijke, snelle en veilige game-ervaring.</p>"
+    },
+    "hero": {
+      "heading": "Welkom op onze server",
+      "subheading": "Rangen, kisten en meer, <strong>direct</strong> geleverd.",
+      "shop_button": "Naar de winkel",
+      "join_server": "Word lid van de server",
+      "how_to_join": "Hoe doe ik mee?"
+    },
+    "events": {
+      "heading": "Elke dag nieuwe evenementen",
+      "text": "<p>Toernooien, seizoensbeloningen en community-evenementen houden de server levendig.</p>",
+      "button": "Evenementen"
+    },
+    "announcements": "Aankondigingen",
+    "cart_note": "<p>Betalingen worden veilig verwerkt door CrafterPayments.</p>",
+    "product": {
+      "delivery_text": "<p>Na betaling wordt het item automatisch in de game geleverd.</p>",
+      "before_you_buy": "Voordat je koopt"
+    },
+    "features": {
+      "heading": "Waarom wij?",
+      "instant_delivery": "Directe levering",
+      "instant_delivery_text": "Items worden na betaling automatisch in de game geleverd.",
+      "secure_payments": "Veilig betalen",
+      "secure_payments_text": "Betalingen zijn beschermd door CrafterPayments.",
+      "live_support": "Live support",
+      "live_support_text": "Ons team beantwoordt elke dag supporttickets.",
+      "always_open": "24/7 toegang",
+      "always_open_text": "De winkel is altijd open."
+    },
+    "video": {
+      "heading": "Servertrailer"
+    },
+    "help": {
+      "heading": "Geen antwoord gevonden?",
+      "text": "<p>Je kunt een ticket openen bij ons supportteam.</p>",
+      "button": "Supportticket openen"
+    },
+    "contact": {
+      "heading": "Neem contact op",
+      "support_title": "Supportticket",
+      "support_text": "Open een supportticket voor vragen over je bestelling.",
+      "help_title": "Helpcentrum",
+      "help_text": "Antwoorden op veelgestelde vragen."
+    },
+    "blog": {
+      "more_posts": "Meer berichten"
+    },
+    "order": {
+      "account_label": "Naar mijn account"
+    }
+  },
+  "formats": {
+    "date": "%d-%m-%Y"
+  },
+  "order": {
+    "complete_title": "Bedankt voor je bestelling",
+    "complete_text": "Je betaling is ontvangen.",
+    "processing_title": "Je betaling wordt verwerkt",
+    "processing_text": "Deze pagina wordt vanzelf bijgewerkt zodra de betaling is bevestigd.",
+    "not_completed_title": "Je bestelling is niet afgerond",
+    "not_completed_text": "Er is niets afgeschreven. Ga terug naar je winkelwagen en probeer het opnieuw.",
+    "invalid_title": "Bestelling niet gevonden",
+    "invalid_text": "Deze bestellink is ongeldig of verlopen.",
+    "test_mode": "Testmodus",
+    "test_mode_text": "Dit was een testbestelling; er is geen echt geld afgeschreven.",
+    "number": "Bestelnummer",
+    "date": "Datum",
+    "items": "Artikelen",
+    "total": "Totaal",
+    "back_to_cart": "Terug naar winkelwagen",
+    "delivery": {
+      "pending": "Levering bezig",
+      "delivered": "Geleverd",
+      "needs_review": "De levering wordt gecontroleerd",
+      "failed": "De levering is mislukt. Ons team is op de hoogte gebracht.",
+      "refunded": "Terugbetaald"
+    }
+  }
+}

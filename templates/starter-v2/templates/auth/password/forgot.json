@@ -1,0 +1,6 @@
+{
+  "sections": {
+    "main": { "type": "main-password", "settings": { "mode": "forgot" } }
+  },
+  "order": ["main"]
+}

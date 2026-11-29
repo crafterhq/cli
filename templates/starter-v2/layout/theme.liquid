@@ -1,0 +1,58 @@
+{%- comment -%}
+  Main layout. Theme v2 features:
+  - {% sections 'header-group' %} / {% sections 'footer-group' %}: section groups edited in the editor
+  - {% section 'cookie-banner' %}: static section (its settings are the schema defaults; not editable in the editor)
+  - design-tokens: CSS variables from the global settings in config/settings_schema.json (app blocks read them too, #410)
+  - content_for_header / content_for_layout: engine-generated HTML, no `| raw` needed
+  - content_for_header also adds the Crafter SDK (#447): window.Crafter handles cart, money (customer currency and rate),
+    language selection, section refresh and checkout; the theme does not implement these itself (see README "SDK")
+  - dir: rtl for right-to-left languages (ar, he, fa, ur); the CSS uses logical properties (#441)
+{%- endcomment -%}
+{%- assign locale_code = request.locale.iso_code | default: 'en' -%}
+{%- assign locale_base = locale_code | split: '-' | first | downcase -%}
+{%- assign rtl_languages = 'ar,he,fa,ur' | split: ',' -%}
+{%- assign text_direction = 'ltr' -%}
+{%- if rtl_languages contains locale_base -%}{%- assign text_direction = 'rtl' -%}{%- endif -%}
+<!doctype html>
+<html lang="{{ locale_code }}" dir="{{ text_direction }}" data-color-scheme="{{ settings.appearance.color_scheme | default: 'auto' }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>try{var s=localStorage.getItem('crafter-color-scheme');if(s==='light'||s==='dark')document.documentElement.setAttribute('data-color-scheme',s)}catch(e){}</script>
+    {{ content_for_header }}
+    {% render 'design-tokens' %}
+    <link rel="stylesheet" href="{{ 'theme.css' | asset_url }}">
+    {%- comment -%} theme.js writes no text: the UI strings it needs are read here from the locales/ files {%- endcomment -%}
+    <script type="application/json" id="theme-strings">
+      {
+        "added": {{ 'product.added' | t | json | replace: '<', '\\u003c' | raw }},
+        "cartIncrease": {{ 'cart.increase' | t | json | replace: '<', '\\u003c' | raw }},
+        "cartDecrease": {{ 'cart.decrease' | t | json | replace: '<', '\\u003c' | raw }},
+        "errorGeneric": {{ 'auth.error_generic' | t | json | replace: '<', '\\u003c' | raw }},
+        "couponRemove": {{ 'cart.coupon.remove' | t | json | replace: '<', '\\u003c' | raw }},
+        "couponDiscount": {{ 'cart.coupon.discount' | t | json | replace: '<', '\\u003c' | raw }},
+        "couponRemoved": {{ 'cart.coupon.removed' | t | json | replace: '<', '\\u003c' | raw }},
+        "couponError": {{ 'cart.coupon.error' | t | json | replace: '<', '\\u003c' | raw }},
+        "couponRemoveError": {{ 'cart.coupon.remove_error' | t | json | replace: '<', '\\u003c' | raw }},
+        "couponErrors": {
+          "coupon_not_found": {{ 'cart.coupon.errors.not_found' | t | json | replace: '<', '\\u003c' | raw }},
+          "coupon_inactive": {{ 'cart.coupon.errors.inactive' | t | json | replace: '<', '\\u003c' | raw }},
+          "coupon_usage_limit_reached": {{ 'cart.coupon.errors.usage_limit_reached' | t | json | replace: '<', '\\u003c' | raw }},
+          "coupon_already_used_by_user": {{ 'cart.coupon.errors.already_used_by_user' | t | json | replace: '<', '\\u003c' | raw }},
+          "coupon_not_assigned_to_user": {{ 'cart.coupon.errors.not_assigned_to_user' | t | json | replace: '<', '\\u003c' | raw }},
+          "coupon_cart_total_below_minimum": {{ 'cart.coupon.errors.cart_total_below_minimum' | t | json | replace: '<', '\\u003c' | raw }},
+          "coupon_invalid_for_product": {{ 'cart.coupon.errors.invalid_for_product' | t | json | replace: '<', '\\u003c' | raw }},
+          "coupon_invalid_type": {{ 'cart.coupon.errors.invalid_type' | t | json | replace: '<', '\\u003c' | raw }}
+        }
+      }
+    </script>
+    <script src="{{ 'theme.js' | asset_url }}" defer></script>
+  </head>
+  <body class="template-{{ template | replace: '/', '-' | replace: '.', '-' }}">
+    <a class="skip-link" href="#main">{{ 'general.skip_to_content' | t }}</a>
+    {% sections 'header-group' %}
+    <main id="main" tabindex="-1">{{ content_for_layout }}</main>
+    {% sections 'footer-group' %}
+    {% section 'cookie-banner' %}
+  </body>
+</html>

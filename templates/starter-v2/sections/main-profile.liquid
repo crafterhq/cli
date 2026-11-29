@@ -1,0 +1,92 @@
+{%- comment -%}
+  /profile and /profile/<username>: `profileUser`, `wallMessages`, `customer`.
+  A signed-out visitor on /profile is redirected to /auth by the storefront.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign user = profileUser | default: customer
+  assign is_me = false
+  if customer and user.id == customer.id
+    assign is_me = true
+  endif
+  assign wall = wallMessages.items | default: wallMessages.messages | default: wallMessages
+-%}
+<div class="section">
+  <div class="container container--narrow">
+    {%- if user -%}
+      <div class="profile-head">
+        <span class="avatar" aria-hidden="true">{{ user.username | slice: 0 }}</span>
+        <div>
+          <h1>{{ user.username }}</h1>
+          {%- if user.createdAt -%}<p class="muted">{{ 'account.member_since' | t }} {% render 'date', value: user.createdAt %}</p>{%- endif -%}
+        </div>
+      </div>
+      {%- if is_me -%}
+        <div class="grid grid--2">
+          {%- if s.show_balance -%}
+            <div class="stat">
+              <div class="stat__value">{% render 'money', amount: customer.balance, store: true %}</div>
+              <div class="stat__label">{{ 'account.balance' | t }}</div>
+              {%- comment -%}
+                Wallet top-up in the store currency: /checkout?purpose=balance (Crafter.checkout in assets/theme.js). On LLC
+                stores the hosted checkout applies the closed-loop top-up policy and the button hides itself when top-ups are off.
+              {%- endcomment -%}
+              {%- if s.show_top_up -%}
+                <a class="button button--secondary button--sm stat__action" href="/checkout?purpose=balance" data-checkout="balance" data-top-up>{{ 'account.top_up' | t }}</a>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+          <div class="stat"><div class="stat__label">{{ 'auth.email' | t }}</div><div>{{ customer.email }}</div></div>
+        </div>
+        <p style="margin-top: 1.5rem;">
+          <button type="button" class="button button--secondary" data-logout>{{ 'auth.logout' | t }}</button>
+        </p>
+      {%- endif -%}
+      {%- if s.show_wall -%}
+        <h2 class="h3" style="margin-top: 2rem;">{{ 'account.wall' | t }}</h2>
+        {%- if wall.size > 0 -%}
+          {%- for message in wall limit: 20 -%}
+            <div class="message">
+              <div class="message__author">{{ message.authorName | default: message.author.username }}</div>
+              <div>{% if message.content.root %}{{ message.content | lexical_text }}{% else %}{{ message.content }}{% endif %}</div>
+            </div>
+          {%- endfor -%}
+        {%- else -%}
+          <p class="empty">{{ 'account.no_wall' | t }}</p>
+        {%- endif -%}
+      {%- endif -%}
+    {%- else -%}
+      <div class="message-page">
+        <h1>{{ 'account.guest' | t }}</h1>
+        <p><a class="button button--primary" href="{{ '/auth' | locale_url }}">{{ 'auth.login_title' | t }}</a></p>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main-profile.name",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_balance",
+      "label": "t:sections.main-profile.settings.show_balance.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_top_up",
+      "label": "t:sections.main-profile.settings.show_top_up.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_wall",
+      "label": "t:sections.main-profile.settings.show_wall.label",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

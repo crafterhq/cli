@@ -1,0 +1,6 @@
+{
+  "sections": {
+    "main": { "type": "main-blog", "settings": { "heading": "t:content.common.blog", "columns": "3" } }
+  },
+  "order": ["main"]
+}

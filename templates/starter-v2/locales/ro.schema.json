@@ -1,0 +1,1003 @@
+{
+  "sections": {
+    "announcement-bar": {
+      "name": "Bară de anunțuri",
+      "settings": {
+        "text": {
+          "label": "Textul anunțului"
+        },
+        "link": {
+          "label": "Link"
+        },
+        "background": {
+          "label": "Culoare de fundal",
+          "info": "Dacă e gol, se folosește culoarea principală a temei"
+        },
+        "foreground": {
+          "label": "Culoarea textului"
+        },
+        "dismissible": {
+          "label": "Poate fi închisă"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Bară de anunțuri"
+        }
+      }
+    },
+    "cookie-banner": {
+      "name": "Notificare privind cookie-urile",
+      "settings": {
+        "policy_link": {
+          "label": "Link către politică"
+        }
+      }
+    },
+    "custom-html": {
+      "name": "HTML personalizat",
+      "settings": {
+        "paragraph_0": {
+          "content": "HTML-ul introdus aici este afișat exact așa cum este. Nu lipi cod în care nu ai încredere."
+        },
+        "html": {
+          "label": "HTML"
+        },
+        "max_width": {
+          "label": "Lățime maximă (px)"
+        },
+        "padding": {
+          "label": "Spațiere verticală"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "HTML personalizat"
+        }
+      }
+    },
+    "faq": {
+      "name": "Întrebări frecvente",
+      "settings": {
+        "heading": {
+          "label": "Titlu"
+        },
+        "intro": {
+          "label": "Introducere"
+        },
+        "open_first": {
+          "label": "Deschide prima întrebare"
+        }
+      },
+      "blocks": {
+        "question": {
+          "name": "Întrebare",
+          "settings": {
+            "question": {
+              "label": "Întrebare"
+            },
+            "answer": {
+              "label": "Răspuns"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Întrebări frecvente"
+        }
+      }
+    },
+    "featured-products": {
+      "name": "Produse recomandate",
+      "settings": {
+        "heading": {
+          "label": "Titlu"
+        },
+        "category": {
+          "label": "Categorie"
+        },
+        "highlight_product": {
+          "label": "Produs evidențiat"
+        },
+        "limit": {
+          "label": "Număr de produse"
+        },
+        "columns": {
+          "label": "Coloane"
+        },
+        "show_sold_out": {
+          "label": "Afișează produsele cu stoc epuizat"
+        },
+        "view_all_link": {
+          "label": "Link „Vezi tot”"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Produse recomandate"
+        }
+      }
+    },
+    "footer": {
+      "name": "Subsol",
+      "settings": {
+        "header_0": {
+          "content": "Drepturi de autor"
+        },
+        "copyright": {
+          "label": "Text drepturi de autor",
+          "info": "Implicit, numele magazinului"
+        },
+        "paragraph_2": {
+          "content": "Insigna „Creat cu Crafter” este adăugată de platformă în funcție de abonamentul tău."
+        },
+        "show_language_selector": {
+          "label": "Afișează selectorul de limbă",
+          "info": "Apare când sunt activate mai multe limbi (Setări → Limbi)."
+        },
+        "show_currency_selector": {
+          "label": "Afișează selectorul de monedă",
+          "info": "Apare când sunt activate monedele pentru clienți (Setări → Plăți)."
+        },
+        "selector_style": {
+          "label": "Stilul selectorului",
+          "info": "Meniul derulant păstrează subsolul compact; lista în linie afișează toate opțiunile.",
+          "options": {
+            "dropdown": "Meniu derulant",
+            "inline": "Listă în linie"
+          }
+        }
+      },
+      "blocks": {
+        "links": {
+          "name": "Listă de linkuri",
+          "settings": {
+            "heading": {
+              "label": "Titlu"
+            },
+            "label_1": {
+              "label": "Eticheta linkului 1"
+            },
+            "url_1": {
+              "label": "Link 1"
+            },
+            "label_2": {
+              "label": "Eticheta linkului 2"
+            },
+            "url_2": {
+              "label": "Link 2"
+            },
+            "label_3": {
+              "label": "Eticheta linkului 3"
+            },
+            "url_3": {
+              "label": "Link 3"
+            },
+            "label_4": {
+              "label": "Eticheta linkului 4"
+            },
+            "url_4": {
+              "label": "Link 4"
+            }
+          }
+        },
+        "page_link": {
+          "name": "Link către pagină",
+          "settings": {
+            "heading": {
+              "label": "Titlu"
+            },
+            "page": {
+              "label": "Pagină"
+            },
+            "label": {
+              "label": "Eticheta linkului"
+            }
+          }
+        },
+        "text": {
+          "name": "Text",
+          "settings": {
+            "heading": {
+              "label": "Titlu"
+            },
+            "text": {
+              "label": "Text"
+            }
+          }
+        },
+        "social": {
+          "name": "Rețele sociale",
+          "settings": {
+            "heading": {
+              "label": "Titlu"
+            },
+            "website": {
+              "label": "Site web"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Subsol"
+        }
+      }
+    },
+    "header": {
+      "name": "Antet",
+      "settings": {
+        "logo": {
+          "label": "Logo",
+          "info": "Dacă lipsește, se folosește logoul magazinului, apoi numele acestuia"
+        },
+        "logo_width": {
+          "label": "Lățimea logoului"
+        },
+        "menu_alignment": {
+          "label": "Alinierea meniului",
+          "options": {
+            "left": "Stânga",
+            "center": "Centru",
+            "right": "Dreapta"
+          }
+        },
+        "sticky": {
+          "label": "Antet fix"
+        },
+        "show_localization": {
+          "label": "Afișează selectoarele de limbă și monedă",
+          "info": "Apare doar când sunt activate mai multe limbi sau monede."
+        },
+        "show_search": {
+          "label": "Buton de căutare"
+        },
+        "show_theme_toggle": {
+          "label": "Comutator luminos/întunecat"
+        },
+        "show_account": {
+          "label": "Buton cont"
+        },
+        "show_cart": {
+          "label": "Buton coș"
+        }
+      },
+      "blocks": {
+        "link": {
+          "name": "Link de meniu",
+          "settings": {
+            "label": {
+              "label": "Etichetă"
+            },
+            "url": {
+              "label": "Link"
+            }
+          }
+        },
+        "cta": {
+          "name": "Îndemn la acțiune",
+          "settings": {
+            "label": {
+              "label": "Etichetă"
+            },
+            "url": {
+              "label": "Link"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Antet"
+        }
+      }
+    },
+    "hero": {
+      "name": "Banner principal",
+      "settings": {
+        "heading": {
+          "label": "Titlu"
+        },
+        "heading_font": {
+          "label": "Font pentru titlu",
+          "info": "Dacă e gol, se folosește fontul pentru titluri al temei"
+        },
+        "subheading": {
+          "label": "Subtitlu"
+        },
+        "image": {
+          "label": "Imagine de fundal"
+        },
+        "overlay": {
+          "label": "Suprapunere peste imagine"
+        },
+        "text_color": {
+          "label": "Culoarea textului"
+        },
+        "alignment": {
+          "label": "Aliniere",
+          "options": {
+            "left": "Stânga",
+            "center": "Centru"
+          }
+        },
+        "height": {
+          "label": "Înălțime",
+          "options": {
+            "small": "Mică",
+            "medium": "Medie",
+            "large": "Mare"
+          }
+        }
+      },
+      "blocks": {
+        "button": {
+          "name": "Buton",
+          "settings": {
+            "label": {
+              "label": "Etichetă"
+            },
+            "link": {
+              "label": "Link"
+            },
+            "style": {
+              "label": "Stil",
+              "options": {
+                "primary": "Plin",
+                "secondary": "Contur"
+              }
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Banner principal"
+        }
+      }
+    },
+    "image-with-text": {
+      "name": "Imagine cu text",
+      "settings": {
+        "image": {
+          "label": "Imagine"
+        },
+        "image_position": {
+          "label": "Poziția imaginii",
+          "options": {
+            "left": "Stânga",
+            "right": "Dreapta"
+          }
+        },
+        "image_width": {
+          "label": "Lățimea imaginii"
+        },
+        "heading": {
+          "label": "Titlu"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "button_label": {
+          "label": "Textul butonului"
+        },
+        "button_link": {
+          "label": "Linkul butonului"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Imagine cu text"
+        }
+      }
+    },
+    "latest-posts": {
+      "name": "Articole recente",
+      "settings": {
+        "heading": {
+          "label": "Titlu"
+        },
+        "limit": {
+          "label": "Număr de articole"
+        },
+        "show_excerpt": {
+          "label": "Afișează rezumatul"
+        },
+        "show_date": {
+          "label": "Afișează data"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Articole recente"
+        }
+      }
+    },
+    "main-article": {
+      "name": "Blog: articol",
+      "settings": {
+        "show_image": {
+          "label": "Imagine de copertă"
+        },
+        "show_author": {
+          "label": "Autor"
+        },
+        "show_date": {
+          "label": "Dată"
+        },
+        "narrow": {
+          "label": "Coloană îngustă"
+        }
+      }
+    },
+    "main-auth": {
+      "name": "Autentificare și înregistrare",
+      "settings": {
+        "intro": {
+          "label": "Text introductiv"
+        },
+        "layout": {
+          "label": "Dispunere",
+          "options": {
+            "centered": "Card centrat",
+            "split": "Împărțit, cu imagine"
+          }
+        },
+        "image": {
+          "label": "Imagine laterală",
+          "info": "Doar în dispunerea împărțită"
+        },
+        "show_providers": {
+          "label": "Butoane de autentificare socială"
+        },
+        "show_provider_hints": {
+          "label": "Indicații de conectare sub butonul Microsoft"
+        }
+      }
+    },
+    "main-blog": {
+      "name": "Blog: listă",
+      "settings": {
+        "heading": {
+          "label": "Titlu"
+        },
+        "show_excerpt": {
+          "label": "Afișează rezumatul"
+        },
+        "columns": {
+          "label": "Coloane"
+        }
+      }
+    },
+    "main-cart": {
+      "name": "Coș",
+      "settings": {
+        "heading": {
+          "label": "Titlu"
+        },
+        "note": {
+          "label": "Notă la finalizarea comenzii"
+        },
+        "show_continue": {
+          "label": "Buton „Continuă cumpărăturile”"
+        },
+        "continue_link": {
+          "label": "Link „Continuă cumpărăturile”"
+        }
+      }
+    },
+    "main-category": {
+      "name": "Magazin: listă de produse",
+      "settings": {
+        "show_breadcrumbs": {
+          "label": "Afișează calea de navigare"
+        },
+        "show_description": {
+          "label": "Descrierea categoriei"
+        },
+        "show_filters": {
+          "label": "Filtre și sortare"
+        },
+        "columns": {
+          "label": "Coloane"
+        }
+      }
+    },
+    "main-forum-category": {
+      "name": "Forum: subiecte",
+      "settings": {
+        "show_counts": {
+          "label": "Număr de răspunsuri și vizualizări"
+        }
+      }
+    },
+    "main-forum-topic": {
+      "name": "Forum: subiect",
+      "settings": {
+        "messages_limit": {
+          "label": "Mesaje afișate"
+        }
+      }
+    },
+    "main-forum": {
+      "name": "Forum: categorii",
+      "settings": {
+        "heading": {
+          "label": "Titlu"
+        },
+        "show_statistics": {
+          "label": "Afișează statisticile"
+        }
+      }
+    },
+    "main-help-category": {
+      "name": "Ajutor: categorie",
+      "settings": {
+        "open_first": {
+          "label": "Deschide primul articol"
+        }
+      }
+    },
+    "main-help": {
+      "name": "Centru de ajutor",
+      "settings": {
+        "heading": {
+          "label": "Titlu"
+        },
+        "show_faqs": {
+          "label": "Afișează întrebările frecvente"
+        }
+      }
+    },
+    "main-message": {
+      "name": "Mesaj de stare",
+      "settings": {
+        "kind": {
+          "label": "Tip",
+          "options": {
+            "not_found": "Pagină negăsită",
+            "maintenance": "Mentenanță"
+          }
+        },
+        "heading": {
+          "label": "Titlu",
+          "info": "Dacă e gol, se folosește textul implicit al limbii"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "show_buttons": {
+          "label": "Afișează butoanele"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Mesaj de stare"
+        }
+      }
+    },
+    "main-page": {
+      "name": "Conținutul paginii",
+      "settings": {
+        "show_title": {
+          "label": "Afișează titlul"
+        },
+        "narrow": {
+          "label": "Coloană îngustă"
+        }
+      }
+    },
+    "main-password": {
+      "name": "Parolă",
+      "settings": {
+        "mode": {
+          "label": "Ecran",
+          "options": {
+            "forgot": "Parolă uitată",
+            "reset": "Resetare parolă"
+          }
+        }
+      }
+    },
+    "main-product": {
+      "name": "Produs",
+      "settings": {
+        "show_breadcrumbs": {
+          "label": "Afișează calea de navigare"
+        },
+        "sticky_info": {
+          "label": "Informații despre produs fixe"
+        },
+        "media_ratio": {
+          "label": "Raportul imaginii",
+          "options": {
+            "square": "Pătrat",
+            "portrait": "Portret",
+            "landscape": "Peisaj"
+          }
+        }
+      },
+      "blocks": {
+        "title": {
+          "name": "Titlu"
+        },
+        "price": {
+          "name": "Preț"
+        },
+        "stock": {
+          "name": "Starea stocului",
+          "settings": {
+            "show_count": {
+              "label": "Afișează stocul rămas"
+            }
+          }
+        },
+        "buy_buttons": {
+          "name": "Buton de cumpărare"
+        },
+        "description": {
+          "name": "Descriere",
+          "settings": {
+            "show_heading": {
+              "label": "Afișează titlul"
+            }
+          }
+        },
+        "features": {
+          "name": "Caracteristicile categoriei"
+        },
+        "text": {
+          "name": "Text",
+          "settings": {
+            "text": {
+              "label": "Text"
+            }
+          }
+        }
+      }
+    },
+    "main-profile": {
+      "name": "Cont",
+      "settings": {
+        "show_balance": {
+          "label": "Afișează soldul"
+        },
+        "show_top_up": {
+          "label": "Afișează butonul de reîncărcare a soldului"
+        },
+        "show_wall": {
+          "label": "Peretele profilului"
+        }
+      }
+    },
+    "main-search": {
+      "name": "Căutare",
+      "settings": {
+        "limit": {
+          "label": "Număr maxim de rezultate"
+        }
+      }
+    },
+    "main-server": {
+      "name": "Magazin: categorii",
+      "settings": {
+        "show_breadcrumbs": {
+          "label": "Afișează calea de navigare"
+        },
+        "show_description": {
+          "label": "Descrierea categoriei"
+        },
+        "columns": {
+          "label": "Coloane"
+        }
+      }
+    },
+    "main-store": {
+      "name": "Magazin: produse",
+      "settings": {
+        "heading": {
+          "label": "Titlu"
+        },
+        "show_servers": {
+          "label": "Afișează serverele"
+        },
+        "featured_server": {
+          "label": "Server recomandat"
+        },
+        "show_status": {
+          "label": "Afișează numărul de jucători"
+        },
+        "columns": {
+          "label": "Coloane"
+        }
+      }
+    },
+    "multicolumn": {
+      "name": "Mai multe coloane",
+      "settings": {
+        "heading": {
+          "label": "Titlu"
+        },
+        "columns": {
+          "label": "Coloane"
+        },
+        "centered": {
+          "label": "Centrează titlul"
+        }
+      },
+      "blocks": {
+        "column": {
+          "name": "Coloană",
+          "settings": {
+            "icon": {
+              "label": "Pictogramă",
+              "options": {
+                "zap": "Fulger",
+                "shield": "Scut",
+                "clock": "Ceas",
+                "star": "Stea",
+                "chat": "Chat",
+                "server": "Server"
+              }
+            },
+            "title": {
+              "label": "Titlu"
+            },
+            "text": {
+              "label": "Text"
+            },
+            "link": {
+              "label": "Link"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Mai multe coloane"
+        }
+      }
+    },
+    "rich-text": {
+      "name": "Text formatat",
+      "settings": {
+        "heading": {
+          "label": "Titlu"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "button_label": {
+          "label": "Textul butonului"
+        },
+        "button_link": {
+          "label": "Linkul butonului"
+        },
+        "alignment": {
+          "label": "Aliniere",
+          "options": {
+            "left": "Stânga",
+            "center": "Centru"
+          }
+        },
+        "background": {
+          "label": "Fundal",
+          "options": {
+            "none": "Niciunul",
+            "muted": "Suprafață"
+          }
+        },
+        "narrow": {
+          "label": "Coloană îngustă"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Text formatat"
+        }
+      }
+    },
+    "stats": {
+      "name": "Statistici",
+      "settings": {
+        "heading": {
+          "label": "Titlu"
+        },
+        "show_online": {
+          "label": "Jucători online"
+        },
+        "show_members": {
+          "label": "Membri"
+        },
+        "show_sales": {
+          "label": "Vânzări"
+        },
+        "show_servers": {
+          "label": "Servere"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Statistici"
+        }
+      }
+    },
+    "video": {
+      "name": "Video",
+      "settings": {
+        "heading": {
+          "label": "Titlu"
+        },
+        "video": {
+          "label": "Link video",
+          "info": "Link YouTube, Vimeo sau .mp4"
+        },
+        "caption": {
+          "label": "Legendă"
+        },
+        "narrow": {
+          "label": "Coloană îngustă"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Video"
+        }
+      }
+    },
+    "main-order-complete": {
+      "name": "Rezultatul comenzii",
+      "settings": {
+        "show_items": {
+          "label": "Afișează produsele comandate"
+        },
+        "account_link": {
+          "label": "Linkul pasului următor",
+          "info": "Unde găsește cumpărătorul achiziția, de ex. /chest sau /licenses"
+        }
+      }
+    },
+    "shared": {
+      "muted_background": {
+        "label": "Fundal umbrit"
+      }
+    }
+  },
+  "settings_schema": {
+    "colors": {
+      "name": "Culori (mod luminos)",
+      "settings": {
+        "background": {
+          "label": "Fundal"
+        },
+        "surface": {
+          "label": "Suprafață"
+        },
+        "foreground": {
+          "label": "Text"
+        },
+        "muted": {
+          "label": "Text estompat"
+        },
+        "border": {
+          "label": "Bordură"
+        },
+        "primary": {
+          "label": "Principală"
+        },
+        "contrast": {
+          "label": "Text pe culoarea principală"
+        },
+        "accent": {
+          "label": "Accent"
+        },
+        "success": {
+          "label": "Succes"
+        },
+        "danger": {
+          "label": "Pericol"
+        }
+      }
+    },
+    "colors_dark": {
+      "name": "Culori (mod întunecat)",
+      "settings": {
+        "background": {
+          "label": "Fundal"
+        },
+        "surface": {
+          "label": "Suprafață"
+        },
+        "foreground": {
+          "label": "Text"
+        },
+        "muted": {
+          "label": "Text estompat"
+        },
+        "border": {
+          "label": "Bordură"
+        },
+        "primary": {
+          "label": "Principală"
+        },
+        "contrast": {
+          "label": "Text pe culoarea principală"
+        },
+        "accent": {
+          "label": "Accent"
+        }
+      }
+    },
+    "appearance": {
+      "name": "Aspect",
+      "settings": {
+        "color_scheme": {
+          "label": "Schemă de culori",
+          "options": {
+            "auto": "Ca pe dispozitiv",
+            "light": "Luminos",
+            "dark": "Întunecat"
+          }
+        }
+      }
+    },
+    "typography": {
+      "name": "Tipografie",
+      "settings": {
+        "font_body": {
+          "label": "Font pentru text",
+          "options": {
+            "system": "Font de sistem"
+          }
+        },
+        "font_heading": {
+          "label": "Font pentru titlu",
+          "options": {
+            "same": "La fel ca textul"
+          }
+        },
+        "base_size": {
+          "label": "Dimensiune de bază (px)"
+        },
+        "heading_scale": {
+          "label": "Scara titlurilor (%)"
+        }
+      }
+    },
+    "shape": {
+      "name": "Colțuri",
+      "settings": {
+        "radius": {
+          "label": "Rază carduri (px)"
+        },
+        "button_radius": {
+          "label": "Rază butoane (px)"
+        }
+      }
+    },
+    "spacing": {
+      "name": "Spațiere",
+      "settings": {
+        "section": {
+          "label": "Spațiere între secțiuni (px)"
+        },
+        "container": {
+          "label": "Lățimea paginii (px)"
+        },
+        "gutter": {
+          "label": "Margine laterală (px)"
+        }
+      }
+    },
+    "home": {
+      "name": "Prima pagină",
+      "settings": {
+        "featured_category": {
+          "label": "Categorie recomandată",
+          "info": "Secțiunea „Produse recomandate” afișează această categorie"
+        }
+      }
+    }
+  }
+}

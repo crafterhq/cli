@@ -1,0 +1,302 @@
+{
+  "general": {
+    "skip_to_content": "İçeriğe geç",
+    "menu": "Menü",
+    "main_menu": "Ana menü",
+    "close": "Kapat",
+    "theme_toggle": "Açık/koyu tema",
+    "view_all": "Tümü",
+    "read_more": "Devamı",
+    "back_home": "Ana sayfaya dön",
+    "website": "Web sitesi",
+    "video": "Video",
+    "social": {
+      "discord": "Discord",
+      "youtube": "YouTube"
+    },
+    "copy": "Kopyala",
+    "copied": "Kopyalandı"
+  },
+  "product": {
+    "add_to_cart": "Sepete ekle",
+    "added": "Sepete eklendi",
+    "sold_out": "Tükendi",
+    "in_stock": "Stokta",
+    "stock_left": "Kalan",
+    "sale": "İndirim",
+    "regular_price": "Normal fiyat",
+    "description": "Açıklama",
+    "empty": "Bu listede henüz ürün yok.",
+    "not_found": "Ürün bulunamadı",
+    "delivery_servers": "Teslim edildiği sunucular"
+  },
+  "cart": {
+    "title": "Sepet",
+    "empty": "Sepetin boş.",
+    "continue": "Alışverişe devam et",
+    "summary": "Sipariş özeti",
+    "subtotal": "Ara toplam",
+    "total": "Toplam",
+    "checkout": "Ödemeye geç",
+    "remove": "Kaldır",
+    "increase": "Adedi artır",
+    "decrease": "Adedi azalt",
+    "estimated": "Tahmini tutar; ödeme anında kesinleşir.",
+    "coupon": {
+      "label": "Kupon kodu",
+      "apply": "Uygula",
+      "applied": "Uygulanan kupon",
+      "remove": "{{ code }} kuponunu kaldır",
+      "discount": "İndirim ({{ code }})",
+      "free_product": "Siparişine hediye ürün eklenir.",
+      "removed": "{{ code }} kuponu artık geçerli olmadığı için kaldırıldı.",
+      "error": "Kupon uygulanamadı. Yeniden dene.",
+      "remove_error": "Kupon kaldırılamadı. Yeniden dene.",
+      "errors": {
+        "not_found": "Bu kupon kodu bulunamadı.",
+        "inactive": "Bu kupon şu anda geçerli değil.",
+        "usage_limit_reached": "Bu kuponun kullanım sınırı doldu.",
+        "already_used_by_user": "Bu kuponu daha önce kullandın.",
+        "not_assigned_to_user": "Bu kupon hesabına tanımlı değil.",
+        "cart_total_below_minimum": "Bu kupon için sepet tutarı en az {{ amount }} olmalı.",
+        "invalid_for_product": "Bu kupon sepetindeki ürünler için geçerli değil.",
+        "invalid_type": "Bu kupon bu siparişte kullanılamaz."
+      }
+    }
+  },
+  "store": {
+    "title": "Mağaza",
+    "no_servers": "Henüz sunucu eklenmemiş.",
+    "no_categories": "Bu sunucuda henüz kategori yok.",
+    "players_online": "Çevrimiçi",
+    "filter": "Ürünleri filtrele",
+    "sort": "Sırala",
+    "sort_default": "Önerilen",
+    "sort_price_asc": "Fiyat: artan",
+    "sort_price_desc": "Fiyat: azalan",
+    "sort_name": "Ada göre",
+    "price_min": "En düşük fiyat",
+    "price_max": "En yüksek fiyat",
+    "apply": "Uygula",
+    "reset": "Temizle",
+    "product_count": "Ürün",
+    "servers": "Sunucular",
+    "categories": "Kategoriler",
+    "all_products": "Tüm ürünler",
+    "sort_newest": "En yeni",
+    "pagination": "Sayfalar",
+    "previous_page": "Önceki",
+    "next_page": "Sonraki"
+  },
+  "auth": {
+    "login_title": "Giriş yap",
+    "register_title": "Kayıt ol",
+    "username": "Kullanıcı adı",
+    "email": "E-posta",
+    "password": "Şifre",
+    "confirm_password": "Şifre (tekrar)",
+    "new_password": "Yeni şifre",
+    "submit_login": "Giriş yap",
+    "submit_register": "Hesap oluştur",
+    "no_account": "Hesabın yok mu?",
+    "have_account": "Zaten hesabın var mı?",
+    "forgot": "Şifremi unuttum",
+    "forgot_title": "Şifreni sıfırla",
+    "forgot_text": "Hesabına bağlı e-posta adresini yaz, sıfırlama bağlantısı gönderelim.",
+    "send_link": "Bağlantı gönder",
+    "reset_title": "Yeni şifre belirle",
+    "reset_submit": "Şifreyi kaydet",
+    "back_to_login": "Girişe dön",
+    "or": "ya da",
+    "continue_with": "Devam et:",
+    "success_forgot": "E-posta adresin kayıtlıysa sıfırlama bağlantısı gönderildi.",
+    "success_reset": "Şifren güncellendi. Giriş sayfasına yönlendiriliyorsun.",
+    "error_generic": "İşlem tamamlanamadı. Bilgileri kontrol edip yeniden dene.",
+    "logout": "Çıkış yap",
+    "microsoft": "Microsoft ile giriş yap",
+    "microsoft_hint": "Minecraft: Java Edition hesabınla giriş yap. Teslimat doğrulanmış hesabına yapılır.",
+    "microsoft_bedrock_hint": "Bedrock oyuncuları Xbox hesabıyla girebilir.",
+    "connected": "Bağlandı: {{ username }}"
+  },
+  "account": {
+    "title": "Hesabım",
+    "guest": "Profili görmek için giriş yap",
+    "member_since": "Üyelik:",
+    "balance": "Bakiye",
+    "top_up": "Bakiye yükle",
+    "wall": "Profil duvarı",
+    "no_wall": "Henüz mesaj yok."
+  },
+  "blog": {
+    "title": "Blog",
+    "empty": "Henüz yazı yok.",
+    "not_found": "Yazı bulunamadı.",
+    "by": "Yazan:",
+    "back": "Tüm yazılar"
+  },
+  "forum": {
+    "title": "Forum",
+    "topics": "Konu",
+    "replies": "Cevap",
+    "views": "Görüntülenme",
+    "empty": "Henüz forum kategorisi yok.",
+    "no_topics": "Bu kategoride henüz konu yok.",
+    "not_found": "Konu bulunamadı.",
+    "pinned": "Sabit",
+    "locked": "Kilitli",
+    "login_to_reply": "Cevap yazmak için giriş yap"
+  },
+  "help": {
+    "title": "Yardım",
+    "empty": "Yardım merkezi henüz boş.",
+    "faq": "Sık sorulan sorular",
+    "no_articles": "Bu kategoride henüz makale yok."
+  },
+  "search": {
+    "title": "Ara",
+    "placeholder": "Ürün ara",
+    "submit": "Ara",
+    "hint": "Aramak istediğin ürünün adını yaz.",
+    "empty": "Aramana uyan ürün bulunamadı."
+  },
+  "stats": {
+    "online": "Çevrimiçi oyuncu",
+    "members": "Üye",
+    "sales": "Satış",
+    "servers": "Sunucu"
+  },
+  "page": {
+    "empty": "Sayfa içeriği bulunamadı."
+  },
+  "errors": {
+    "not_found_title": "Sayfa bulunamadı",
+    "not_found_text": "Aradığın sayfa taşınmış ya da silinmiş olabilir.",
+    "server_title": "Bir şeyler ters gitti",
+    "server_text": "Sayfayı şu anda gösteremiyoruz. Birazdan yeniden dene.",
+    "maintenance_title": "Bakımdayız",
+    "maintenance_text": "Mağaza kısa bir süre için bakımda. Birazdan yeniden dene."
+  },
+  "cookie": {
+    "label": "Çerez bildirimi",
+    "text": "Sitenin çalışması için gerekli çerezleri kullanıyoruz.",
+    "policy": "Ayrıntılar",
+    "accept": "Tamam"
+  },
+  "localization": {
+    "language": "Dil",
+    "currency": "Para birimi",
+    "search_currency": "Para birimi ara",
+    "no_results": "Para birimi bulunamadı"
+  },
+  "content": {
+    "announcement": "Bu hafta sonu tüm rütbelerde %20 indirim",
+    "custom_html": "<p>Özel içerik</p>",
+    "faq": {
+      "heading": "Sıkça sorulan sorular",
+      "delivery_question": "Teslimat ne kadar sürer?",
+      "delivery_answer": "<p>Ürünler ödemeniz onaylanır onaylanmaz oyun içinde teslim edilir.</p>",
+      "refund_question": "İade alabilir miyim?",
+      "refund_answer": "<p>Kullanılmamış ürünler 14 gün içinde iade edilebilir.</p>",
+      "payment_question": "Hangi ödeme yöntemleri var?",
+      "payment_answer": "<p>Kartla ya da bakiyenizle ödeyebilirsiniz.</p>",
+      "when_delivered_question": "Ürün ne zaman teslim edilir?"
+    },
+    "featured_products": "Öne çıkan ürünler",
+    "common": {
+      "store": "Mağaza",
+      "all_products": "Tüm ürünler",
+      "cart": "Sepet",
+      "search": "Ara",
+      "blog": "Blog",
+      "forum": "Forum",
+      "help": "Yardım",
+      "contact": "İletişim"
+    },
+    "footer": {
+      "text": "<p>Oyuncular için hızlı ve güvenli bir mağaza.</p>",
+      "community": "Topluluk",
+      "follow_us": "Bizi takip edin"
+    },
+    "about": {
+      "heading": "Hakkımızda",
+      "text": "<p>Topluluğumuza adil, hızlı ve güvenli bir oyun deneyimi sunuyoruz.</p>"
+    },
+    "hero": {
+      "heading": "Sunucumuza hoş geldin",
+      "subheading": "Rütbeler, kasalar ve daha fazlası <strong>anında</strong> teslim.",
+      "shop_button": "Mağazaya git",
+      "join_server": "Sunucuya katıl",
+      "how_to_join": "Nasıl katılırım?"
+    },
+    "events": {
+      "heading": "Her gün yeni etkinlikler",
+      "text": "<p>Turnuvalar, sezon ödülleri ve topluluk etkinlikleri sunucuyu hep canlı tutar.</p>",
+      "button": "Etkinlikler"
+    },
+    "announcements": "Duyurular",
+    "cart_note": "<p>Ödemeler CrafterPayments ile güvenle işlenir.</p>",
+    "product": {
+      "delivery_text": "<p>Ödemeden sonra ürün oyun içinde otomatik olarak teslim edilir.</p>",
+      "before_you_buy": "Satın almadan önce"
+    },
+    "features": {
+      "heading": "Neden biz?",
+      "instant_delivery": "Anında teslimat",
+      "instant_delivery_text": "Ürünler ödemeden sonra oyun içinde otomatik olarak teslim edilir.",
+      "secure_payments": "Güvenli ödeme",
+      "secure_payments_text": "Ödemeler CrafterPayments ile korunur.",
+      "live_support": "Canlı destek",
+      "live_support_text": "Ekibimiz destek taleplerini her gün yanıtlar.",
+      "always_open": "7/24 erişim",
+      "always_open_text": "Mağaza her zaman açık."
+    },
+    "video": {
+      "heading": "Sunucu fragmanı"
+    },
+    "help": {
+      "heading": "Yanıt bulamadınız mı?",
+      "text": "<p>Destek ekibimize talep açabilirsiniz.</p>",
+      "button": "Destek talebi aç"
+    },
+    "contact": {
+      "heading": "Bize ulaşın",
+      "support_title": "Destek talebi",
+      "support_text": "Siparişinizle ilgili sorular için destek talebi açın.",
+      "help_title": "Yardım merkezi",
+      "help_text": "Sıkça sorulan soruların yanıtları."
+    },
+    "blog": {
+      "more_posts": "Diğer yazılar"
+    },
+    "order": {
+      "account_label": "Hesabıma git"
+    }
+  },
+  "formats": {
+    "date": "%d.%m.%Y"
+  },
+  "order": {
+    "complete_title": "Siparişin için teşekkürler",
+    "complete_text": "Ödemen alındı.",
+    "processing_title": "Ödemen işleniyor",
+    "processing_text": "Ödeme onaylanınca bu sayfa kendiliğinden güncellenir.",
+    "not_completed_title": "Siparişin tamamlanmadı",
+    "not_completed_text": "Ödeme alınmadı. Sepetine dönüp yeniden deneyebilirsin.",
+    "invalid_title": "Sipariş bulunamadı",
+    "invalid_text": "Bu sipariş bağlantısı geçersiz ya da süresi dolmuş.",
+    "test_mode": "Test modu",
+    "test_mode_text": "Bu bir test siparişiydi; gerçek ödeme alınmadı.",
+    "number": "Sipariş numarası",
+    "date": "Tarih",
+    "items": "Ürünler",
+    "total": "Toplam",
+    "back_to_cart": "Sepete dön",
+    "delivery": {
+      "pending": "Teslimat sürüyor",
+      "delivered": "Teslim edildi",
+      "needs_review": "Teslimat inceleniyor",
+      "failed": "Teslimat başarısız oldu. Ekibimize bildirildi.",
+      "refunded": "İade edildi"
+    }
+  }
+}

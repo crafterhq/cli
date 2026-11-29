@@ -1,0 +1,80 @@
+{
+  "sections": {
+    "pricing-plans": {
+      "name": "요금제",
+      "settings": {
+        "note": {
+          "label": "요금제 아래 안내"
+        },
+        "show_details_link": {
+          "label": "상품 페이지 링크"
+        }
+      },
+      "blocks": {
+        "plan": {
+          "name": "요금제",
+          "settings": {
+            "title": {
+              "info": "비워 두면 상품명"
+            },
+            "period": {
+              "label": "결제 주기 표시"
+            },
+            "features": {
+              "label": "기능",
+              "info": "한 줄에 기능 하나"
+            },
+            "badge": {
+              "label": "배지"
+            },
+            "highlight": {
+              "label": "이 요금제 강조"
+            }
+          }
+        }
+      }
+    },
+    "main-licenses": {
+      "name": "라이선스 및 다운로드",
+      "settings": {
+        "files_limit": {
+          "label": "라이선스별 표시 버전 수"
+        },
+        "support_link": {
+          "label": "지원 링크"
+        }
+      }
+    },
+    "changelog": {
+      "name": "릴리스 노트",
+      "settings": {
+        "limit": {
+          "label": "표시할 릴리스 수"
+        },
+        "mark_latest": {
+          "label": "최신 릴리스 표시"
+        },
+        "all_link": {
+          "label": "'모든 릴리스' 링크"
+        }
+      },
+      "blocks": {
+        "release": {
+          "name": "릴리스",
+          "settings": {
+            "version": {
+              "label": "버전"
+            },
+            "date": {
+              "label": "릴리스 날짜",
+              "info": "입력한 그대로 표시. 예: 2026-11-27"
+            },
+            "notes": {
+              "label": "릴리스 노트"
+            }
+          }
+        }
+      }
+    }
+  }
+}

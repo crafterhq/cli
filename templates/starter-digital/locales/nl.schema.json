@@ -1,0 +1,80 @@
+{
+  "sections": {
+    "pricing-plans": {
+      "name": "Prijsabonnementen",
+      "settings": {
+        "note": {
+          "label": "Opmerking onder de abonnementen"
+        },
+        "show_details_link": {
+          "label": "Link naar de productpagina"
+        }
+      },
+      "blocks": {
+        "plan": {
+          "name": "Abonnement",
+          "settings": {
+            "title": {
+              "info": "Leeg: productnaam"
+            },
+            "period": {
+              "label": "Label voor de periode"
+            },
+            "features": {
+              "label": "Functies",
+              "info": "Eén functie per regel"
+            },
+            "badge": {
+              "label": "Badge"
+            },
+            "highlight": {
+              "label": "Dit abonnement uitlichten"
+            }
+          }
+        }
+      }
+    },
+    "main-licenses": {
+      "name": "Licenties en downloads",
+      "settings": {
+        "files_limit": {
+          "label": "Versies per licentie"
+        },
+        "support_link": {
+          "label": "Supportlink"
+        }
+      }
+    },
+    "changelog": {
+      "name": "Release notes",
+      "settings": {
+        "limit": {
+          "label": "Aantal versies"
+        },
+        "mark_latest": {
+          "label": "Nieuwste versie markeren"
+        },
+        "all_link": {
+          "label": "Link 'Alle versies'"
+        }
+      },
+      "blocks": {
+        "release": {
+          "name": "Versie",
+          "settings": {
+            "version": {
+              "label": "Versie"
+            },
+            "date": {
+              "label": "Releasedatum",
+              "info": "Wordt getoond zoals ingevoerd, bijv. 2026-11-27"
+            },
+            "notes": {
+              "label": "Release notes"
+            }
+          }
+        }
+      }
+    }
+  }
+}

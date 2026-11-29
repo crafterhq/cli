@@ -1,114 +1,92 @@
-import { Command } from '@oclif/core';
-import { ApiService } from '../services/api.service';
-import { ConfigService } from '../services/config.service';
+import { Flags } from '@oclif/core';
 import chalk from 'chalk';
-import ora from 'ora';
-import * as http from 'http';
 import open from 'open';
-import { URL } from 'url';
+import { BaseCommand } from '../base-command';
+import { startLoopbackServer } from '../auth/loopback';
+import { resolveLoginPageUrl } from '../auth/consent-url';
+import { buildAuthorizeUrl, codeChallengeS256, generateCodeVerifier, generateState, parseScopes } from '../auth/pkce';
+import { exchangeAuthorizationCode, sessionFromTokenResponse } from '../auth/session';
+import { CredentialStore } from '../auth/token-store';
+import { CliError } from '../lib/errors';
+import { m } from '../lib/i18n';
+import { ConfigService } from '../services/config.service';
 
-export default class Login extends Command {
-    static description = 'Log in through the browser';
+export default class Login extends BaseCommand<typeof Login> {
+    static description = m(
+        'Tarayıcıyla giriş yapar (yerel dönüş + PKCE). Token işletim sisteminin anahtar zincirinde, yoksa 0600 izinli dosyada saklanır.',
+        'Log in with your browser (loopback + PKCE). The token is stored in the OS keychain, or in a 0600 file if there is none.',
+    );
+
+    static examples = ['<%= config.bin %> login', '<%= config.bin %> login --store <websiteId>', '<%= config.bin %> login --scope themes:read themes:write themes:publish', '<%= config.bin %> login --env dev'];
+
+    static flags = {
+        store: Flags.string({ char: 's', description: m('Onay ekranında ön seçili mağaza', 'Store to preselect on the consent screen') }),
+        scope: Flags.string({ multiple: true, description: m('İstenen kapsamlar (varsayılan: themes:read themes:write)', 'Requested scopes (default: themes:read themes:write)') }),
+        'no-browser': Flags.boolean({ description: m('Tarayıcıyı açma, yalnızca adresi yaz', 'Do not open the browser, only print the URL') }),
+    };
 
     async run() {
-        const spinner = ora('Waiting for login...').start();
+        const env = await this.environment();
+        if (process.env.CRAFTER_TOKEN) {
+            this.warn(m('CRAFTER_TOKEN tanımlı; komutlar giriş yerine bu token\'ı kullanır.', 'CRAFTER_TOKEN is set; commands use it instead of the login session.'));
+        }
+        let scopes: string[];
+        try {
+            scopes = parseScopes(this.flags.scope);
+        } catch (e: any) {
+            throw new CliError('invalid_scope', m(`Bilinmeyen kapsam: ${e.message}`, `Unknown scope: ${e.message}`));
+        }
 
-        // 1. Create a local server to listen for callback
-        const server = http.createServer();
-
-        return new Promise<void>((resolve, reject) => {
-            server.listen(0, '127.0.0.1', async () => {
-                const address = server.address() as any;
-                const port = address.port;
-
-                try {
-                    const api = await ApiService.getInstance();
-
-                    // 2. Get login URL from backend
-                    const response = await api.get(`/auth/cli?port=${port}`);
-                    
-                    const apiUrl = await ConfigService.getApiUrl();
-                    let fallbackUrl = `https://crafter.net.tr/auth/cli?port=${port}`;
-                    if (apiUrl.includes('localhost') || apiUrl.includes('127.0.0.1')) {
-                        fallbackUrl = `http://localhost:3000/auth/cli?port=${port}`;
-                    }
-                    
-                    const loginUrl = response.data?.authUrl || fallbackUrl;
-
-                    spinner.info(`Please log in through the browser.`);
-
-                    // 3. Open browser
-                    await open(loginUrl);
-                    spinner.start('Waiting for a response from the browser...');
-                } catch (error: any) {
-                    server.close();
-                    spinner.fail(chalk.red('Could not start the login.'));
-                    reject(error);
-                }
+        const pageUrl = await resolveLoginPageUrl(env, this.locale, this.transport);
+        const verifier = generateCodeVerifier();
+        const state = generateState();
+        const loopback = await startLoopbackServer(state);
+        try {
+            const url = buildAuthorizeUrl({
+                pageUrl,
+                redirectUri: loopback.redirectUri,
+                codeChallenge: codeChallengeS256(verifier),
+                state,
+                scopes,
+                store: this.flags.store ?? env.store,
             });
+            this.info(m('Tarayıcıda Crafter giriş sayfası açılıyor. Açılmazsa bu adrese gidin:', 'Opening the Crafter login page in your browser. If it does not open, go to:'));
+            this.info(chalk.cyan(url));
+            if (!this.flags['no-browser']) {
+                await open(url).catch(() => undefined);
+            }
+            const spinner = this.spinner(m('Tarayıcıda onay bekleniyor...', 'Waiting for approval in the browser...')).start();
+            let code: string;
+            try {
+                code = (await loopback.waitForCode()).code;
+            } catch (e) {
+                spinner.fail();
+                throw e;
+            }
+            spinner.text = m('Token alınıyor...', 'Getting the token...');
+            const data = await exchangeAuthorizationCode(this.transport, env.apiUrl, { code, codeVerifier: verifier, redirectUri: loopback.redirectUri });
+            const session = sessionFromTokenResponse(env.apiUrl, data);
+            const storage = await new CredentialStore().save(session);
+            // Full session tokens left over from 1.x are no longer used
+            await ConfigService.clearLegacyTokens();
+            const preferred = this.flags.store ?? (session.stores?.length === 1 ? session.stores[0].id : undefined);
+            if (preferred && session.stores?.some((s) => s.id === preferred)) await ConfigService.setDefaultStore(env.apiUrl, preferred);
+            spinner.succeed(m(`Giriş yapıldı: ${session.user?.username ?? session.user?.id ?? ''}`, `Logged in as ${session.user?.username ?? session.user?.id ?? ''}`));
 
-            server.on('request', async (req, res) => {
-                res.setHeader('Access-Control-Allow-Origin', '*');
-                res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
-                res.setHeader('Access-Control-Allow-Headers', '*');
-
-                if (req.method === 'OPTIONS') {
-                    res.writeHead(204);
-                    res.end();
-                    return;
-                }
-
-                const url = new URL(req.url || '', `http://${req.headers.host}`);
-
-                if (url.pathname === '/callback') {
-                    const accessToken = url.searchParams.get('accessToken');
-                    const refreshToken = url.searchParams.get('refreshToken');
-                    let userId = url.searchParams.get('userId');
-
-                    if (accessToken && refreshToken) {
-                        // Save the tokens first so ApiService can use them through the interceptor
-                        await ConfigService.setConfig({
-                            accessToken,
-                            refreshToken,
-                            userId: userId || undefined
-                        });
-
-                        try {
-                            const api = await ApiService.getInstance();
-                            const userResponse = await api.get('/users/me');
-                            const user = userResponse.data;
-                            
-                            // Update the user ID
-                            await ConfigService.setConfig({
-                                accessToken,
-                                refreshToken,
-                                userId: user.id
-                            });
-
-                            spinner.succeed(chalk.green(`Logged in! Welcome, ${user.name} ${user.surname}`));
-                        } catch (e) {
-                            spinner.succeed(chalk.green('Logged in!'));
-                        }
-
-                        res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-                        res.end('<h1>Login successful!</h1><p>You can return to the CLI now.</p><script>setTimeout(() => window.close(), 3000)</script>');
-
-                        server.close();
-                        resolve();
-                    } else {
-                        res.writeHead(400);
-                        res.end('Login failed: could not get tokens.');
-                        spinner.fail(chalk.red('Login failed: could not get tokens.'));
-                        server.close();
-                        reject(new Error('Tokens not found in callback'));
-                    }
-                }
-            });
-
-            server.on('error', (err) => {
-                spinner.fail(chalk.red('Server error!'));
-                reject(err);
-            });
-        });
+            this.log(chalk.dim(m(`Kapsamlar: ${session.scope}`, `Scopes: ${session.scope}`)));
+            this.log(chalk.dim(m(`Saklama: ${storage === 'keychain' ? 'anahtar zinciri' : 'dosya (0600)'}`, `Storage: ${storage === 'keychain' ? 'keychain' : 'file (0600)'}`)));
+            for (const s of session.stores ?? []) this.log(`  ${s.name} ${chalk.dim(`${s.url} (${s.id})`)}`);
+            return {
+                success: true,
+                user: session.user,
+                scopes: session.scope.split(' ').filter(Boolean),
+                stores: session.stores ?? [],
+                storage,
+                environment: env.name ?? null,
+                apiUrl: env.apiUrl,
+            };
+        } finally {
+            loopback.close();
+        }
     }
 }

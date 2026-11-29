@@ -1,0 +1,92 @@
+import { Flags } from '@oclif/core';
+import chalk from 'chalk';
+import * as fs from 'fs-extra';
+import * as path from 'path';
+import { BaseCommand } from '../../base-command';
+import { m } from '../../lib/i18n';
+import { MANIFEST_FILE } from '../../utils/manifest';
+import { themeApi } from '../../theme/api';
+import { forceFlag, storeFlag, themeFlag } from '../../theme/flags';
+import { assertThemeFolder } from '../../theme/guard';
+import { isSafeRelativeKey, selectLocalFiles } from '../../theme/local';
+import { chunkBySize, hashLocalFiles, LIMITS, planPull, sha256Hex, themeFileAbsPath } from '../../theme/sync';
+
+export default class ThemePull extends BaseCommand<typeof ThemePull> {
+    static description = m(
+        'Tema dosyalarını sunucudan indirir (hash farkı: yalnızca farklı olanlar). Editörde yapılan değişiklikleri koda çekmek için: --only "templates/*.json".',
+        'Download theme files from the server (hash diff: only differing files). To bring editor changes into code: --only "templates/*.json".',
+    );
+
+    static examples = ['<%= config.bin %> theme pull --theme live', '<%= config.bin %> theme pull --theme development --only "templates/*.json"'];
+
+    static flags = {
+        store: storeFlag,
+        theme: themeFlag,
+        only: Flags.string({ multiple: true, description: m('Yalnızca bu desenlere uyan dosyalar', 'Only files matching these patterns') }),
+        ignore: Flags.string({ multiple: true, description: m('Bu desenlere uyan dosyaları atla', 'Skip files matching these patterns') }),
+        delete: Flags.boolean({ description: m('Sunucuda olmayan yerel dosyaları sil', 'Delete local files that are not on the server') }),
+        // Reading the live theme is allowed; the flag is accepted so the same command line as push works
+        'allow-live': Flags.boolean({ hidden: true }),
+        force: forceFlag,
+    };
+
+    async run() {
+        // Never pulls into the CLI repo; since --delete removes local files the folder must be a theme (first pull into an empty folder is allowed)
+        assertThemeFolder(this.projectDir, { requireTheme: this.flags.delete });
+        const env = await this.environment();
+        const api = await this.api();
+        const storeId = await this.resolveStore(this.flags.store);
+        const theme = await this.resolveTheme(storeId, this.flags.theme);
+
+        const spinner = this.spinner(m('Dosyalar karşılaştırılıyor...', 'Comparing files...')).start();
+        const remote = await themeApi.listFiles(api, storeId, theme.id);
+        const selection = await selectLocalFiles(this.projectDir, env, this.flags, { includeManifest: true });
+        const local = await hashLocalFiles(this.projectDir, selection.files);
+        const unsafe = remote.files.filter((f) => !isSafeRelativeKey(f.path)).map((f) => f.path);
+        const plan = planPull(remote.files.filter((f) => isSafeRelativeKey(f.path)), local, selection.filter, this.flags.delete);
+
+        const written: string[] = [];
+        const skipped: string[] = [];
+        for (const part of chunkBySize(plan.download, LIMITS.readPaths, LIMITS.batchBytes)) {
+            spinner.text = m(`İndiriliyor ${written.length}/${plan.download.length}`, `Downloading ${written.length}/${plan.download.length}`);
+            const res = await themeApi.read(api, storeId, theme.id, part.map((f) => f.path));
+            for (const file of res.files) {
+                if (!isSafeRelativeKey(file.path)) continue;
+                const buf = Buffer.from(file.content, 'base64');
+                if (file.sha256 && sha256Hex(buf) !== file.sha256) {
+                    skipped.push(file.path);
+                    continue;
+                }
+                const abs = themeFileAbsPath(this.projectDir, file.path);
+                // crafter-manifest.json is the theme's identity: it changes only with confirmation
+                if (file.path === MANIFEST_FILE && (await fs.pathExists(abs))) {
+                    spinner.stop();
+                    const ok = this.flags.force || (await this.confirm(m(`${MANIFEST_FILE} sunucudakiyle farklı. Üzerine yazılsın mı?`, `${MANIFEST_FILE} differs from the server. Overwrite it?`)));
+                    spinner.start();
+                    if (!ok) {
+                        skipped.push(file.path);
+                        continue;
+                    }
+                }
+                await fs.ensureDir(path.dirname(abs));
+                await fs.writeFile(abs, buf);
+                written.push(file.path);
+            }
+        }
+
+        let removed: string[] = [];
+        if (plan.deleteLocal.length > 0) {
+            spinner.stop();
+            const ok = this.flags.force || (await this.confirm(m(`Sunucuda olmayan ${plan.deleteLocal.length} yerel dosya silinsin mi?`, `Delete ${plan.deleteLocal.length} local file(s) that are not on the server?`)));
+            if (ok) {
+                for (const key of plan.deleteLocal) await fs.remove(themeFileAbsPath(this.projectDir, key));
+                removed = plan.deleteLocal;
+            }
+            spinner.start();
+        }
+        spinner.succeed(m(`"${theme.name}": ${written.length} indirildi, ${removed.length} silindi (rev ${remote.rev}).`, `"${theme.name}": ${written.length} downloaded, ${removed.length} deleted (rev ${remote.rev}).`));
+        for (const p of skipped) this.info(chalk.yellow(m(`Atlandı: ${p}`, `Skipped: ${p}`)));
+        for (const p of unsafe) this.info(chalk.yellow(m(`Güvensiz yol, yazılmadı: ${p}`, `Unsafe path, not written: ${p}`)));
+        return { theme: { id: theme.id, name: theme.name, role: theme.role }, rev: remote.rev, downloaded: written, deleted: removed, skipped };
+    }
+}

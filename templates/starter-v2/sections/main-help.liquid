@@ -1,0 +1,52 @@
+{%- comment -%} /help: help center. Data: `helpCenter` ({ categories, items, faqs }). {%- endcomment -%}
+{%- assign s = section.settings -%}
+{%- assign default_heading = 'help.title' | t -%}
+<div class="section">
+  <div class="container">
+    <div class="section-heading"><h1>{{ s.heading | default: default_heading }}</h1></div>
+    {%- if helpCenter.categories.size > 0 -%}
+      <div class="grid grid--3">
+        {%- for help_category in helpCenter.categories -%}
+          {%- if help_category.isActive != false -%}
+            <a class="card card--link" href="/help/category/{{ help_category.id }}">
+              <div class="card__body"><h2 class="h3">{{ help_category.name }}</h2>{%- if help_category.description != blank -%}<p class="muted">{{ help_category.description }}</p>{%- endif -%}</div>
+            </a>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- else -%}
+      <p class="empty">{{ 'help.empty' | t }}</p>
+    {%- endif -%}
+    {%- if s.show_faqs and helpCenter.faqs.size > 0 -%}
+      <h2 class="h3" style="margin-top: 2.5rem;">{{ 'help.faq' | t }}</h2>
+      <div class="faq">
+        {%- for faq in helpCenter.faqs -%}
+          {%- if faq.isActive != false -%}
+            <details><summary>{{ faq.question | lexical_text }}</summary><div class="rte">{{ faq.answer | lexical_html }}</div></details>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main-help.name",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.main-help.settings.heading.label",
+      "default": "t:content.common.help"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_faqs",
+      "label": "t:sections.main-help.settings.show_faqs.label",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

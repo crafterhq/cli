@@ -1,0 +1,12 @@
+{%- comment -%}
+  Dates in one place. The format comes from the locale (`formats.date`), so every language gets its own order of day,
+  month and year; month names are not used because the engine's `date` filter writes them in English.
+  Usage: {% render 'date', value: post.createdAt %}           ISO string or seconds
+         {% render 'date', value: punishment.start, ms: true %} milliseconds (game plugins)
+{%- endcomment -%}
+{%- if value != blank -%}
+  {%- assign date_format = 'formats.date' | t -%}
+  {%- assign date_value = value -%}
+  {%- if ms -%}{%- assign date_value = value | divided_by: 1000 -%}{%- endif -%}
+  <time datetime="{{ date_value | date: '%Y-%m-%d' }}">{{ date_value | date: date_format }}</time>
+{%- endif -%}

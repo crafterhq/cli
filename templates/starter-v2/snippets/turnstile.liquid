@@ -1,0 +1,11 @@
+{%- comment -%}
+  Cloudflare Turnstile verification: if Turnstile is on in the store's Security settings, the backend requires a token
+  on sign-in, sign-up and password forms. The site key comes from the engine (website.turnstile_site_key; nil when off,
+  nothing is rendered). Inside the form, before the submit button: {% render 'turnstile' %}
+  The response field is added to the form data under the name the backend expects (turnstileToken); theme.js resets
+  the widget on error.
+{%- endcomment -%}
+{%- if website.turnstile_site_key != blank -%}
+  <div class="cf-turnstile" data-sitekey="{{ website.turnstile_site_key }}" data-response-field-name="turnstileToken" data-language="{{ request.locale.iso_code | default: 'auto' }}"></div>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+{%- endif -%}

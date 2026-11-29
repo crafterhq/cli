@@ -1,0 +1,63 @@
+{%- comment -%}
+  /search?q=: results come from the server (`search`: terms, performed, results_count, products, posts). No JS needed.
+  Product cards link to the product page via product.url; blog posts are listed separately.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign query = search.terms | default: request.searchParams.q | default: ''
+-%}
+<div class="section">
+  <div class="container">
+    <div class="section-heading"><h1>{{ 'search.title' | t }}</h1></div>
+    <form class="filters" action="{{ '/search' | locale_url }}" method="get" role="search">
+      <div class="field" style="flex: 1;">
+        <label for="SearchInput" class="visually-hidden">{{ 'search.placeholder' | t }}</label>
+        <input class="input" id="SearchInput" type="search" name="q" value="{{ query }}" placeholder="{{ 'search.placeholder' | t }}" autocomplete="off">
+      </div>
+      <button class="button button--primary" type="submit">{{ 'search.submit' | t }}</button>
+    </form>
+    <div aria-live="polite">
+      {%- if search.performed -%}
+        {%- if search.results_count > 0 -%}
+          {%- if search.products.size > 0 -%}
+            <div class="grid grid--4">
+              {%- for product in search.products limit: s.limit -%}
+                {% render 'product-card', product: product %}
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+          {%- if search.posts.size > 0 -%}
+            <div class="section-heading" style="margin-top: 2rem;"><h2>{{ 'blog.title' | t }}</h2></div>
+            <div class="grid grid--3">
+              {%- for post in search.posts -%}
+                {% render 'post-card', post: post, show_excerpt: true, show_date: true %}
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+        {%- else -%}
+          <p class="empty">{{ 'search.empty' | t }}</p>
+        {%- endif -%}
+      {%- else -%}
+        <p class="empty">{{ 'search.hint' | t }}</p>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main-search.name",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "range",
+      "id": "limit",
+      "label": "t:sections.main-search.settings.limit.label",
+      "min": 4,
+      "max": 48,
+      "step": 4,
+      "default": 12
+    }
+  ]
+}
+{% endschema %}

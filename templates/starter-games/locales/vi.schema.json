@@ -1,0 +1,78 @@
+{
+  "sections": {
+    "server-list": {
+      "name": "Danh sách máy chủ",
+      "settings": {
+        "show_address": {
+          "label": "Địa chỉ máy chủ kèm nút sao chép"
+        },
+        "show_game": {
+          "label": "Hiển thị trò chơi"
+        }
+      }
+    },
+    "rank-tiers": {
+      "name": "Cấp bậc và trang trí",
+      "settings": {
+        "category": {
+          "info": "Để trống: tất cả sản phẩm của cửa hàng"
+        },
+        "show_images": {
+          "label": "Hiển thị hình ảnh"
+        },
+        "show_description": {
+          "label": "Hiển thị mô tả"
+        }
+      }
+    },
+    "main-chest": {
+      "name": "Rương",
+      "settings": {
+        "show_used": {
+          "label": "Hiển thị vật phẩm đã dùng"
+        }
+      }
+    },
+    "main-vote": {
+      "name": "Bình chọn"
+    },
+    "main-punishments": {
+      "name": "Hình phạt",
+      "settings": {
+        "show_filters": {
+          "label": "Bộ lọc theo loại"
+        },
+        "show_staff": {
+          "label": "Hiển thị quản trị viên"
+        }
+      }
+    },
+    "discord-widget": {
+      "name": "Discord",
+      "settings": {
+        "invite_url": {
+          "label": "Liên kết mời"
+        },
+        "server_id": {
+          "label": "ID máy chủ cho widget",
+          "info": "Bật widget trong cài đặt máy chủ Discord rồi dán ID máy chủ. Để trống để ẩn widget."
+        },
+        "widget_theme": {
+          "label": "Giao diện widget",
+          "options": {
+            "dark": "Tối",
+            "light": "Sáng"
+          }
+        }
+      }
+    },
+    "player-account": {
+      "name": "Tài khoản Minecraft",
+      "settings": {
+        "show_uuid": {
+          "label": "Hiển thị UUID kèm nút sao chép"
+        }
+      }
+    }
+  }
+}
