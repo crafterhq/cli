@@ -62,6 +62,10 @@ and are not uploaded to stores.
 Downloads: links are short-lived and created on click with `Crafter.licenses.download(id)` (assets/digital.js);
 never print or cache a download URL in Liquid.
 
+Account data export: main-profile shows a "Download your data" link (`account.data_export`) to
+`{{ customer.data_export_url }}` (the GDPR export page, `/profile/data-export`) only when the storefront sets it. Keep
+the link on the account page and keep the `if`; do not build your own export or print other customer data for it.
+
 Use only objects the storefront provides (see the theme v2 docs and the comment at the top of each section). Do not
 invent objects or fields; if something is missing, leave it out and note it.
 

@@ -125,7 +125,8 @@
     "balance": "Balance",
     "top_up": "Top up balance",
     "wall": "Profile wall",
-    "no_wall": "No messages yet."
+    "no_wall": "No messages yet.",
+    "data_export": "Download your data"
   },
   "blog": {
     "title": "Blog",

@@ -125,7 +125,8 @@
     "balance": "Saldo",
     "top_up": "Saldo opwaarderen",
     "wall": "Profielprikbord",
-    "no_wall": "Nog geen berichten."
+    "no_wall": "Nog geen berichten.",
+    "data_export": "Je gegevens downloaden"
   },
   "blog": {
     "title": "Blog",

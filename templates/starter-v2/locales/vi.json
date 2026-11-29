@@ -125,7 +125,8 @@
     "balance": "Số dư",
     "top_up": "Nạp số dư",
     "wall": "Tường hồ sơ",
-    "no_wall": "Chưa có tin nhắn nào."
+    "no_wall": "Chưa có tin nhắn nào.",
+    "data_export": "Tải xuống dữ liệu của bạn"
   },
   "blog": {
     "title": "Blog",

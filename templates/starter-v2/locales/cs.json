@@ -125,7 +125,8 @@
     "balance": "Zůstatek",
     "top_up": "Dobít zůstatek",
     "wall": "Profilová zeď",
-    "no_wall": "Zatím žádné zprávy."
+    "no_wall": "Zatím žádné zprávy.",
+    "data_export": "Stáhnout moje data"
   },
   "blog": {
     "title": "Blog",

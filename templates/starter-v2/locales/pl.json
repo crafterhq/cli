@@ -125,7 +125,8 @@
     "balance": "Saldo",
     "top_up": "Doładuj saldo",
     "wall": "Tablica profilu",
-    "no_wall": "Brak wiadomości."
+    "no_wall": "Brak wiadomości.",
+    "data_export": "Pobierz swoje dane"
   },
   "blog": {
     "title": "Blog",

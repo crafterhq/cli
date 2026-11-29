@@ -125,7 +125,8 @@
     "balance": "Saldo",
     "top_up": "Recarregar saldo",
     "wall": "Mural do perfil",
-    "no_wall": "Nenhuma mensagem ainda."
+    "no_wall": "Nenhuma mensagem ainda.",
+    "data_export": "Baixar seus dados"
   },
   "blog": {
     "title": "Blog",
