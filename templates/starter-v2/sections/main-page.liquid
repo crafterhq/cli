@@ -2,6 +2,7 @@
   Custom pages (/<slug>): the `page` variable. templates/page.json is the default; templates/page.<suffix>.json is
   chosen by the page's template suffix (e.g. page.contact.json).
   page.content is store-owner content: printed with lexical_html if it is Lexical JSON, with | raw if it is HTML.
+  App blocks (#410, #679) added in the theme editor follow the content.
 {%- endcomment -%}
 {%- assign s = section.settings -%}
 <div class="section">
@@ -15,6 +16,11 @@
           {{ page.content | raw }}
         {%- endif -%}
       </div>
+      {%- for block in section.blocks -%}
+        {%- if block.type == '@app' -%}
+          <div class="app-block" {{ block.crafter_attributes }}>{{ block.content }}</div>
+        {%- endif -%}
+      {%- endfor -%}
     {%- else -%}
       <p class="empty">{{ 'page.empty' | t }}</p>
     {%- endif -%}
@@ -38,6 +44,7 @@
       "label": "t:sections.main-page.settings.narrow.label",
       "default": true
     }
-  ]
+  ],
+  "blocks": [{ "type": "@app" }]
 }
 {% endschema %}

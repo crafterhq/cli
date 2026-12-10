@@ -5,6 +5,7 @@ import { BaseCommand } from '../../base-command';
 import { CliError } from '../../lib/errors';
 import { m } from '../../lib/i18n';
 import { runThemeCheck, type Offense } from '../../theme/check';
+import { hasMarketplaceThemeId, readinessOffenses } from '../../marketplace/readiness';
 
 export default class ThemeCheck extends BaseCommand<typeof ThemeCheck> {
     static description = m(
@@ -20,11 +21,15 @@ export default class ThemeCheck extends BaseCommand<typeof ThemeCheck> {
 
     static flags = {
         'fail-level': Flags.string({ options: ['error', 'warning'], default: 'error', description: m('Bu seviyede bulgu varsa hata koduyla çık', 'Exit with an error code when findings at this level exist') }),
+        marketplace: Flags.boolean({ description: m('Marketplace hazırlık bulgularını (CHANGELOG, listing/en.md, ekran görüntüleri, marketplaceThemeId) uyarı yerine hata say', 'Treat marketplace readiness findings (CHANGELOG, listing/en.md, screenshots, marketplaceThemeId) as errors instead of warnings') }),
     };
 
     async run() {
         const dir = this.args.dir ? path.resolve(this.args.dir) : this.projectDir;
         const result = await runThemeCheck(dir);
+        // Marketplace readiness: warnings by default, errors with --marketplace
+        // Store-only themes stay silent: findings appear with --marketplace or when the manifest names a marketplace theme
+        if (this.flags.marketplace || (await hasMarketplaceThemeId(dir))) result.offenses.push(...(await readinessOffenses(dir, this.flags.marketplace)));
         const errors = result.offenses.filter((o) => o.severity === 'error');
         const warnings = result.offenses.filter((o) => o.severity === 'warning');
         const infos = result.offenses.filter((o) => o.severity === 'info');

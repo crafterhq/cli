@@ -539,6 +539,10 @@
         }
       }
     },
+    "main-legal": {
+      "name": "Página legal",
+      "settings": {}
+    },
     "main-help": {
       "name": "Centro de ayuda",
       "settings": {
@@ -654,6 +658,9 @@
               "label": "Texto"
             }
           }
+        },
+        "facts": {
+          "name": "Detalles del producto"
         }
       }
     },
@@ -668,6 +675,9 @@
         },
         "show_wall": {
           "label": "Muro del perfil"
+        },
+        "show_redeem": {
+          "label": "Mostrar el formulario para canjear códigos"
         }
       }
     },
@@ -861,7 +871,138 @@
     "shared": {
       "muted_background": {
         "label": "Fondo sombreado"
+      },
+      "show_amounts": {
+        "label": "Mostrar importes",
+        "info": "Solo se muestran si la tienda comparte los importes en sus ajustes de comunidad."
+      },
+      "hide_empty": {
+        "label": "Ocultar la sección cuando no haya nada que mostrar"
+      },
+      "list_limit": {
+        "label": "Número de entradas",
+        "info": "La tienda decide cuántas entradas comparte (hasta 20); pueden mostrarse menos."
       }
+    },
+    "main-account-orders": {
+      "name": "Historial de pedidos"
+    },
+    "main-account-order": {
+      "name": "Detalles del pedido"
+    },
+    "sale-countdown": {
+      "name": "Cuenta atrás de la oferta",
+      "settings": {
+        "heading": {
+          "label": "Título"
+        },
+        "show_discount": {
+          "label": "Mostrar el descuento"
+        },
+        "store_wide_only": {
+          "label": "Solo ofertas de toda la tienda",
+          "info": "Se omiten las ofertas de categorías y productos"
+        },
+        "link": {
+          "label": "Enlace"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Cuenta atrás de la oferta"
+        }
+      }
+    },
+    "community-goal": {
+      "name": "Objetivo de la comunidad",
+      "settings": {
+        "heading": {
+          "label": "Encabezado"
+        },
+        "goal_id": {
+          "label": "ID del objetivo",
+          "info": "Pega el ID de un objetivo desde Objetivos de la comunidad en el panel de la tienda. Déjalo vacío para mostrar todos los objetivos activos."
+        },
+        "limit": {
+          "label": "Máximo de objetivos"
+        },
+        "show_description": {
+          "label": "Mostrar descripción"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Objetivo de la comunidad"
+        }
+      }
+    },
+    "top-donators": {
+      "name": "Mejores donadores",
+      "settings": {
+        "heading": {
+          "label": "Encabezado"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Mejores donadores"
+        }
+      }
+    },
+    "recent-payments": {
+      "name": "Pagos recientes",
+      "settings": {
+        "heading": {
+          "label": "Encabezado"
+        },
+        "show_items": {
+          "label": "Mostrar artículos comprados"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Pagos recientes"
+        }
+      }
+    },
+    "apps": {
+      "name": "Aplicaciones",
+      "settings": {
+        "narrow": {
+          "label": "Columna estrecha"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Bloques de aplicaciones"
+        }
+      }
+    },
+    "main-support": {
+      "name": "Tickets de soporte"
+    },
+    "main-support-new": {
+      "name": "Nuevo ticket de soporte"
+    },
+    "main-support-ticket": {
+      "name": "Ticket de soporte"
+    },
+    "main-applications": {
+      "name": "Solicitudes",
+      "settings": {
+        "heading": {
+          "label": "Encabezado"
+        },
+        "show_mine": {
+          "label": "Mostrar mis solicitudes"
+        }
+      }
+    },
+    "main-application": {
+      "name": "Formulario de solicitud"
+    },
+    "main-forum-new": {
+      "name": "Foro: nuevo tema"
     }
   },
   "settings_schema": {

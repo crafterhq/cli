@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-order-complete",
+      "settings": { "show_items": true, "account_link": "/profile", "account_label": "t:content.order.account_label" }
+    }
+  },
+  "order": ["main"]
+}

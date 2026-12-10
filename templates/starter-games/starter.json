@@ -3,14 +3,14 @@
   "remove": ["README.md"],
   "themeInfo": {
     "theme_name": "Crafter Game Server Starter",
-    "theme_version": "1.0.0",
+    "theme_version": "1.2.2",
     "theme_author": "Crafter",
     "theme_documentation_url": "https://docs.crafter.net.tr/en/developers/themes",
     "theme_support_url": "https://crafter.net.tr"
   },
   "manifest": {
     "name": "Crafter Game Server Starter",
-    "version": "1.0.0",
+    "version": "1.2.2",
     "description": "Starter theme for game server stores: player sign-in, server list, ranks, chest, vote, punishments, forum and Discord.",
     "preview": { "defaultDataset": "minecraft" }
   }

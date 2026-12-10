@@ -1,0 +1,440 @@
+<!-- ============================================================
+     ALT BÖLÜM: TOPLULUK & DESTEKÇİLER (ÖZEL 3 KATMANLI DÜZEN)
+     ============================================================ -->
+{% assign purchases_data = statistic.latest.purchases | default: statistics.latest.purchases | default: stats.latest.purchases | default: statistic.purchases | default: statistics.purchases | default: stats.purchases %}
+{% assign payments_data = statistic.latest.payments | default: statistics.latest.payments | default: stats.latest.payments | default: statistic.payments | default: statistics.payments | default: stats.payments %}
+{% assign signups_data = statistic.latest.signups | default: statistics.latest.signups | default: stats.latest.signups | default: statistic.signups | default: statistics.signups | default: stats.signups %}
+
+<div class="relative w-full mt-14 sm:mt-20 space-y-8">
+  <!-- Header -->
+  <div class="flex flex-col items-center text-center space-y-2 mb-4">
+    <h2
+      class="text-2xl sm:text-3xl md:text-4xl font-black uppercase tracking-tight text-white"
+      style="color: #ffffff !important; text-shadow: 0 4px 20px rgba(0,0,0,0.5);"
+    >
+      Topluluk & Destekçiler
+    </h2>
+    <p class="text-xs sm:text-sm max-w-xl font-medium" style="color: #94a3b8 !important;">
+      Sunucumuza destek veren ve topluluğumuza yeni katılan tüm oyuncularımız.
+    </p>
+  </div>
+
+  <!-- ================= ROW 1: SOLDA SON SATIN ALIMLAR | SAĞDA MAĞAZA TANITIMI ================= -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+    <!-- SOL (7 Cols): Son Satın Alımlar -->
+    <div
+      class="lg:col-span-7 rounded-3xl p-6 sm:p-7 border-2 shadow-2xl flex flex-col relative overflow-hidden backdrop-blur-xl"
+      style="
+        background: linear-gradient(180deg, rgba(28, 16, 38, 0.92) 0%, rgba(16, 9, 24, 0.96) 100%);
+        border-color: rgba(var(--color-primary-rgb, 124, 58, 237), 0.25);
+      "
+    >
+      <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-purple-500 to-transparent"></div>
+
+      <div class="flex items-center justify-between pb-4 mb-4 border-b" style="border-color: rgba(255, 255, 255, 0.08);">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center shadow-md"
+               style="background: rgba(var(--color-primary-rgb, 124, 58, 237), 0.2); border: 1px solid rgba(var(--color-primary-rgb, 124, 58, 237), 0.4);">
+            <svg class="w-5 h-5" style="color: var(--color-primary);" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-black text-sm uppercase text-white tracking-wide" style="color: #ffffff !important;">Son Satın Alımlar</h3>
+            <p class="text-[11px] text-gray-400 font-semibold">Anlık Mağaza Hareketleri</p>
+          </div>
+        </div>
+        <span class="w-2 h-2 rounded-full bg-purple-500 animate-pulse"></span>
+      </div>
+
+      <div id="purchases-feed-list" class="space-y-3 flex-1 flex flex-col justify-start">
+        {% if purchases_data.size > 0 %}
+          {% for purchase in purchases_data limit: 3 %}
+            <div
+              class="flex items-center gap-3.5 p-3 rounded-2xl border transition-all duration-300 hover:scale-[1.01]"
+              style="background: rgba(14, 9, 20, 0.7); border-color: rgba(255, 255, 255, 0.06);"
+              onmouseover="this.style.borderColor='rgba(var(--color-primary-rgb, 124, 58, 237), 0.4)';"
+              onmouseout="this.style.borderColor='rgba(255, 255, 255, 0.06)';"
+            >
+              <div class="relative w-11 h-11 rounded-xl overflow-hidden border flex-shrink-0" style="border-color: rgba(var(--color-primary-rgb, 124, 58, 237), 0.35);">
+                <img src="https://mc-heads.net/avatar/{{ purchase.username }}/44" alt="{{ purchase.username }}" class="w-full h-full object-cover">
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="font-bold text-xs text-white truncate" style="color: #ffffff !important;">{{ purchase.username }}</div>
+                <div class="text-[11px] font-semibold truncate text-purple-300">{{ purchase.productName }}</div>
+              </div>
+              <div class="text-right flex-shrink-0">
+                <span class="px-2.5 py-1 rounded-lg text-xs font-black text-white shadow-sm" style="background: rgba(var(--color-primary-rgb, 124, 58, 237), 0.3); border: 1px solid rgba(var(--color-primary-rgb, 124, 58, 237), 0.4);">
+                  {{ purchase.amount | money }}
+                </span>
+              </div>
+            </div>
+          {% endfor %}
+        {% else %}
+          <div class="flex-1 flex flex-col items-center justify-center p-6 text-center rounded-2xl border border-dashed"
+               style="background: rgba(14, 9, 20, 0.4); border-color: rgba(255, 255, 255, 0.08);">
+            <h4 class="text-xs font-bold text-white mb-1">Henüz Satın Alım Yok</h4>
+            <p class="text-[11px] text-gray-400">Mağazamızdaki özel ürünleri ilk siz keşfedin.</p>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- SAĞ (5 Cols): Mağaza Tanıtım Yazısı -->
+    <div
+      class="lg:col-span-5 rounded-3xl p-6 sm:p-8 border-2 shadow-2xl flex flex-col justify-between relative overflow-hidden backdrop-blur-xl"
+      style="
+        background: linear-gradient(135deg, rgba(35, 20, 50, 0.95) 0%, rgba(18, 10, 26, 0.95) 100%);
+        border-color: rgba(var(--color-primary-rgb, 124, 58, 237), 0.35);
+      "
+    >
+      <div class="absolute -top-16 -right-16 w-48 h-48 rounded-full blur-3xl opacity-30 pointer-events-none"
+           style="background: var(--color-primary);"></div>
+
+      <div class="relative z-10 space-y-4">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider border"
+             style="background: rgba(var(--color-primary-rgb, 124, 58, 237), 0.2); border-color: rgba(var(--color-primary-rgb, 124, 58, 237), 0.4); color: var(--color-primary);">
+          <span>VIP & ÖZEL ÜRÜNLER</span>
+        </div>
+
+        <h3 class="text-xl sm:text-2xl font-black text-white leading-tight" style="color: #ffffff !important;">
+          Oyun Deneyiminizi Üst Seviyeye Taşıyın
+        </h3>
+
+        <p class="text-xs sm:text-sm font-medium leading-relaxed" style="color: #cbd5e1;">
+          Mağazamızda yer alan VIP üyelikler, kozmetikler ve özel kitler ile sunucuda ayrıcalıklı bir konuma gelin ve fark yaratın.
+        </p>
+
+        <div class="flex items-center gap-4 text-xs font-bold text-gray-300 pt-1">
+          <div class="flex items-center gap-1 text-emerald-400">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+            <span>Anında Teslimat</span>
+          </div>
+          <div class="flex items-center gap-1 text-purple-300">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            <span>Güvenli Ödeme</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 relative z-10">
+        <a
+          href="/store"
+          class="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3.5 rounded-xl font-black text-xs uppercase tracking-wider text-white shadow-xl transition-all duration-300 hover:scale-105"
+          style="background: linear-gradient(135deg, var(--color-primary), #9333ea);"
+        >
+          <span>Mağazayı Keşfet</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ROW 2: SOLDA DESTEK TANITIMI | SAĞDA SON KREDİ YÜKLEYENLER ================= -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+    <!-- SOL (5 Cols): Sunucu Destek & Kredi Tanıtımı -->
+    <div
+      class="lg:col-span-5 rounded-3xl p-6 sm:p-8 border-2 shadow-2xl flex flex-col justify-between relative overflow-hidden backdrop-blur-xl"
+      style="
+        background: linear-gradient(135deg, rgba(16, 40, 30, 0.95) 0%, rgba(10, 24, 18, 0.95) 100%);
+        border-color: rgba(16, 185, 129, 0.35);
+      "
+    >
+      <div class="absolute -top-16 -left-16 w-48 h-48 rounded-full blur-3xl opacity-30 pointer-events-none"
+           style="background: #10b981;"></div>
+
+      <div class="relative z-10 space-y-4">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider border"
+             style="background: rgba(16, 185, 129, 0.2); border-color: rgba(16, 185, 129, 0.4); color: #10b981;">
+          <span>SUNUCU DESTEĞİ</span>
+        </div>
+
+        <h3 class="text-xl sm:text-2xl font-black text-white leading-tight" style="color: #ffffff !important;">
+          Kredi Satın Al, Bonusları ve Hediyeleri Yakala
+        </h3>
+
+        <p class="text-xs sm:text-sm font-medium leading-relaxed" style="color: #cbd5e1;">
+          Yüklediğiniz her kredi sunucumuzun gelişimine doğrudan destek sağlar ve size özel ekstra bonus krediler kazandırır.
+        </p>
+
+        <div class="flex items-center gap-4 text-xs font-bold text-gray-300 pt-1">
+          <div class="flex items-center gap-1 text-emerald-400">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+            <span>%20 Bonus Kredi</span>
+          </div>
+          <div class="flex items-center gap-1 text-teal-300">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span>7/24 Aktif Destek</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 relative z-10">
+        <a
+          href="/wallet"
+          class="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3.5 rounded-xl font-black text-xs uppercase tracking-wider text-white shadow-xl transition-all duration-300 hover:scale-105"
+          style="background: linear-gradient(135deg, #059669, #10b981);"
+        >
+          <span>Kredi Satın Al</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- SAĞ (7 Cols): Kredi Alanlar -->
+    <div
+      class="lg:col-span-7 rounded-3xl p-6 sm:p-7 border-2 shadow-2xl flex flex-col relative overflow-hidden backdrop-blur-xl"
+      style="
+        background: linear-gradient(180deg, rgba(20, 32, 26, 0.92) 0%, rgba(12, 18, 16, 0.96) 100%);
+        border-color: rgba(16, 185, 129, 0.25);
+      "
+    >
+      <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-emerald-500 to-transparent"></div>
+
+      <div class="flex items-center justify-between pb-4 mb-4 border-b" style="border-color: rgba(255, 255, 255, 0.08);">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center shadow-md"
+               style="background: rgba(16, 185, 129, 0.2); border: 1px solid rgba(16, 185, 129, 0.4);">
+            <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-black text-sm uppercase text-white tracking-wide" style="color: #ffffff !important;">Son Kredi Alımları</h3>
+            <p class="text-[11px] text-gray-400 font-semibold">En Son Destekçilerimiz</p>
+          </div>
+        </div>
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+      </div>
+
+      <div id="payments-feed-list" class="space-y-3 flex-1 flex flex-col justify-start">
+        {% if payments_data.size > 0 %}
+          {% for payment in payments_data limit: 3 %}
+            <div
+              class="flex items-center gap-3.5 p-3 rounded-2xl border transition-all duration-300 hover:scale-[1.01]"
+              style="background: rgba(14, 9, 20, 0.7); border-color: rgba(255, 255, 255, 0.06);"
+              onmouseover="this.style.borderColor='rgba(16, 185, 129, 0.4)';"
+              onmouseout="this.style.borderColor='rgba(255, 255, 255, 0.06)';"
+            >
+              <div class="relative w-11 h-11 rounded-xl overflow-hidden border flex-shrink-0" style="border-color: rgba(16, 185, 129, 0.35);">
+                <img src="https://mc-heads.net/avatar/{{ payment.username }}/44" alt="{{ payment.username }}" class="w-full h-full object-cover">
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="font-bold text-xs text-white truncate" style="color: #ffffff !important;">{{ payment.username }}</div>
+                <div class="text-[11px] font-semibold text-emerald-400">Kredi Alımı</div>
+              </div>
+              <div class="text-right flex-shrink-0">
+                <span class="px-2.5 py-1 rounded-lg text-xs font-black text-emerald-400 shadow-sm" style="background: rgba(16, 185, 129, 0.2); border: 1px solid rgba(16, 185, 129, 0.35);">
+                  +{{ payment.amount | money }}
+                </span>
+              </div>
+            </div>
+          {% endfor %}
+        {% else %}
+          <div class="flex-1 flex flex-col items-center justify-center p-6 text-center rounded-2xl border border-dashed"
+               style="background: rgba(14, 9, 20, 0.4); border-color: rgba(255, 255, 255, 0.08);">
+            <h4 class="text-xs font-bold text-white mb-1">Henüz Kredi Alan Yok</h4>
+            <p class="text-[11px] text-gray-400">İlk destekçimiz siz olun ve avantajları yakalayın.</p>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ROW 3: UZUN ŞEKİLDE YENİ KATILANLAR SIRA SIRA ================= -->
+  <div
+    class="rounded-3xl p-6 sm:p-8 border-2 shadow-2xl relative overflow-hidden backdrop-blur-xl"
+    style="
+      background: linear-gradient(180deg, rgba(20, 24, 38, 0.92) 0%, rgba(12, 14, 24, 0.96) 100%);
+      border-color: rgba(56, 189, 248, 0.25);
+    "
+  >
+    <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-sky-500 to-transparent"></div>
+
+    <div class="flex items-center justify-between pb-4 mb-6 border-b" style="border-color: rgba(255, 255, 255, 0.08);">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center shadow-md"
+             style="background: rgba(56, 189, 248, 0.2); border: 1px solid rgba(56, 189, 248, 0.4);">
+          <svg class="w-5 h-5 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+          </svg>
+        </div>
+        <div>
+          <h3 class="font-black text-sm uppercase text-white tracking-wide" style="color: #ffffff !important;">Yeni Katılan Oyuncular</h3>
+          <p class="text-[11px] text-gray-400 font-semibold">Aramıza Yeni Katılan Üyelerimiz</p>
+        </div>
+      </div>
+
+      <a
+        href="/auth/sign-up"
+        class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider text-sky-300 hover:text-white border transition-all hover:scale-105"
+        style="background: rgba(56, 189, 248, 0.15); border-color: rgba(56, 189, 248, 0.35);"
+      >
+        <span>Sen de Katıl</span>
+        <span>→</span>
+      </a>
+    </div>
+
+    <!-- Uzun Sıra Sıra Yatay Izgara (6'lı Kartlar) -->
+    <div id="signups-feed-list" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-4">
+      {% if signups_data.size > 0 %}
+        {% for user in signups_data limit: 6 %}
+          <div
+            class="flex flex-col items-center text-center p-4 rounded-2xl border transition-all duration-300 hover:scale-105 hover:-translate-y-1 group"
+            style="background: rgba(14, 9, 20, 0.7); border-color: rgba(255, 255, 255, 0.07);"
+            onmouseover="this.style.borderColor='rgba(56, 189, 248, 0.5)';"
+            onmouseout="this.style.borderColor='rgba(255, 255, 255, 0.07)';"
+          >
+            <div class="relative w-14 h-14 rounded-2xl overflow-hidden border-2 mb-2.5 shadow-lg group-hover:scale-105 transition-transform"
+                 style="border-color: rgba(56, 189, 248, 0.35);">
+              <img src="https://mc-heads.net/avatar/{{ user.username }}/56" alt="{{ user.username }}" class="w-full h-full object-cover">
+            </div>
+            <h4 class="font-black text-xs text-white truncate w-full mb-1" style="color: #ffffff !important;">{{ user.username }}</h4>
+            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold text-sky-300 border"
+                  style="background: rgba(56, 189, 248, 0.15); border-color: rgba(56, 189, 248, 0.3);">
+              Yeni Üye
+            </span>
+          </div>
+        {% endfor %}
+      {% else %}
+        <div class="col-span-full py-8 text-center rounded-2xl border border-dashed flex flex-col items-center justify-center gap-2"
+             style="background: rgba(14, 9, 20, 0.4); border-color: rgba(255, 255, 255, 0.08);">
+          <p class="text-xs text-gray-400">Henüz yeni kayıt bulunmuyor. İlk siz kayıt olun!</p>
+          <a href="/auth/sign-up" class="px-4 py-2 rounded-xl text-xs font-black text-white bg-sky-600 hover:bg-sky-500 transition-all">Hemen Kayıt Ol →</a>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<script>
+  // Asynchronous feed synchronization if needed
+  async function syncCommunityFeed() {
+    try {
+      const res = await fetch('/api/storefront/v2/statistics');
+      if (!res.ok) return;
+      const data = await res.json();
+      if (!data || !data.data) return;
+      // Feeds can be dynamically enhanced here
+    } catch(e) {}
+  }
+</script>
+
+<script>
+  // Live Statistics Fetcher for 3-Column Community Stream
+  (function fetchLiveCommunityStreams() {
+    async function loadStats() {
+      try {
+        const endpoints = [
+          '/api/storefront/v2/statistics',
+          '/api/website/v2/statistics',
+          '/api/statistics'
+        ];
+        let data = null;
+        for (const ep of endpoints) {
+          try {
+            const res = await fetch(ep);
+            if (res.ok) {
+              const json = await res.json();
+              data = json.data || json;
+              if (data && (data.latest || data.payments || data.purchases || data.signups)) break;
+            }
+          } catch(e) {}
+        }
+
+        if (!data) return;
+
+        const latest = data.latest || data;
+        const payments = latest.payments || [];
+        const purchases = latest.purchases || [];
+        const signups = latest.signups || [];
+
+        // 1. Update Purchases Column
+        if (purchases.length > 0) {
+          const listEl = document.getElementById('purchases-feed-list');
+          if (listEl) {
+            listEl.innerHTML = purchases.slice(0, 4).map(p => `
+              <div class="flex items-center gap-3.5 p-3 rounded-2xl border transition-all duration-300 hover:scale-[1.02]"
+                   style="background: rgba(14, 9, 20, 0.7); border-color: rgba(255, 255, 255, 0.06);"
+                   onmouseover="this.style.borderColor='rgba(var(--color-primary-rgb, 124, 58, 237), 0.4)';"
+                   onmouseout="this.style.borderColor='rgba(255, 255, 255, 0.06)';">
+                <div class="relative w-11 h-11 rounded-xl overflow-hidden border flex-shrink-0" style="border-color: rgba(var(--color-primary-rgb, 124, 58, 237), 0.35);">
+                  <img src="https://mc-heads.net/avatar/${p.username}/44" alt="${p.username}" class="w-full h-full object-cover">
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="font-bold text-xs text-white truncate">${p.username}</div>
+                  <div class="text-[11px] font-semibold truncate text-purple-300">${p.productName || 'Mağaza Ürünü'}</div>
+                </div>
+                <div class="text-right flex-shrink-0">
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-black text-white shadow-sm" style="background: rgba(var(--color-primary-rgb, 124, 58, 237), 0.3); border: 1px solid rgba(var(--color-primary-rgb, 124, 58, 237), 0.4);">
+                    {{ localization.available_currencies.first.symbol }}${p.amount}
+                  </span>
+                </div>
+              </div>
+            `).join('');
+          }
+        }
+
+        // 2. Update Payments Column
+        if (payments.length > 0) {
+          const listEl = document.getElementById('payments-feed-list');
+          if (listEl) {
+            listEl.innerHTML = payments.slice(0, 4).map(p => `
+              <div class="flex items-center gap-3.5 p-3 rounded-2xl border transition-all duration-300 hover:scale-[1.02]"
+                   style="background: rgba(14, 9, 20, 0.7); border-color: rgba(255, 255, 255, 0.06);"
+                   onmouseover="this.style.borderColor='rgba(16, 185, 129, 0.4)';"
+                   onmouseout="this.style.borderColor='rgba(255, 255, 255, 0.06)';">
+                <div class="relative w-11 h-11 rounded-xl overflow-hidden border flex-shrink-0" style="border-color: rgba(16, 185, 129, 0.35);">
+                  <img src="https://mc-heads.net/avatar/${p.username}/44" alt="${p.username}" class="w-full h-full object-cover">
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="font-bold text-xs text-white truncate">${p.username}</div>
+                  <div class="text-[11px] font-semibold text-emerald-400">Kredi Alımı</div>
+                </div>
+                <div class="text-right flex-shrink-0">
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-black text-emerald-400 shadow-sm" style="background: rgba(16, 185, 129, 0.2); border: 1px solid rgba(16, 185, 129, 0.35);">
+                    +${p.amount} {{ localization.available_currencies.first.symbol }}
+                  </span>
+                </div>
+              </div>
+            `).join('');
+          }
+        }
+
+        // 3. Update Signups Row (6-Grid)
+        if (signups.length > 0) {
+          const listEl = document.getElementById('signups-feed-list');
+          if (listEl) {
+            listEl.innerHTML = signups.slice(0, 6).map(u => `
+              <div class="flex flex-col items-center text-center p-4 rounded-2xl border transition-all duration-300 hover:scale-105 hover:-translate-y-1 group"
+                   style="background: rgba(14, 9, 20, 0.7); border-color: rgba(255, 255, 255, 0.07);"
+                   onmouseover="this.style.borderColor='rgba(56, 189, 248, 0.5)';"
+                   onmouseout="this.style.borderColor='rgba(255, 255, 255, 0.07)';">
+                <div class="relative w-14 h-14 rounded-2xl overflow-hidden border-2 mb-2.5 shadow-lg group-hover:scale-105 transition-transform"
+                     style="border-color: rgba(56, 189, 248, 0.35);">
+                  <img src="https://mc-heads.net/avatar/${u.username}/56" alt="${u.username}" class="w-full h-full object-cover">
+                </div>
+                <h4 class="font-black text-xs text-white truncate w-full mb-1" style="color: #ffffff !important;">${u.username}</h4>
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold text-sky-300 border"
+                      style="background: rgba(56, 189, 248, 0.15); border-color: rgba(56, 189, 248, 0.3);">
+                  Yeni Üye
+                </span>
+              </div>
+            `).join('');
+          }
+        }
+      } catch(err) {
+        console.warn('Live community stream error:', err);
+      }
+    }
+    loadStats();
+  })();
+</script>
+{% schema %}
+{
+  "name": "Topluluk akışı",
+  "class": "pp-seg",
+  "settings": [],
+  "presets": [{ "name": "Topluluk akışı" }]
+}
+{% endschema %}

@@ -1,0 +1,565 @@
+<style>
+  .tk .hidden { display: none !important; }
+  .tk-layout {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 1rem;
+    align-items: start;
+  }
+  @media (max-width: 960px) { .tk-layout { grid-template-columns: 1fr; } }
+  .tk-main { display: flex; flex-direction: column; gap: 0.85rem; }
+  .tk-header {
+    padding: 1.35rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+  .tk-header__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .tk-header h1 {
+    margin: 0;
+    font-family: 'Teko', sans-serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    line-height: 1.1;
+  }
+  .tk-header__id {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .tk-header__id span {
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--mc-gold);
+  }
+  .tk-badge {
+    display: inline-flex;
+    padding: 0.25rem 0.6rem;
+    border: 2px solid #111;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .tk-badge--open { background: rgba(34,197,94,0.16); color: #86efac; }
+  .tk-badge--replied { background: rgba(59,130,246,0.16); color: #93c5fd; }
+  .tk-badge--closed { background: rgba(255,255,255,0.06); color: var(--muted); }
+  .tk-thread { display: flex; flex-direction: column; gap: 0.85rem; }
+  .tk-msg {
+    display: flex;
+    gap: 0.75rem;
+  }
+  .tk-msg--self { flex-direction: row-reverse; }
+  .tk-msg__avatar {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border: 2px solid #111;
+    background: #10141c;
+    image-rendering: pixelated;
+  }
+  .tk-msg--self .tk-msg__avatar { border-color: color-mix(in srgb, var(--mc-gold) 45%, transparent); }
+  .tk-msg__body { max-width: 85%; min-width: 0; }
+  .tk-msg__meta {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: 0.35rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+  .tk-msg--self .tk-msg__meta { justify-content: flex-end; }
+  .tk-msg__meta strong { font-size: 0.88rem; font-weight: 800; }
+  .tk-msg--self .tk-msg__meta strong { color: var(--mc-gold); }
+  .tk-msg__meta time { color: var(--muted); font-size: 0.72rem; }
+  .tk-msg__bubble {
+    padding: 1rem 1.1rem;
+    border: 2px solid #111;
+    background: rgba(0,0,0,0.22);
+  }
+  .tk-msg--self .tk-msg__bubble {
+    background: color-mix(in srgb, var(--mc-gold) 8%, transparent);
+    border-color: color-mix(in srgb, var(--mc-gold) 25%, transparent);
+  }
+  .tk-msg__bubble .lexical-content {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: color-mix(in srgb, var(--ink) 88%, transparent);
+    line-height: 1.45;
+    word-break: break-word;
+  }
+  .tk-reply { padding: 1.35rem; margin-top: 0.25rem; }
+  .tk-reply__title {
+    margin: 0 0 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'Teko', sans-serif;
+    font-size: 1.35rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    line-height: 1;
+  }
+  .tk-reply__title i { color: var(--mc-gold); }
+  .tk-editor {
+    border: 2px solid #111;
+    background: rgba(0,0,0,0.28);
+    box-shadow: inset 1px 1px 0 rgba(0,0,0,0.35);
+  }
+  .tk-editor:focus-within {
+    border-color: var(--mc-gold);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--mc-gold) 28%, transparent);
+  }
+  .tk-editor__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.2rem;
+    padding: 0.45rem;
+    border-bottom: 2px solid #111;
+    background: rgba(0,0,0,0.22);
+  }
+  .tk-editor__bar button {
+    padding: 0.45rem;
+    border: 2px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: color 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+  }
+  .tk-editor__bar button:hover {
+    color: var(--ink);
+    background: rgba(255,255,255,0.06);
+    border-color: rgba(255,255,255,0.08);
+  }
+  .tk-editor__bar button svg { width: 1rem; height: 1rem; display: block; }
+  .tk-editor__sep {
+    width: 2px;
+    height: 1.4rem;
+    margin: 0 0.15rem;
+    background: rgba(255,255,255,0.1);
+  }
+  .tk-editor #lexical-editor {
+    min-height: 150px;
+    padding: 1rem;
+    outline: none;
+    color: var(--ink);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .tk-reply__actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 0.75rem;
+  }
+  .tk-closed {
+    margin-top: 0.25rem;
+    padding: 1.35rem 1rem;
+    text-align: center;
+    border: 2px solid #111;
+    background: rgba(0,0,0,0.18);
+  }
+  .tk-closed i {
+    display: block;
+    font-size: 1.75rem;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+  .tk-closed strong {
+    display: block;
+    font-size: 0.92rem;
+    font-weight: 800;
+    margin-bottom: 0.25rem;
+  }
+  .tk-closed p {
+    margin: 0;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .tk-side { padding: 1.15rem; }
+  .tk-side h3 {
+    margin: 0 0 0.85rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid rgba(255,255,255,0.08);
+    font-family: 'Teko', sans-serif;
+    font-size: 1.25rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    line-height: 1;
+  }
+  .tk-detail { display: flex; flex-direction: column; gap: 0.85rem; }
+  .tk-detail__label {
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.25rem;
+  }
+  .tk-detail__value {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .tk-detail__user {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-weight: 800;
+  }
+  .tk-detail__user img {
+    width: 24px;
+    height: 24px;
+    border: 2px solid #111;
+    background: #10141c;
+    image-rendering: pixelated;
+  }
+  .tk-staff {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.35rem;
+  }
+  .tk-staff__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0.45rem;
+    border: 2px solid #111;
+    background: rgba(0,0,0,0.22);
+    font-size: 0.72rem;
+    font-weight: 800;
+  }
+  .tk-staff__chip img {
+    width: 16px;
+    height: 16px;
+    image-rendering: pixelated;
+  }
+  .editor-text-bold { font-weight: bold; }
+  .editor-text-italic { font-style: italic; }
+  .editor-text-underline { text-decoration: underline; }
+  .editor-text-strikethrough { text-decoration: line-through; }
+  .editor-text-underlineStrikethrough { text-decoration: underline line-through; }
+</style>
+
+<div class="ax-shell ax-section tk">
+  <div class="ax-panel ax-crumb">
+    <a href="/">Ana Sayfa</a>
+    <span>/</span>
+    <a href="/support">Destek Merkezi</a>
+    <span>/</span>
+    <span class="ax-crumb__current">{{ ticket.title }}</span>
+  </div>
+
+  <div class="tk-layout">
+    <main class="tk-main">
+      <div class="ax-panel tk-header">
+        <div class="tk-header__row">
+          <h1>{{ ticket.title }}</h1>
+          <div>
+            {% if ticket.status == 'OPEN' %}
+              <span class="tk-badge tk-badge--open">Açık</span>
+            {% elsif ticket.status == 'REPLIED' %}
+              <span class="tk-badge tk-badge--replied">Yanıtlandı</span>
+            {% elsif ticket.status == 'CLOSED' %}
+              <span class="tk-badge tk-badge--closed">Kapalı</span>
+            {% else %}
+              <span class="tk-badge tk-badge--closed">{{ ticket.status }}</span>
+            {% endif %}
+          </div>
+        </div>
+        <div class="tk-header__id">
+          Talep ID: <span>#{{ ticket.id | slice: 0, 8 }}</span>
+        </div>
+      </div>
+
+      <div class="tk-thread">
+        {% for message in ticket.messages %}
+          {% assign isCustomer = false %}
+          {% if message.senderId == customer.id %}
+            {% assign isCustomer = true %}
+          {% endif %}
+
+          <div class="tk-msg {% if isCustomer %}tk-msg--self{% endif %}">
+            <img
+              src="https://mc-heads.net/avatar/{{ message.sender.username }}/48"
+              class="tk-msg__avatar"
+              alt="{{ message.sender.username }}"
+            >
+
+            <div class="tk-msg__body">
+              <div class="tk-msg__meta">
+                <strong>{{ message.sender.username }}</strong>
+                <time id="date-{{ forloop.index }}"></time>
+              </div>
+
+              <div class="tk-msg__bubble">
+                <div class="lexical-content">
+                  {{ message.content | lexical_html }}
+                </div>
+              </div>
+            </div>
+
+            <script>
+              document.getElementById('date-{{ forloop.index }}').innerText = new Date(
+                '{{ message.createdAt }}'
+              ).toLocaleDateString('tr-TR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+            </script>
+          </div>
+        {% endfor %}
+      </div>
+
+      {% if ticket.status != 'CLOSED' %}
+        <div class="ax-panel tk-reply">
+          <h3 class="tk-reply__title">
+            <i class="fa-solid fa-reply"></i>
+            Yanıt Yaz
+          </h3>
+          <form id="replyForm">
+            <div class="tk-editor">
+              <div class="tk-editor__bar">
+                <button type="button" id="bold-btn" title="Kalın">
+                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 4h8a4 4 0 014 4 4 4 0 01-4 4H6z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 12h9a4 4 0 014 4 4 4 0 01-4 4H6z"/>
+                  </svg>
+                </button>
+                <button type="button" id="italic-btn" title="İtalik">
+                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l-4 16M6 16l4-16"/>
+                  </svg>
+                </button>
+                <button type="button" id="underline-btn" title="Altı Çizili">
+                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 3v7a6 6 0 006 6 6 6 0 006-6V3m-6 18h6"/>
+                  </svg>
+                </button>
+                <button type="button" id="strike-btn" title="Üstü Çizili">
+                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M8 6h8a2 2 0 010 4H8a2 2 0 010-4zM8 14h8a2 2 0 000 4H8a2 2 0 000-4z"/>
+                  </svg>
+                </button>
+                <div class="tk-editor__sep"></div>
+                <button type="button" id="left-btn" title="Sola Hizala">
+                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h10M4 18h16"/>
+                  </svg>
+                </button>
+                <button type="button" id="center-btn" title="Ortala">
+                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M7 12h10M4 18h16"/>
+                  </svg>
+                </button>
+                <button type="button" id="right-btn" title="Sağa Hizala">
+                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M10 12h10M4 18h16"/>
+                  </svg>
+                </button>
+              </div>
+              <div id="lexical-editor" contenteditable="true"></div>
+            </div>
+            <div class="tk-reply__actions">
+              <button type="submit" class="ax-btn ax-btn--primary">
+                <i class="fa-solid fa-paper-plane"></i>
+                Gönder
+              </button>
+            </div>
+          </form>
+        </div>
+      {% else %}
+        <div class="tk-closed">
+          <i class="fa-solid fa-lock"></i>
+          <strong>Bu destek talebi kapatılmış.</strong>
+          <p>Kapatılan taleplere yeni mesaj gönderilemez.</p>
+        </div>
+      {% endif %}
+    </main>
+
+    <aside>
+      <div class="ax-panel tk-side">
+        <h3>Talep Detayları</h3>
+
+        <div class="tk-detail">
+          <div>
+            <div class="tk-detail__label">Oluşturan</div>
+            <div class="tk-detail__user">
+              <img
+                src="https://mc-heads.net/avatar/{{ ticket.createdByUser.username }}/24"
+                alt=""
+              >
+              {{ ticket.createdByUser.username }}
+            </div>
+          </div>
+
+          <div>
+            <div class="tk-detail__label">Oluşturulma Tarihi</div>
+            <div class="tk-detail__value" id="ticket-created-at"></div>
+          </div>
+
+          <div>
+            <div class="tk-detail__label">Son Güncelleme</div>
+            <div class="tk-detail__value" id="ticket-updated-at"></div>
+          </div>
+
+          {% if ticket.category %}
+            <div>
+              <div class="tk-detail__label">Kategori</div>
+              <div class="tk-detail__value">{{ ticket.category.name }}</div>
+            </div>
+          {% endif %}
+
+          <div>
+            <div class="tk-detail__label">Atanan Yetkililer</div>
+            {% if ticket.assignedUsers and ticket.assignedUsers.size > 0 %}
+              <div class="tk-staff">
+                {% for staff in ticket.assignedUsers %}
+                  <div class="tk-staff__chip">
+                    <img src="https://mc-heads.net/avatar/{{ staff.username }}/16" alt="">
+                    <span>{{ staff.username }}</span>
+                  </div>
+                {% endfor %}
+              </div>
+            {% else %}
+              <div class="tk-detail__value" style="color:var(--muted);">Henüz yetkili atanmadı.</div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script type="module">
+  import { createEditor, FORMAT_TEXT_COMMAND, FORMAT_ELEMENT_COMMAND } from 'https://esm.sh/lexical@0.14.5';
+  import { registerRichText } from 'https://esm.sh/@lexical/rich-text@0.14.5';
+
+  // Format sidebar dates
+  document.getElementById('ticket-created-at').innerText = new Date('{{ ticket.createdAt }}').toLocaleDateString(
+    'tr-TR',
+    { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' }
+  );
+  document.getElementById('ticket-updated-at').innerText = new Date('{{ ticket.updatedAt }}').toLocaleDateString(
+    'tr-TR',
+    { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' }
+  );
+
+  window.lexicalContentJSON = null;
+
+  const myTheme = {
+    text: {
+      bold: 'editor-text-bold',
+      italic: 'editor-text-italic',
+      underline: 'editor-text-underline',
+      strikethrough: 'editor-text-strikethrough',
+      underlineStrikethrough: 'editor-text-underlineStrikethrough',
+    },
+  };
+
+  const config = {
+    namespace: 'SupportReplyTicket',
+    theme: myTheme,
+    onError: (error) => {
+      console.error('Lexical Hatası:', error);
+    },
+  };
+
+  const editor = createEditor(config);
+  const editorElement = document.getElementById('lexical-editor');
+
+  if (editorElement) {
+    editor.setRootElement(editorElement);
+
+    // Kayıt
+    registerRichText(editor);
+
+    // Toolbars
+    document.getElementById('bold-btn')?.addEventListener('mousedown', (e) => {
+      e.preventDefault();
+      editor.dispatchCommand(FORMAT_TEXT_COMMAND, 'bold');
+    });
+    document.getElementById('italic-btn')?.addEventListener('mousedown', (e) => {
+      e.preventDefault();
+      editor.dispatchCommand(FORMAT_TEXT_COMMAND, 'italic');
+    });
+    document.getElementById('underline-btn')?.addEventListener('mousedown', (e) => {
+      e.preventDefault();
+      editor.dispatchCommand(FORMAT_TEXT_COMMAND, 'underline');
+    });
+    document.getElementById('strike-btn')?.addEventListener('mousedown', (e) => {
+      e.preventDefault();
+      editor.dispatchCommand(FORMAT_TEXT_COMMAND, 'strikethrough');
+    });
+
+    document.getElementById('left-btn')?.addEventListener('mousedown', (e) => {
+      e.preventDefault();
+      editor.dispatchCommand(FORMAT_ELEMENT_COMMAND, 'left');
+    });
+    document.getElementById('center-btn')?.addEventListener('mousedown', (e) => {
+      e.preventDefault();
+      editor.dispatchCommand(FORMAT_ELEMENT_COMMAND, 'center');
+    });
+    document.getElementById('right-btn')?.addEventListener('mousedown', (e) => {
+      e.preventDefault();
+      editor.dispatchCommand(FORMAT_ELEMENT_COMMAND, 'right');
+    });
+
+    editor.registerUpdateListener(({ editorState }) => {
+      editorState.read(() => {
+        window.lexicalContentJSON = editorState.toJSON();
+      });
+    });
+  }
+
+  // Reply Form Submit
+  document.getElementById('replyForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    if (!window.lexicalContentJSON || !window.lexicalContentJSON.root.children.length) {
+      window.showToast?.('Lütfen bir mesaj yazın.', 'error');
+      return;
+    }
+
+    const btn = e.target.querySelector('button[type="submit"]');
+    const originalText = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = 'Gönderiliyor...';
+
+    const ticketId = '{{ ticket.id }}';
+
+    try {
+      const res = await fetch(`/api/storefront/v2/tickets/${ticketId}/reply`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: window.lexicalContentJSON }),
+      });
+      const result = await res.json();
+
+      if (result.success || res.ok) {
+        window.showToast?.('Yanıtınız başarıyla gönderildi!', 'success');
+        window.location.reload();
+      } else {
+        window.showToast?.(result.message || 'Bir hata oluştu.', 'error');
+        btn.disabled = false;
+        btn.innerHTML = originalText;
+      }
+    } catch (err) {
+      window.showToast?.('Bağlantı hatası.', 'error');
+      btn.disabled = false;
+      btn.innerHTML = originalText;
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "support / ticket"
+}
+{% endschema %}

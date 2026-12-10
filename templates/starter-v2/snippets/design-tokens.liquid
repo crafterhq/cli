@@ -18,39 +18,39 @@
     assign font_heading = font_body
   endif
 
-  assign families = ''
+  assign font_slugs = ''
   assign body_stack = 'ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif'
   assign heading_stack = body_stack
   case font_body
     when 'inter'
       assign body_stack = 'Inter, ui-sans-serif, system-ui, sans-serif'
-      assign families = families | append: '&family=Inter:wght@400;500;600;700'
+      assign font_slugs = font_slugs | append: '|inter'
     when 'manrope'
       assign body_stack = 'Manrope, ui-sans-serif, system-ui, sans-serif'
-      assign families = families | append: '&family=Manrope:wght@400;500;600;700'
+      assign font_slugs = font_slugs | append: '|manrope'
     when 'ibm_plex_sans'
       assign body_stack = 'IBM Plex Sans, ui-sans-serif, system-ui, sans-serif'
-      assign families = families | append: '&family=IBM+Plex+Sans:wght@400;500;600;700'
+      assign font_slugs = font_slugs | append: '|ibm_plex_sans'
   endcase
   case font_heading
     when 'inter'
       assign heading_stack = 'Inter, ui-sans-serif, system-ui, sans-serif'
-      unless families contains 'Inter'
-        assign families = families | append: '&family=Inter:wght@600;700'
+      unless font_slugs contains 'inter'
+        assign font_slugs = font_slugs | append: '|inter'
       endunless
     when 'manrope'
       assign heading_stack = 'Manrope, ui-sans-serif, system-ui, sans-serif'
-      unless families contains 'Manrope'
-        assign families = families | append: '&family=Manrope:wght@600;700'
+      unless font_slugs contains 'manrope'
+        assign font_slugs = font_slugs | append: '|manrope'
       endunless
     when 'ibm_plex_sans'
       assign heading_stack = 'IBM Plex Sans, ui-sans-serif, system-ui, sans-serif'
-      unless families contains 'Plex'
-        assign families = families | append: '&family=IBM+Plex+Sans:wght@600;700'
+      unless font_slugs contains 'ibm_plex_sans'
+        assign font_slugs = font_slugs | append: '|ibm_plex_sans'
       endunless
     when 'space_grotesk'
       assign heading_stack = 'Space Grotesk, ui-sans-serif, system-ui, sans-serif'
-      assign families = families | append: '&family=Space+Grotesk:wght@500;600;700'
+      assign font_slugs = font_slugs | append: '|space_grotesk'
   endcase
 
   assign base_size = ty.base_size | default: 16
@@ -61,11 +61,12 @@
   assign container = sp.container | default: 1200
   assign gutter = sp.gutter | default: 20
 -%}
-{%- if families != blank -%}
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?{{ families | remove_first: '&' }}&display=swap">
-{%- endif %}
+{%- comment -%} Fonts are self-hosted (/fonts/<name>.css on the storefront origin, #771), never Google Fonts. {%- endcomment -%}
+{%- for slug in font_slugs | split: '|' -%}
+  {%- if slug != blank -%}
+<link rel="stylesheet" href="/fonts/{{ slug | replace: '_', '-' }}.css">
+  {%- endif -%}
+{%- endfor -%}
 <style>
   :root {
     --color-background: {{ c.background | default: '#ffffff' }};

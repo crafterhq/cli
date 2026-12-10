@@ -539,6 +539,10 @@
         }
       }
     },
+    "main-legal": {
+      "name": "صفحة قانونية",
+      "settings": {}
+    },
     "main-help": {
       "name": "مركز المساعدة",
       "settings": {
@@ -654,6 +658,9 @@
               "label": "النص"
             }
           }
+        },
+        "facts": {
+          "name": "تفاصيل المنتج"
         }
       }
     },
@@ -668,6 +675,9 @@
         },
         "show_wall": {
           "label": "حائط الملف الشخصي"
+        },
+        "show_redeem": {
+          "label": "عرض نموذج استرداد الرمز"
         }
       }
     },
@@ -861,7 +871,138 @@
     "shared": {
       "muted_background": {
         "label": "خلفية مظللة"
+      },
+      "show_amounts": {
+        "label": "عرض المبالغ",
+        "info": "تظهر فقط عندما يشارك المتجر المبالغ في إعدادات المجتمع."
+      },
+      "hide_empty": {
+        "label": "إخفاء القسم عند عدم وجود ما يُعرض"
+      },
+      "list_limit": {
+        "label": "عدد العناصر",
+        "info": "يحدد المتجر عدد العناصر التي يشاركها (حتى 20)؛ قد يُعرض عدد أقل."
       }
+    },
+    "main-account-orders": {
+      "name": "سجل الطلبات"
+    },
+    "main-account-order": {
+      "name": "تفاصيل الطلب"
+    },
+    "sale-countdown": {
+      "name": "عداد العرض",
+      "settings": {
+        "heading": {
+          "label": "العنوان"
+        },
+        "show_discount": {
+          "label": "إظهار الخصم"
+        },
+        "store_wide_only": {
+          "label": "عروض المتجر بالكامل فقط",
+          "info": "يتم تخطي عروض الفئات والمنتجات"
+        },
+        "link": {
+          "label": "الرابط"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "عداد العرض"
+        }
+      }
+    },
+    "community-goal": {
+      "name": "هدف المجتمع",
+      "settings": {
+        "heading": {
+          "label": "العنوان"
+        },
+        "goal_id": {
+          "label": "معرّف الهدف",
+          "info": "الصق معرّف هدف من أهداف المجتمع في لوحة المتجر. اتركه فارغًا لعرض جميع الأهداف النشطة."
+        },
+        "limit": {
+          "label": "الحد الأقصى للأهداف"
+        },
+        "show_description": {
+          "label": "عرض الوصف"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "هدف المجتمع"
+        }
+      }
+    },
+    "top-donators": {
+      "name": "كبار الداعمين",
+      "settings": {
+        "heading": {
+          "label": "العنوان"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "كبار الداعمين"
+        }
+      }
+    },
+    "recent-payments": {
+      "name": "أحدث المدفوعات",
+      "settings": {
+        "heading": {
+          "label": "العنوان"
+        },
+        "show_items": {
+          "label": "عرض العناصر المشتراة"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "أحدث المدفوعات"
+        }
+      }
+    },
+    "apps": {
+      "name": "التطبيقات",
+      "settings": {
+        "narrow": {
+          "label": "عمود ضيق"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "كتل التطبيقات"
+        }
+      }
+    },
+    "main-support": {
+      "name": "تذاكر الدعم"
+    },
+    "main-support-new": {
+      "name": "تذكرة دعم جديدة"
+    },
+    "main-support-ticket": {
+      "name": "تذكرة دعم"
+    },
+    "main-applications": {
+      "name": "طلبات الانضمام",
+      "settings": {
+        "heading": {
+          "label": "العنوان"
+        },
+        "show_mine": {
+          "label": "عرض طلباتي"
+        }
+      }
+    },
+    "main-application": {
+      "name": "نموذج الطلب"
+    },
+    "main-forum-new": {
+      "name": "المنتدى: موضوع جديد"
     }
   },
   "settings_schema": {

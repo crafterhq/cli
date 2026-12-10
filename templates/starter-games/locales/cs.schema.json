@@ -8,6 +8,9 @@
         },
         "show_game": {
           "label": "Zobrazit hru"
+        },
+        "show_live_status": {
+          "label": "Zobrazit stav naživo"
         }
       }
     },
@@ -71,6 +74,67 @@
       "settings": {
         "show_uuid": {
           "label": "Zobrazit UUID s tlačítkem kopírovat"
+        }
+      }
+    },
+    "server-status": {
+      "name": "Stav serveru",
+      "settings": {
+        "heading": {
+          "label": "Nadpis"
+        },
+        "server": {
+          "label": "Server",
+          "info": "Nechte prázdné pro zobrazení všech serverů, nebo přidejte bloky serverů a vyberte jich více."
+        },
+        "layout": {
+          "label": "Rozvržení",
+          "options": {
+            "card": "Karty",
+            "list": "Seznam",
+            "banner": "Kompaktní banner"
+          }
+        },
+        "show_players": {
+          "label": "Zobrazit hráče online"
+        },
+        "show_max_players": {
+          "label": "Zobrazit maximální počet hráčů"
+        },
+        "show_map": {
+          "label": "Zobrazit mapu"
+        },
+        "show_version": {
+          "label": "Zobrazit verzi"
+        },
+        "show_join": {
+          "label": "Zobrazit tlačítko Připojit se"
+        },
+        "show_copy": {
+          "label": "Zobrazit tlačítko Kopírovat adresu"
+        },
+        "accent": {
+          "label": "Zvýrazňovací barva",
+          "options": {
+            "primary": "Primární",
+            "accent": "Zvýraznění",
+            "success": "Úspěch"
+          }
+        }
+      },
+      "blocks": {
+        "server": {
+          "name": "Server",
+          "settings": {
+            "server": {
+              "label": "Server"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Stav serveru"
         }
       }
     }

@@ -28,7 +28,82 @@
     "description": "Açıklama",
     "empty": "Bu listede henüz ürün yok.",
     "not_found": "Ürün bulunamadı",
-    "delivery_servers": "Teslim edildiği sunucular"
+    "delivery_servers": "Teslim edildiği sunucular",
+    "purchase_limit": {
+      "lifetime": "Sınır: müşteri başına {{ max }}",
+      "day": "Sınır: müşteri başına günde {{ max }}",
+      "week": "Sınır: müşteri başına haftada {{ max }}",
+      "month": "Sınır: müşteri başına ayda {{ max }}"
+    },
+    "limit_reached": "Bu ürün için satın alma sınırına ulaştın.",
+    "requires_products": "Önce gerekli: {{ products }}",
+    "requires_any_product": "Önce şunlardan biri gerekli: {{ products }}",
+    "add_error": "Bu ürün sepete eklenemedi.",
+    "variables": {
+      "heading": "Ürün seçenekleri",
+      "required": "zorunlu",
+      "choose": "Bir seçenek seçin",
+      "choose_options": "Seçenekleri belirle",
+      "price_up": "+{{ amount }}",
+      "price_down": "−{{ amount }}",
+      "price_options": "Seçilen seçenekler için {{ amount }}",
+      "price_now": "Seçilen seçeneklerle fiyat: {{ amount }}",
+      "yes": "Evet",
+      "invalid": "İşaretli alanları kontrol edin.",
+      "errors": {
+        "required": "Bu alan zorunludur.",
+        "unknown": "Bu seçenek bu ürün için kullanılamıyor.",
+        "type": "Değerin biçimi hatalı.",
+        "pattern": "Değer istenen biçime uymuyor.",
+        "unsafe": "Tek kelime kullanın: yalnızca harf, rakam, _ . - ve boşluksuz.",
+        "too_short": "Değer çok kısa.",
+        "too_long": "Değer çok uzun.",
+        "too_small": "Değer çok küçük.",
+        "too_large": "Değer çok büyük.",
+        "option": "Listelenen seçeneklerden birini seçin."
+      }
+    },
+    "tier": {
+      "upgrade_for": "Yükseltme fiyatı",
+      "upgrade": "Yükselt",
+      "higher_owned": "Üst kademe sende",
+      "higher_owned_note": "Bu gruptan daha üst bir kademeye zaten sahipsin.",
+      "owned": "sahipsin",
+      "ladder_label": "{{ group }} kademeleri",
+      "credit_note": "{{ tier }} kademen düşüldü: {{ amount }} indirim."
+    },
+    "gallery_show": "{{ number }}. görseli göster",
+    "facts": {
+      "billing": "Faturalama",
+      "billed_month": "Her ay",
+      "billed_year": "Her yıl",
+      "billed_months": "{{ count }} ayda bir",
+      "billed_years": "{{ count }} yılda bir",
+      "short_month": "/ ay",
+      "short_year": "/ yıl",
+      "short_months": "{{ count }} ayda bir",
+      "short_years": "{{ count }} yılda bir",
+      "duration": "Süre (gün)",
+      "gift_card": "Hediye kartı",
+      "gift_card_custom": "Ödeme sırasında {{ min }} ile {{ max }} arasında istediğin tutarı seç",
+      "gift_card_fixed": "Kodu ödeme sırasında uygula",
+      "gift": "Hediye",
+      "giftable": "Ödeme sırasında bunu başka bir oyuncuya hediye edebilirsin",
+      "requirement": "Gereksinim",
+      "verified_minecraft": "Doğrulanmış bir Minecraft hesabı gerekir",
+      "download": "İndirme",
+      "license": "Lisans",
+      "license_key": "Anahtar satın alma sonrası iletilir",
+      "activations": "{{ count }} etkinleştirme",
+      "downloads": "İndirmeler",
+      "download_limit": "En fazla {{ count }} indirme"
+    },
+    "buy_with_credits": "Krediyle al",
+    "credits_only": "Sandık: ödüller oyun içi eşyadır, nakde çevrilmez · 18+",
+    "odds": {
+      "title": "Düşme oranları",
+      "note": "Ödüller rastgele verilir ve oyun içi eşyadır; nakde çevrilmez. Bu ürün kartla ya da mağaza kredisiyle satın alınır."
+    }
   },
   "cart": {
     "title": "Sepet",
@@ -62,6 +137,12 @@
         "invalid_for_product": "Bu kupon sepetindeki ürünler için geçerli değil.",
         "invalid_type": "Bu kupon bu siparişte kullanılamaz."
       }
+    },
+    "variable_issue_hint": "Bu ürünü çıkarıp geçerli seçeneklerle yeniden ekleyin.",
+    "upgrade": {
+      "from": "{{ tier }} kademesinden yükseltme",
+      "generic": "Yükseltme fiyatı",
+      "credit": "Kademe indirimi: −{{ amount }}"
     }
   },
   "store": {
@@ -116,17 +197,58 @@
     "microsoft": "Microsoft ile giriş yap",
     "microsoft_hint": "Minecraft: Java Edition hesabınla giriş yap. Teslimat doğrulanmış hesabına yapılır.",
     "microsoft_bedrock_hint": "Bedrock oyuncuları Xbox hesabıyla girebilir.",
-    "connected": "Bağlandı: {{ username }}"
+    "connected": "Bağlandı: {{ username }}",
+    "challenge": {
+      "two_factor_title": "İki adımlı doğrulama",
+      "two_factor_hint": "Doğrulama uygulamandaki 6 haneli kodu gir.",
+      "two_factor_email_hint": "E-posta adresine gönderilen 6 haneli kodu gir.",
+      "two_factor_discord_hint": "Discord üzerinden gönderilen 6 haneli kodu gir.",
+      "email_title": "E-posta doğrulama",
+      "email_hint": "{{ email }} adresine gönderilen 6 haneli kodu gir.",
+      "email_temp_hint": "Hesabında doğrulanmış bir e-posta adresi yok. Devam etmek için mağaza yetkilisiyle iletişime geç.",
+      "code_label": "Doğrulama kodu",
+      "submit": "Doğrula",
+      "resend": "Kodu yeniden gönder",
+      "resent": "Kod yeniden gönderildi.",
+      "back": "Farklı bir hesapla giriş yap",
+      "recovery": "Kurtarma kodu da girebilirsin."
+    }
   },
   "account": {
     "title": "Hesabım",
     "guest": "Profili görmek için giriş yap",
     "member_since": "Üyelik:",
     "balance": "Bakiye",
-    "top_up": "Bakiye yükle",
+    "top_up": "Kredi satın al",
     "wall": "Profil duvarı",
     "no_wall": "Henüz mesaj yok.",
-    "data_export": "Verilerini indir"
+    "data_export": "Verilerini indir",
+    "orders": "Siparişler",
+    "orders_lead": "Bu mağazadaki satın alımların.",
+    "orders_empty": "Henüz bir siparişin yok.",
+    "orders_load_failed": "Siparişlerin yüklenemedi. Lütfen sayfayı yenile.",
+    "order_not_found": "Bu sipariş bulunamadı.",
+    "order_number": "Sipariş {{ number }}",
+    "older_orders": "Daha eski siparişleri göster",
+    "back_to_account": "Hesabıma dön",
+    "back_to_orders": "Tüm siparişler",
+    "order_items": "Ürünler",
+    "order_subtotal": "Ara toplam",
+    "order_discount": "İndirim",
+    "order_tax": "Vergi",
+    "order_total": "Toplam",
+    "order_refunded": "İade edildi",
+    "order_receipt": "Makbuz",
+    "order_invoice": "Fatura",
+    "community_privacy": "Topluluk gizliliği",
+    "subscriptions": "Abonelikler",
+    "redeem": {
+      "title": "Kod kullan",
+      "help": "Bir kodun mu var? Ödülünü almak için gir.",
+      "label": "Kod",
+      "submit": "Kullan",
+      "success": "Kod kullanıldı. Hesabın güncellendi."
+    }
   },
   "blog": {
     "title": "Blog",
@@ -145,7 +267,18 @@
     "not_found": "Konu bulunamadı.",
     "pinned": "Sabit",
     "locked": "Kilitli",
-    "login_to_reply": "Cevap yazmak için giriş yap"
+    "login_to_reply": "Cevap yazmak için giriş yap",
+    "new_topic": "Yeni konu",
+    "new_title": "Konu aç",
+    "category": "Kategori",
+    "topic_title": "Başlık",
+    "message": "Mesaj",
+    "post_topic": "Konuyu paylaş",
+    "reply": "Yanıtla",
+    "send_reply": "Yanıtı gönder",
+    "pending_notice": "Konun gönderildi, onay bekliyor.",
+    "locked_notice": "Bu konu kilitli.",
+    "login_to_post": "Konu açmak için giriş yap"
   },
   "help": {
     "title": "Yardım",
@@ -168,6 +301,16 @@
   },
   "page": {
     "empty": "Sayfa içeriği bulunamadı."
+  },
+  "legal": {
+    "rules": "Kurallar",
+    "privacy_policy": "Gizlilik politikası",
+    "terms_of_service": "Kullanım şartları",
+    "empty": "Bu sayfa henüz hazırlanmadı.",
+    "index_title": "Politikalar",
+    "platform_heading": "Crafter belgeleri",
+    "version": "Sürüm {{ version }}",
+    "back_to_index": "Tüm politikalar"
   },
   "errors": {
     "not_found_title": "Sayfa bulunamadı",
@@ -211,7 +354,8 @@
       "blog": "Blog",
       "forum": "Forum",
       "help": "Yardım",
-      "contact": "İletişim"
+      "contact": "İletişim",
+      "applications": "Başvurular"
     },
     "footer": {
       "text": "<p>Oyuncular için hızlı ve güvenli bir mağaza.</p>",
@@ -224,7 +368,7 @@
     },
     "hero": {
       "heading": "Sunucumuza hoş geldin",
-      "subheading": "Rütbeler, kasalar ve daha fazlası <strong>anında</strong> teslim.",
+      "subheading": "Rütbeler, kozmetikler ve daha fazlası <strong>anında</strong> teslim.",
       "shop_button": "Mağazaya git",
       "join_server": "Sunucuya katıl",
       "how_to_join": "Nasıl katılırım?"
@@ -271,6 +415,11 @@
     },
     "order": {
       "account_label": "Hesabıma git"
+    },
+    "community": {
+      "goals_heading": "Topluluk hedefleri",
+      "donators_heading": "En çok destek olanlar",
+      "payments_heading": "Son ödemeler"
     }
   },
   "formats": {
@@ -299,5 +448,79 @@
       "failed": "Teslimat başarısız oldu. Ekibimize bildirildi.",
       "refunded": "İade edildi"
     }
+  },
+  "sale": {
+    "ends_in": "Bitmesine {{ time }}",
+    "ends_in_days": "Bitmesine {{ days }} gün {{ hours }} sa",
+    "ended": "Kampanya bitti",
+    "off": "{{ amount }} indirim",
+    "shop_now": "Kampanyaya göz at"
+  },
+  "community": {
+    "anonymous": "Anonim",
+    "goal_reached": "Hedefe ulaşıldı!",
+    "goal_monthly": "Aylık hedef",
+    "goal_progress": "{{ progress }} / {{ target }}",
+    "goal_percent": "%{{ percent }} tamamlandı",
+    "goal_ends": "Bitiş",
+    "goals_empty": "Şu anda aktif bir hedef yok.",
+    "donators_empty": "Henüz gösterilecek destekçi yok.",
+    "payments_empty": "Henüz gösterilecek ödeme yok.",
+    "just_now": "az önce",
+    "minutes_ago": "{{ count }} dk önce",
+    "hours_ago": "{{ count }} sa önce",
+    "days_ago": "{{ count }} gün önce"
+  },
+  "support": {
+    "title": "Destek",
+    "lead": "Bu mağazadaki destek taleplerin.",
+    "new": "Yeni talep",
+    "login": "Destek taleplerini görmek için giriş yap.",
+    "empty": "Henüz bir destek talebi açmadın.",
+    "new_title": "Destek talebi aç",
+    "no_categories": "Bu mağazada destek talepleri henüz kullanılamıyor.",
+    "subject": "Konu",
+    "category": "Kategori",
+    "message": "Mesaj",
+    "attachments": "Ekler",
+    "attachments_hint": "PNG, JPG, WEBP ya da PDF; her biri en fazla 10 MB, en çok 5 dosya.",
+    "create_submit": "Talebi gönder",
+    "reply_title": "Yanıtla",
+    "reply_submit": "Yanıtı gönder",
+    "close": "Talebi kapat",
+    "reopen": "Talebi yeniden aç",
+    "closed_note": "Bu talep kapatıldı. Hâlâ yardıma ihtiyacın varsa yeniden aç.",
+    "system": "Otomatik yanıt",
+    "you": "Sen",
+    "not_found": "Bu talep bulunamadı.",
+    "status": {
+      "open": "Açık",
+      "replied": "Yanıtlandı",
+      "in_progress": "İşlemde",
+      "closed": "Kapalı"
+    },
+    "errors": {
+      "file_type": "Yalnızca PNG, JPG, WEBP ve PDF dosyaları eklenebilir.",
+      "file_size": "Her dosya en fazla 10 MB olabilir.",
+      "too_many": "En fazla 5 dosya ekleyebilirsin.",
+      "upload_failed": "Bir dosya yüklenemedi. Tekrar dene."
+    }
+  },
+  "applications": {
+    "title": "Başvurular",
+    "lead": "Ekibe katılmak için başvur. Başlamak için bir form seç.",
+    "apply": "Başvur",
+    "empty": "Şu an açık başvuru yok.",
+    "mine": "Başvuruların",
+    "team_note": "Ekip notu",
+    "status": {
+      "pending": "Beklemede",
+      "approved": "Onaylandı",
+      "rejected": "Reddedildi"
+    },
+    "login": "Başvurmak için giriş yap",
+    "submit": "Başvuruyu gönder",
+    "sent": "Başvurun gönderildi.",
+    "not_found": "Bu başvuru formu bulunamadı."
   }
 }

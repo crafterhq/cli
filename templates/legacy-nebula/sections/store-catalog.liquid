@@ -1,0 +1,25 @@
+{% render 'catalog-browser', catalog_title: section.settings.title %}
+
+{% schema %}
+{
+  "name": "Ürün kataloğu",
+  "enabled_on": {
+    "templates": [
+      "store"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Başlık",
+      "info": "Boşsa \"Tüm Ürünler\" kullanılır."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Ürün kataloğu"
+    }
+  ]
+}
+{% endschema %}

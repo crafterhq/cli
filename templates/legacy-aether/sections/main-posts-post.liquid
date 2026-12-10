@@ -1,0 +1,132 @@
+<div class="ax-shell ax-section">
+  <div class="ax-panel ax-crumb">
+    <a href="/">Ana Sayfa</a>
+    <span>/</span>
+    <a href="/posts">Haberler</a>
+    <span>/</span>
+    <span class="ax-crumb__current">{{ post.title }}</span>
+  </div>
+
+  <article class="ax-panel ax-article">
+    <div class="ax-article__hero">
+      <img
+        src="{% if post.featuredImage != blank %}{{ post.featuredImage }}{% else %}data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 9'%3E%3Crect width='16' height='9' fill='%23e5e7eb'/%3E%3C/svg%3E{% endif %}"
+        alt="{{ post.title }}"
+      >
+      <div class="ax-article__hero-shade"></div>
+      <div class="ax-article__hero-copy">
+        <div class="ax-article__meta">
+          <span class="ax-feature__badge">
+            {% if post.type == 'update' %}Güncelleme
+            {% elsif post.type == 'announcement' %}Duyuru
+            {% elsif post.type == 'news' %}Haber
+            {% elsif post.type == 'blog' %}Blog
+            {% else %}{{ post.type | default: 'Duyuru' }}{% endif %}
+          </span>
+          <span class="ax-article__meta-text">
+            {{ post.createdAt | date: '%d.%m.%Y' }}
+            ·
+            {{ post.author.username | default: post.authorName | default: shop.name }}
+          </span>
+        </div>
+        <h1 class="ax-article__title">{{ post.title }}</h1>
+      </div>
+    </div>
+
+    <div class="ax-article__body">
+      <div class="ax-prose ax-prose--article">
+        {{ post.content | lexical_html }}
+      </div>
+
+      {% if post.tags and post.tags.size > 0 %}
+        <div class="ax-article__tags">
+          {% for tag in post.tags %}
+            <span class="ax-chip ax-chip--type">#{{ tag }}</span>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <div class="ax-article__footer">
+        <div class="ax-article__stats">
+          <span><i class="fa-solid fa-eye"></i> {{ post.viewCount | default: 0 }} Görüntülenme</span>
+          <span id="likeCountText"><i class="fa-solid fa-heart"></i> {{ post.likeCount | default: 0 }} Beğeni</span>
+        </div>
+
+        <button
+          id="likeBtn"
+          type="button"
+          data-post-id="{{ post.id }}"
+          data-liked="{% if customer and post.likedBy contains customer.id %}true{% else %}false{% endif %}"
+          class="ax-btn ax-btn--sm {% if customer and post.likedBy contains customer.id %}ax-btn--liked{% else %}ax-btn--ghost{% endif %}"
+        >
+          <i class="fa-solid fa-heart {% if customer and post.likedBy contains customer.id %}is-filled{% endif %}" id="likeIcon"></i>
+          <span id="likeBtnText">{% if customer and post.likedBy contains customer.id %}Beğendin{% else %}Beğen{% endif %}</span>
+        </button>
+      </div>
+    </div>
+  </article>
+
+  <div style="display:flex;justify-content:center;margin-top:1.25rem;">
+    <a href="/posts" class="ax-btn ax-btn--ghost">
+      <i class="fa-solid fa-arrow-left"></i>
+      Tüm Gönderilere Dön
+    </a>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const likeBtn = document.getElementById('likeBtn');
+    const likeCountText = document.getElementById('likeCountText');
+    const likeBtnText = document.getElementById('likeBtnText');
+    const likeIcon = document.getElementById('likeIcon');
+
+    if (!likeBtn) return;
+
+    likeBtn.addEventListener('click', async () => {
+      {% if customer %}
+        const postId = likeBtn.getAttribute('data-post-id');
+        const isLiked = likeBtn.getAttribute('data-liked') === 'true';
+        const currentLikes = parseInt((likeCountText.textContent || '0').replace(/\D/g, ''), 10) || 0;
+
+        if (isLiked) {
+          likeBtn.setAttribute('data-liked', 'false');
+          likeBtn.className = 'ax-btn ax-btn--sm ax-btn--ghost';
+          likeIcon.classList.remove('is-filled');
+          likeBtnText.innerText = 'Beğen';
+          likeCountText.innerHTML = '<i class="fa-solid fa-heart"></i> ' + Math.max(0, currentLikes - 1) + ' Beğeni';
+        } else {
+          likeBtn.setAttribute('data-liked', 'true');
+          likeBtn.className = 'ax-btn ax-btn--sm ax-btn--liked';
+          likeIcon.classList.add('is-filled');
+          likeBtnText.innerText = 'Beğendin';
+          likeCountText.innerHTML = '<i class="fa-solid fa-heart"></i> ' + (currentLikes + 1) + ' Beğeni';
+        }
+
+        try {
+          const response = await fetch(`/api/storefront/v2/posts/${postId}/like`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' }
+          });
+          const result = await response.json();
+          if (!result.success) {
+            showToast('İşlem başarısız oldu: ' + (result.message || 'Bilinmeyen hata'), 'error');
+            setTimeout(() => window.location.reload(), 1500);
+          }
+        } catch (err) {
+          console.error('Like error:', err);
+          showToast('Bağlantı hatası oluştu!', 'error');
+          setTimeout(() => window.location.reload(), 1500);
+        }
+      {% else %}
+        window.location.href = '/auth/sign-in';
+      {% endif %}
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "posts / post"
+}
+{% endschema %}

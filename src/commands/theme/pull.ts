@@ -5,6 +5,9 @@ import * as path from 'path';
 import { BaseCommand } from '../../base-command';
 import { m } from '../../lib/i18n';
 import { MANIFEST_FILE } from '../../utils/manifest';
+import { buildIgnoreMatcher, matchesPattern } from '../../utils/ignore';
+import { pullMarketplaceTheme } from '../../marketplace/pull';
+import { resolveMarketplaceThemeId } from '../../marketplace/review';
 import { themeApi } from '../../theme/api';
 import { forceFlag, storeFlag, themeFlag } from '../../theme/flags';
 import { assertThemeFolder } from '../../theme/guard';
@@ -28,9 +31,11 @@ export default class ThemePull extends BaseCommand<typeof ThemePull> {
         // Reading the live theme is allowed; the flag is accepted so the same command line as push works
         'allow-live': Flags.boolean({ hidden: true }),
         force: forceFlag,
+        marketplace: Flags.boolean({ description: m('Marketplace temasının çalışma kopyasını indir (--theme marketplace tema kimliğidir)', 'Download the marketplace theme\'s working copy (--theme is the marketplace theme id)') }),
     };
 
     async run() {
+        if (this.flags.marketplace) return this.pullMarketplace();
         // Never pulls into the CLI repo; since --delete removes local files the folder must be a theme (first pull into an empty folder is allowed)
         assertThemeFolder(this.projectDir, { requireTheme: this.flags.delete });
         const env = await this.environment();
@@ -88,5 +93,31 @@ export default class ThemePull extends BaseCommand<typeof ThemePull> {
         for (const p of skipped) this.info(chalk.yellow(m(`Atlandı: ${p}`, `Skipped: ${p}`)));
         for (const p of unsafe) this.info(chalk.yellow(m(`Güvensiz yol, yazılmadı: ${p}`, `Unsafe path, not written: ${p}`)));
         return { theme: { id: theme.id, name: theme.name, role: theme.role }, rev: remote.rev, downloaded: written, deleted: removed, skipped };
+    }
+
+    /** `--marketplace`: downloads the marketplace theme's working copy (dev/) */
+    private async pullMarketplace() {
+        assertThemeFolder(this.projectDir);
+        const env = await this.environment();
+        const themeId = await resolveMarketplaceThemeId(this.projectDir, this.flags.theme);
+        const api = await this.api();
+        const only = this.flags.only ?? [];
+        const ignore = buildIgnoreMatcher(this.projectDir, [...env.ignore, ...(this.flags.ignore ?? [])]);
+        const spinner = this.spinner(m('Dosyalar listeleniyor...', 'Listing files...')).start();
+        try {
+            const res = await pullMarketplaceTheme(api, themeId, this.projectDir, {
+                ignore,
+                only: only.length > 0 ? (k) => only.some((p) => matchesPattern(k, p)) : undefined,
+                overwriteManifest: this.flags.force,
+                onProgress: (done, total) => (spinner.text = m(`İndiriliyor ${done}/${total}`, `Downloading ${done}/${total}`)),
+            });
+            spinner.succeed(m(`Marketplace teması ${themeId}: ${res.downloaded.length} indirildi, ${res.unchanged.length} değişmedi.`, `Marketplace theme ${themeId}: ${res.downloaded.length} downloaded, ${res.unchanged.length} unchanged.`));
+            for (const p of res.skipped) this.info(chalk.yellow(m(`Atlandı: ${p}${p === MANIFEST_FILE ? ' (yerel dosya korunur; üzerine yazmak için --force)' : ''}`, `Skipped: ${p}${p === MANIFEST_FILE ? ' (local file kept; use --force to overwrite)' : ''}`)));
+            for (const p of res.unsafe) this.info(chalk.yellow(m(`Güvensiz yol, yazılmadı: ${p}`, `Unsafe path, not written: ${p}`)));
+            return { target: 'marketplace', themeId, ...res };
+        } catch (e) {
+            spinner.fail();
+            throw e;
+        }
     }
 }

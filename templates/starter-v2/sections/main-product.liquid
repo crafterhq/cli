@@ -1,6 +1,8 @@
 {%- comment -%}
   /products/<product> (and the legacy /store/<server>/<category>/<product>); no server required (#446).
   Data: `product`, `category` (nil if none), `servers` (delivery targets; empty for digital products).
+  Product variables (#689): the buy buttons block renders `product.variables` (snippet product-variables) above the
+  add to cart button; the values are added as the cart line's options.
   Product info is built from blocks: each block type at most once (limit: 1); the text block can be added multiple times.
 {%- endcomment -%}
 {%- liquid
@@ -31,14 +33,19 @@
         <div class="product__gallery">
           <div class="product__media">
             {%- if images.size > 0 -%}
-              <img src="{{ images.first }}" alt="{{ product.name }}" width="900" height="900" fetchpriority="high">
+              <img src="{{ images.first }}" alt="{{ product.name }}" width="900" height="900" fetchpriority="high" data-gallery-main>
             {%- else -%}
               <span class="placeholder">{% render 'icon', name: 'box' %}</span>
             {%- endif -%}
           </div>
           {%- if images.size > 1 -%}
-            <div class="product__thumbs">
-              {%- for image in images offset: 1 limit: 5 -%}<img src="{{ image }}" alt="" loading="lazy" width="160" height="160">{%- endfor -%}
+            {%- comment -%} Thumbnails switch the main image (assets/theme.js, data-gallery-thumb); without JS the first image stays {%- endcomment -%}
+            <div class="product__thumbs" data-gallery>
+              {%- for image in images limit: 6 -%}
+                <button type="button" class="product__thumb" data-gallery-thumb data-src="{{ image }}" aria-label="{{ 'product.gallery_show' | t: number: forloop.index }}"{% if forloop.first %} aria-current="true"{% endif %}>
+                  <img src="{{ image }}" alt="" loading="lazy" width="160" height="160">
+                </button>
+              {%- endfor -%}
             </div>
           {%- endif -%}
         </div>
@@ -49,7 +56,10 @@
               {%- when 'title' -%}
                 <h1 {{ block.crafter_attributes }}>{{ product.name }}</h1>
               {%- when 'price' -%}
-                <div {{ block.crafter_attributes }}>{% render 'price', product: product, size: 'large' %}</div>
+                <div {{ block.crafter_attributes }}>
+                  {%- render 'price', product: product, size: 'large' -%}
+                  {%- render 'tier-ladder', product: product -%}
+                </div>
               {%- when 'stock' -%}
                 <div {{ block.crafter_attributes }}>
                   {%- if product.sold_out -%}
@@ -61,15 +71,31 @@
                   {%- else -%}
                     <span class="badge badge--success">{{ 'product.in_stock' | t }}</span>
                   {%- endif -%}
+                  {%- render 'credits-only-badge', product: product -%}
                 </div>
               {%- when 'buy_buttons' -%}
                 <div {{ block.crafter_attributes }}>
-                  {% render 'buy-button', product: product %}
+                  {%- assign variables_form = 'ProductVariables-' | append: section.id -%}
+                  {% render 'product-variables', product: product, form_id: variables_form %}
+                  {% render 'product-odds', product: product %}
+                  {% render 'buy-button', product: product, variables_form: variables_form %}
+                  {%- if product.purchaseLimit.max > 0 -%}
+                    <p class="muted product__limit">
+                      {%- case product.purchaseLimit.period -%}
+                        {%- when 'day' -%}{{ 'product.purchase_limit.day' | t: max: product.purchaseLimit.max }}
+                        {%- when 'week' -%}{{ 'product.purchase_limit.week' | t: max: product.purchaseLimit.max }}
+                        {%- when 'month' -%}{{ 'product.purchase_limit.month' | t: max: product.purchaseLimit.max }}
+                        {%- else -%}{{ 'product.purchase_limit.lifetime' | t: max: product.purchaseLimit.max }}
+                      {%- endcase -%}
+                    </p>
+                  {%- endif -%}
                   {%- assign delivery_servers = product.servers | default: servers -%}
                   {%- if delivery_servers.size > 0 -%}
                     <p class="muted product__servers">{{ 'product.delivery_servers' | t }}: {{ delivery_servers | map: 'name' | join: ', ' }}</p>
                   {%- endif -%}
                 </div>
+              {%- when 'facts' -%}
+                <div {{ block.crafter_attributes }}>{% render 'product-facts', product: product %}</div>
               {%- when 'description' -%}
                 {%- if product.description != blank -%}
                   <div class="rte" {{ block.crafter_attributes }}>
@@ -89,14 +115,10 @@
                 {%- endif -%}
               {%- when 'text' -%}
                 <div class="rte muted" {{ block.crafter_attributes }}>{{ block.settings.text | raw }}</div>
+              {%- when '@app' -%}
+                {%- comment -%} Theme app block (#410): rendered by the app sandbox, uses the theme's design tokens {%- endcomment -%}
+                <div class="app-block" {{ block.crafter_attributes }}>{{ block.content }}</div>
             {%- endcase -%}
-            {%- comment -%}
-              TODO(#410): app blocks. When the engine accepts the `@app` block type, add
-              { "type": "@app" } to the schema's "blocks" list and enable this branch here:
-                when '@app'
-                  render block
-              App blocks use the theme's design tokens (--color-*, --font-*, --radius*).
-            {%- endcomment -%}
           {%- endfor -%}
         </div>
       </div>
@@ -150,6 +172,7 @@
     }
   ],
   "blocks": [
+    { "type": "@app" },
     {
       "type": "title",
       "name": "t:sections.main-product.blocks.title.name",
@@ -193,6 +216,12 @@
           "default": false
         }
       ]
+    },
+    {
+      "type": "facts",
+      "name": "t:sections.main-product.blocks.facts.name",
+      "limit": 1,
+      "settings": []
     },
     {
       "type": "features",

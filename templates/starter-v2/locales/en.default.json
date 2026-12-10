@@ -28,7 +28,82 @@
     "description": "Description",
     "empty": "There are no products here yet.",
     "not_found": "Product not found",
-    "delivery_servers": "Delivered to"
+    "delivery_servers": "Delivered to",
+    "purchase_limit": {
+      "lifetime": "Limit: {{ max }} per customer",
+      "day": "Limit: {{ max }} per customer per day",
+      "week": "Limit: {{ max }} per customer per week",
+      "month": "Limit: {{ max }} per customer per month"
+    },
+    "limit_reached": "You have reached the purchase limit for this product.",
+    "requires_products": "Requires: {{ products }}",
+    "requires_any_product": "Requires one of: {{ products }}",
+    "add_error": "This product could not be added to the cart.",
+    "variables": {
+      "heading": "Product options",
+      "required": "required",
+      "choose": "Choose an option",
+      "choose_options": "Choose options",
+      "price_up": "+{{ amount }}",
+      "price_down": "−{{ amount }}",
+      "price_options": "{{ amount }} for selected options",
+      "price_now": "Price with selected options: {{ amount }}",
+      "yes": "Yes",
+      "invalid": "Check the highlighted fields.",
+      "errors": {
+        "required": "This field is required.",
+        "unknown": "This option isn't available for the product.",
+        "type": "The value has the wrong format.",
+        "pattern": "The value doesn't match the required format.",
+        "unsafe": "Use a single word: letters, digits, _ . - only, no spaces.",
+        "too_short": "The value is too short.",
+        "too_long": "The value is too long.",
+        "too_small": "The value is too small.",
+        "too_large": "The value is too large.",
+        "option": "Choose one of the listed options."
+      }
+    },
+    "tier": {
+      "upgrade_for": "Upgrade for",
+      "upgrade": "Upgrade",
+      "higher_owned": "Higher tier owned",
+      "higher_owned_note": "You already own a higher tier of this group.",
+      "owned": "owned",
+      "ladder_label": "{{ group }} tiers",
+      "credit_note": "Your {{ tier }} is credited: {{ amount }} off."
+    },
+    "gallery_show": "Show image {{ number }}",
+    "facts": {
+      "billing": "Billing",
+      "billed_month": "Every month",
+      "billed_year": "Every year",
+      "billed_months": "Every {{ count }} months",
+      "billed_years": "Every {{ count }} years",
+      "short_month": "/ month",
+      "short_year": "/ year",
+      "short_months": "every {{ count }} months",
+      "short_years": "every {{ count }} years",
+      "duration": "Duration (days)",
+      "gift_card": "Gift card",
+      "gift_card_custom": "Choose any amount from {{ min }} to {{ max }} at checkout",
+      "gift_card_fixed": "Apply the code at checkout",
+      "gift": "Gift",
+      "giftable": "You can send this to another player at checkout",
+      "requirement": "Requirement",
+      "verified_minecraft": "A verified Minecraft account is required",
+      "download": "Download",
+      "license": "License",
+      "license_key": "Key delivered after purchase",
+      "activations": "{{ count }} activations",
+      "downloads": "Downloads",
+      "download_limit": "Up to {{ count }} downloads"
+    },
+    "buy_with_credits": "Buy with credits",
+    "credits_only": "Crate: rewards are in-game items, not cashable · 18+",
+    "odds": {
+      "title": "Drop rates",
+      "note": "Rewards are random in-game items and cannot be cashed out. This item can be bought by card or with store credits."
+    }
   },
   "cart": {
     "title": "Cart",
@@ -62,6 +137,12 @@
         "invalid_for_product": "This coupon doesn't apply to the items in your cart.",
         "invalid_type": "This coupon can't be used for this order."
       }
+    },
+    "variable_issue_hint": "Remove this item and add it again with valid options.",
+    "upgrade": {
+      "from": "Upgrade from {{ tier }}",
+      "generic": "Upgrade price",
+      "credit": "Tier credit: −{{ amount }}"
     }
   },
   "store": {
@@ -116,17 +197,58 @@
     "microsoft": "Sign in with Microsoft",
     "microsoft_hint": "Use your Minecraft: Java Edition account. Purchases are delivered to your verified account.",
     "microsoft_bedrock_hint": "Bedrock players can sign in with their Xbox account.",
-    "connected": "Connected: {{ username }}"
+    "connected": "Connected: {{ username }}",
+    "challenge": {
+      "two_factor_title": "Two-step verification",
+      "two_factor_hint": "Enter the 6-digit code from your authenticator app.",
+      "two_factor_email_hint": "Enter the 6-digit code sent to your email address.",
+      "two_factor_discord_hint": "Enter the 6-digit code sent to you on Discord.",
+      "email_title": "Email verification",
+      "email_hint": "Enter the 6-digit code sent to {{ email }}.",
+      "email_temp_hint": "Your account has no verified email address. Contact the store staff to continue.",
+      "code_label": "Verification code",
+      "submit": "Verify",
+      "resend": "Resend code",
+      "resent": "The code was sent again.",
+      "back": "Sign in with a different account",
+      "recovery": "A recovery code works too."
+    }
   },
   "account": {
     "title": "My account",
     "guest": "Log in to see the profile",
     "member_since": "Member since",
     "balance": "Balance",
-    "top_up": "Top up balance",
+    "top_up": "Buy credits",
     "wall": "Profile wall",
     "no_wall": "No messages yet.",
-    "data_export": "Download your data"
+    "data_export": "Download your data",
+    "orders": "Orders",
+    "orders_lead": "Your purchases in this store.",
+    "orders_empty": "You haven't placed any orders yet.",
+    "orders_load_failed": "Your orders couldn't be loaded. Please refresh the page.",
+    "order_not_found": "We couldn't find this order.",
+    "order_number": "Order {{ number }}",
+    "older_orders": "Show older orders",
+    "back_to_account": "Back to my account",
+    "back_to_orders": "All orders",
+    "order_items": "Items",
+    "order_subtotal": "Subtotal",
+    "order_discount": "Discount",
+    "order_tax": "Tax",
+    "order_total": "Total",
+    "order_refunded": "Refunded",
+    "order_receipt": "Receipt",
+    "order_invoice": "Invoice",
+    "community_privacy": "Community privacy",
+    "subscriptions": "Subscriptions",
+    "redeem": {
+      "title": "Redeem a code",
+      "help": "Have a redeem code? Enter it to claim your reward.",
+      "label": "Redeem code",
+      "submit": "Redeem",
+      "success": "Code redeemed. Your account is updated."
+    }
   },
   "blog": {
     "title": "Blog",
@@ -145,7 +267,18 @@
     "not_found": "Topic not found.",
     "pinned": "Pinned",
     "locked": "Locked",
-    "login_to_reply": "Log in to reply"
+    "login_to_reply": "Log in to reply",
+    "new_topic": "New topic",
+    "new_title": "Start a topic",
+    "category": "Category",
+    "topic_title": "Title",
+    "message": "Message",
+    "post_topic": "Post topic",
+    "reply": "Reply",
+    "send_reply": "Send reply",
+    "pending_notice": "Your topic was sent and is waiting for approval.",
+    "locked_notice": "This topic is locked.",
+    "login_to_post": "Log in to start a topic"
   },
   "help": {
     "title": "Help",
@@ -168,6 +301,16 @@
   },
   "page": {
     "empty": "Page content not found."
+  },
+  "legal": {
+    "rules": "Rules",
+    "privacy_policy": "Privacy policy",
+    "terms_of_service": "Terms of service",
+    "empty": "This page has not been written yet.",
+    "index_title": "Policies",
+    "platform_heading": "Crafter documents",
+    "version": "Version {{ version }}",
+    "back_to_index": "All policies"
   },
   "errors": {
     "not_found_title": "Page not found",
@@ -211,7 +354,8 @@
       "blog": "Blog",
       "forum": "Forum",
       "help": "Help",
-      "contact": "Contact"
+      "contact": "Contact",
+      "applications": "Applications"
     },
     "footer": {
       "text": "<p>A fast and secure store for players.</p>",
@@ -224,7 +368,7 @@
     },
     "hero": {
       "heading": "Welcome to our server",
-      "subheading": "Ranks, crates and more, delivered <strong>instantly</strong>.",
+      "subheading": "Ranks, cosmetics and more, delivered <strong>instantly</strong>.",
       "shop_button": "Go to store",
       "join_server": "Join the server",
       "how_to_join": "How do I join?"
@@ -271,6 +415,11 @@
     },
     "order": {
       "account_label": "Go to my account"
+    },
+    "community": {
+      "goals_heading": "Community goals",
+      "donators_heading": "Top donators",
+      "payments_heading": "Recent payments"
     }
   },
   "formats": {
@@ -299,5 +448,79 @@
       "failed": "Delivery failed. Our team has been notified.",
       "refunded": "Refunded"
     }
+  },
+  "sale": {
+    "ends_in": "Ends in {{ time }}",
+    "ends_in_days": "Ends in {{ days }}d {{ hours }}h",
+    "ended": "Sale ended",
+    "off": "{{ amount }} off",
+    "shop_now": "Shop the sale"
+  },
+  "community": {
+    "anonymous": "Anonymous",
+    "goal_reached": "Goal reached!",
+    "goal_monthly": "Monthly goal",
+    "goal_progress": "{{ progress }} of {{ target }}",
+    "goal_percent": "{{ percent }}% complete",
+    "goal_ends": "Ends",
+    "goals_empty": "There are no active goals right now.",
+    "donators_empty": "No top donators to show yet.",
+    "payments_empty": "No recent payments to show yet.",
+    "just_now": "just now",
+    "minutes_ago": "{{ count }} min ago",
+    "hours_ago": "{{ count }} h ago",
+    "days_ago": "{{ count }} d ago"
+  },
+  "support": {
+    "title": "Support",
+    "lead": "Your support tickets in this store.",
+    "new": "New ticket",
+    "login": "Sign in to see your support tickets.",
+    "empty": "You haven't opened a support ticket yet.",
+    "new_title": "Open a support ticket",
+    "no_categories": "Support tickets are not available in this store yet.",
+    "subject": "Subject",
+    "category": "Category",
+    "message": "Message",
+    "attachments": "Attachments",
+    "attachments_hint": "PNG, JPG, WEBP or PDF, up to 10 MB each, at most 5 files.",
+    "create_submit": "Send ticket",
+    "reply_title": "Reply",
+    "reply_submit": "Send reply",
+    "close": "Close ticket",
+    "reopen": "Reopen ticket",
+    "closed_note": "This ticket is closed. Reopen it if you still need help.",
+    "system": "Automatic reply",
+    "you": "You",
+    "not_found": "This ticket could not be found.",
+    "status": {
+      "open": "Open",
+      "replied": "Answered",
+      "in_progress": "In progress",
+      "closed": "Closed"
+    },
+    "errors": {
+      "file_type": "Only PNG, JPG, WEBP and PDF files can be attached.",
+      "file_size": "Each file can be at most 10 MB.",
+      "too_many": "You can attach at most 5 files.",
+      "upload_failed": "A file could not be uploaded. Try again."
+    }
+  },
+  "applications": {
+    "title": "Applications",
+    "lead": "Apply to join the team. Pick a form to get started.",
+    "apply": "Apply",
+    "empty": "There are no open applications right now.",
+    "mine": "Your applications",
+    "team_note": "Team note",
+    "status": {
+      "pending": "Pending",
+      "approved": "Approved",
+      "rejected": "Rejected"
+    },
+    "login": "Log in to apply",
+    "submit": "Send application",
+    "sent": "Your application was sent.",
+    "not_found": "This application form could not be found."
   }
 }

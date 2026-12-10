@@ -14,7 +14,7 @@
 {%- assign text_direction = 'ltr' -%}
 {%- if rtl_languages contains locale_base -%}{%- assign text_direction = 'rtl' -%}{%- endif -%}
 <!doctype html>
-<html lang="{{ locale_code }}" dir="{{ text_direction }}" data-color-scheme="{{ settings.appearance.color_scheme | default: 'auto' }}">
+<html lang="{{ locale_code }}" dir="{{ text_direction }}" data-color-scheme="{{ settings.appearance.color_scheme | default: 'light' }}">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -29,7 +29,35 @@
         "cartIncrease": {{ 'cart.increase' | t | json | replace: '<', '\\u003c' | raw }},
         "cartDecrease": {{ 'cart.decrease' | t | json | replace: '<', '\\u003c' | raw }},
         "errorGeneric": {{ 'auth.error_generic' | t | json | replace: '<', '\\u003c' | raw }},
+        "challengeTwoFactorTitle": {{ 'auth.challenge.two_factor_title' | t | json | replace: '<', '\\u003c' | raw }},
+        "challengeTwoFactorHint": {{ 'auth.challenge.two_factor_hint' | t | json | replace: '<', '\\u003c' | raw }},
+        "challengeTwoFactorEmailHint": {{ 'auth.challenge.two_factor_email_hint' | t | json | replace: '<', '\\u003c' | raw }},
+        "challengeTwoFactorDiscordHint": {{ 'auth.challenge.two_factor_discord_hint' | t | json | replace: '<', '\\u003c' | raw }},
+        "challengeEmailTitle": {{ 'auth.challenge.email_title' | t | json | replace: '<', '\\u003c' | raw }},
+        "challengeEmailHint": {{ 'auth.challenge.email_hint' | t | json | replace: '<', '\\u003c' | raw }},
+        "challengeEmailTempHint": {{ 'auth.challenge.email_temp_hint' | t | json | replace: '<', '\\u003c' | raw }},
+        "challengeCodeLabel": {{ 'auth.challenge.code_label' | t | json | replace: '<', '\\u003c' | raw }},
+        "challengeSubmit": {{ 'auth.challenge.submit' | t | json | replace: '<', '\\u003c' | raw }},
+        "challengeResend": {{ 'auth.challenge.resend' | t | json | replace: '<', '\\u003c' | raw }},
+        "challengeResent": {{ 'auth.challenge.resent' | t | json | replace: '<', '\\u003c' | raw }},
+        "challengeBack": {{ 'auth.challenge.back' | t | json | replace: '<', '\\u003c' | raw }},
+        "challengeRecovery": {{ 'auth.challenge.recovery' | t | json | replace: '<', '\\u003c' | raw }},
+        "ticketFileType": {{ 'support.errors.file_type' | t | json | replace: '<', '\\u003c' | raw }},
+        "ticketFileSize": {{ 'support.errors.file_size' | t | json | replace: '<', '\\u003c' | raw }},
+        "ticketTooMany": {{ 'support.errors.too_many' | t | json | replace: '<', '\\u003c' | raw }},
+        "ticketUploadFailed": {{ 'support.errors.upload_failed' | t | json | replace: '<', '\\u003c' | raw }},
+        "saleEndsIn": {{ 'sale.ends_in' | t | json | replace: '<', '\\u003c' | raw }},
+        "saleEndsInDays": {{ 'sale.ends_in_days' | t | json | replace: '<', '\\u003c' | raw }},
+        "saleEnded": {{ 'sale.ended' | t | json | replace: '<', '\\u003c' | raw }},
+        "saleOff": {{ 'sale.off' | t | json | replace: '<', '\\u003c' | raw }},
         "couponRemove": {{ 'cart.coupon.remove' | t | json | replace: '<', '\\u003c' | raw }},
+        "limitReached": {{ 'product.limit_reached' | t | json | replace: '<', '\\u003c' | raw }},
+        "requiresProducts": {{ 'product.requires_products' | t | json | replace: '<', '\\u003c' | raw }},
+        "requiresAnyProduct": {{ 'product.requires_any_product' | t | json | replace: '<', '\\u003c' | raw }},
+        "addError": {{ 'product.add_error' | t | json | replace: '<', '\\u003c' | raw }},
+        "upgradeFrom": {{ 'cart.upgrade.from' | t | json | replace: '<', '\\u003c' | raw }},
+        "upgradeGeneric": {{ 'cart.upgrade.generic' | t | json | replace: '<', '\\u003c' | raw }},
+        "upgradeCredit": {{ 'cart.upgrade.credit' | t | json | replace: '<', '\\u003c' | raw }},
         "couponDiscount": {{ 'cart.coupon.discount' | t | json | replace: '<', '\\u003c' | raw }},
         "couponRemoved": {{ 'cart.coupon.removed' | t | json | replace: '<', '\\u003c' | raw }},
         "couponError": {{ 'cart.coupon.error' | t | json | replace: '<', '\\u003c' | raw }},
@@ -43,6 +71,25 @@
           "coupon_cart_total_below_minimum": {{ 'cart.coupon.errors.cart_total_below_minimum' | t | json | replace: '<', '\\u003c' | raw }},
           "coupon_invalid_for_product": {{ 'cart.coupon.errors.invalid_for_product' | t | json | replace: '<', '\\u003c' | raw }},
           "coupon_invalid_type": {{ 'cart.coupon.errors.invalid_type' | t | json | replace: '<', '\\u003c' | raw }}
+        },
+        "variableYes": {{ 'product.variables.yes' | t | json | replace: '<', '\\u003c' | raw }},
+        "variablesInvalid": {{ 'product.variables.invalid' | t | json | replace: '<', '\\u003c' | raw }},
+        "variablePriceUp": {{ 'product.variables.price_up' | t | json | replace: '<', '\\u003c' | raw }},
+        "variablePriceDown": {{ 'product.variables.price_down' | t | json | replace: '<', '\\u003c' | raw }},
+        "variablePriceOptions": {{ 'product.variables.price_options' | t | json | replace: '<', '\\u003c' | raw }},
+        "variablePriceNow": {{ 'product.variables.price_now' | t | json | replace: '<', '\\u003c' | raw }},
+        "variableIssueHint": {{ 'cart.variable_issue_hint' | t | json | replace: '<', '\\u003c' | raw }},
+        "variableErrors": {
+          "required": {{ 'product.variables.errors.required' | t | json | replace: '<', '\\u003c' | raw }},
+          "unknown": {{ 'product.variables.errors.unknown' | t | json | replace: '<', '\\u003c' | raw }},
+          "type": {{ 'product.variables.errors.type' | t | json | replace: '<', '\\u003c' | raw }},
+          "pattern": {{ 'product.variables.errors.pattern' | t | json | replace: '<', '\\u003c' | raw }},
+          "unsafe": {{ 'product.variables.errors.unsafe' | t | json | replace: '<', '\\u003c' | raw }},
+          "too_short": {{ 'product.variables.errors.too_short' | t | json | replace: '<', '\\u003c' | raw }},
+          "too_long": {{ 'product.variables.errors.too_long' | t | json | replace: '<', '\\u003c' | raw }},
+          "too_small": {{ 'product.variables.errors.too_small' | t | json | replace: '<', '\\u003c' | raw }},
+          "too_large": {{ 'product.variables.errors.too_large' | t | json | replace: '<', '\\u003c' | raw }},
+          "option": {{ 'product.variables.errors.option' | t | json | replace: '<', '\\u003c' | raw }}
         }
       }
     </script>

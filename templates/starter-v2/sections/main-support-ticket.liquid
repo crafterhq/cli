@@ -1,0 +1,66 @@
+{%- comment -%}
+  /support/<id>: one ticket with its messages (oldest first), reply form, close and reopen. Data: `ticket`
+  { id, title, status, category, messages: [{ id, senderId, sender: { id, username }, content (Lexical), attachments:
+  [{ id, name, url }], createdAt }] }. Attachment URLs are signed for 5 minutes, fresh on every page load.
+  Messages are customer data: output escaping is on in v2, so | raw is not used.
+{%- endcomment -%}
+<div class="section">
+  <div class="container container--narrow">
+    <ol class="breadcrumbs"><li><a href="{{ '/support' | locale_url }}">{{ 'support.title' | t }}</a></li><li aria-current="page">{{ ticket.title | default: '#' }}</li></ol>
+    {%- if ticket and ticket.id -%}
+      <div class="support__head">
+        <h1>{{ ticket.title }}</h1>
+        {% render 'ticket-status-badge', status: ticket.status %}
+      </div>
+      {%- if ticket.category -%}<p class="muted">{{ ticket.category.name }}</p>{%- endif -%}
+      <div class="support__thread">
+        {%- for message in ticket.messages -%}
+          <div class="message{% if customer and message.senderId == customer.id %} message--own{% endif %}">
+            <div class="message__author">
+              {%- if message.senderId == 'system' -%}{{ 'support.system' | t }}
+              {%- elsif customer and message.senderId == customer.id -%}{{ 'support.you' | t }}
+              {%- else -%}{{ message.sender.username | default: '-' }}{%- endif -%}
+              <span class="muted"> &middot; {% render 'date', value: message.createdAt %}</span>
+            </div>
+            <div class="rte">{{ message.content | lexical_html }}</div>
+            {%- if message.attachments.size > 0 -%}
+              <ul class="support__files">
+                {%- for file in message.attachments -%}
+                  <li><a href="{{ file.url }}" target="_blank" rel="noopener noreferrer">{{ file.name }}</a></li>
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+      {%- if customer -%}
+        {%- if ticket.status == 'CLOSED' -%}
+          <div class="support__closed">
+            <p class="muted">{{ 'support.closed_note' | t }}</p>
+            <p class="form__message form__message--error" data-form-error role="alert" hidden></p>
+            <button class="button button--secondary" type="button" data-ticket-action="reopen" data-ticket-id="{{ ticket.id }}">{{ 'support.reopen' | t }}</button>
+          </div>
+        {%- else -%}
+          <form class="form support__reply" data-ticket-form="reply" action="/api/storefront/v2/tickets/{{ ticket.id | url_encode }}/reply" novalidate>
+            <h2 class="h3">{{ 'support.reply_title' | t }}</h2>
+            {% render 'ticket-composer', id: 'Reply', submit: 'support.reply_submit' %}
+          </form>
+          <div class="support__close">
+            <p class="form__message form__message--error" data-form-error role="alert" hidden></p>
+            <button class="button button--secondary" type="button" data-ticket-action="close" data-ticket-id="{{ ticket.id }}">{{ 'support.close' | t }}</button>
+          </div>
+        {%- endif -%}
+      {%- endif -%}
+    {%- else -%}
+      <p class="empty">{{ 'support.not_found' | t }}</p>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main-support-ticket.name",
+  "limit": 1,
+  "settings": []
+}
+{% endschema %}

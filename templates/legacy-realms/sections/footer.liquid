@@ -1,0 +1,295 @@
+{% assign has_quick = false %}{% assign has_support = false %}
+{% for item in section.blocks %}{% if item.settings.column == 'support' %}{% assign has_support = true %}{% else %}{% assign has_quick = true %}{% endif %}{% endfor %}
+{% unless template == 'auth' or template contains 'auth/' or template == 'errors/maintenance' %}
+      <!-- FOOTER (PREMIUM REALMS THEME) -->
+      <footer class="relative z-10 border-t border-white/[0.08] bg-[#04060a] text-gray-400 font-sans overflow-hidden">
+        <!-- Top Ambient Edge Glow -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 max-w-4xl h-[1px] bg-gradient-to-r from-transparent via-indigo-500/50 to-transparent"></div>
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-1/2 max-w-xl h-24 bg-indigo-600/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-[1360px] mx-auto px-4 sm:px-6 pt-16 pb-12">
+          
+          <!-- ÜST KART: CANLI SUNUCU BAĞLANTISI & GÜVENLİK ROZETLERİ -->
+          <div class="p-6 rounded-3xl bg-white/[0.02] border border-white/10 mb-14 backdrop-blur-md shadow-2xl flex flex-col lg:flex-row items-center justify-between gap-6">
+            <!-- Sol: IP Kopyala & Canlı Oyuncu -->
+            <div class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left w-full lg:w-auto">
+              <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 text-xl shrink-0 shadow-lg">
+                <i class="fa-solid fa-gamepad"></i>
+              </div>
+              <div>
+                <div class="flex items-center justify-center sm:justify-start gap-2 mb-1">
+                  <span class="live-pulse"></span>
+                  <span class="text-xs font-mono font-bold text-emerald-400 uppercase tracking-wider">
+                    <span class="server-online-count">{{ statistics.onlinePlayers | default: 0 }}</span> Oyuncu Çevrimiçi
+                  </span>
+                </div>
+                <div class="text-white font-extrabold text-sm font-heading tracking-wide">
+                  Maceraya Şimdi Katılmaya Hazır Mısın?
+                </div>
+              </div>
+            </div>
+
+            <!-- Sağ: IP Adresi Kopyalama Butonu & Güvenlik -->
+            <div class="flex flex-wrap items-center justify-center gap-3 w-full lg:w-auto">
+              <div
+                onclick="copyIp('{{ settings.server_ip | default: '' }}')"
+                class="flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-mono font-bold cursor-pointer transition-all hover:border-indigo-500/50 group"
+                title="IP Adresini Kopyala"
+              >
+                <i class="fa-solid fa-terminal text-indigo-400"></i>
+                <span class="text-gray-200 group-hover:text-white">{{ settings.server_ip | default: '' }}</span>
+                <span class="px-2 py-0.5 rounded-md bg-indigo-500/20 text-indigo-300 text-[10px] group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+                  Kopyala
+                </span>
+              </div>
+
+              <div class="flex items-center gap-4 text-xs font-mono text-gray-400 px-3 py-2">
+                <span class="flex items-center gap-1.5"><i class="fa-solid fa-box-open text-amber-400"></i> Sandık Teslimat</span>
+                <span class="text-white/20">•</span>
+                <span class="flex items-center gap-1.5"><i class="fa-solid fa-shield-halved text-emerald-400"></i> 256-Bit SSL</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ANA FOOTER KOLONLARI -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 mb-14">
+            
+            <!-- Kolon 1: Marka & Hakkında (Lg: 4 Cols) -->
+            <div class="lg:col-span-4 space-y-4">
+              {% assign default_logo = 'https://avatars.githubusercontent.com/u/3840546?s=280&v=4' %}
+              {% assign footer_logo = settings.footer.logo | default: default_logo %}
+              <a href="/" class="inline-block group">
+                <img
+                  src="{{ footer_logo }}"
+                  alt="{{ shop.name }}"
+                  class="object-contain transition-transform group-hover:scale-105"
+                  style="width: {{ settings.footer.logo_width | default: 160 }}px; max-width: 100%; height: auto;"
+                >
+              </a>
+              
+              <p class="text-xs text-gray-400 leading-relaxed font-sans max-w-sm">
+                {{ section.settings.about | default: settings.footer.about | default: "Benzersiz oyun dünyaları, adil ekonomi ve rekabetçi topluluk yapısıyla Minecraft deneyiminizi zirveye taşıyoruz." }}
+              </p>
+
+              <!-- Sosyal Medya İkonları -->
+              <div class="flex items-center gap-2 pt-2">
+                {% assign footer_discord_url = settings.discord_url | default: settings.discord.url %}
+                {% if footer_discord_url != blank %}
+                  <a href="{{ footer_discord_url }}" target="_blank" rel="noopener noreferrer" class="discord-invite-link w-9 h-9 rounded-xl bg-white/5 hover:bg-[#5865F2] hover:text-white border border-white/10 flex items-center justify-center text-gray-400 transition-all hover:scale-110 shadow-md" title="Discord Topluluğumuz">
+                    <i class="fa-brands fa-discord text-sm"></i>
+                  </a>
+                {% endif %}
+                {% if settings.youtube_url != blank %}
+                  <a href="{{ settings.youtube_url }}" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-[#FF0000] hover:text-white border border-white/10 flex items-center justify-center text-gray-400 transition-all hover:scale-110 shadow-md" title="YouTube">
+                    <i class="fa-brands fa-youtube text-sm"></i>
+                  </a>
+                {% endif %}
+                {% if settings.instagram_url != blank %}
+                  <a href="{{ settings.instagram_url }}" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-[#E1306C] hover:text-white border border-white/10 flex items-center justify-center text-gray-400 transition-all hover:scale-110 shadow-md" title="Instagram">
+                    <i class="fa-brands fa-instagram text-sm"></i>
+                  </a>
+                {% endif %}
+                {% if settings.tiktok_url != blank %}
+                  <a href="{{ settings.tiktok_url }}" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white hover:text-black border border-white/10 flex items-center justify-center text-gray-400 transition-all hover:scale-110 shadow-md" title="TikTok">
+                    <i class="fa-brands fa-tiktok text-sm"></i>
+                  </a>
+                {% endif %}
+              </div>
+            </div>
+
+            <!-- Kolon 2: Hızlı Bağlantılar (Lg: 2 Cols) -->
+            <div class="lg:col-span-2">
+              <h3 class="font-heading font-extrabold text-white text-sm tracking-wider uppercase mb-4 flex items-center gap-2">
+                <span class="w-1.5 h-3.5 bg-indigo-500 rounded-full"></span>
+                {{ section.settings.quick_title | default: 'Navigasyon' }}
+              </h3>
+              <ul class="space-y-2.5 text-xs font-medium font-mono">
+                {% if has_quick %}
+                  {% for item in section.blocks %}{% unless item.settings.column == 'support' %}<li {{ item.crafter_attributes }}>
+                      <a href="{{ item.settings.url }}" class="text-gray-400 hover:text-white hover:translate-x-1 inline-flex items-center gap-1.5 transition-all">
+                        <i class="fa-solid fa-angle-right text-[10px] text-gray-600"></i>
+                        <span>{{ item.settings.title }}</span>
+                      </a>
+                    </li>{% endunless %}{% endfor %}
+                {% elsif settings.footer.quick_links != blank %}
+                  {% for link in settings.footer.quick_links %}
+                    <li>
+                      <a href="{{ link.url }}" class="text-gray-400 hover:text-white hover:translate-x-1 inline-flex items-center gap-1.5 transition-all">
+                        <i class="fa-solid fa-angle-right text-[10px] text-gray-600"></i>
+                        <span>{{ link.title }}</span>
+                      </a>
+                    </li>
+                  {% endfor %}
+                {% else %}
+                  <li><a href="/" class="text-gray-400 hover:text-white hover:translate-x-1 inline-flex items-center gap-1.5 transition-all"><i class="fa-solid fa-angle-right text-[10px] text-gray-600"></i><span>Ana Sayfa</span></a></li>
+                  <li><a href="/store" class="text-gray-400 hover:text-white hover:translate-x-1 inline-flex items-center gap-1.5 transition-all"><i class="fa-solid fa-angle-right text-[10px] text-gray-600"></i><span>Mağaza</span></a></li>
+                  <li><a href="/forum" class="text-gray-400 hover:text-white hover:translate-x-1 inline-flex items-center gap-1.5 transition-all"><i class="fa-solid fa-angle-right text-[10px] text-gray-600"></i><span>Forum</span></a></li>
+                  <li><a href="/chest" class="text-gray-400 hover:text-white hover:translate-x-1 inline-flex items-center gap-1.5 transition-all"><i class="fa-solid fa-angle-right text-[10px] text-gray-600"></i><span>Sandığım</span></a></li>
+                  <li><a href="/wallet" class="text-gray-400 hover:text-white hover:translate-x-1 inline-flex items-center gap-1.5 transition-all"><i class="fa-solid fa-angle-right text-[10px] text-gray-600"></i><span>Kredi Satın Al</span></a></li>
+                {% endif %}
+              </ul>
+            </div>
+
+            <!-- Kolon 3: Kurallar & Destek (Lg: 2 Cols) -->
+            <div class="lg:col-span-2">
+              <h3 class="font-heading font-extrabold text-white text-sm tracking-wider uppercase mb-4 flex items-center gap-2">
+                <span class="w-1.5 h-3.5 bg-purple-500 rounded-full"></span>
+                {{ section.settings.support_title | default: 'Kurallar & Destek' }}
+              </h3>
+              <ul class="space-y-2.5 text-xs font-medium font-mono">
+                {% if has_support %}
+                  {% for item in section.blocks %}{% if item.settings.column == 'support' %}<li {{ item.crafter_attributes }}>
+                      <a href="{{ item.settings.url }}" class="text-gray-400 hover:text-white hover:translate-x-1 inline-flex items-center gap-1.5 transition-all">
+                        <i class="fa-solid fa-angle-right text-[10px] text-gray-600"></i>
+                        <span>{{ item.settings.title }}</span>
+                      </a>
+                    </li>{% endif %}{% endfor %}
+                {% elsif settings.footer.support_links != blank %}
+                  {% for link in settings.footer.support_links %}
+                    <li>
+                      <a href="{{ link.url }}" class="text-gray-400 hover:text-white hover:translate-x-1 inline-flex items-center gap-1.5 transition-all">
+                        <i class="fa-solid fa-angle-right text-[10px] text-gray-600"></i>
+                        <span>{{ link.title }}</span>
+                      </a>
+                    </li>
+                  {% endfor %}
+                {% else %}
+                  <li><a href="/kurallar" class="text-gray-400 hover:text-white hover:translate-x-1 inline-flex items-center gap-1.5 transition-all"><i class="fa-solid fa-angle-right text-[10px] text-gray-600"></i><span>Sunucu Kuralları</span></a></li>
+                  <li><a href="/yardim" class="text-gray-400 hover:text-white hover:translate-x-1 inline-flex items-center gap-1.5 transition-all"><i class="fa-solid fa-angle-right text-[10px] text-gray-600"></i><span>Yardım & SSS</span></a></li>
+                  <li><a href="/help" class="text-gray-400 hover:text-white hover:translate-x-1 inline-flex items-center gap-1.5 transition-all"><i class="fa-solid fa-angle-right text-[10px] text-gray-600"></i><span>Destek Talebi</span></a></li>
+                  <li><a href="/gizlilik-politikasi" class="text-gray-400 hover:text-white hover:translate-x-1 inline-flex items-center gap-1.5 transition-all"><i class="fa-solid fa-angle-right text-[10px] text-gray-600"></i><span>Gizlilik Sözleşmesi</span></a></li>
+                {% endif %}
+              </ul>
+            </div>
+
+            <!-- Kolon 4: Sandık & Teslimat Bilgilendirmesi (Lg: 4 Cols) -->
+            <div class="lg:col-span-4 space-y-4">
+              <h3 class="font-heading font-extrabold text-white text-sm tracking-wider uppercase flex items-center gap-2">
+                <span class="w-1.5 h-3.5 bg-amber-500 rounded-full"></span>
+                Sandık & Teslimat
+              </h3>
+              
+              <div class="p-4 rounded-2xl bg-white/[0.02] border border-white/5 space-y-3 font-mono text-xs">
+                <p class="text-[11px] text-gray-400 leading-relaxed">
+                  Satın aldığınız tüm ürünler web sitemizdeki <a href="/chest" class="text-amber-400 underline font-bold hover:text-amber-300">Sandığınıza</a> anında aktarılır.
+                </p>
+                <div class="flex items-center gap-2 pt-1 text-[11px] text-gray-300">
+                  <span class="flex items-center gap-1.5 text-emerald-400 font-bold">
+                    <i class="fa-solid fa-box-open text-xs"></i> 7/24 Otomatik Teslimat
+                  </span>
+                </div>
+                <a
+                  href="/chest"
+                  class="mt-2 w-full flex items-center justify-center gap-2 py-2 px-3 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-amber-300 hover:text-white text-xs font-bold transition-all text-center"
+                >
+                  <i class="fa-solid fa-box-open text-[11px]"></i>
+                  <span>Sandığıma Git &rarr;</span>
+                </a>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- ALT BİLGİ & TELİF & YUKARI ÇIK BUTONU -->
+          <div class="pt-8 border-t border-white/[0.06] flex flex-col md:flex-row items-center justify-between gap-4 text-xs font-mono text-gray-500">
+            <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
+              <span>{{ section.settings.copyright | default: settings.footer.copyright | default: '© 2026 Realms Theme. Tüm hakları saklıdır.' }}</span>
+              <span class="hidden sm:inline text-white/10">|</span>
+              <span class="text-[11px] text-gray-600">Mojang AB veya Microsoft ile bağlantılı değildir.</span>
+            </div>
+
+            <div class="flex items-center gap-4">
+              <div>
+                Altyapı: <a href="https://crafter.net.tr" target="_blank" rel="noopener noreferrer" class="text-indigo-400 hover:text-indigo-300 transition-colors font-bold">Crafter</a>
+              </div>
+              <button
+                onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+                class="w-8 h-8 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-gray-400 hover:text-white flex items-center justify-center transition-all cursor-pointer"
+                title="Sayfanın Başına Dön"
+              >
+                <i class="fa-solid fa-arrow-up text-xs"></i>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </footer>
+    {% endunless %}
+
+{% schema %}
+{
+  "name": "Alt bilgi",
+  "enabled_on": {
+    "groups": [
+      "footer"
+    ]
+  },
+  "limit": 1,
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "about",
+      "label": "Hakkında metni",
+      "info": "Boş bırakılırsa genel tema ayarı kullanılır."
+    },
+    {
+      "type": "text",
+      "id": "quick_title",
+      "label": "Birinci sütun başlığı",
+      "info": "Boşsa \"Navigasyon\" kullanılır."
+    },
+    {
+      "type": "text",
+      "id": "support_title",
+      "label": "İkinci sütun başlığı",
+      "info": "Boşsa \"Kurallar & Destek\" kullanılır."
+    },
+    {
+      "type": "text",
+      "id": "copyright",
+      "label": "Telif hakkı metni",
+      "info": "Boş bırakılırsa genel tema ayarı kullanılır."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "link",
+      "name": "Bağlantı",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Başlık"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Bağlantı"
+        },
+        {
+          "type": "select",
+          "id": "column",
+          "label": "Sütun",
+          "info": "Hiç bağlantı eklenmeyen sütunda genel menü ayarı kullanılır.",
+          "options": [
+            {
+              "value": "quick",
+              "label": "Birinci sütun"
+            },
+            {
+              "value": "support",
+              "label": "İkinci sütun"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "max_blocks": 20,
+  "presets": [
+    {
+      "name": "Alt bilgi"
+    }
+  ]
+}
+{% endschema %}

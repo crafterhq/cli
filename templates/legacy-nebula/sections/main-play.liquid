@@ -1,0 +1,280 @@
+{% assign play_server_ip = settings.server_ip | default: '' %}
+{% assign play_server_name = settings.play.server_name | default: settings.brand_name | default: shop.name | default: 'Hypixel' %}
+{% assign mc_panorama = 'assets/minecraft/mc-panorama-v18.webp' | asset_url %}
+{% assign mc_java_logo = 'assets/minecraft/minecraft-java-logo-v23.webp' | asset_url %}
+{% assign play_default_cover = 'assets/nebula-cover-sunset.webp' | asset_url %}
+{% assign play_hero_cover = settings.play.cover | default: play_default_cover %}
+{% assign mc_dirt = 'assets/minecraft/mc-dirt.png' | asset_url %}
+{% assign mc_grass = 'assets/minecraft/mc-grass-side.png' | asset_url %}
+{% assign mc_stone = 'assets/minecraft/mc-stone.png' | asset_url %}
+{% assign mc_planks = 'assets/minecraft/mc-oak-planks.png' | asset_url %}
+{% assign mc_obsidian = 'assets/minecraft/mc-obsidian.png' | asset_url %}
+{% assign mc_button = 'assets/minecraft/mc-button.png' | asset_url %}
+{% assign mc_button_hover = 'assets/minecraft/mc-button-highlighted.png' | asset_url %}
+{% assign play_default_logo = 'assets/nebula-mark.webp' | asset_url %}
+{% assign play_logo = settings.logo_light | default: settings.logo_dark | default: play_default_logo %}
+
+<div
+  class="nb-play"
+  style="--play-hero-cover: url('{{ play_hero_cover }}'); --mc-panorama: url('{{ mc_panorama }}'); --mc-dirt: url('{{ mc_dirt }}'); --mc-grass: url('{{ mc_grass }}'); --mc-stone: url('{{ mc_stone }}'); --mc-planks: url('{{ mc_planks }}'); --mc-obsidian: url('{{ mc_obsidian }}'); --mc-button: url('{{ mc_button }}'); --mc-button-hover: url('{{ mc_button_hover }}');"
+>
+  <section class="nb-play-hero">
+    <div class="nb-play-hero__scene" aria-hidden="true"></div>
+    <div class="nb-play-hero__vignette" aria-hidden="true"></div>
+    <div class="nb-play-hero__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+    <div class="nb-play-shell nb-play-hero__content">
+      <h1>{{ settings.play.hero_title | default: 'Sunucuya nasıl' }}<br><strong>{{ settings.play.hero_highlight | default: 'katılacağını öğren.' }}</strong></h1>
+      <p>{{ settings.play.hero_description | default: "Minecraft Java Edition'ı aç, sunucuyu listene ekle ve maceraya katıl. Aşağıdaki ekran gerçek oyun akışını adım adım simüle eder." }}</p>
+      <div class="nb-play-hero__actions">
+        <a href="#katilim-rehberi"><i class="fa-solid fa-play"></i> Rehberi Başlat</a>
+        <button type="button" data-nebula-copy-text="{{ play_server_ip }}" data-nebula-copy-message="Sunucu adresi başarıyla kopyalandı!"><span>{{ play_server_ip }}</span><i class="fa-regular fa-copy"></i></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="katilim-rehberi" class="nb-play-guide">
+    <div class="nb-play-shell">
+      <header class="nb-play-section-title">
+        <span>{{ settings.play.guide_kicker | default: 'ETKİLEŞİMLİ REHBER' }}</span>
+        <h2>{{ settings.play.guide_title | default: 'Dört adımda oyundasın' }}</h2>
+        <p>{{ settings.play.guide_description | default: "Adımlara tıkla veya simülasyondaki düğmeleri kullan. Her ekran Minecraft'ın gerçek menü akışını takip eder." }}</p>
+      </header>
+
+      <div class="nb-play-stepper" role="tablist" aria-label="Sunucuya katılım adımları">
+        <button class="is-active" type="button" role="tab" aria-selected="true" data-play-step="1">
+          <b>01</b><span><small>HAZIRLIK</small>Oyunu aç</span><i class="fa-solid fa-check"></i>
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-play-step="2">
+          <b>02</b><span><small>ANA MENÜ</small>Çok Oyunculu</span><i class="fa-solid fa-check"></i>
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-play-step="3">
+          <b>03</b><span><small>SUNUCU LİSTESİ</small>Sunucuyu ekle</span><i class="fa-solid fa-check"></i>
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-play-step="4">
+          <b>04</b><span><small>SON ADIM</small>Bağlan</span><i class="fa-solid fa-check"></i>
+        </button>
+      </div>
+
+      <div class="nb-play-workspace">
+        <div class="nb-mc-frame">
+          <div class="nb-mc-frame__bar">
+            <span><i></i><i></i><i></i></span>
+            <b>Minecraft: Java Edition</b>
+            <small>▢</small>
+          </div>
+
+          <div class="nb-mc-screen nb-mc-launcher is-active" data-play-screen="1">
+            <aside>
+              <div class="nb-mc-brand"><span></span>MINECRAFT</div>
+              <nav><b><i class="fa-solid fa-cube"></i> Java Edition</b><span>Dungeons</span><span>Legends</span></nav>
+              <small><i class="fa-solid fa-gear"></i> Ayarlar</small>
+            </aside>
+            <div class="nb-mc-launcher__main">
+              <div class="nb-mc-launcher__art"></div>
+              <div class="nb-mc-launcher__copy">
+                <span>MINECRAFT</span>
+                <h3>JAVA EDITION</h3>
+                <p>Kurulum seçimini <b>Son Sürüm</b> olarak bırak ve oyunu başlat.</p>
+              </div>
+              <button type="button" data-play-next="2"><i class="fa-solid fa-play"></i> OYNA</button>
+            </div>
+          </div>
+
+          <div class="nb-mc-screen nb-mc-menu" data-play-screen="2" hidden>
+            <div class="nb-mc-menu__shade"></div>
+            <div class="nb-mc-menu__content">
+              <img class="nb-mc-wordmark-image" src="{{ mc_java_logo }}" alt="Minecraft Java Edition">
+              <div class="nb-mc-menu__buttons">
+                <button type="button">Tek Oyunculu</button>
+                <button class="is-highlighted" type="button" data-play-next="3"><i class="fa-solid fa-users"></i> Çok Oyunculu</button>
+                <button type="button">Minecraft Realms</button>
+              </div>
+              <span>Minecraft 1.21.8</span>
+            </div>
+          </div>
+
+          <div class="nb-mc-screen nb-mc-servers" data-play-screen="3" hidden>
+            <header>Çok Oyunculu Oyna</header>
+            <div class="nb-mc-servers__list">
+              <div class="nb-mc-server-row is-muted"><span class="nb-mc-block nb-mc-block--stone"></span><p><b>Yerel Ağda oyunlar aranıyor</b><small><i></i><i></i><i></i></small></p></div>
+              <div class="nb-mc-server-empty"><i class="fa-solid fa-satellite-dish"></i><span>Henüz bir sunucu eklenmedi</span></div>
+            </div>
+            <footer>
+              <button type="button" data-play-next="4">Sunucu Ekle</button>
+              <button type="button">Doğrudan Bağlan</button>
+              <button type="button">İptal</button>
+            </footer>
+          </div>
+
+          <div class="nb-mc-screen nb-mc-add" data-play-screen="4" hidden>
+            <header>Sunucu Bilgilerini Düzenle</header>
+            <div class="nb-mc-add__form">
+              <label>Sunucu Adı<input type="text" value="{{ play_server_name }}" readonly></label>
+              <label>Sunucu Adresi<input id="play-server-address" type="text" value="{{ play_server_ip }}" readonly></label>
+              <button type="button" data-nebula-copy-text="{{ play_server_ip }}" data-nebula-copy-message="Sunucu adresi başarıyla kopyalandı!"><i class="fa-regular fa-copy"></i> Adresi Kopyala</button>
+            </div>
+            {% if settings.play.show_live_status != false %}<div class="nb-mc-add__result is-loading" data-server-live data-server-address="{{ play_server_ip | escape }}">
+              <img src="{{ play_logo }}" alt="{{ play_server_name }} sunucu ikonu" width="64" height="64" data-server-icon>
+              <div class="nb-mc-server-info">
+                <div class="nb-mc-server-info__title">
+                  <b>{{ play_server_name }}</b>
+                  <span data-server-status>Kontrol ediliyor...</span>
+                </div>
+                <small data-server-motd>Sunucu bilgileri yükleniyor...</small>
+                <div class="nb-mc-server-info__meta">
+                  <span><i class="fa-solid fa-user-group"></i> <b data-server-players>-- / --</b></span>
+                  <span><i class="fa-solid fa-code-branch"></i> <b data-server-version>--</b></span>
+                  <span><i class="fa-solid fa-signal"></i> <b data-server-latency>-- ms</b></span>
+                </div>
+              </div>
+              <i class="nb-mc-signal" aria-hidden="true"><em></em><em></em><em></em><em></em><em></em></i>
+            </div>{% endif %}
+            <footer>
+              <button class="is-join" type="button" data-nebula-copy-text="{{ play_server_ip }}" data-nebula-copy-message="Sunucu adresi başarıyla kopyalandı!">Sunucuya Katıl</button>
+              <button type="button" data-play-step="3">Geri</button>
+            </footer>
+          </div>
+        </div>
+
+        <aside class="nb-play-instructions">
+          <article class="is-active" data-play-copy="1">
+            <span>ADIM 01</span><h3>Minecraft Java Edition'ı aç</h3>
+            <p>Bilgisayarında Minecraft Launcher'ı çalıştır. Sol menüden <b>Java Edition</b>'ı seç ve güncel sürümle oyunu aç.</p>
+            <ul><li><i class="fa-solid fa-check"></i> Java Edition seçili olmalı</li><li><i class="fa-solid fa-check"></i> Güncel sürümü kullan</li></ul>
+            <a href="https://www.minecraft.net/download" target="_blank" rel="noopener">Minecraft'ı indir <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </article>
+          <article data-play-copy="2" hidden>
+            <span>ADIM 02</span><h3>Çok Oyunculu menüsüne gir</h3>
+            <p>Ana menü açıldığında <b>Çok Oyunculu</b> düğmesine bas. İlk girişinde çevrimiçi oyun uyarısı çıkarsa devam et.</p>
+            <ul><li><i class="fa-solid fa-check"></i> Ana menüden Çok Oyunculu</li><li><i class="fa-solid fa-check"></i> Sunucu listesini aç</li></ul>
+          </article>
+          <article data-play-copy="3" hidden>
+            <span>ADIM 03</span><h3>Sunucuyu listene ekle</h3>
+            <p>Alt bölümdeki <b>Sunucu Ekle</b> düğmesine tıkla. Bir sonraki ekranda sunucu adı ve adresi hazır olarak gösterilecek.</p>
+            <ul><li><i class="fa-solid fa-check"></i> Sunucu Ekle'ye bas</li><li><i class="fa-solid fa-check"></i> Adresi eksiksiz yaz</li></ul>
+          </article>
+          <article data-play-copy="4" hidden>
+            <span>ADIM 04</span><h3>Adresi kaydet ve bağlan</h3>
+            <p><b>{{ play_server_ip }}</b> adresini Sunucu Adresi alanına gir, işlemi tamamla ve listeden sunucumuza çift tıkla.</p>
+            <button type="button" data-nebula-copy-text="{{ play_server_ip }}" data-nebula-copy-message="Sunucu adresi başarıyla kopyalandı!"><span>{{ play_server_ip }}</span><i class="fa-regular fa-copy"></i></button>
+            <div class="nb-play-ready"><i class="fa-solid fa-circle-check"></i><span><b>Hazırsın!</b>Artık sunucuya katılabilirsin.</span></div>
+          </article>
+
+          <div class="nb-play-instructions__nav">
+            <button type="button" data-play-prev><i class="fa-solid fa-arrow-left"></i> Geri</button>
+            <span><b data-play-current>1</b> / 4</span>
+            <button type="button" data-play-forward>İleri <i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="nb-play-essentials">
+    <div class="nb-play-shell">
+      <header class="nb-play-section-title"><span>{{ settings.play.requirements_kicker | default: 'BAĞLANMADAN ÖNCE' }}</span><h2>{{ settings.play.requirements_title | default: 'İhtiyacın olan her şey' }}</h2></header>
+      <div class="nb-play-essentials__grid">
+        <article><span class="nb-mc-block nb-mc-block--grass"></span><small>01</small><h3>Minecraft Java Edition</h3><p>Bilgisayarında güncel Minecraft Java Edition kurulumu bulunmalı.</p></article>
+        <article><span class="nb-mc-block nb-mc-block--planks"></span><small>02</small><h3>Aktif oyuncu hesabı</h3><p>Launcher'a kendi Minecraft hesabınla giriş yapmış olmalısın.</p></article>
+        <article><span class="nb-mc-block nb-mc-block--obsidian"></span><small>03</small><h3>Sunucu adresi</h3><p>Adresi kopyala, çok oyunculu menüsüne yapıştır ve bağlan.</p><button type="button" data-nebula-copy-text="{{ play_server_ip }}" data-nebula-copy-message="Sunucu adresi başarıyla kopyalandı!">{{ play_server_ip }} <i class="fa-regular fa-copy"></i></button></article>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  (() => {
+    const root = document.querySelector('.nb-play');
+    if (!root) return;
+
+    const stepButtons = Array.from(root.querySelectorAll('[data-play-step]'));
+    const screens = Array.from(root.querySelectorAll('[data-play-screen]'));
+    const copies = Array.from(root.querySelectorAll('[data-play-copy]'));
+    const currentLabel = root.querySelector('[data-play-current]');
+    const liveServer = root.querySelector('[data-server-live]');
+    let currentStep = 1;
+
+    const cleanMinecraftText = (value) => String(value || '').replace(/§[0-9A-FK-OR]/gi, '').replace(/\s+/g, ' ').trim();
+
+    const loadServerStatus = async () => {
+      if (!liveServer) return;
+      const address = liveServer.dataset.serverAddress;
+
+      try {
+        const status = await window.Nebula.fetchMinecraftStatus(address);
+        if (!status) throw new Error('Server status is unavailable');
+
+        const data = status.data;
+        const playersOnline = Number(data.players?.online ?? data.onlinePlayers ?? 0);
+        const playersMax = Number(data.players?.max ?? data.maxPlayers ?? 0);
+        const motdLines = data.motd?.clean_lines || data.motd?.cleanLines;
+        const motd = cleanMinecraftText(Array.isArray(motdLines) ? motdLines.join(' • ') : (data.motd?.clean || data.motd?.raw || data.motd));
+        const version = cleanMinecraftText(data.version?.name || data.version || 'Bilinmiyor');
+        const latency = data.roundTripLatency ?? data.latency ?? data.ping;
+        const online = status.online;
+
+        liveServer.classList.remove('is-loading', 'is-offline');
+        liveServer.classList.toggle('is-online', online);
+        liveServer.classList.toggle('is-offline', !online);
+        liveServer.querySelector('[data-server-status]').textContent = online ? 'Çevrimiçi' : 'Çevrimdışı';
+        liveServer.querySelector('[data-server-motd]').textContent = motd || (online ? address : 'Sunucu şu anda çevrimdışı');
+        liveServer.querySelector('[data-server-players]').textContent = online ? `${playersOnline.toLocaleString('tr-TR')} / ${playersMax.toLocaleString('tr-TR')} oyuncu` : 'Çevrimdışı';
+        liveServer.querySelector('[data-server-version]').textContent = version;
+        liveServer.querySelector('[data-server-latency]').textContent = Number.isFinite(Number(latency)) ? `${Number(latency)} ms` : '-- ms';
+
+        const icon = liveServer.querySelector('[data-server-icon]');
+        if (typeof data.favicon === 'string' && (data.favicon.startsWith('data:image/') || data.favicon.startsWith('https://'))) {
+          icon.src = data.favicon;
+        }
+      } catch (_) {
+        liveServer.classList.remove('is-loading', 'is-online');
+        liveServer.classList.add('is-offline');
+        liveServer.querySelector('[data-server-status]').textContent = 'Bilgi alınamadı';
+        liveServer.querySelector('[data-server-motd]').textContent = address;
+        liveServer.querySelector('[data-server-players]').textContent = '-- / -- oyuncu';
+        liveServer.querySelector('[data-server-version]').textContent = '--';
+        liveServer.querySelector('[data-server-latency]').textContent = '-- ms';
+      }
+    };
+
+    const showStep = (step) => {
+      currentStep = Math.max(1, Math.min(4, Number(step) || 1));
+      stepButtons.forEach((button) => {
+        const active = Number(button.dataset.playStep) === currentStep;
+        button.classList.toggle('is-active', active);
+        button.classList.toggle('is-complete', Number(button.dataset.playStep) < currentStep);
+        button.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      screens.forEach((screen) => {
+        const active = Number(screen.dataset.playScreen) === currentStep;
+        screen.hidden = !active;
+        screen.classList.toggle('is-active', active);
+      });
+      copies.forEach((copy) => {
+        const active = Number(copy.dataset.playCopy) === currentStep;
+        copy.hidden = !active;
+        copy.classList.toggle('is-active', active);
+      });
+      if (currentLabel) currentLabel.textContent = currentStep;
+    };
+
+    root.addEventListener('click', (event) => {
+      const target = event.target.closest('[data-play-step], [data-play-next]');
+      if (!target) return;
+      showStep(target.dataset.playStep || target.dataset.playNext);
+    });
+
+    root.querySelector('[data-play-prev]')?.addEventListener('click', () => showStep(currentStep - 1));
+    root.querySelector('[data-play-forward]')?.addEventListener('click', () => showStep(currentStep + 1));
+    loadServerStatus();
+    showStep(1);
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "play"
+}
+{% endschema %}

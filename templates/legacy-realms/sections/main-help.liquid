@@ -1,0 +1,235 @@
+<!-- REALMS THEME: YARDIM MERKEZİ (2-CONTAINER MİMARİSİ) -->
+<div class="max-w-[1360px] mx-auto px-4 sm:px-6 pt-6 pb-24 space-y-8 font-sans">
+  
+  <!-- Breadcrumb -->
+  <div class="flex items-center gap-2 text-xs font-mono font-bold text-gray-400 bg-white/[0.03] py-2 px-4 rounded-full w-fit border border-white/10 backdrop-blur-md">
+    <a href="/" class="hover:text-white transition-colors flex items-center gap-1.5">
+      <i class="fa-solid fa-house text-primary"></i>
+      <span>Ana Sayfa</span>
+    </a>
+    <i class="fa-solid fa-chevron-right text-[9px] text-gray-600"></i>
+    <span class="text-white">Yardım Merkezi & SSS</span>
+  </div>
+
+  <!-- Header Banner -->
+  <div class="relative w-full rounded-3xl overflow-hidden border border-white/10 p-8 sm:p-10 bg-gradient-to-r from-[#0d1322] via-[#101830] to-[#0a0f1d] shadow-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+    <div class="relative z-10 max-w-2xl">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/25 text-cyan-400 text-xs font-mono font-bold uppercase tracking-wider mb-2">
+        <i class="fa-solid fa-circle-question text-xs"></i>
+        <span>Bilgi Bankası & Sıkça Sorulanlar</span>
+      </div>
+      <h1 class="text-2xl sm:text-4xl font-black text-white font-heading tracking-wide uppercase">
+        Yardım & Destek
+      </h1>
+      <p class="text-xs sm:text-sm text-slate-300 font-medium leading-relaxed mt-1">
+        Sorularınızın yanıtlarını arayın, kategorileri inceleyin veya destek ekibimize doğrudan ulaşın.
+      </p>
+    </div>
+
+    <!-- Search Input in Banner -->
+    <div class="relative z-10 w-full sm:w-80">
+      <div class="relative">
+        <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-4 top-1/2 -translate-y-1/2"></i>
+        <input
+          type="text"
+          id="help-search"
+          placeholder="Soru veya konu ara..."
+          class="w-full pl-10 pr-4 py-3 bg-white/[0.06] border border-white/10 rounded-2xl text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:border-primary/60 focus:ring-1 focus:ring-primary/60 transition-all font-mono"
+        >
+      </div>
+    </div>
+  </div>
+
+  <!-- 2-CONTAINER GRID (Sol: 8 Kolon / Sağ: 4 Kolon) -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    
+    <!-- SOL KOLON: YARDIM KATEGORİLERİ VE SSS (8 COLS) -->
+    <div class="lg:col-span-8 space-y-10">
+      
+      <!-- Kategoriler -->
+      <section>
+        <div class="flex items-center justify-between mb-5">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-primary"></span>
+            <h2 class="text-lg sm:text-xl font-black text-white font-heading uppercase tracking-wide">
+              Yardım Konuları
+            </h2>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+          {% for cat in helpCenter.categories %}
+            <a
+              href="/help/category/{{ cat.id }}"
+              class="realm-card p-6 group flex flex-col items-center text-center h-full relative overflow-hidden hover:border-primary/50 transition-all block"
+            >
+              <div class="w-14 h-14 mb-4 rounded-2xl bg-primary/15 border border-primary/30 text-primary flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                {% if cat.icon == 'CubeIcon' %}
+                  <i class="fa-solid fa-cube"></i>
+                {% elsif cat.icon == 'DiscordIcon' %}
+                  <i class="fa-brands fa-discord"></i>
+                {% else %}
+                  <i class="fa-solid fa-circle-question"></i>
+                {% endif %}
+              </div>
+
+              <h3 class="text-base font-extrabold text-white mb-1.5 group-hover:text-primary transition-colors">{{ cat.name }}</h3>
+              <p class="text-xs text-slate-400 line-clamp-2 leading-relaxed mb-4 flex-1">{{ cat.description }}</p>
+
+              <div class="mt-auto pt-3 w-full border-t border-white/5">
+                <span class="text-primary font-bold text-xs font-mono flex items-center justify-center gap-1 group-hover:gap-2 transition-all">
+                  <span>İncele</span>
+                  <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                </span>
+              </div>
+            </a>
+          {% else %}
+            <div class="col-span-full realm-card py-10 text-center text-xs font-mono text-slate-500">
+              Henüz kategori eklenmemiş.
+            </div>
+          {% endfor %}
+        </div>
+      </section>
+
+      <!-- Sıkça Sorulan Sorular (SSS) -->
+      <section>
+        <div class="flex items-center gap-2.5 mb-5 pb-2 border-b border-white/10">
+          <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+          <h2 class="text-lg sm:text-xl font-black text-white font-heading uppercase tracking-wide">
+            Sıkça Sorulan Sorular
+          </h2>
+        </div>
+
+        <div class="space-y-3" id="faq-container">
+          {% for faq in helpCenter.faqs %}
+            <div class="faq-item realm-card overflow-hidden transition-all hover:border-primary/40">
+              <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 text-left focus:outline-none transition-colors cursor-pointer">
+                <div class="flex items-center gap-3.5 pr-4">
+                  <span class="px-2 py-0.5 bg-primary/15 border border-primary/25 text-primary font-mono font-bold text-[10px] rounded-md uppercase tracking-wider shrink-0">SSS</span>
+                  <span class="font-extrabold text-white text-sm sm:text-base faq-question">{{- faq.question | lexical_html -}}</span>
+                </div>
+                <div class="w-8 h-8 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-slate-400 transition-transform duration-300 icon-wrap shrink-0">
+                  <i class="fa-solid fa-chevron-down text-xs"></i>
+                </div>
+              </button>
+              <div class="faq-content hidden px-5 pb-5 pt-1 text-slate-300 text-xs sm:text-sm font-medium leading-relaxed border-t border-white/5">
+                <div class="prose prose-invert prose-indigo max-w-none lexical-content">{{ faq.answer | lexical_html }}</div>
+              </div>
+            </div>
+          {% else %}
+            <div class="realm-card py-10 text-center text-xs font-mono text-slate-500">
+              Sıkça sorulan soru bulunmamaktadır.
+            </div>
+          {% endfor %}
+        </div>
+      </section>
+
+    </div>
+
+    <!-- SAĞ KOLON: DESTEK KARTI (4 COLS - STICKY) -->
+    <aside class="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
+      
+      <div class="realm-card p-6 sm:p-8 border-primary/30 text-center flex flex-col items-center">
+        <div class="w-16 h-16 rounded-2xl bg-primary/15 border border-primary/30 text-primary flex items-center justify-center text-2xl mb-4">
+          <i class="fa-solid fa-headset"></i>
+        </div>
+        <h3 class="text-lg font-black text-white font-heading uppercase tracking-wide mb-2">Aradığınızı Bulamadınız mı?</h3>
+        <p class="text-xs text-slate-400 font-medium leading-relaxed mb-6">
+          Destek ekibimiz sorularınızı yanıtlamak için 7/24 hizmet vermektedir. Bilet açarak anında destek alabilirsiniz.
+        </p>
+        <a
+          href="/support/new"
+          class="w-full py-3.5 px-6 rounded-xl bg-primary hover:brightness-110 text-white font-mono font-bold text-xs uppercase tracking-wider transition-all shadow-lg shadow-primary/20 flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <i class="fa-solid fa-plus text-xs"></i>
+          <span>Destek Talebi Oluştur</span>
+        </a>
+      </div>
+
+      <div class="realm-card p-5 border-white/15 text-xs font-mono text-slate-400 space-y-2 leading-relaxed">
+        <div class="font-bold text-white uppercase text-[11px] flex items-center gap-2 mb-2">
+          <i class="fa-brands fa-discord text-[#5865F2]"></i>
+          <span>Discord Topluluk Desteği</span>
+        </div>
+        <p>
+          Oyun içi veya genel sorularınız için Discord sunucumuzdaki <strong class="text-white">#destek</strong> veya <strong class="text-white">#soru-cevap</strong> kanallarını da kullanabilirsiniz.
+        </p>
+        <a href="{{ settings.discord_url | default: settings.discord.url | default: 'https://discord.gg' }}" target="_blank" rel="noopener" class="discord-invite-link inline-flex items-center gap-1.5 text-primary hover:underline font-bold mt-1">
+          <span>Discord'a Katıl</span>
+          <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+        </a>
+      </div>
+
+    </aside>
+
+  </div>
+
+</div>
+
+<script>
+  function toggleFaq(btn) {
+    const content = btn.nextElementSibling;
+    const iconWrap = btn.querySelector('.icon-wrap');
+
+    // Close all others
+    document.querySelectorAll('.faq-content').forEach((el) => {
+      if (el !== content && !el.classList.contains('hidden')) {
+        el.classList.add('hidden');
+        el.previousElementSibling.querySelector('.icon-wrap').classList.remove('rotate-180', 'bg-primary/20', 'text-primary');
+        el.previousElementSibling.querySelector('.icon-wrap').classList.add('bg-white/5', 'text-slate-400');
+      }
+    });
+
+    // Toggle current
+    if (content.classList.contains('hidden')) {
+      content.classList.remove('hidden');
+      iconWrap.classList.remove('bg-white/5', 'text-slate-400');
+      iconWrap.classList.add('rotate-180', 'bg-primary/20', 'text-primary');
+    } else {
+      content.classList.add('hidden');
+      iconWrap.classList.remove('rotate-180', 'bg-primary/20', 'text-primary');
+      iconWrap.classList.add('bg-white/5', 'text-slate-400');
+    }
+  }
+
+  // Arama İşlevi
+  document.getElementById('help-search')?.addEventListener('input', function (e) {
+    const term = e.target.value.toLowerCase();
+    const faqs = document.querySelectorAll('.faq-item');
+    let hasResult = false;
+
+    faqs.forEach((faq) => {
+      const question = faq.querySelector('.faq-question')?.textContent?.toLowerCase() || '';
+      const answer = faq.querySelector('.faq-content')?.textContent?.toLowerCase() || '';
+
+      if (question.includes(term) || answer.includes(term)) {
+        faq.style.display = 'block';
+        hasResult = true;
+      } else {
+        faq.style.display = 'none';
+      }
+    });
+
+    const container = document.getElementById('faq-container');
+    let noResultMsg = document.getElementById('no-result-msg');
+
+    if (!hasResult && term !== '') {
+      if (!noResultMsg) {
+        noResultMsg = document.createElement('div');
+        noResultMsg.id = 'no-result-msg';
+        noResultMsg.className = 'py-10 text-center text-slate-500 font-mono text-xs realm-card';
+        noResultMsg.textContent = 'Aramanızla eşleşen sonuç bulunamadı.';
+        container.appendChild(noResultMsg);
+      }
+      noResultMsg.style.display = 'block';
+    } else if (noResultMsg) {
+      noResultMsg.style.display = 'none';
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "help"
+}
+{% endschema %}

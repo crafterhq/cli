@@ -539,6 +539,10 @@
         }
       }
     },
+    "main-legal": {
+      "name": "Yasal sayfa",
+      "settings": {}
+    },
     "main-help": {
       "name": "Yardım merkezi",
       "settings": {
@@ -654,6 +658,9 @@
               "label": "Metin"
             }
           }
+        },
+        "facts": {
+          "name": "Ürün ayrıntıları"
         }
       }
     },
@@ -668,6 +675,9 @@
         },
         "show_wall": {
           "label": "Profil duvarı"
+        },
+        "show_redeem": {
+          "label": "Kod kullanma formunu göster"
         }
       }
     },
@@ -861,7 +871,138 @@
     "shared": {
       "muted_background": {
         "label": "Gölgeli arka plan"
+      },
+      "show_amounts": {
+        "label": "Tutarları göster",
+        "info": "Yalnızca mağaza topluluk ayarlarında tutarları paylaşıyorsa gösterilir."
+      },
+      "hide_empty": {
+        "label": "Gösterilecek bir şey yoksa bölümü gizle"
+      },
+      "list_limit": {
+        "label": "Kayıt sayısı",
+        "info": "Mağaza paylaştığı kayıt sayısını belirler (en fazla 20); daha azı gösterilebilir."
       }
+    },
+    "main-account-orders": {
+      "name": "Sipariş geçmişi"
+    },
+    "main-account-order": {
+      "name": "Sipariş ayrıntıları"
+    },
+    "sale-countdown": {
+      "name": "Kampanya geri sayımı",
+      "settings": {
+        "heading": {
+          "label": "Başlık"
+        },
+        "show_discount": {
+          "label": "İndirimi göster"
+        },
+        "store_wide_only": {
+          "label": "Yalnızca tüm mağaza kampanyaları",
+          "info": "Kategori ve ürün kampanyaları gösterilmez"
+        },
+        "link": {
+          "label": "Bağlantı"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Kampanya geri sayımı"
+        }
+      }
+    },
+    "community-goal": {
+      "name": "Topluluk hedefi",
+      "settings": {
+        "heading": {
+          "label": "Başlık"
+        },
+        "goal_id": {
+          "label": "Hedef kimliği",
+          "info": "Mağaza panelindeki Topluluk hedefleri bölümünden bir hedef kimliği yapıştır. Tüm aktif hedefleri göstermek için boş bırak."
+        },
+        "limit": {
+          "label": "En fazla hedef"
+        },
+        "show_description": {
+          "label": "Açıklamayı göster"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Topluluk hedefi"
+        }
+      }
+    },
+    "top-donators": {
+      "name": "En çok destek olanlar",
+      "settings": {
+        "heading": {
+          "label": "Başlık"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "En çok destek olanlar"
+        }
+      }
+    },
+    "recent-payments": {
+      "name": "Son ödemeler",
+      "settings": {
+        "heading": {
+          "label": "Başlık"
+        },
+        "show_items": {
+          "label": "Satın alınan ürünleri göster"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Son ödemeler"
+        }
+      }
+    },
+    "apps": {
+      "name": "Uygulamalar",
+      "settings": {
+        "narrow": {
+          "label": "Dar sütun"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Uygulama blokları"
+        }
+      }
+    },
+    "main-support": {
+      "name": "Destek talepleri"
+    },
+    "main-support-new": {
+      "name": "Yeni destek talebi"
+    },
+    "main-support-ticket": {
+      "name": "Destek talebi"
+    },
+    "main-applications": {
+      "name": "Başvurular",
+      "settings": {
+        "heading": {
+          "label": "Başlık"
+        },
+        "show_mine": {
+          "label": "Başvurularımı göster"
+        }
+      }
+    },
+    "main-application": {
+      "name": "Başvuru formu"
+    },
+    "main-forum-new": {
+      "name": "Forum: yeni konu"
     }
   },
   "settings_schema": {

@@ -56,12 +56,24 @@
       "connect": "Conectează contul Microsoft",
       "connect_hint": "Numele de utilizator de pe site trebuie să fie același cu numele din Minecraft.",
       "unlink": "Deconectează"
+    },
+    "server_status": {
+      "online": "Online",
+      "offline": "Offline",
+      "stale": "Ultima stare cunoscută",
+      "checking": "Se verifică starea…",
+      "players": "Jucători",
+      "map": "Hartă",
+      "version": "Versiune",
+      "join": "Intră",
+      "copy_address": "Copiază adresa",
+      "offline_hint": "Acest server este offline în acest moment."
     }
   },
   "content": {
     "games": {
       "hero_heading": "Serverul tău, comunitatea ta",
-      "hero_subheading": "Ranguri, cosmetice și cufere livrate în joc imediat după plată.",
+      "hero_subheading": "Ranguri, cosmetice și avantaje livrate în joc imediat după plată.",
       "vote_button": "Votează-ne",
       "servers_heading": "Serverele noastre",
       "ranks_heading": "Ranguri",
@@ -82,7 +94,8 @@
       "open_chest": "Deschide cufărul meu",
       "vote": "Votează",
       "punishments": "Sancțiuni",
-      "chest": "Cufăr"
+      "chest": "Cufăr",
+      "server_status_heading": "Starea serverului"
     }
   }
 }

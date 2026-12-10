@@ -1,0 +1,116 @@
+{% unless template == 'auth' or template contains 'auth/' or template == 'errors/maintenance' %}
+{% assign nebula_brand_name = settings.brand_name | default: shop.name | default: 'HYPIXEL' %}
+{% if section.settings.banner_image != blank %}{% assign banner_src = section.settings.banner_image %}{% else %}{% assign banner_src = settings.header.banner %}{% endif %}
+{% assign server_ip = section.settings.server_ip | default: settings.server_ip | default: '' %}
+      {% assign nebula_cover = 'assets/nebula-cover-sunset.webp' | asset_url %}
+      {% assign nebula_logo = 'assets/nebula-mark.webp' | asset_url %}
+      {% assign nebula_home = false %}
+      {% assign nebula_play = false %}
+      {% if request.path == '/' or request.path == blank %}{% assign nebula_home = true %}{% endif %}
+      {% if request.path == '/play' %}{% assign nebula_play = true %}{% endif %}
+
+      {% if nebula_home %}
+        <section class="nebula-hero" style="--nebula-cover:url('{% if banner_src %}{{ banner_src }}{% else %}{{ nebula_cover }}{% endif %}')">
+          <div class="nebula-hero__overlay"></div><div class="nebula-stars"></div>
+          <div class="nebula-hero__content">
+            <div class="nebula-hero__logo-wrap">
+              <img
+                src="{{ settings.logo_light | default: nebula_logo }}"
+                alt="{{ nebula_brand_name }}"
+                class="{% if settings.hero_logo_shake %}animate-shake-logo{% endif %}"
+                style="width:{{ settings.hero_logo_width | default: 240 }}px"
+              >
+              
+            </div>
+            <h1>{{ section.settings.title | default: settings.home.hero_title | default: nebula_brand_name }}</h1>
+            <p>{{ section.settings.description | default: settings.home.hero_description | default: 'Topluluğa katıl, eşsiz oyun modlarını keşfet ve kendi hikâyeni yazmaya başla.' }}</p>
+            <div class="nebula-hero__buttons">
+              <button data-nebula-copy-text="{{ server_ip }}" data-nebula-copy-message="Sunucu adresi başarıyla kopyalandı!"><i class="fa-solid fa-gamepad"></i>{{ section.settings.play_button_text | default: settings.home.play_button_text | default: 'HEMEN OYNA' }}</button>
+              <a class="discord-invite-link" href="{{ settings.discord_url | default: '#' }}" target="_blank"><i class="fa-brands fa-discord"></i>{{ section.settings.discord_button_text | default: settings.home.discord_button_text | default: 'DISCORD' }}</a>
+            </div>
+<button
+  class="nebula-ip"
+  id="nebulaServerIp"
+  data-server-ip="{{ server_ip }}"
+  data-nebula-copy-text="{{ server_ip }}"
+  data-nebula-copy-message="Sunucu adresi başarıyla kopyalandı!"
+>
+  <span></span>
+  <small class="nebula-status">AKTİF</small>
+  <b></b>
+  <code>{{ server_ip }}</code>
+  <i class="fa-regular fa-copy"></i>
+</button>
+          </div>
+          <div class="nebula-stats">
+            <article><i class="fa-solid fa-users"></i><span><small>Aktif Oyuncu</small><strong class="server-player-count">{{ statistics.onlinePlayers | default: '0' }}</strong></span></article>
+            <article><i class="fa-solid fa-user-plus"></i><span><small>{{ section.settings.registered_users_label | default: settings.home.registered_users_label | default: 'Kayıtlı Kullanıcı' }}</small><strong>{{ stats.totalUsers | default: '0' }}</strong></span></article>
+            <article><i class="fa-brands fa-discord"></i><span><small>Discord Üyesi</small><strong class="discord-live-count" data-format="{count} Çevrimiçi">—</strong></span></article>
+          </div>
+        </section>
+      {% elsif nebula_play %}
+        <!-- /play kendi tam ekran Minecraft sahnesini kullanır. -->
+      {% else %}
+        <section class="nebula-inner-hero" style="--nebula-cover:url('{% if banner_src %}{{ banner_src }}{% else %}{{ nebula_cover }}{% endif %}')"><span></span><img src="{{ settings.logo_light | default: nebula_logo }}" alt="{{ nebula_brand_name }}"><button data-nebula-copy-text="{{ server_ip }}" data-nebula-copy-message="Sunucu adresi başarıyla kopyalandı!"><i></i>{{ server_ip }} <span class="fa-regular fa-copy"></span></button></section>
+      {% endif %}
+{% endunless %}
+{% schema %}
+{
+  "name": "Sayfa afişi",
+  "enabled_on": {
+    "groups": [
+      "header"
+    ]
+  },
+  "limit": 1,
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "banner_image",
+      "label": "Afiş görseli",
+      "info": "Boş bırakılırsa genel tema ayarı kullanılır."
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Ana sayfa başlığı",
+      "info": "Boş bırakılırsa genel tema ayarı kullanılır."
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Ana sayfa açıklaması",
+      "info": "Boş bırakılırsa genel tema ayarı kullanılır."
+    },
+    {
+      "type": "text",
+      "id": "server_ip",
+      "label": "Sunucu adresi",
+      "info": "Boş bırakılırsa genel tema ayarı kullanılır."
+    },
+    {
+      "type": "text",
+      "id": "play_button_text",
+      "label": "Oyna butonu yazısı",
+      "info": "Boş bırakılırsa genel tema ayarı kullanılır."
+    },
+    {
+      "type": "text",
+      "id": "discord_button_text",
+      "label": "Discord butonu yazısı",
+      "info": "Boş bırakılırsa genel tema ayarı kullanılır."
+    },
+    {
+      "type": "text",
+      "id": "registered_users_label",
+      "label": "Kayıtlı kullanıcı etiketi",
+      "info": "Boş bırakılırsa genel tema ayarı kullanılır."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Sayfa afişi"
+    }
+  ]
+}
+{% endschema %}

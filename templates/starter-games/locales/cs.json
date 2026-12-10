@@ -56,12 +56,24 @@
       "connect": "Propojit účet Microsoft",
       "connect_hint": "Uživatelské jméno na webu se musí shodovat s tvým jménem v Minecraftu.",
       "unlink": "Odpojit"
+    },
+    "server_status": {
+      "online": "Online",
+      "offline": "Offline",
+      "stale": "Poslední známý stav",
+      "checking": "Kontrola stavu…",
+      "players": "Hráči",
+      "map": "Mapa",
+      "version": "Verze",
+      "join": "Připojit se",
+      "copy_address": "Kopírovat adresu",
+      "offline_hint": "Tento server je právě offline."
     }
   },
   "content": {
     "games": {
       "hero_heading": "Tvůj server, tvoje komunita",
-      "hero_subheading": "Ranky, kosmetika a bedny dorazí do hry hned po zaplacení.",
+      "hero_subheading": "Ranky, kosmetika a výhody dorazí do hry hned po zaplacení.",
       "vote_button": "Hlasuj pro nás",
       "servers_heading": "Naše servery",
       "ranks_heading": "Ranky",
@@ -82,7 +94,8 @@
       "open_chest": "Otevřít mou truhlu",
       "vote": "Hlasování",
       "punishments": "Tresty",
-      "chest": "Truhla"
+      "chest": "Truhla",
+      "server_status_heading": "Stav serveru"
     }
   }
 }

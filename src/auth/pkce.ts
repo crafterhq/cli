@@ -10,8 +10,15 @@ import { createHash, randomBytes, timingSafeEqual } from 'crypto';
 const UNRESERVED = /^[A-Za-z0-9\-._~]+$/;
 
 export const CLI_CLIENT_ID = 'crafter-cli';
-export const DEFAULT_SCOPES = ['themes:read', 'themes:write'];
-export const KNOWN_SCOPES = ['themes:read', 'themes:write', 'themes:publish', 'marketplace:submit', 'marketplace:read'];
+/** A fresh login can push to store themes and upload/submit marketplace themes without extra flags */
+export const DEFAULT_SCOPES = ['themes:read', 'themes:write', 'marketplace:read', 'marketplace:submit', 'marketplace:write'];
+export const KNOWN_SCOPES = ['themes:read', 'themes:write', 'themes:publish', 'marketplace:submit', 'marketplace:read', 'marketplace:write'];
+
+/** The exact login command that grants the default scopes plus the given extra ones */
+export function loginCommandFor(required: string[]): string {
+    const scopes = Array.from(new Set([...DEFAULT_SCOPES, ...required.filter(Boolean)]));
+    return `crafter login --scope ${scopes.join(' ')}`;
+}
 
 function base64url(buf: Buffer): string {
     return buf.toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');

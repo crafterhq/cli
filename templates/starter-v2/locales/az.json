@@ -1,0 +1,526 @@
+{
+  "general": {
+    "skip_to_content": "Məzmuna keç",
+    "menu": "Menyu",
+    "main_menu": "Əsas menyu",
+    "close": "Bağla",
+    "theme_toggle": "Açıq/tünd tema",
+    "view_all": "Hamısına bax",
+    "read_more": "Daha ətraflı",
+    "back_home": "Ana səhifəyə qayıt",
+    "website": "Sayt",
+    "video": "Video",
+    "social": {
+      "discord": "Discord",
+      "youtube": "YouTube"
+    },
+    "copy": "Kopyala",
+    "copied": "Kopyalandı"
+  },
+  "product": {
+    "add_to_cart": "Səbətə at",
+    "added": "Səbətə əlavə edildi",
+    "sold_out": "Tükənib",
+    "in_stock": "Stokda var",
+    "stock_left": "Qalıb",
+    "sale": "Endirim",
+    "regular_price": "Adi qiymət",
+    "description": "Təsvir",
+    "empty": "Burada hələ məhsul yoxdur.",
+    "not_found": "Məhsul tapılmadı",
+    "delivery_servers": "Çatdırılma yeri",
+    "purchase_limit": {
+      "lifetime": "Limit: hər müştəri üçün {{ max }}",
+      "day": "Limit: hər müştəri üçün gündə {{ max }}",
+      "week": "Limit: hər müştəri üçün həftədə {{ max }}",
+      "month": "Limit: hər müştəri üçün ayda {{ max }}"
+    },
+    "limit_reached": "Bu məhsul üçün alış limitinə çatmısan.",
+    "requires_products": "Tələb olunur: {{ products }}",
+    "requires_any_product": "Bunlardan biri tələb olunur: {{ products }}",
+    "add_error": "Bu məhsulu səbətə əlavə etmək mümkün olmadı.",
+    "variables": {
+      "heading": "Məhsul seçimləri",
+      "required": "mütləqdir",
+      "choose": "Seçim et",
+      "choose_options": "Seçimləri et",
+      "price_up": "+{{ amount }}",
+      "price_down": "−{{ amount }}",
+      "price_options": "Seçilmiş variantlar üçün {{ amount }}",
+      "price_now": "Seçilmiş variantlarla qiymət: {{ amount }}",
+      "yes": "Bəli",
+      "invalid": "Vurğulanmış sahələri yoxla.",
+      "errors": {
+        "required": "Bu sahə mütləqdir.",
+        "unknown": "Bu seçim məhsul üçün mövcud deyil.",
+        "type": "Dəyərin formatı yanlışdır.",
+        "pattern": "Dəyər tələb olunan formata uyğun gəlmir.",
+        "unsafe": "Tək söz istifadə et: yalnız hərflər, rəqəmlər, _ . - və boşluqsuz.",
+        "too_short": "Dəyər çox qısadır.",
+        "too_long": "Dəyər çox uzundur.",
+        "too_small": "Dəyər çox kiçikdir.",
+        "too_large": "Dəyər çox böyükdür.",
+        "option": "Sadalanan seçimlərdən birini seç."
+      }
+    },
+    "tier": {
+      "upgrade_for": "Yüksəltmə qiyməti",
+      "upgrade": "Yüksəlt",
+      "higher_owned": "Daha yüksək səviyyə var",
+      "higher_owned_note": "Bu qrupun daha yüksək səviyyəsinə artıq sahibsən.",
+      "owned": "sahibsən",
+      "ladder_label": "{{ group }} səviyyələri",
+      "credit_note": "{{ tier }} səviyyən hesaba qatılır: {{ amount }} endirim."
+    },
+    "gallery_show": "{{ number }}-ci şəkli göstər",
+    "facts": {
+      "billing": "Ödəniş dövrü",
+      "billed_month": "Hər ay",
+      "billed_year": "Hər il",
+      "billed_months": "Hər {{ count }} aydan bir",
+      "billed_years": "Hər {{ count }} ildən bir",
+      "short_month": "/ ay",
+      "short_year": "/ il",
+      "short_months": "hər {{ count }} aydan bir",
+      "short_years": "hər {{ count }} ildən bir",
+      "duration": "Müddət (gün)",
+      "gift_card": "Hədiyyə kartı",
+      "gift_card_custom": "Ödəniş zamanı {{ min }} ilə {{ max }} arasında istənilən məbləği seç",
+      "gift_card_fixed": "Kodu ödəniş zamanı tətbiq et",
+      "gift": "Hədiyyə",
+      "giftable": "Bunu ödəniş zamanı başqa oyunçuya göndərə bilərsən",
+      "requirement": "Tələb",
+      "verified_minecraft": "Təsdiqlənmiş Minecraft hesabı tələb olunur",
+      "download": "Yükləmə",
+      "license": "Lisenziya",
+      "license_key": "Açar alışdan sonra çatdırılır",
+      "activations": "{{ count }} aktivləşdirmə",
+      "downloads": "Yükləmələr",
+      "download_limit": "Ən çox {{ count }} yükləmə"
+    },
+    "buy_with_credits": "Kreditlə al",
+    "credits_only": "Sandıq: mükafatlar oyundaxili məhsullardır, nağdlaşdırıla bilməz · 18+",
+    "odds": {
+      "title": "Düşmə ehtimalları",
+      "note": "Mükafatlar təsadüfi oyundaxili məhsullardır və nağdlaşdırıla bilməz. Bu məhsulu kartla və ya mağaza krediti ilə almaq olar."
+    }
+  },
+  "cart": {
+    "title": "Səbət",
+    "empty": "Səbətin boşdur.",
+    "continue": "Alış-verişə davam et",
+    "summary": "Sifariş xülasəsi",
+    "subtotal": "Ara cəm",
+    "total": "Cəmi",
+    "checkout": "Ödənişə keç",
+    "remove": "Çıxar",
+    "increase": "Sayı artır",
+    "decrease": "Sayı azalt",
+    "estimated": "Təxmini məbləğ; yekun məbləğ ödəniş zamanı müəyyən olunur.",
+    "coupon": {
+      "label": "Kupon kodu",
+      "apply": "Tətbiq et",
+      "applied": "Tətbiq olunan kupon",
+      "remove": "{{ code }} kuponunu sil",
+      "discount": "Endirim ({{ code }})",
+      "free_product": "Sifarişinə pulsuz hədiyyə əlavə olunur.",
+      "removed": "{{ code }} kuponu artıq etibarlı deyil, ona görə silindi.",
+      "error": "Bu kuponu tətbiq edə bilmədik. Yenidən cəhd et.",
+      "remove_error": "Kuponu silə bilmədik. Yenidən cəhd et.",
+      "errors": {
+        "not_found": "Bu kupon kodu mövcud deyil.",
+        "inactive": "Bu kupon hazırda aktiv deyil.",
+        "usage_limit_reached": "Bu kupon istifadə limitinə çatıb.",
+        "already_used_by_user": "Bu kupondan artıq istifadə etmisən.",
+        "not_assigned_to_user": "Bu kupon hesabın üçün mövcud deyil.",
+        "cart_total_below_minimum": "Bu kupon üçün səbətin cəmi ən azı {{ amount }} olmalıdır.",
+        "invalid_for_product": "Bu kupon səbətindəki məhsullara şamil olunmur.",
+        "invalid_type": "Bu kupon bu sifariş üçün istifadə oluna bilməz."
+      }
+    },
+    "variable_issue_hint": "Bu məhsulu çıxar və düzgün seçimlərlə yenidən əlavə et.",
+    "upgrade": {
+      "from": "{{ tier }} səviyyəsindən yüksəltmə",
+      "generic": "Yüksəltmə qiyməti",
+      "credit": "Səviyyə krediti: −{{ amount }}"
+    }
+  },
+  "store": {
+    "title": "Mağaza",
+    "no_servers": "Hələ heç bir server əlavə olunmayıb.",
+    "no_categories": "Bu serverdə hələ kateqoriya yoxdur.",
+    "players_online": "Onlayn",
+    "filter": "Məhsulları filtrlə",
+    "sort": "Sırala",
+    "sort_default": "Tövsiyə olunan",
+    "sort_price_asc": "Qiymət: ucuzdan bahaya",
+    "sort_price_desc": "Qiymət: bahadan ucuza",
+    "sort_name": "Ad",
+    "price_min": "Min. qiymət",
+    "price_max": "Maks. qiymət",
+    "apply": "Tətbiq et",
+    "reset": "Təmizlə",
+    "product_count": "Məhsul",
+    "servers": "Serverlər",
+    "categories": "Kateqoriyalar",
+    "all_products": "Bütün məhsullar",
+    "sort_newest": "Ən yenilər",
+    "pagination": "Səhifələr",
+    "previous_page": "Əvvəlki",
+    "next_page": "Növbəti"
+  },
+  "auth": {
+    "login_title": "Daxil ol",
+    "register_title": "Qeydiyyatdan keç",
+    "username": "İstifadəçi adı",
+    "email": "E-poçt",
+    "password": "Parol",
+    "confirm_password": "Parolu təsdiqlə",
+    "new_password": "Yeni parol",
+    "submit_login": "Daxil ol",
+    "submit_register": "Hesab yarat",
+    "no_account": "Hələ hesabın yoxdur?",
+    "have_account": "Artıq hesabın var?",
+    "forgot": "Parolu unutdum",
+    "forgot_title": "Parolunu sıfırla",
+    "forgot_text": "Hesabındakı e-poçtu daxil et, sənə sıfırlama linki göndərək.",
+    "send_link": "Link göndər",
+    "reset_title": "Yeni parol təyin et",
+    "reset_submit": "Parolu saxla",
+    "back_to_login": "Girişə qayıt",
+    "or": "və ya",
+    "continue_with": "Bununla davam et",
+    "success_forgot": "E-poçt qeydiyyatdadırsa, sıfırlama linki göndərildi.",
+    "success_reset": "Parolun yeniləndi. Girişə yönləndirilirsən.",
+    "error_generic": "Nəsə xəta baş verdi. Məlumatlarını yoxlayıb yenidən cəhd et.",
+    "logout": "Çıxış et",
+    "microsoft": "Microsoft ilə daxil ol",
+    "microsoft_hint": "Minecraft: Java Edition hesabından istifadə et. Alışlar təsdiqlənmiş hesabına çatdırılır.",
+    "microsoft_bedrock_hint": "Bedrock oyunçuları Xbox hesabları ilə daxil ola bilər.",
+    "connected": "Qoşulub: {{ username }}",
+    "challenge": {
+      "two_factor_title": "İki addımlı doğrulama",
+      "two_factor_hint": "Authenticator tətbiqindəki 6 rəqəmli kodu daxil et.",
+      "two_factor_email_hint": "E-poçt ünvanına göndərilən 6 rəqəmli kodu daxil et.",
+      "two_factor_discord_hint": "Discord-da sənə göndərilən 6 rəqəmli kodu daxil et.",
+      "email_title": "E-poçt doğrulaması",
+      "email_hint": "{{ email }} ünvanına göndərilən 6 rəqəmli kodu daxil et.",
+      "email_temp_hint": "Hesabında təsdiqlənmiş e-poçt ünvanı yoxdur. Davam etmək üçün mağaza işçiləri ilə əlaqə saxla.",
+      "code_label": "Doğrulama kodu",
+      "submit": "Doğrula",
+      "resend": "Kodu yenidən göndər",
+      "resent": "Kod yenidən göndərildi.",
+      "back": "Başqa hesabla daxil ol",
+      "recovery": "Bərpa kodu da işləyir."
+    }
+  },
+  "account": {
+    "title": "Hesabım",
+    "guest": "Profilə baxmaq üçün daxil ol",
+    "member_since": "Üzvlük tarixi",
+    "balance": "Balans",
+    "top_up": "Kredit al",
+    "wall": "Profil divarı",
+    "no_wall": "Hələ mesaj yoxdur.",
+    "data_export": "Məlumatlarını yüklə",
+    "orders": "Sifarişlər",
+    "orders_lead": "Bu mağazadakı alışların.",
+    "orders_empty": "Hələ heç bir sifariş verməmisən.",
+    "orders_load_failed": "Sifarişlərin yüklənmədi. Zəhmət olmasa, səhifəni yenilə.",
+    "order_not_found": "Bu sifarişi tapa bilmədik.",
+    "order_number": "Sifariş {{ number }}",
+    "older_orders": "Əvvəlki sifarişləri göstər",
+    "back_to_account": "Hesabıma qayıt",
+    "back_to_orders": "Bütün sifarişlər",
+    "order_items": "Məhsullar",
+    "order_subtotal": "Ara cəm",
+    "order_discount": "Endirim",
+    "order_tax": "Vergi",
+    "order_total": "Cəmi",
+    "order_refunded": "Geri qaytarıldı",
+    "order_receipt": "Qəbz",
+    "order_invoice": "Faktura",
+    "community_privacy": "İcma məxfiliyi",
+    "subscriptions": "Abunəliklər",
+    "redeem": {
+      "title": "Kod istifadə et",
+      "help": "İstifadə kodun var? Mükafatını almaq üçün onu daxil et.",
+      "label": "İstifadə kodu",
+      "submit": "İstifadə et",
+      "success": "Kod istifadə olundu. Hesabın yeniləndi."
+    }
+  },
+  "blog": {
+    "title": "Bloq",
+    "empty": "Hələ yazı yoxdur.",
+    "not_found": "Yazı tapılmadı.",
+    "by": "Müəllif:",
+    "back": "Bütün yazılar"
+  },
+  "forum": {
+    "title": "Forum",
+    "topics": "Mövzular",
+    "replies": "Cavablar",
+    "views": "Baxışlar",
+    "empty": "Hələ forum kateqoriyası yoxdur.",
+    "no_topics": "Bu kateqoriyada hələ mövzu yoxdur.",
+    "not_found": "Mövzu tapılmadı.",
+    "pinned": "Sancaqlanıb",
+    "locked": "Bağlıdır",
+    "login_to_reply": "Cavab vermək üçün daxil ol",
+    "new_topic": "Yeni mövzu",
+    "new_title": "Mövzu aç",
+    "category": "Kateqoriya",
+    "topic_title": "Başlıq",
+    "message": "Mesaj",
+    "post_topic": "Mövzunu paylaş",
+    "reply": "Cavab ver",
+    "send_reply": "Cavabı göndər",
+    "pending_notice": "Mövzun göndərildi və təsdiq gözləyir.",
+    "locked_notice": "Bu mövzu bağlıdır.",
+    "login_to_post": "Mövzu açmaq üçün daxil ol"
+  },
+  "help": {
+    "title": "Kömək",
+    "empty": "Kömək mərkəzi boşdur.",
+    "faq": "Tez-tez verilən suallar",
+    "no_articles": "Bu kateqoriyada hələ məqalə yoxdur."
+  },
+  "search": {
+    "title": "Axtarış",
+    "placeholder": "Məhsul axtar",
+    "submit": "Axtar",
+    "hint": "Axtardığın məhsulun adını yaz.",
+    "empty": "Axtarışına uyğun məhsul tapılmadı."
+  },
+  "stats": {
+    "online": "Onlayn oyunçular",
+    "members": "Üzvlər",
+    "sales": "Satışlar",
+    "servers": "Serverlər"
+  },
+  "page": {
+    "empty": "Səhifə məzmunu tapılmadı."
+  },
+  "legal": {
+    "rules": "Qaydalar",
+    "privacy_policy": "Məxfilik siyasəti",
+    "terms_of_service": "İstifadə şərtləri",
+    "empty": "Bu səhifə hələ yazılmayıb.",
+    "index_title": "Siyasətlər",
+    "platform_heading": "Crafter sənədləri",
+    "version": "Versiya {{ version }}",
+    "back_to_index": "Bütün siyasətlər"
+  },
+  "errors": {
+    "not_found_title": "Səhifə tapılmadı",
+    "not_found_text": "Axtardığın səhifə köçürülmüş və ya silinmiş ola bilər.",
+    "server_title": "Nəsə xəta baş verdi",
+    "server_text": "Bu səhifəni hazırda göstərə bilmirik. Bir azdan yenidən cəhd et.",
+    "maintenance_title": "Texniki xidmət işləri gedir",
+    "maintenance_text": "Mağazada qısa müddətli texniki işlər aparılır. Tezliklə yenidən cəhd et."
+  },
+  "cookie": {
+    "label": "Kuki bildirişi",
+    "text": "Saytın işləməsi üçün zəruri olan kukilərdən istifadə edirik.",
+    "policy": "Ətraflı",
+    "accept": "Oldu"
+  },
+  "localization": {
+    "language": "Dil",
+    "currency": "Valyuta",
+    "search_currency": "Valyuta axtar",
+    "no_results": "Valyuta tapılmadı"
+  },
+  "content": {
+    "announcement": "Bu həftə sonu bütün rütbələrə 20% endirim",
+    "custom_html": "<p>Fərdi məzmun</p>",
+    "faq": {
+      "heading": "Tez-tez verilən suallar",
+      "delivery_question": "Çatdırılma nə qədər çəkir?",
+      "delivery_answer": "<p>Ödənişin təsdiqlənən kimi məhsullar oyun daxilində çatdırılır.</p>",
+      "refund_question": "Geri qaytarma ala bilərəm?",
+      "refund_answer": "<p>İstifadə olunmamış məhsullar 14 gün ərzində geri qaytarıla bilər.</p>",
+      "payment_question": "Hansı ödəniş üsulları mövcuddur?",
+      "payment_answer": "<p>Kartla və ya balansınla ödəyə bilərsən.</p>",
+      "when_delivered_question": "Məhsul nə vaxt çatdırılır?"
+    },
+    "featured_products": "Seçilmiş məhsullar",
+    "common": {
+      "store": "Mağaza",
+      "all_products": "Bütün məhsullar",
+      "cart": "Səbət",
+      "search": "Axtarış",
+      "blog": "Bloq",
+      "forum": "Forum",
+      "help": "Kömək",
+      "contact": "Əlaqə",
+      "applications": "Müraciətlər"
+    },
+    "footer": {
+      "text": "<p>Oyunçular üçün sürətli və təhlükəsiz mağaza.</p>",
+      "community": "İcma",
+      "follow_us": "Bizi izlə"
+    },
+    "about": {
+      "heading": "Haqqımızda",
+      "text": "<p>İcmamız üçün ədalətli, sürətli və təhlükəsiz oyun təcrübəsi təklif edirik.</p>"
+    },
+    "hero": {
+      "heading": "Serverimizə xoş gəlmisən",
+      "subheading": "Rütbələr, kosmetika və daha çoxu, <strong>ani</strong> çatdırılma ilə.",
+      "shop_button": "Mağazaya get",
+      "join_server": "Servera qoşul",
+      "how_to_join": "Necə qoşulum?"
+    },
+    "events": {
+      "heading": "Hər gün yeni tədbirlər",
+      "text": "<p>Turnirlər, mövsümi mükafatlar və icma tədbirləri serveri canlı saxlayır.</p>",
+      "button": "Tədbirlər"
+    },
+    "announcements": "Elanlar",
+    "cart_note": "<p>Ödənişlər CrafterPayments tərəfindən təhlükəsiz şəkildə emal olunur.</p>",
+    "product": {
+      "delivery_text": "<p>Ödənişdən sonra məhsul oyun daxilində avtomatik çatdırılır.</p>",
+      "before_you_buy": "Almazdan əvvəl"
+    },
+    "features": {
+      "heading": "Niyə biz?",
+      "instant_delivery": "Ani çatdırılma",
+      "instant_delivery_text": "Ödənişdən sonra məhsullar oyun daxilində avtomatik çatdırılır.",
+      "secure_payments": "Təhlükəsiz ödənişlər",
+      "secure_payments_text": "Ödənişlər CrafterPayments ilə qorunur.",
+      "live_support": "Canlı dəstək",
+      "live_support_text": "Komandamız hər gün dəstək bildirişlərinə cavab verir.",
+      "always_open": "24/7 giriş",
+      "always_open_text": "Mağaza həmişə açıqdır."
+    },
+    "video": {
+      "heading": "Server treyleri"
+    },
+    "help": {
+      "heading": "Cavab tapa bilmirsən?",
+      "text": "<p>Dəstək komandamıza bildiriş aça bilərsən.</p>",
+      "button": "Dəstək bildirişi aç"
+    },
+    "contact": {
+      "heading": "Bizimlə əlaqə",
+      "support_title": "Dəstək bildirişi",
+      "support_text": "Sifarişinlə bağlı suallar üçün dəstək bildirişi aç.",
+      "help_title": "Kömək mərkəzi",
+      "help_text": "Tez-tez verilən suallara cavablar."
+    },
+    "blog": {
+      "more_posts": "Daha çox yazı"
+    },
+    "order": {
+      "account_label": "Hesabıma get"
+    },
+    "community": {
+      "goals_heading": "İcma hədəfləri",
+      "donators_heading": "Ən çox ianə edənlər",
+      "payments_heading": "Son ödənişlər"
+    }
+  },
+  "formats": {
+    "date": "%d.%m.%Y"
+  },
+  "order": {
+    "complete_title": "Sifarişin üçün təşəkkürlər",
+    "complete_text": "Ödənişin qəbul edildi.",
+    "processing_title": "Ödənişin emal olunur",
+    "processing_text": "Ödəniş təsdiqlənəndə bu səhifə özü yenilənir.",
+    "not_completed_title": "Sifarişin tamamlanmadı",
+    "not_completed_text": "Heç bir ödəniş çıxılmadı. Səbətinə qayıdıb yenidən cəhd edə bilərsən.",
+    "invalid_title": "Sifariş tapılmadı",
+    "invalid_text": "Bu sifariş linki etibarsızdır və ya müddəti bitib.",
+    "test_mode": "Test rejimi",
+    "test_mode_text": "Bu test sifarişi idi; real ödəniş çıxılmadı.",
+    "number": "Sifariş nömrəsi",
+    "date": "Tarix",
+    "items": "Məhsullar",
+    "total": "Cəmi",
+    "back_to_cart": "Səbətə qayıt",
+    "delivery": {
+      "pending": "Çatdırılma davam edir",
+      "delivered": "Çatdırıldı",
+      "needs_review": "Çatdırılma nəzərdən keçirilir",
+      "failed": "Çatdırılma uğursuz oldu. Komandamıza məlumat verildi.",
+      "refunded": "Geri qaytarıldı"
+    }
+  },
+  "sale": {
+    "ends_in": "{{ time }} sonra bitir",
+    "ends_in_days": "{{ days }} gün {{ hours }} saat sonra bitir",
+    "ended": "Endirim bitdi",
+    "off": "{{ amount }} endirim",
+    "shop_now": "Endirimlərə bax"
+  },
+  "community": {
+    "anonymous": "Anonim",
+    "goal_reached": "Hədəfə çatıldı!",
+    "goal_monthly": "Aylıq hədəf",
+    "goal_progress": "{{ target }} məbləğindən {{ progress }}",
+    "goal_percent": "{{ percent }}% tamamlanıb",
+    "goal_ends": "Bitir",
+    "goals_empty": "Hazırda aktiv hədəf yoxdur.",
+    "donators_empty": "Göstəriləcək ianə edən hələ yoxdur.",
+    "payments_empty": "Göstəriləcək son ödəniş hələ yoxdur.",
+    "just_now": "indicə",
+    "minutes_ago": "{{ count }} dəq əvvəl",
+    "hours_ago": "{{ count }} saat əvvəl",
+    "days_ago": "{{ count }} gün əvvəl"
+  },
+  "support": {
+    "title": "Dəstək",
+    "lead": "Bu mağazadakı dəstək bildirişlərin.",
+    "new": "Yeni bildiriş",
+    "login": "Dəstək bildirişlərini görmək üçün daxil ol.",
+    "empty": "Hələ dəstək bildirişi açmamısan.",
+    "new_title": "Dəstək bildirişi aç",
+    "no_categories": "Bu mağazada dəstək bildirişləri hələ mövcud deyil.",
+    "subject": "Mövzu",
+    "category": "Kateqoriya",
+    "message": "Mesaj",
+    "attachments": "Qoşmalar",
+    "attachments_hint": "PNG, JPG, WEBP və ya PDF, hər biri ən çox 10 MB, ən çox 5 fayl.",
+    "create_submit": "Bildirişi göndər",
+    "reply_title": "Cavab ver",
+    "reply_submit": "Cavabı göndər",
+    "close": "Bildirişi bağla",
+    "reopen": "Bildirişi yenidən aç",
+    "closed_note": "Bu bildiriş bağlıdır. Hələ də köməyə ehtiyacın varsa, yenidən aç.",
+    "system": "Avtomatik cavab",
+    "you": "Sən",
+    "not_found": "Bu bildiriş tapılmadı.",
+    "status": {
+      "open": "Açıq",
+      "replied": "Cavablandırılıb",
+      "in_progress": "İcrada",
+      "closed": "Bağlıdır"
+    },
+    "errors": {
+      "file_type": "Yalnız PNG, JPG, WEBP və PDF faylları əlavə etmək olar.",
+      "file_size": "Hər fayl ən çox 10 MB ola bilər.",
+      "too_many": "Ən çox 5 fayl əlavə edə bilərsən.",
+      "upload_failed": "Fayl yüklənmədi. Yenidən cəhd et."
+    }
+  },
+  "applications": {
+    "title": "Müraciətlər",
+    "lead": "Komandaya qoşulmaq üçün müraciət et. Başlamaq üçün forma seç.",
+    "apply": "Müraciət et",
+    "empty": "Hazırda açıq müraciət yoxdur.",
+    "mine": "Müraciətlərin",
+    "team_note": "Komanda qeydi",
+    "status": {
+      "pending": "Gözləyir",
+      "approved": "Təsdiqlənib",
+      "rejected": "Rədd edilib"
+    },
+    "login": "Müraciət etmək üçün daxil ol",
+    "submit": "Müraciəti göndər",
+    "sent": "Müraciətin göndərildi.",
+    "not_found": "Bu müraciət forması tapılmadı."
+  }
+}

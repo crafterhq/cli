@@ -1,0 +1,80 @@
+{
+  "sections": {
+    "pricing-plans": {
+      "name": "Qiymət planları",
+      "settings": {
+        "note": {
+          "label": "Planların altındakı qeyd"
+        },
+        "show_details_link": {
+          "label": "Məhsul səhifəsinə link"
+        }
+      },
+      "blocks": {
+        "plan": {
+          "name": "Plan",
+          "settings": {
+            "title": {
+              "info": "Boş olduqda: məhsul adı"
+            },
+            "period": {
+              "label": "Ödəniş dövrü etiketi"
+            },
+            "features": {
+              "label": "Xüsusiyyətlər",
+              "info": "Hər sətirdə bir xüsusiyyət"
+            },
+            "badge": {
+              "label": "Nişan"
+            },
+            "highlight": {
+              "label": "Bu planı önə çıxar"
+            }
+          }
+        }
+      }
+    },
+    "main-licenses": {
+      "name": "Lisenziyalar və yükləmələr",
+      "settings": {
+        "files_limit": {
+          "label": "Hər lisenziya üçün göstərilən versiyalar"
+        },
+        "support_link": {
+          "label": "Dəstək linki"
+        }
+      }
+    },
+    "changelog": {
+      "name": "Buraxılış qeydləri",
+      "settings": {
+        "limit": {
+          "label": "Göstəriləcək buraxılışlar"
+        },
+        "mark_latest": {
+          "label": "Ən yeni buraxılışı işarələ"
+        },
+        "all_link": {
+          "label": "\"Bütün buraxılışlar\" linki"
+        }
+      },
+      "blocks": {
+        "release": {
+          "name": "Buraxılış",
+          "settings": {
+            "version": {
+              "label": "Versiya"
+            },
+            "date": {
+              "label": "Buraxılış tarixi",
+              "info": "Yazıldığı kimi göstərilir, məs. 2026-11-27"
+            },
+            "notes": {
+              "label": "Buraxılış qeydləri"
+            }
+          }
+        }
+      }
+    }
+  }
+}

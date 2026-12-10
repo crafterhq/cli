@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "hero": {
+      "type": "server-hero"
+    },
+    "categories": {
+      "type": "server-categories"
+    }
+  },
+  "order": [
+    "hero",
+    "categories"
+  ]
+}

@@ -1,0 +1,183 @@
+{% unless template == 'auth' or template contains 'auth/' or template == 'errors/maintenance' %}
+{% assign nebula_brand_name = settings.brand_name | default: shop.name | default: 'HYPIXEL' %}
+{% assign nebula_brand_tagline = settings.brand_tagline | default: 'EĞLENCELİ SUNUCU ORTAMI' %}
+{% assign has_quick = false %}{% assign has_support = false %}
+{% for item in section.blocks %}{% if item.settings.column == 'support' %}{% assign has_support = true %}{% else %}{% assign has_quick = true %}{% endif %}{% endfor %}
+      <!-- FOOTER -->
+      <footer class="nebula-site-footer">
+        {% assign default_logo = 'assets/nebula-mark.webp' | asset_url %}
+        {% assign footer_logo = settings.footer.logo | default: settings.logo_light | default: settings.logo_dark | default: default_logo %}
+        {% assign footer_server_ip = section.settings.server_ip | default: settings.server_ip | default: '' %}
+
+        <div class="nebula-footer-aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+
+        <div class="nebula-footer-cta" aria-labelledby="footer-join-title">
+          <span><i class="fa-solid fa-sparkles"></i>Maceraya Hazır Mısın?</span>
+          <h2 id="footer-join-title">{{ nebula_brand_name }} Dünyasına <b>Hemen Katıl</b></h2>
+          <p>Topluluğa katıl, oyun modlarını keşfet ve kendi efsaneni yazmaya başla. Yeni maceran yalnızca bir tık uzakta.</p>
+          <div>
+            <button type="button" data-nebula-copy-text="{{ footer_server_ip }}" data-nebula-copy-message="Sunucu adresi başarıyla kopyalandı!"><i class="fa-solid fa-gamepad"></i>IP: {{ footer_server_ip }} <i class="fa-regular fa-copy"></i></button>
+            <a href="/store">Mağazaya Git <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <div class="nebula-footer-shell">
+
+          <div class="nebula-footer-main">
+            <section class="nebula-footer-brand">
+              <a href="/" class="nebula-footer-brand__lockup" aria-label="{{ nebula_brand_name }}">
+                <span class="nebula-footer-brand__mark"><img src="{{ footer_logo }}" alt="" style="width: {{ settings.footer.logo_width | default: 192 }}px;"></span>
+                <span><strong>{{ nebula_brand_name }}</strong><small>{{ nebula_brand_tagline }}</small></span>
+              </a>
+              <p>{{ section.settings.about | default: settings.footer.about | default: 'Topluluğa katıl, oyun modlarını keşfet ve kendi hikâyeni yazmaya başla.' }}</p>
+
+              <div class="nebula-footer-socials" aria-label="Sosyal medya bağlantıları">
+                {% if settings.discord_url != blank %}<a href="{{ settings.discord_url }}" target="_blank" rel="noopener" aria-label="Discord"><i class="fa-brands fa-discord"></i><span>Discord</span></a>{% endif %}
+                {% if settings.instagram_url != blank %}<a href="{{ settings.instagram_url }}" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i><span>Instagram</span></a>{% endif %}
+                {% if settings.tiktok_url != blank %}<a href="{{ settings.tiktok_url }}" target="_blank" rel="noopener" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i><span>TikTok</span></a>{% endif %}
+                {% if settings.youtube_url != blank %}<a href="{{ settings.youtube_url }}" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i><span>YouTube</span></a>{% endif %}
+                {% if settings.forum_url != blank %}<a href="{{ settings.forum_url }}" target="_blank" rel="noopener" aria-label="Forum"><i class="fa-solid fa-comments"></i><span>Forum</span></a>{% endif %}
+                {% if settings.discord_url == blank and settings.instagram_url == blank and settings.tiktok_url == blank and settings.youtube_url == blank and settings.forum_url == blank %}
+                  <a href="/forum"><i class="fa-solid fa-comments"></i><span>Forum</span></a>
+                  <a href="/support"><i class="fa-solid fa-headset"></i><span>Destek</span></a>
+                {% endif %}
+              </div>
+            </section>
+
+            <nav class="nebula-footer-links" aria-label="Hızlı bağlantılar">
+              <span class="nebula-footer-column-title">{{ section.settings.quick_title | default: 'KEŞFET' }}</span>
+              <ul>
+                {% if has_quick %}
+                  {% for item in section.blocks %}{% unless item.settings.column == 'support' %}<li {{ item.crafter_attributes }}><a href="{{ item.settings.url }}"><span>{{ item.settings.title }}</span><i class="fa-solid fa-arrow-up-right-from-square"></i></a></li>{% endunless %}{% endfor %}
+                {% elsif settings.footer.quick_links != blank %}
+                  {% for link in settings.footer.quick_links %}<li><a href="{{ link.url }}"><span>{{ link.title }}</span><i class="fa-solid fa-arrow-up-right-from-square"></i></a></li>{% endfor %}
+                {% else %}
+                  <li><a href="/"><span>Ana Sayfa</span><i class="fa-solid fa-arrow-right"></i></a></li>
+                  <li><a href="/store"><span>Mağaza</span><i class="fa-solid fa-arrow-right"></i></a></li>
+                  <li><a href="/posts"><span>Haberler</span><i class="fa-solid fa-arrow-right"></i></a></li>
+                  <li><a href="/forum"><span>Forum</span><i class="fa-solid fa-arrow-right"></i></a></li>
+                  <li><a href="/play"><span>Nasıl Oynanır</span><i class="fa-solid fa-arrow-right"></i></a></li>
+                {% endif %}
+              </ul>
+            </nav>
+
+            <nav class="nebula-footer-links" aria-label="Destek bağlantıları">
+              <span class="nebula-footer-column-title">{{ section.settings.support_title | default: 'OYUNCU MERKEZİ' }}</span>
+              <ul>
+                {% if has_support %}
+                  {% for item in section.blocks %}{% if item.settings.column == 'support' %}<li {{ item.crafter_attributes }}><a href="{{ item.settings.url }}"><span>{{ item.settings.title }}</span><i class="fa-solid fa-arrow-up-right-from-square"></i></a></li>{% endif %}{% endfor %}
+                {% elsif settings.footer.support_links != blank %}
+                  {% for link in settings.footer.support_links %}<li><a href="{{ link.url }}"><span>{{ link.title }}</span><i class="fa-solid fa-arrow-up-right-from-square"></i></a></li>{% endfor %}
+                {% else %}
+                  <li><a href="/help"><span>Yardım Merkezi</span><i class="fa-solid fa-arrow-right"></i></a></li>
+                  <li><a href="/support"><span>Destek Talebi</span><i class="fa-solid fa-arrow-right"></i></a></li>
+                  <li><a href="/punishments"><span>Ceza Sorgula</span><i class="fa-solid fa-arrow-right"></i></a></li>
+                  <li><a href="/vote"><span>Oy Ver & Kazan</span><i class="fa-solid fa-arrow-right"></i></a></li>
+                {% endif %}
+              </ul>
+            </nav>
+          </div>
+
+          {% if settings.footer.contact_address != blank or settings.footer.contact_phone != blank or settings.footer.contact_email != blank %}
+            <div class="nebula-footer-contact">
+              {% if settings.footer.contact_address != blank %}<span><i class="fa-solid fa-location-dot"></i>{{ settings.footer.contact_address }}</span>{% endif %}
+              {% if settings.footer.contact_phone != blank %}<a href="tel:{{ settings.footer.contact_phone }}"><i class="fa-solid fa-phone"></i>{{ settings.footer.contact_phone }}</a>{% endif %}
+              {% if settings.footer.contact_email != blank %}<a href="mailto:{{ settings.footer.contact_email }}"><i class="fa-solid fa-envelope"></i>{{ settings.footer.contact_email }}</a>{% endif %}
+            </div>
+          {% endif %}
+
+          <div class="nebula-footer-bottom">
+            <p>{{ section.settings.copyright | default: settings.footer.copyright | default: '© 2026 Tüm hakları saklıdır.' }}</p>
+            <nav aria-label="Yasal bağlantılar"><a href="/legal/rules">Kurallar</a><a href="/legal/terms">Kullanım Şartları</a><a href="/legal/privacy-policy">Gizlilik</a></nav>
+            <div class="nebula-footer-credits">
+              <a class="nebula-footer-powered" href="https://crafter.net.tr" target="_blank" rel="noopener noreferrer"><span>POWERED BY</span><strong>CRAFTER</strong></a>
+              <i class="nebula-footer-credit-divider" aria-hidden="true"></i>
+              <a class="nebula-footer-powered nebula-footer-themed" href="https://nexuby.net.tr" target="_blank" rel="noopener noreferrer"><span>THEMED BY</span><strong>NEXUBY</strong></a>
+            </div>
+          </div>
+        </div>
+      </footer>
+{% endunless %}
+{% schema %}
+{
+  "name": "Alt bilgi",
+  "enabled_on": {
+    "groups": [
+      "footer"
+    ]
+  },
+  "limit": 1,
+  "settings": [
+    {
+      "type": "text",
+      "id": "server_ip",
+      "label": "Sunucu adresi",
+      "info": "Boş bırakılırsa genel tema ayarı kullanılır."
+    },
+    {
+      "type": "textarea",
+      "id": "about",
+      "label": "Hakkında metni",
+      "info": "Boş bırakılırsa genel tema ayarı kullanılır."
+    },
+    {
+      "type": "text",
+      "id": "quick_title",
+      "label": "Birinci sütun başlığı",
+      "info": "Boşsa KEŞFET kullanılır."
+    },
+    {
+      "type": "text",
+      "id": "support_title",
+      "label": "İkinci sütun başlığı",
+      "info": "Boşsa OYUNCU MERKEZİ kullanılır."
+    },
+    {
+      "type": "text",
+      "id": "copyright",
+      "label": "Telif hakkı metni",
+      "info": "Boş bırakılırsa genel tema ayarı kullanılır."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "link",
+      "name": "Bağlantı",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Başlık"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Bağlantı"
+        },
+        {
+          "type": "select",
+          "id": "column",
+          "label": "Sütun",
+          "info": "Hiç bağlantı eklenmeyen sütunda genel menü ayarı kullanılır.",
+          "options": [
+            {
+              "value": "quick",
+              "label": "Birinci sütun"
+            },
+            {
+              "value": "support",
+              "label": "İkinci sütun"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "max_blocks": 20,
+  "presets": [
+    {
+      "name": "Alt bilgi"
+    }
+  ]
+}
+{% endschema %}

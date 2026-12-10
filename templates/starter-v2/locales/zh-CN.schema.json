@@ -539,6 +539,10 @@
         }
       }
     },
+    "main-legal": {
+      "name": "法律页面",
+      "settings": {}
+    },
     "main-help": {
       "name": "帮助中心",
       "settings": {
@@ -654,6 +658,9 @@
               "label": "文本"
             }
           }
+        },
+        "facts": {
+          "name": "商品详情"
         }
       }
     },
@@ -668,6 +675,9 @@
         },
         "show_wall": {
           "label": "留言墙"
+        },
+        "show_redeem": {
+          "label": "显示兑换码表单"
         }
       }
     },
@@ -861,7 +871,138 @@
     "shared": {
       "muted_background": {
         "label": "阴影背景"
+      },
+      "show_amounts": {
+        "label": "显示金额",
+        "info": "仅当店铺在社区设置中公开金额时显示。"
+      },
+      "hide_empty": {
+        "label": "没有内容时隐藏此版块"
+      },
+      "list_limit": {
+        "label": "条目数",
+        "info": "店铺决定公开的条目数（最多 20 条）；实际显示可能更少。"
       }
+    },
+    "main-account-orders": {
+      "name": "订单历史"
+    },
+    "main-account-order": {
+      "name": "订单详情"
+    },
+    "sale-countdown": {
+      "name": "促销倒计时",
+      "settings": {
+        "heading": {
+          "label": "标题"
+        },
+        "show_discount": {
+          "label": "显示折扣"
+        },
+        "store_wide_only": {
+          "label": "仅全店促销",
+          "info": "跳过分类和商品促销"
+        },
+        "link": {
+          "label": "链接"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "促销倒计时"
+        }
+      }
+    },
+    "community-goal": {
+      "name": "社区目标",
+      "settings": {
+        "heading": {
+          "label": "标题"
+        },
+        "goal_id": {
+          "label": "目标 ID",
+          "info": "从店铺后台的“社区目标”中粘贴目标 ID。留空则显示所有进行中的目标。"
+        },
+        "limit": {
+          "label": "最多目标数"
+        },
+        "show_description": {
+          "label": "显示描述"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "社区目标"
+        }
+      }
+    },
+    "top-donators": {
+      "name": "支持者排行",
+      "settings": {
+        "heading": {
+          "label": "标题"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "支持者排行"
+        }
+      }
+    },
+    "recent-payments": {
+      "name": "最近付款",
+      "settings": {
+        "heading": {
+          "label": "标题"
+        },
+        "show_items": {
+          "label": "显示所购商品"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "最近付款"
+        }
+      }
+    },
+    "apps": {
+      "name": "应用",
+      "settings": {
+        "narrow": {
+          "label": "窄栏"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "应用区块"
+        }
+      }
+    },
+    "main-support": {
+      "name": "客服工单"
+    },
+    "main-support-new": {
+      "name": "新建客服工单"
+    },
+    "main-support-ticket": {
+      "name": "客服工单"
+    },
+    "main-applications": {
+      "name": "申请",
+      "settings": {
+        "heading": {
+          "label": "标题"
+        },
+        "show_mine": {
+          "label": "显示我的申请"
+        }
+      }
+    },
+    "main-application": {
+      "name": "申请表单"
+    },
+    "main-forum-new": {
+      "name": "论坛：新主题"
     }
   },
   "settings_schema": {

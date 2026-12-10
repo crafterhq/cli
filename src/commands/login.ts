@@ -21,7 +21,7 @@ export default class Login extends BaseCommand<typeof Login> {
 
     static flags = {
         store: Flags.string({ char: 's', description: m('Onay ekranında ön seçili mağaza', 'Store to preselect on the consent screen') }),
-        scope: Flags.string({ multiple: true, description: m('İstenen kapsamlar (varsayılan: themes:read themes:write)', 'Requested scopes (default: themes:read themes:write)') }),
+        scope: Flags.string({ multiple: true, description: m('İstenen kapsamlar (varsayılan: themes:read themes:write marketplace:read marketplace:submit marketplace:write)', 'Requested scopes (default: themes:read themes:write marketplace:read marketplace:submit marketplace:write)') }),
         'no-browser': Flags.boolean({ description: m('Tarayıcıyı açma, yalnızca adresi yaz', 'Do not open the browser, only print the URL') }),
     };
 

@@ -1,0 +1,6 @@
+{
+  "sections": {
+    "main": { "type": "main-forum-new" }
+  },
+  "order": ["main"]
+}

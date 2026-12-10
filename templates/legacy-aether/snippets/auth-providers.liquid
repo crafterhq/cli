@@ -1,0 +1,22 @@
+{%- comment -%}
+  Sign-in provider buttons (#963): one link per enabled provider (auth.active_providers), shown on the login and register
+  forms. The storefront starts the provider flow, no JS needed. With classic sign-in off (provider-only stores) only the buttons show.
+{%- endcomment -%}
+{%- if auth.active_providers.size > 0 -%}
+  {%- if auth.allowClassic != false -%}
+<p class="ath-note" style="text-align:center;margin-top:1rem">veya</p>
+  {%- endif -%}
+<div class="ath-providers" data-auth-providers>
+  {%- for p in auth.active_providers -%}
+    {%- if p.login_url != blank -%}
+    {%- assign label = p.name | default: p.key | capitalize -%}
+    {%- case p.key -%}
+      {%- when 'discord' -%}<a href="{{ p.login_url }}" class="ath-discord ath-provider "><i class="fa-brands fa-discord"></i><span>{{ label }} ile devam et</span></a>
+      {%- when 'microsoft' -%}<a href="{{ p.login_url }}" class="ath-discord ath-provider" style="background:#2f2f2f;color:#fff"><svg class="w-4 h-4" viewBox="0 0 21 21" aria-hidden="true" focusable="false"><rect x="1" y="1" width="9" height="9" fill="#f25022"/><rect x="11" y="1" width="9" height="9" fill="#7fba00"/><rect x="1" y="11" width="9" height="9" fill="#00a4ef"/><rect x="11" y="11" width="9" height="9" fill="#ffb900"/></svg><span>Microsoft ile devam et</span></a>
+      {%- when 'steam' -%}<a href="{{ p.login_url }}" class="ath-discord ath-provider" style="background:#171a21;color:#fff"><i class="fa-brands fa-steam"></i><span>Steam ile devam et</span></a>
+      {%- else -%}<a href="{{ p.login_url }}" class="ath-discord ath-provider" style="background:#374151;color:#fff"><span>{{ label }} ile devam et</span></a>
+    {%- endcase -%}
+    {%- endif -%}
+  {%- endfor -%}
+</div>
+{%- endif -%}

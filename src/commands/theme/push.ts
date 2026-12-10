@@ -8,12 +8,14 @@ import { themeApi, ThemeSummary } from '../../theme/api';
 import { forceFlag, storeFlag, themeFlag } from '../../theme/flags';
 import { assertLiveWriteAllowed, assertThemeFolder, confirmBulkDelete } from '../../theme/guard';
 import { selectLocalFiles, skippedLines } from '../../theme/local';
+import { resolveMarketplaceThemeId } from '../../marketplace/review';
+import { syncMarketplaceTheme } from '../../marketplace/upload';
 import { deleteRemoteFiles, findInvalidJson, hashLocalFiles, LIMITS, planPush, uploadFiles } from '../../theme/sync';
 
 export default class ThemePush extends BaseCommand<typeof ThemePush> {
     static description = m(
         'Yerel dosyaları mağaza temasına gönderir (hash farkı: yalnızca değişenler). Canlı temaya yazmak için --allow-live ve onay gerekir.',
-        'Upload local files to a store theme (hash diff: only changed files). Writing to the live theme needs --allow-live and a confirmation.',
+        'Upload local files to a store theme (hash diff: only changed files). Writing to the live theme needs --allow-live and a confirmation. With --marketplace the whole folder is uploaded to your marketplace theme\'s working copy instead.',
     );
 
     static examples = [
@@ -22,6 +24,8 @@ export default class ThemePush extends BaseCommand<typeof ThemePush> {
         '<%= config.bin %> theme push --theme live --allow-live',
         '<%= config.bin %> theme push --theme live --allow-live --force --no-interactive',
         '<%= config.bin %> theme push --theme <id> --path ./my-theme --nodelete',
+        '<%= config.bin %> theme push --marketplace',
+        '<%= config.bin %> theme push --marketplace --theme <marketplaceThemeId>',
     ];
 
     static flags = {
@@ -33,11 +37,18 @@ export default class ThemePush extends BaseCommand<typeof ThemePush> {
         nodelete: Flags.boolean({ description: m('Sunucuda olup yerelde olmayan dosyaları silme', 'Do not delete remote files that are missing locally') }),
         create: Flags.string({ description: m('Bu adla yeni (yayında olmayan) tema oluştur ve ona gönder', 'Create a new unpublished theme with this name and push to it'), exclusive: ['theme'] }),
         force: forceFlag,
+        marketplace: Flags.boolean({
+            description: m(
+                'Marketplace temanıza yükle (ZIP, onaysız çalışma kopyası). Tema kimliği --theme ile ya da crafter-manifest.json içindeki marketplaceThemeId ile verilir',
+                'Upload to your marketplace theme (ZIP into its unapproved working copy). The theme id comes from --theme or marketplaceThemeId in crafter-manifest.json',
+            ),
+        }),
     };
 
     async run() {
         // Pushing from the wrong folder deletes the theme's real files: first verify the folder is a theme
         assertThemeFolder(this.projectDir);
+        if (this.flags.marketplace) return this.pushMarketplace();
         const env = await this.environment();
         const api = await this.api();
         const storeId = await this.resolveStore(this.flags.store);
@@ -118,6 +129,29 @@ export default class ThemePush extends BaseCommand<typeof ThemePush> {
                 unchanged: diff.unchanged,
                 invalidJson: Object.fromEntries(invalidJson),
             };
+        } catch (e) {
+            spinner.fail();
+            throw e;
+        }
+    }
+
+    /** `--marketplace`: zips the folder and replaces the marketplace theme's working copy (dev/) with it */
+    private async pushMarketplace() {
+        const unsupported = (['only', 'nodelete', 'create', 'allow-live', 'store'] as const).filter((f) => (this.flags as any)[f]);
+        if (unsupported.length > 0) {
+            throw new CliError('invalid_flags', m(`--marketplace ile kullanılamaz: ${unsupported.map((f) => `--${f}`).join(', ')}`, `Cannot be combined with --marketplace: ${unsupported.map((f) => `--${f}`).join(', ')}`));
+        }
+        const env = await this.environment();
+        const themeId = await resolveMarketplaceThemeId(this.projectDir, this.flags.theme);
+        const api = await this.api();
+        const spinner = this.spinner(m('Tema paketleniyor...', 'Packing the theme...')).start();
+        try {
+            const res = await syncMarketplaceTheme(api, themeId, this.projectDir, { ignore: [...env.ignore, ...(this.flags.ignore ?? [])], onStatus: (t) => (spinner.text = t) });
+            spinner.succeed(m(`Marketplace teması ${themeId}: ${res.files} dosya yüklendi (${Math.max(1, Math.round(res.zipBytes / 1024))} KB).`, `Marketplace theme ${themeId}: ${res.files} files uploaded (${Math.max(1, Math.round(res.zipBytes / 1024))} KB).`));
+            skippedLines(res.skipped).forEach((l) => this.info(l));
+            if (res.previewUrl) this.log(chalk.bold(m('Önizleme:', 'Preview:')) + ' ' + chalk.cyan.underline(res.previewUrl));
+            else this.log(chalk.dim(m('Bu dosyalar temanın onaysız çalışma kopyasında; sürüm göndermek için "crafter publish".', 'These files are in the theme\'s unapproved working copy; submit a version with "crafter publish".')));
+            return { target: 'marketplace', themeId, files: res.files, zipBytes: res.zipBytes, skipped: res.skipped, uploadedFiles: res.uploadedFiles, deletedFiles: res.deletedFiles, previewUrl: res.previewUrl, previewExpiresAt: res.previewExpiresAt };
         } catch (e) {
             spinner.fail();
             throw e;

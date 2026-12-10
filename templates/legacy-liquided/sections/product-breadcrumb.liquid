@@ -1,0 +1,26 @@
+{% assign ptype = product.type | default: 'in_game' %}
+{% assign label_in_game = settings.store.type_in_game | default: 'Oyuna teslim' %}
+{% assign label_digital = settings.store.type_digital | default: 'Dijital kod' %}
+{% assign label_downloadable = settings.store.type_downloadable | default: 'İndirilebilir' %}
+{% assign game = server.game | default: 'minecraft' %}
+<div class="container max-w-[1100px] mx-auto px-4 mt-8">
+  <div class="flex flex-wrap items-center gap-2 text-sm font-bold text-gray-500 mb-6">
+    <a href="/store" class="hover:text-primary">Mağaza</a>
+    {% if ptype == 'in_game' and server.id %}
+      <span>/</span>
+      <a href="/store/{{ server.slug }}" class="hover:text-primary">{{ server.name }}</a>
+    {% endif %}
+    {% if category.id %}
+      <span>/</span>
+      <a href="/store/{{ server.slug }}/{{ category.slug }}" class="hover:text-primary">{{ category.name }}</a>
+    {% endif %}
+    <span>/</span>
+    <span class="text-gray-900">{{ product.name }}</span>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Product breadcrumb"
+}
+{% endschema %}

@@ -1,0 +1,42 @@
+{
+  "sections": {
+    "slider": {
+      "type": "home-slider"
+    },
+    "content": {
+      "type": "home-content",
+      "blocks": {
+        "featured-1": {
+          "type": "featured"
+        },
+        "news-2": {
+          "type": "news"
+        },
+        "discord-3": {
+          "type": "discord"
+        },
+        "supporters-4": {
+          "type": "supporters"
+        },
+        "purchases-5": {
+          "type": "purchases"
+        },
+        "quick-links-6": {
+          "type": "quick-links"
+        }
+      },
+      "block_order": [
+        "featured-1",
+        "news-2",
+        "discord-3",
+        "supporters-4",
+        "purchases-5",
+        "quick-links-6"
+      ]
+    }
+  },
+  "order": [
+    "slider",
+    "content"
+  ]
+}

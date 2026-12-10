@@ -1,0 +1,1301 @@
+{% if customer %}
+  <div class="max-w-[1360px] mx-auto px-4 sm:px-6 pt-6 pb-24 space-y-8 font-sans">
+    
+    <!-- Breadcrumb -->
+    <div class="flex items-center gap-2 text-xs font-mono font-bold text-gray-400 bg-white/[0.03] py-2 px-4 rounded-full w-fit border border-white/10 backdrop-blur-md">
+      <a href="/" class="hover:text-white transition-colors flex items-center gap-1.5">
+        <i class="fa-solid fa-house text-primary"></i>
+        <span>Ana Sayfa</span>
+      </a>
+      <i class="fa-solid fa-chevron-right text-[9px] text-gray-600"></i>
+      <a href="/profile" class="hover:text-white transition-colors">Profil</a>
+      <i class="fa-solid fa-chevron-right text-[9px] text-gray-600"></i>
+      <span class="text-white">Hesap Ayarları</span>
+    </div>
+
+    <!-- 2-CONTAINER GRID (Sol: 4 Kolon / Sağ: 8 Kolon) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      
+      <!-- SOL KOLON: Profil Bilgileri, İstatistikler ve Navigasyon (4 COLS) -->
+      <div class="lg:col-span-4 space-y-6">
+        
+        <!-- Profil Kartı -->
+        <div class="realm-card p-6 sm:p-8 border-white/10 relative overflow-hidden flex flex-col items-center text-center">
+          <!-- Dekoratif Arkaplan Işıması -->
+          <div class="absolute -top-12 -right-12 w-36 h-36 bg-primary/10 rounded-full blur-2xl pointer-events-none"></div>
+
+          <div class="relative w-28 h-28 mb-5">
+            <div class="absolute inset-0 bg-primary/25 rounded-2xl blur-xl"></div>
+            <img
+              src="https://mc-heads.net/avatar/{{ customer.username }}/128"
+              alt="{{ customer.username }}"
+              class="relative w-full h-full object-cover rounded-2xl shadow-xl border-2 border-white/15"
+            >
+          </div>
+
+          {% if customer.role %}
+            <div
+              class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider mb-3 border font-mono"
+              style="background-color: {{ customer.role.color }}15; color: {{ customer.role.color }}; border-color: {{ customer.role.color }}30;"
+            >
+              <i class="fa-solid fa-shield-halved text-xs"></i>
+              {{ customer.role.name }}
+            </div>
+          {% endif %}
+
+          <h1 class="text-2xl sm:text-3xl font-black text-white font-heading uppercase tracking-wide mb-2">{{ customer.username }}</h1>
+
+          <div class="flex items-center justify-center gap-2 text-xs font-mono text-slate-400 mt-1">
+            <i class="fa-regular fa-calendar text-primary"></i>
+            <span>Kayıt: {{ customer.createdAt | date: '%d.%m.%Y' }}</span>
+          </div>
+        </div>
+
+        <!-- İstatistikler / Hesap Özeti -->
+        <div class="realm-card p-6 border-white/10">
+          <h3 class="text-xs font-mono uppercase tracking-wider font-extrabold text-slate-400 mb-4 flex items-center gap-2">
+            <i class="fa-solid fa-chart-simple text-primary"></i>
+            <span>Hesap Özeti</span>
+          </h3>
+          <div class="space-y-3">
+            <div class="flex items-center justify-between p-4 rounded-2xl bg-white/[0.03] border border-white/5">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center">
+                  <i class="fa-solid fa-coins text-lg"></i>
+                </div>
+                <div>
+                  <div class="text-[11px] font-mono text-slate-400 uppercase">Kredi / Bakiye</div>
+                  <div class="text-lg font-black text-white">{{ customer.balance | default: 0 | store_money }}</div>
+                </div>
+              </div>
+              <a href="/store" class="text-xs font-bold text-primary hover:underline font-mono">Yükle</a>
+            </div>
+            
+            <div class="flex items-center justify-between p-4 rounded-2xl bg-white/[0.03] border border-white/5">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center">
+                  <i class="fa-solid fa-box-open text-lg"></i>
+                </div>
+                <div>
+                  <div class="text-[11px] font-mono text-slate-400 uppercase">Sandıktaki Eşyalar</div>
+                  <div class="text-lg font-black text-white">{{ customer.chest.size | default: 0 }} adet</div>
+                </div>
+              </div>
+              <a href="/chest" class="text-xs font-bold text-amber-400 hover:underline font-mono">Aç</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigasyon (Tab Butonları) -->
+        <div class="realm-card p-6 border-white/10">
+          <h3 class="text-xs font-mono uppercase tracking-wider font-extrabold text-slate-400 mb-4 flex items-center gap-2">
+            <i class="fa-solid fa-compass text-primary"></i>
+            <span>Profil Menüsü</span>
+          </h3>
+          <div class="space-y-2 flex flex-col">
+            <a
+              href="/profile"
+              class="w-full flex items-center gap-3 p-3.5 rounded-xl font-bold transition-all text-left text-slate-400 hover:text-white hover:bg-white/[0.04] border border-transparent font-mono text-xs"
+            >
+              <i class="fa-regular fa-comments text-base text-primary/70"></i>
+              <span>Profil Duvarı</span>
+            </a>
+            <a
+              href="/profile?tab=inventory"
+              class="w-full flex items-center gap-3 p-3.5 rounded-xl font-bold transition-all text-left text-slate-400 hover:text-white hover:bg-white/[0.04] border border-transparent font-mono text-xs"
+            >
+              <i class="fa-solid fa-box-open text-base text-amber-400/80"></i>
+              <span>Envanterim</span>
+            </a>
+            <button
+              type="button"
+              onclick="switchSettingsTab('tab-general')"
+              id="sidebar-btn-general"
+              class="sidebar-tab-link w-full flex items-center gap-3 p-3.5 rounded-xl font-bold transition-all text-left bg-primary/10 text-primary border border-primary/30 font-mono text-xs"
+            >
+              <i class="fa-solid fa-gear text-base"></i>
+              <span>Genel & Şifre</span>
+            </button>
+            <button
+              type="button"
+              onclick="switchSettingsTab('tab-discord')"
+              id="sidebar-btn-discord"
+              class="sidebar-tab-link w-full flex items-center gap-3 p-3.5 rounded-xl font-bold transition-all text-left text-slate-400 hover:text-white hover:bg-white/[0.04] border border-transparent font-mono text-xs"
+            >
+              <i class="fa-brands fa-discord text-base text-[#5865F2]"></i>
+              <span>Discord Bağlantısı</span>
+            </button>
+            <button
+              type="button"
+              onclick="switchSettingsTab('tab-2fa')"
+              id="sidebar-btn-2fa"
+              class="sidebar-tab-link w-full flex items-center gap-3 p-3.5 rounded-xl font-bold transition-all text-left text-slate-400 hover:text-white hover:bg-white/[0.04] border border-transparent font-mono text-xs"
+            >
+              <i class="fa-solid fa-shield-halved text-base text-indigo-400"></i>
+              <span>2FA Güvenlik</span>
+            </button>
+            <a
+              href="#"
+              onclick="logoutAccount(); return false;"
+              class="w-full flex items-center gap-3 p-3.5 rounded-xl font-bold transition-all text-left text-rose-400 hover:text-rose-300 hover:bg-rose-500/10 border border-transparent mt-2 font-mono text-xs"
+            >
+              <i class="fa-solid fa-right-from-bracket text-base"></i>
+              <span>Güvenli Çıkış Yap</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- SAĞ KOLON: Ayarlar İçeriği (8 COLS) -->
+      <div class="lg:col-span-8 space-y-6">
+        <!-- Settings Sub-Tabs Header -->
+        <div class="realm-card p-2 border-white/10 flex flex-wrap gap-2">
+          <button
+            type="button"
+            onclick="switchSettingsTab('tab-general')"
+            id="tab-btn-general"
+            class="settings-tab-btn flex-1 min-w-[120px] py-3 px-4 rounded-xl text-xs font-mono uppercase tracking-wider font-extrabold transition-all flex items-center justify-center gap-2 bg-primary text-white shadow-lg shadow-primary/20"
+          >
+            <i class="fa-solid fa-gear"></i>
+            <span>Genel & Şifre</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="switchSettingsTab('tab-discord')"
+            id="tab-btn-discord"
+            class="settings-tab-btn flex-1 min-w-[120px] py-3 px-4 rounded-xl text-xs font-mono uppercase tracking-wider font-extrabold transition-all flex items-center justify-center gap-2 text-slate-400 hover:text-white hover:bg-white/[0.04]"
+          >
+            <i class="fa-brands fa-discord text-[#5865F2]"></i>
+            <span>Discord</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="switchSettingsTab('tab-2fa')"
+            id="tab-btn-2fa"
+            class="settings-tab-btn flex-1 min-w-[120px] py-3 px-4 rounded-xl text-xs font-mono uppercase tracking-wider font-extrabold transition-all flex items-center justify-center gap-2 text-slate-400 hover:text-white hover:bg-white/[0.04]"
+          >
+            <i class="fa-solid fa-shield-halved text-indigo-400"></i>
+            <span>2FA Güvenlik</span>
+          </button>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- TAB 1: GENEL PROFİL & ŞİFRE -->
+        <!-- ========================================== -->
+        <div id="tab-general" class="settings-content realm-card p-6 sm:p-8 border-white/10 animate-[fade-in_200ms_ease-out]">
+          <h2 class="text-xl sm:text-2xl font-black text-white font-heading uppercase tracking-wide mb-6 flex items-center gap-3">
+            <i class="fa-solid fa-gear text-primary"></i>
+            <span>Profil ve Hesap Ayarları</span>
+          </h2>
+
+          <!-- Başarı Mesajı -->
+          <div id="settings-success" class="hidden mb-6 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-bold flex items-center gap-3 text-xs font-mono">
+            <i class="fa-solid fa-circle-check text-base shrink-0"></i>
+            <span>Değişiklikleriniz başarıyla kaydedildi!</span>
+          </div>
+
+          <!-- Hata Mesajı -->
+          <div id="settings-error" class="hidden mb-6 p-4 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-400 font-bold flex items-center gap-3 text-xs font-mono">
+            <i class="fa-solid fa-triangle-exclamation text-base shrink-0"></i>
+            <span id="settings-error-text">Bir hata oluştu.</span>
+          </div>
+
+          <form id="settings-form" class="space-y-6 max-w-xl">
+            <div>
+              <label class="block text-xs font-mono uppercase tracking-wider text-slate-400 font-bold mb-2">Kullanıcı Adı</label>
+              <input
+                type="text"
+                value="{{ customer.username }}"
+                disabled
+                class="w-full px-4 py-3 bg-white/[0.02] border border-white/5 rounded-xl text-slate-500 font-mono text-sm cursor-not-allowed"
+              >
+              <p class="text-[11px] text-slate-500 mt-1 font-mono">Minecraft kullanıcı adı değiştirilemez.</p>
+            </div>
+
+            <div>
+              <label class="block text-xs font-mono uppercase tracking-wider text-slate-400 font-bold mb-2">E-posta Adresi</label>
+              <input
+                type="email"
+                id="input-email"
+                value="{{ customer.email }}"
+                required
+                class="w-full px-4 py-3 bg-white/[0.04] border border-white/10 rounded-xl focus:outline-none focus:border-primary/60 focus:ring-1 focus:ring-primary/60 transition-all text-white font-mono text-sm"
+              >
+            </div>
+
+            <div class="pt-6 border-t border-white/10">
+              <h4 class="text-base font-black text-white font-heading uppercase tracking-wide mb-1 flex items-center gap-2">
+                <i class="fa-solid fa-lock text-primary/80"></i>
+                <span>Şifre Değiştir</span>
+              </h4>
+              <p class="text-xs text-slate-400 mb-5">Şifrenizi güncellemek istemiyorsanız bu alanları boş bırakabilirsiniz.</p>
+
+              <div class="space-y-4">
+                <div>
+                  <label class="block text-xs font-mono uppercase tracking-wider text-slate-400 font-bold mb-2">Mevcut Şifre</label>
+                  <input
+                    type="password"
+                    id="input-current-password"
+                    placeholder="••••••••"
+                    class="w-full px-4 py-3 bg-white/[0.04] border border-white/10 rounded-xl focus:outline-none focus:border-primary/60 focus:ring-1 focus:ring-primary/60 transition-all text-white text-sm"
+                  >
+                </div>
+                <div>
+                  <label class="block text-xs font-mono uppercase tracking-wider text-slate-400 font-bold mb-2">Yeni Şifre</label>
+                  <input
+                    type="password"
+                    id="input-new-password"
+                    placeholder="••••••••"
+                    class="w-full px-4 py-3 bg-white/[0.04] border border-white/10 rounded-xl focus:outline-none focus:border-primary/60 focus:ring-1 focus:ring-primary/60 transition-all text-white text-sm"
+                  >
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-2">
+              <button
+                type="submit"
+                id="btn-save-settings"
+                class="px-8 py-3.5 bg-primary hover:brightness-110 text-white font-bold rounded-xl transition-all shadow-lg shadow-primary/20 w-full sm:w-auto disabled:opacity-50 cursor-pointer font-mono text-xs uppercase tracking-wider"
+              >
+                Değişiklikleri Kaydet
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- TAB 2: DISCORD ENTEGRASYONU -->
+        <!-- ========================================== -->
+        <div id="tab-discord" class="settings-content hidden realm-card p-6 sm:p-8 border-white/10 animate-[fade-in_200ms_ease-out]">
+          <div class="flex items-center justify-between mb-6">
+            <h2 class="text-xl sm:text-2xl font-black text-white font-heading uppercase tracking-wide flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-[#5865F2]/15 text-[#5865F2] flex items-center justify-center border border-[#5865F2]/20">
+                <i class="fa-brands fa-discord text-xl"></i>
+              </div>
+              <span>Discord Entegrasyonu</span>
+            </h2>
+            <div id="discordStatusBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold bg-white/5 text-slate-400 border border-white/10">
+              Yükleniyor...
+            </div>
+          </div>
+
+          <p class="text-slate-400 text-xs sm:text-sm font-medium mb-8 leading-relaxed">
+            Discord hesabınızı bağlayarak tek tıkla hızlı giriş yapabilir, sunucumuzdaki rollerinizi otomatik senkronize edebilir ve özel ayrıcalıklara erişebilirsiniz.
+          </p>
+
+          <!-- Discord Card State Container -->
+          <div id="discordCardContainer" class="p-6 rounded-2xl border border-white/10 bg-white/[0.02] mb-6">
+            <div class="flex items-center gap-4">
+              <div class="w-14 h-14 rounded-2xl bg-[#5865F2]/10 border border-[#5865F2]/20 flex items-center justify-center overflow-hidden shrink-0">
+                <img id="discordAvatar" src="" class="w-full h-full object-cover hidden" alt="Discord Avatar">
+                <i id="discordDefaultIcon" class="fa-brands fa-discord text-2xl text-[#5865F2]"></i>
+              </div>
+              <div class="flex-grow min-w-0">
+                <div id="discordUsernameText" class="font-black text-white text-base truncate">Discord Bağlı Değil</div>
+                <div id="discordSubText" class="text-xs font-mono text-slate-400 mt-0.5">Hesabınızı şimdi bağlayın</div>
+              </div>
+              <div id="discordActionBtnContainer">
+                <button
+                  type="button"
+                  id="btnDiscordConnect"
+                  onclick="connectDiscord()"
+                  class="px-5 py-2.5 bg-[#5865F2] hover:bg-[#4752C4] text-white text-xs font-bold rounded-xl transition-all shadow-lg shadow-[#5865F2]/20 flex items-center gap-2 cursor-pointer font-mono"
+                >
+                  <i class="fa-brands fa-discord"></i>
+                  <span>Discord'u Bağla</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Benefits Box -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-white/10">
+            <div class="flex items-start gap-3 p-4 rounded-2xl bg-white/[0.02] border border-white/5">
+              <div class="w-8 h-8 rounded-xl bg-sky-500/10 text-sky-400 flex items-center justify-center shrink-0 border border-sky-500/20">
+                <i class="fa-solid fa-bolt text-xs"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-white text-xs">Tek Tıkla Giriş</h4>
+                <p class="text-[11px] text-slate-400 mt-0.5">Şifre girmeden Discord OAuth ile anında oturum açın.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3 p-4 rounded-2xl bg-white/[0.02] border border-white/5">
+              <div class="w-8 h-8 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center shrink-0 border border-indigo-500/20">
+                <i class="fa-solid fa-shield-halved text-xs"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-white text-xs">Rol & VIP Eşleme</h4>
+                <p class="text-[11px] text-slate-400 mt-0.5">Sitedeki VIP veya yetkileriniz Discord sunucusuna yansıtılsın.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- TAB 3: 2FA GÜVENLİK (TWO-FACTOR AUTH) -->
+        <!-- ========================================== -->
+        <div id="tab-2fa" class="settings-content hidden realm-card p-6 sm:p-8 border-white/10 animate-[fade-in_200ms_ease-out]">
+          <div class="flex items-center justify-between mb-6">
+            <h2 class="text-xl sm:text-2xl font-black text-white font-heading uppercase tracking-wide flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center border border-indigo-500/20">
+                <i class="fa-solid fa-shield-halved text-xl"></i>
+              </div>
+              <span>İki Aşamalı Doğrulama (2FA)</span>
+            </h2>
+            <div id="twofaOverallBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold bg-white/5 text-slate-400 border border-white/10">
+              Yükleniyor...
+            </div>
+          </div>
+
+          <p class="text-slate-400 text-xs sm:text-sm font-medium mb-8 leading-relaxed">
+            İki aşamalı doğrulama, hesabınıza giriş yapılırken şifrenize ek olarak ikinci bir güvenlik adımı ekleyerek hesabınızı tam koruma altına alır.
+          </p>
+
+          <!-- 2FA Methods List -->
+          <div class="space-y-4 mb-8">
+            <!-- 1. Google Authenticator / Authy -->
+            <div class="p-5 rounded-2xl border border-white/10 bg-white/[0.02] hover:border-white/20 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-mobile-screen-button text-xl"></i>
+                </div>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h4 class="font-bold text-white text-sm">Doğrulama Uygulaması (Authenticator)</h4>
+                    <span id="badgeAuthenticator" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-white/5 text-slate-400 border border-white/10">Kapalı</span>
+                  </div>
+                  <p class="text-xs text-slate-400 mt-0.5">Google Authenticator, Authy veya 1Password gibi uygulamalar kullanın.</p>
+                </div>
+              </div>
+
+              <div id="actionAuthenticator" class="shrink-0">
+                <button
+                  type="button"
+                  onclick="startAuthenticatorSetup()"
+                  class="px-4 py-2 bg-primary hover:brightness-110 text-white text-xs font-bold rounded-xl transition-all shadow-md shadow-primary/20 cursor-pointer font-mono"
+                >
+                  Kurulum Yap
+                </button>
+              </div>
+            </div>
+
+            <!-- 2. Email OTP -->
+            <div class="p-5 rounded-2xl border border-white/10 bg-white/[0.02] hover:border-white/20 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-envelope text-xl"></i>
+                </div>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h4 class="font-bold text-white text-sm">E-Posta Doğrulama</h4>
+                    <span id="badgeEmail2Fa" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-white/5 text-slate-400 border border-white/10">Kapalı</span>
+                  </div>
+                  <p class="text-xs text-slate-400 mt-0.5">Her girişte kayıtlı e-posta adresinize 6 haneli kod gönderilir.</p>
+                </div>
+              </div>
+
+              <div id="actionEmail2Fa" class="shrink-0">
+                <button
+                  type="button"
+                  onclick="startEmail2FaSetup()"
+                  class="px-4 py-2 bg-primary hover:brightness-110 text-white text-xs font-bold rounded-xl transition-all shadow-md shadow-primary/20 cursor-pointer font-mono"
+                >
+                  Aktifleştir
+                </button>
+              </div>
+            </div>
+
+            <!-- 3. Discord Method (Bot DM) -->
+            <div class="p-5 rounded-2xl border border-white/10 bg-white/[0.02] hover:border-white/20 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-[#5865F2]/10 border border-[#5865F2]/20 text-[#5865F2] flex items-center justify-center shrink-0">
+                  <i class="fa-brands fa-discord text-2xl"></i>
+                </div>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h4 class="font-bold text-white text-sm">Discord ile Doğrulama (Bot DM)</h4>
+                    <span id="badgeDiscord2Fa" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-white/5 text-slate-400 border border-white/10">Kapalı</span>
+                  </div>
+                  <p class="text-xs text-slate-400 mt-0.5" id="discord2FaSubText">Giriş yaparken Discord botumuz DM üzerinden 6 haneli güvenlik kodu gönderir.</p>
+                </div>
+              </div>
+
+              <div id="actionDiscord2Fa" class="shrink-0">
+                <button
+                  type="button"
+                  onclick="connectDiscord()"
+                  class="px-4 py-2 bg-[#5865F2] hover:bg-[#4752C4] text-white text-xs font-bold rounded-xl transition-all shadow-md shadow-[#5865F2]/20 flex items-center gap-1.5 cursor-pointer font-mono"
+                >
+                  <i class="fa-brands fa-discord"></i>
+                  <span>Discord Hesabını Bağla</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Primary Method & Recovery Codes Section (shown when 2FA is active) -->
+          <div id="twofaAdvancedSection" class="hidden space-y-6 pt-6 border-t border-white/10">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 rounded-2xl bg-white/[0.02] border border-white/5">
+              <div>
+                <h4 class="font-bold text-white text-sm">Varsayılan Doğrulama Yöntemi</h4>
+                <p class="text-xs text-slate-400 mt-0.5">Giriş yaparken öncelikli olarak istenecek yöntemi seçin.</p>
+              </div>
+              <select
+                id="selectPrimaryMethod"
+                onchange="updatePrimary2FaMethod(this.value)"
+                class="px-4 py-2.5 bg-white/[0.06] border border-white/10 rounded-xl text-xs font-mono font-bold text-white focus:outline-none focus:border-primary"
+              >
+                <option value="authenticator" class="bg-[#0f1524] text-white">Authenticator Uygulaması</option>
+                <option value="email" class="bg-[#0f1524] text-white">E-Posta Kodu</option>
+                <option value="discord" class="bg-[#0f1524] text-white">Discord</option>
+              </select>
+            </div>
+
+            <!-- Recovery Codes Box -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 rounded-2xl bg-white/[0.02] border border-white/5">
+              <div>
+                <div class="flex items-center gap-2">
+                  <h4 class="font-bold text-white text-sm">Kurtarma Kodları</h4>
+                  <span id="recoveryCodesCountBadge" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-sky-500/10 text-sky-400 border border-sky-500/20">8 kod mevcut</span>
+                </div>
+                <p class="text-xs text-slate-400 mt-0.5">Cihazınıza erişemediğinizde tek kullanımlık kurtarma kodlarıyla giriş yapabilirsiniz.</p>
+              </div>
+              <button
+                type="button"
+                onclick="regenerateRecoveryCodes()"
+                class="px-4 py-2.5 bg-white/5 hover:bg-white/10 border border-white/10 text-white text-xs font-bold rounded-xl transition-all shrink-0 cursor-pointer font-mono"
+              >
+                Yeni Kodlar Üret
+              </button>
+            </div>
+
+            <!-- Disable 2FA completely -->
+            <div class="pt-2">
+              <button
+                type="button"
+                onclick="openDisable2FaModal()"
+                class="px-5 py-2.5 bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 text-xs font-bold rounded-xl transition-all border border-rose-500/20 cursor-pointer font-mono"
+              >
+                2FA Güvenliğini Devre Dışı Bırak
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL: AUTHENTICATOR SETUP -->
+  <!-- ========================================== -->
+  <div id="modalAuthSetup" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-[fade-in_200ms_ease-out]">
+    <div class="realm-card p-6 sm:p-8 max-w-md w-full border-white/15 relative text-white">
+      <button onclick="closeModal('modalAuthSetup')" class="absolute top-6 right-6 text-slate-400 hover:text-white transition-colors cursor-pointer">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+
+      <h3 class="text-xl font-black text-white font-heading uppercase tracking-wide mb-1">Authenticator Kurulumu</h3>
+      <p class="text-xs text-slate-400 mb-6">Google Authenticator veya Authy uygulamanız ile aşağıdaki QR kodu taratın.</p>
+
+      <div class="flex flex-col items-center justify-center p-4 bg-white/[0.02] rounded-2xl border border-white/10 mb-6">
+        <div id="authQrContainer" class="w-48 h-48 bg-white p-3 rounded-2xl shadow-inner border border-white/20 flex items-center justify-center mb-4">
+          <span class="text-xs text-slate-600 font-bold animate-pulse font-mono">QR Kod Yükleniyor...</span>
+        </div>
+        <div class="text-center w-full">
+          <div class="text-[10px] text-slate-400 uppercase font-mono font-bold tracking-wider mb-1.5">Manuel Kurulum Anahtarı</div>
+          <div class="flex items-center justify-center gap-2">
+            <code id="authSecretCode" class="text-xs font-mono font-black text-amber-400 bg-white/5 px-2.5 py-1 rounded-lg border border-white/10">...</code>
+            <button onclick="copyAuthSecret()" class="text-xs text-primary font-bold hover:underline font-mono cursor-pointer">Kopyala</button>
+          </div>
+        </div>
+      </div>
+
+      <form id="formVerifyAuthSetup" class="space-y-4">
+        <div>
+          <label class="block text-xs font-mono uppercase tracking-wider text-slate-400 font-bold mb-1.5">Uygulamadaki 6 Haneli Kod</label>
+          <input
+            type="text"
+            id="authSetupCodeInput"
+            required
+            maxlength="6"
+            placeholder="123456"
+            class="w-full text-center tracking-[0.3em] font-mono text-xl font-black bg-white/[0.04] border border-white/10 text-white rounded-xl px-4 py-2.5 focus:outline-none focus:border-primary"
+          >
+        </div>
+
+        <button
+          type="submit"
+          id="btnSubmitAuthSetup"
+          class="w-full py-3 bg-primary hover:brightness-110 text-white font-bold text-xs uppercase tracking-wider font-mono rounded-xl transition-all shadow-lg shadow-primary/20 cursor-pointer"
+        >
+          Doğrula ve Aktifleştir
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL: EMAIL 2FA SETUP -->
+  <!-- ========================================== -->
+  <div id="modalEmailSetup" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-[fade-in_200ms_ease-out]">
+    <div class="realm-card p-6 sm:p-8 max-w-md w-full border-white/15 relative text-white">
+      <button onclick="closeModal('modalEmailSetup')" class="absolute top-6 right-6 text-slate-400 hover:text-white transition-colors cursor-pointer">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+
+      <h3 class="text-xl font-black text-white font-heading uppercase tracking-wide mb-1">E-Posta 2FA Doğrulama</h3>
+      <p class="text-xs text-slate-400 mb-4">
+        <strong class="text-white">{{ customer.email }}</strong> adresinize gönderilen 6 haneli doğrulama kodunu giriniz.
+      </p>
+
+      <div class="mb-5 p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs font-medium flex items-start gap-2.5">
+        <i class="fa-solid fa-circle-info text-amber-400 shrink-0 mt-0.5"></i>
+        <span>Kod ulaşmadıysa lütfen <strong>Spam / Gereksiz</strong> klasörünüzü kontrol ediniz.</span>
+      </div>
+
+      <form id="formVerifyEmailSetup" class="space-y-4">
+        <div>
+          <label class="block text-xs font-mono uppercase tracking-wider text-slate-400 font-bold mb-1.5">6 Haneli Doğrulama Kodu</label>
+          <input
+            type="text"
+            id="emailSetupCodeInput"
+            required
+            maxlength="6"
+            placeholder="123456"
+            class="w-full text-center tracking-[0.3em] font-mono text-xl font-black bg-white/[0.04] border border-white/10 text-white rounded-xl px-4 py-2.5 focus:outline-none focus:border-primary"
+          >
+        </div>
+
+        <button
+          type="submit"
+          id="btnSubmitEmailSetup"
+          class="w-full py-3 bg-primary hover:brightness-110 text-white font-bold text-xs uppercase tracking-wider font-mono rounded-xl transition-all shadow-lg shadow-primary/20 cursor-pointer"
+        >
+          E-Posta 2FA'yı Aktifleştir
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL: RECOVERY CODES DISPLAY -->
+  <!-- ========================================== -->
+  <div id="modalRecoveryCodes" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-[fade-in_200ms_ease-out]">
+    <div class="realm-card p-6 sm:p-8 max-w-lg w-full border-white/15 relative text-white">
+      <div class="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center mb-4">
+        <i class="fa-solid fa-triangle-exclamation text-xl"></i>
+      </div>
+
+      <h3 class="text-xl font-black text-white font-heading uppercase tracking-wide mb-1">Kurtarma Kodlarınızı Kaydedin!</h3>
+      <p class="text-xs text-slate-400 mb-6">
+        Bu kodlar, 2FA cihazınıza erişiminizi kaybettiğinizde hesabınızı kurtarmanın TEK yoludur. Lütfen güvenli bir yere kaydedin.
+      </p>
+
+      <div id="recoveryCodesGrid" class="grid grid-cols-2 gap-2.5 p-4 bg-white/[0.02] rounded-2xl border border-white/10 mb-6 font-mono font-bold text-xs text-white text-center">
+        <!-- Codes injected via JS -->
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <button
+          type="button"
+          onclick="copyRecoveryCodes()"
+          class="flex-1 py-3 bg-white/5 hover:bg-white/10 border border-white/10 text-white font-bold text-xs font-mono rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <i class="fa-regular fa-copy"></i>
+          <span>Tümünü Kopyala</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="closeModal('modalRecoveryCodes')"
+          class="flex-1 py-3 bg-primary hover:brightness-110 text-white font-bold text-xs font-mono rounded-xl transition-all shadow-lg shadow-primary/20 cursor-pointer"
+        >
+          Kaydettim, Kapat
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL: DISABLE 2FA CONFIRMATION -->
+  <!-- ========================================== -->
+  <div id="modalDisable2Fa" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-[fade-in_200ms_ease-out]">
+    <div class="realm-card p-6 sm:p-8 max-w-md w-full border-white/15 relative text-white">
+      <button onclick="closeModal('modalDisable2Fa')" class="absolute top-6 right-6 text-slate-400 hover:text-white transition-colors cursor-pointer">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+
+      <h3 class="text-xl font-black text-rose-400 font-heading uppercase tracking-wide mb-2">2FA'yı Devre Dışı Bırak</h3>
+      <p class="text-xs text-slate-400 mb-6">İki aşamalı doğrulamayı kapatmak hesabınızı yetkisiz erişimlere karşı savunmasız bırakabilir. Onaylamak için mevcut 2FA veya kurtarma kodunuzu giriniz.</p>
+
+      <form id="formDisable2Fa" class="space-y-4">
+        <div>
+          <label class="block text-xs font-mono uppercase tracking-wider text-slate-400 font-bold mb-1.5">Mevcut 2FA veya Kurtarma Kodu</label>
+          <input
+            type="text"
+            id="disable2FaCodeInput"
+            required
+            placeholder="123456"
+            class="w-full text-center font-mono text-lg font-black bg-white/[0.04] border border-white/10 text-white rounded-xl px-4 py-2.5 focus:outline-none focus:border-rose-500"
+          >
+        </div>
+
+        <button
+          type="submit"
+          id="btnSubmitDisable2Fa"
+          class="w-full py-3 bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs uppercase tracking-wider font-mono rounded-xl transition-all shadow-lg shadow-rose-600/20 cursor-pointer"
+        >
+          2FA'yı Kapat
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL: DISCORD 2FA SETUP (Bot DM) -->
+  <!-- ========================================== -->
+  <div id="modalDiscordSetup" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-[fade-in_200ms_ease-out]">
+    <div class="realm-card p-6 sm:p-8 max-w-md w-full border-white/15 relative text-white">
+      <button onclick="closeModal('modalDiscordSetup')" class="absolute top-6 right-6 text-slate-400 hover:text-white transition-colors cursor-pointer">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-12 h-12 rounded-2xl bg-[#5865F2]/10 border border-[#5865F2]/20 text-[#5865F2] flex items-center justify-center shrink-0">
+          <i class="fa-brands fa-discord text-2xl"></i>
+        </div>
+        <div>
+          <h3 class="text-xl font-black text-white font-heading uppercase tracking-wide">Discord 2FA Kurulumu</h3>
+          <p class="text-xs text-slate-400 font-mono">Discord bot DM güvenlik doğrulaması</p>
+        </div>
+      </div>
+
+      <div class="mb-5 p-4 rounded-2xl bg-[#5865F2]/10 border border-[#5865F2]/20 text-slate-300 text-xs font-medium flex items-start gap-2.5">
+        <i class="fa-brands fa-discord text-[#5865F2] text-base shrink-0 mt-0.5"></i>
+        <span>Discord botumuz size bir DM gönderdi. <strong>Gelen kutunuzu</strong> veya <strong>DM'lerinizi</strong> kontrol edin ve aşağıdaki alana 6 haneli kodu girin.</span>
+      </div>
+
+      <form id="formVerifyDiscordSetup" class="space-y-4">
+        <div>
+          <label class="block text-xs font-mono uppercase tracking-wider text-slate-400 font-bold mb-1.5">6 Haneli Discord Güvenlik Kodu</label>
+          <input
+            type="text"
+            id="discordSetupCodeInput"
+            required
+            maxlength="6"
+            placeholder="123456"
+            autocomplete="one-time-code"
+            class="w-full text-center tracking-[0.4em] font-mono text-2xl font-black bg-white/[0.04] border border-white/10 text-white rounded-xl px-4 py-3 focus:outline-none focus:border-[#5865F2] transition-all"
+          >
+        </div>
+
+        <button
+          type="submit"
+          id="btnSubmitDiscordSetup"
+          class="w-full py-3.5 bg-[#5865F2] hover:bg-[#4752C4] text-white font-bold text-xs uppercase tracking-wider font-mono rounded-xl transition-all shadow-lg shadow-[#5865F2]/20 cursor-pointer"
+        >
+          Doğrula ve Aktifleştir
+        </button>
+      </form>
+
+      <div class="mt-4 text-center">
+        <button
+          type="button"
+          onclick="startDiscord2FaSetup()"
+          class="text-xs font-mono font-bold text-slate-400 hover:text-[#5865F2] transition-colors flex items-center justify-center gap-1.5 mx-auto cursor-pointer"
+        >
+          <i class="fa-solid fa-arrows-rotate"></i>
+          <span>Kodu Tekrar Gönder</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let generatedRecoveryCodesCache = [];
+
+    function switchSettingsTab(tabId) {
+      document.querySelectorAll('.settings-content').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.settings-tab-btn').forEach(btn => {
+        btn.classList.remove('bg-primary', 'text-white', 'shadow-lg', 'shadow-primary/20');
+        btn.classList.add('text-slate-400', 'hover:text-white', 'hover:bg-white/[0.04]');
+      });
+      document.querySelectorAll('.sidebar-tab-link').forEach(btn => {
+        btn.classList.remove('bg-primary/10', 'text-primary', 'border-primary/30');
+        btn.classList.add('text-slate-400', 'hover:text-white', 'hover:bg-white/[0.04]', 'border-transparent');
+      });
+
+      const targetContent = document.getElementById(tabId);
+      const suffix = tabId.replace('tab-', '');
+      const targetBtn = document.getElementById(`tab-btn-${suffix}`);
+      const sidebarBtn = document.getElementById(`sidebar-btn-${suffix}`);
+
+      if (targetContent) targetContent.classList.remove('hidden');
+      if (targetBtn) {
+        targetBtn.classList.add('bg-primary', 'text-white', 'shadow-lg', 'shadow-primary/20');
+        targetBtn.classList.remove('text-slate-400', 'hover:text-white', 'hover:bg-white/[0.04]');
+      }
+      if (sidebarBtn) {
+        sidebarBtn.classList.add('bg-primary/10', 'text-primary', 'border-primary/30');
+        sidebarBtn.classList.remove('text-slate-400', 'hover:text-white', 'hover:bg-white/[0.04]', 'border-transparent');
+      }
+    }
+
+    function openModal(id) {
+      document.getElementById(id)?.classList.remove('hidden');
+    }
+    function closeModal(id) {
+      document.getElementById(id)?.classList.add('hidden');
+    }
+
+    // ==========================================
+    // DISCORD ENTEGRASYONU FONKSİYONLARI
+    // ==========================================
+    async function loadDiscordStatus() {
+      const badge = document.getElementById('discordStatusBadge');
+      const avatar = document.getElementById('discordAvatar');
+      const defaultIcon = document.getElementById('discordDefaultIcon');
+      const usernameText = document.getElementById('discordUsernameText');
+      const subText = document.getElementById('discordSubText');
+      const actionContainer = document.getElementById('discordActionBtnContainer');
+
+      try {
+        const json = await window.crafter.users.getDiscordStatus();
+        const data = json?.data || json;
+        const isLinked = data.isLinked === true || data.discordLinked === true || json.isLinked === true;
+        const dUsername = data.discordUsername || json.discordUsername;
+
+        if (isLinked) {
+          badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20';
+          badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Bağlandı';
+
+          usernameText.innerText = dUsername || 'Bağlı Discord Hesabı';
+          subText.innerText = 'Hesabınız Discord ile başarıyla eşleştirildi.';
+
+          if (data.avatar) {
+            avatar.src = data.avatar;
+            avatar.classList.remove('hidden');
+            defaultIcon.classList.add('hidden');
+          } else {
+            avatar.classList.add('hidden');
+            defaultIcon.classList.remove('hidden');
+          }
+
+          actionContainer.innerHTML = `
+            <button
+              type="button"
+              onclick="unlinkDiscord()"
+              class="px-4 py-2 bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 text-xs font-bold font-mono rounded-xl transition-all border border-rose-500/20 cursor-pointer"
+            >
+              Bağlantıyı Kaldır
+            </button>
+          `;
+        } else {
+          badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold bg-white/5 text-slate-400 border border-white/10';
+          badge.innerText = 'Bağlı Değil';
+
+          usernameText.innerText = 'Discord Bağlı Değil';
+          subText.innerText = 'Hesabınızı bağlayarak tek tıkla giriş yapın.';
+          avatar.classList.add('hidden');
+          defaultIcon.classList.remove('hidden');
+
+          actionContainer.innerHTML = `
+            <button
+              type="button"
+              onclick="connectDiscord()"
+              class="px-5 py-2.5 bg-[#5865F2] hover:bg-[#4752C4] text-white text-xs font-bold rounded-xl transition-all shadow-lg shadow-[#5865F2]/20 flex items-center gap-2 cursor-pointer font-mono"
+            >
+              <i class="fa-brands fa-discord"></i>
+              <span>Discord'u Bağla</span>
+            </button>
+          `;
+        }
+      } catch (e) {
+        if (badge) badge.innerText = 'Hata';
+      }
+    }
+
+    async function connectDiscord() {
+      try {
+        const redirectUri = window.location.origin + '/profile/settings?tab=discord';
+        const res = await window.crafter.http.get('/v2/auth/discord', { params: { action: 'connect', redirectUri } });
+        if (res?.success && res.data?.oauthUrl) {
+          window.location.href = res.data.oauthUrl;
+        } else if (res?.oauthUrl) {
+          window.location.href = res.oauthUrl;
+        } else {
+          showToast(res?.message || 'Discord bağlantı URL\'si alınamadı.', 'error');
+        }
+      } catch (e) {
+        showToast(e.message || 'Discord servisine bağlanılamadı.', 'error');
+      }
+    }
+
+    async function unlinkDiscord() {
+      if (!confirm('Discord bağlantınızı kaldırmak istediğinizden emin misiniz?')) return;
+      try {
+        await window.crafter.users.unlinkDiscord();
+        showToast('Discord bağlantısı kaldırıldı.', 'success');
+        await loadDiscordStatus();
+      } catch (e) {
+        showToast(e.message || 'Bağlantı kaldırılamadı.', 'error');
+      }
+    }
+
+    // ==========================================
+    // 2FA GÜVENLİK FONKSİYONLARI
+    // ==========================================
+    async function loadTwoFaStatus() {
+      const overallBadge = document.getElementById('twofaOverallBadge');
+      const badgeAuth = document.getElementById('badgeAuthenticator');
+      const actionAuth = document.getElementById('actionAuthenticator');
+      const badgeEmail = document.getElementById('badgeEmail2Fa');
+      const actionEmail = document.getElementById('actionEmail2Fa');
+      const advancedSec = document.getElementById('twofaAdvancedSection');
+      const selectPrimary = document.getElementById('selectPrimaryMethod');
+      const recBadge = document.getElementById('recoveryCodesCountBadge');
+
+      try {
+        const json = await window.crafter.users.get2FaStatus();
+        const data = json?.data || json;
+
+        const is2FaEnabled = data.enabled === true || data.isEnabled === true || json.enabled === true || json.isEnabled === true;
+
+        let methodsArray = [];
+        if (Array.isArray(data.methods)) {
+          methodsArray = data.methods;
+        } else if (Array.isArray(json.methods)) {
+          methodsArray = json.methods;
+        } else if (data.methods && typeof data.methods === 'object') {
+          methodsArray = Object.keys(data.methods).filter(k => data.methods[k]?.isEnabled === true || data.methods[k] === true);
+        }
+
+        const hasAuth = methodsArray.includes('authenticator');
+        const hasEmail = methodsArray.includes('email');
+        const primary = data.primaryMethod || json.primaryMethod || 'authenticator';
+        const recCount = data.recoveryCodesCount !== undefined ? data.recoveryCodesCount : (data.recoveryCodesLeft !== undefined ? data.recoveryCodesLeft : (json.recoveryCodesCount !== undefined ? json.recoveryCodesCount : 0));
+
+        if (is2FaEnabled) {
+          overallBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20';
+          overallBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Aktif';
+          advancedSec.classList.remove('hidden');
+
+          if (selectPrimary) {
+            selectPrimary.value = primary;
+          }
+
+          if (recBadge) {
+            recBadge.innerText = `${recCount} kod mevcut`;
+          }
+
+          // Authenticator Method Status
+          if (hasAuth) {
+            badgeAuth.className = 'text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20';
+            badgeAuth.innerText = 'Aktif';
+            actionAuth.innerHTML = `
+              <button type="button" onclick="startAuthenticatorSetup()" class="px-3 py-1.5 bg-white/5 hover:bg-white/10 text-white text-xs font-mono font-bold rounded-xl transition-all border border-white/10 cursor-pointer">
+                Yeniden Kur
+              </button>
+            `;
+          } else {
+            badgeAuth.className = 'text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-white/5 text-slate-400 border border-white/10';
+            badgeAuth.innerText = 'Kapalı';
+            actionAuth.innerHTML = `
+              <button type="button" onclick="startAuthenticatorSetup()" class="px-4 py-2 bg-primary hover:brightness-110 text-white text-xs font-mono font-bold rounded-xl transition-all shadow-md shadow-primary/20 cursor-pointer">
+                Kurulum Yap
+              </button>
+            `;
+          }
+
+          // Email 2FA Method Status
+          if (hasEmail) {
+            badgeEmail.className = 'text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20';
+            badgeEmail.innerText = 'Aktif';
+            actionEmail.innerHTML = `
+              <button type="button" onclick="openDisable2FaModal()" class="px-3 py-1.5 bg-white/5 hover:bg-white/10 text-white text-xs font-mono font-bold rounded-xl transition-all border border-white/10 cursor-pointer">
+                Kapat
+              </button>
+            `;
+          } else {
+            badgeEmail.className = 'text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-white/5 text-slate-400 border border-white/10';
+            badgeEmail.innerText = 'Kapalı';
+            actionEmail.innerHTML = `
+              <button type="button" onclick="startEmail2FaSetup()" class="px-4 py-2 bg-primary hover:brightness-110 text-white text-xs font-mono font-bold rounded-xl transition-all shadow-md shadow-primary/20 cursor-pointer">
+                Aktifleştir
+              </button>
+            `;
+          }
+        } else {
+          overallBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold bg-white/5 text-slate-400 border border-white/10';
+          overallBadge.innerText = 'Devre Dışı';
+          advancedSec.classList.add('hidden');
+
+          badgeAuth.className = 'text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-white/5 text-slate-400 border border-white/10';
+          badgeAuth.innerText = 'Kapalı';
+          actionAuth.innerHTML = `
+            <button type="button" onclick="startAuthenticatorSetup()" class="px-4 py-2 bg-primary hover:brightness-110 text-white text-xs font-mono font-bold rounded-xl transition-all shadow-md shadow-primary/20 cursor-pointer">
+              Kurulum Yap
+            </button>
+          `;
+
+          badgeEmail.className = 'text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-white/5 text-slate-400 border border-white/10';
+          badgeEmail.innerText = 'Kapalı';
+          actionEmail.innerHTML = `
+            <button type="button" onclick="startEmail2FaSetup()" class="px-4 py-2 bg-primary hover:brightness-110 text-white text-xs font-mono font-bold rounded-xl transition-all shadow-md shadow-primary/20 cursor-pointer">
+              Aktifleştir
+            </button>
+          `;
+        }
+
+        // Discord 2FA Status (Bot DM flow)
+        const badgeDiscord = document.getElementById('badgeDiscord2Fa');
+        const actionDiscord = document.getElementById('actionDiscord2Fa');
+        const discord2FaSub = document.getElementById('discord2FaSubText');
+        const isDiscordLinked = data.discordLinked === true || data.isDiscordLinked === true || (data.discordUsername && data.discordUsername !== null) || data.discordId != null;
+        const hasDiscord2Fa = methodsArray.includes('discord');
+        const dUsername = data.discordUsername || json.discordUsername;
+
+        if (badgeDiscord && actionDiscord) {
+          if (!isDiscordLinked) {
+            badgeDiscord.className = 'text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-white/5 text-slate-400 border border-white/10';
+            badgeDiscord.innerText = 'Kapalı';
+            if (discord2FaSub) discord2FaSub.innerHTML = `<span class="text-amber-400 font-semibold font-mono">⚠️ Önce Discord hesabınızı bağlayınız.</span> Bağlandıktan sonra bot DM ile 2FA aktifleştirebilirsiniz.`;
+            actionDiscord.innerHTML = `
+              <button type="button" onclick="switchSettingsTab('tab-discord')" class="px-4 py-2 bg-[#5865F2] hover:bg-[#4752C4] text-white text-xs font-mono font-bold rounded-xl transition-all shadow-md shadow-[#5865F2]/20 flex items-center gap-1.5 cursor-pointer">
+                <i class="fa-brands fa-discord"></i>
+                <span>Discord Hesabını Bağla</span>
+              </button>
+            `;
+          } else if (hasDiscord2Fa) {
+            badgeDiscord.className = 'text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20';
+            badgeDiscord.innerText = 'Aktif';
+            if (discord2FaSub) discord2FaSub.innerText = `Giriş sırasında @${dUsername || 'Discord'} hesabına bot DM ile kod gönderilir.`;
+            actionDiscord.innerHTML = `
+              <button type="button" onclick="openDisable2FaModal()" class="px-3 py-1.5 bg-white/5 hover:bg-white/10 text-white text-xs font-mono font-bold rounded-xl transition-all border border-white/10 cursor-pointer">
+                Kapat
+              </button>
+            `;
+          } else {
+            badgeDiscord.className = 'text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-sky-500/10 text-sky-400 border border-sky-500/20';
+            badgeDiscord.innerText = 'Açılabilir';
+            if (discord2FaSub) discord2FaSub.innerText = `@${dUsername || 'Discord'} hesabınız bağlı. Aktifleştirmek için bota onay kodu gönderin.`;
+            actionDiscord.innerHTML = `
+              <button type="button" onclick="startDiscord2FaSetup()" class="px-4 py-2 bg-[#5865F2] hover:bg-[#4752C4] text-white text-xs font-mono font-bold rounded-xl transition-all shadow-md shadow-[#5865F2]/20 flex items-center gap-1.5 cursor-pointer">
+                <i class="fa-brands fa-discord"></i>
+                <span>Discord 2FA Aktifleştir</span>
+              </button>
+            `;
+          }
+        }
+      } catch (e) {
+        console.error('2FA status load error:', e);
+        if (overallBadge) overallBadge.innerText = 'Hata';
+      }
+    }
+
+    // Authenticator Setup Flow
+    async function startAuthenticatorSetup() {
+      openModal('modalAuthSetup');
+      const qrContainer = document.getElementById('authQrContainer');
+      const secretEl = document.getElementById('authSecretCode');
+      qrContainer.innerHTML = '<span class="text-xs text-slate-600 font-bold animate-pulse font-mono">QR Kod Yükleniyor...</span>';
+
+      try {
+        const data = await window.crafter.users.setupAuthenticator();
+        const payload = data?.data || data;
+
+        const qr = payload.qrCode || data.qrCode;
+        const secret = payload.secret || data.secret;
+
+        if (qr) {
+          qrContainer.innerHTML = `<img src="${qr}" class="w-full h-full object-contain" alt="2FA QR Code">`;
+        }
+        if (secret) {
+          secretEl.innerText = secret;
+        }
+      } catch (e) {
+        showToast(e.message || 'Authenticator kurulumu başlatılamadı.', 'error');
+      }
+    }
+
+    function copyAuthSecret() {
+      const code = document.getElementById('authSecretCode')?.innerText;
+      if (code && code !== '...') {
+        navigator.clipboard.writeText(code);
+        showToast('Kurulum anahtarı kopyalandı!', 'success');
+      }
+    }
+
+    document.getElementById('formVerifyAuthSetup')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const code = document.getElementById('authSetupCodeInput').value.trim();
+      const btn = document.getElementById('btnSubmitAuthSetup');
+      btn.disabled = true;
+      btn.innerText = 'Doğrulanıyor...';
+
+      try {
+        const result = await window.crafter.users.enableAuthenticator(code);
+        const payload = result?.data || result;
+
+        closeModal('modalAuthSetup');
+        document.getElementById('authSetupCodeInput').value = '';
+        showToast(result?.message || payload?.message || 'Authenticator başarıyla aktifleştirildi!', 'success');
+        await loadTwoFaStatus();
+
+        const codes = result?.recoveryCodes || payload?.recoveryCodes || [];
+        if (codes && codes.length > 0) {
+          displayRecoveryCodes(codes);
+        }
+      } catch (err) {
+        showToast(err.message || 'Doğrulama hatası!', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerText = 'Doğrula ve Aktifleştir';
+      }
+    });
+
+    // Email 2FA Setup Flow
+    async function startEmail2FaSetup() {
+      try {
+        const data = await window.crafter.users.sendEmail2FaCode();
+        showToast(data?.message || 'Doğrulama kodu e-postanıza gönderildi.', 'success');
+        openModal('modalEmailSetup');
+      } catch (e) {
+        showToast(e.message || 'Kod gönderilemedi.', 'error');
+      }
+    }
+
+    document.getElementById('formVerifyEmailSetup')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const code = document.getElementById('emailSetupCodeInput').value.trim();
+      const btn = document.getElementById('btnSubmitEmailSetup');
+      btn.disabled = true;
+      btn.innerText = 'Doğrulanıyor...';
+
+      try {
+        const result = await window.crafter.users.enableEmail2Fa(code);
+        const payload = result?.data || result;
+
+        closeModal('modalEmailSetup');
+        document.getElementById('emailSetupCodeInput').value = '';
+        showToast(result?.message || payload?.message || 'E-Posta 2FA başarıyla aktifleştirildi!', 'success');
+        await loadTwoFaStatus();
+
+        const codes = result?.recoveryCodes || payload?.recoveryCodes || [];
+        if (codes && codes.length > 0) {
+          displayRecoveryCodes(codes);
+        }
+      } catch (err) {
+        showToast(err.message || 'Doğrulama hatası.', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerText = 'E-Posta 2FA\'yı Aktifleştir';
+      }
+    });
+
+    // Primary Method Update
+    async function updatePrimary2FaMethod(method) {
+      try {
+        await window.crafter.users.setPrimary2FaMethod(method);
+        showToast('Birincil 2FA yöntemi güncellendi.', 'success');
+        await loadTwoFaStatus();
+      } catch (e) {
+        showToast(e.message || 'Güncellenemedi.', 'error');
+      }
+    }
+
+    // Display & Regenerate Recovery Codes
+    function displayRecoveryCodes(codes) {
+      generatedRecoveryCodesCache = codes;
+      const grid = document.getElementById('recoveryCodesGrid');
+      if (grid) {
+        grid.innerHTML = codes.map((c) => `<div class="p-2.5 bg-white/5 rounded-xl border border-white/10 tracking-wider font-mono font-bold text-amber-400">${c}</div>`).join('');
+      }
+      openModal('modalRecoveryCodes');
+    }
+
+    function copyRecoveryCodes() {
+      if (generatedRecoveryCodesCache.length > 0) {
+        navigator.clipboard.writeText(generatedRecoveryCodesCache.join('\n'));
+        showToast('Tüm kurtarma kodları kopyalandı!', 'success');
+      }
+    }
+
+    async function regenerateRecoveryCodes() {
+      if (!confirm('Yeni kurtarma kodları üretilsin mi? Eski kurtarma kodlarınız geçersiz olacaktır.')) return;
+      try {
+        const result = await window.crafter.users.regenerateRecoveryCodes();
+        const payload = result?.data || result;
+        const codes = result?.recoveryCodes || payload?.recoveryCodes || [];
+
+        if (codes.length > 0) {
+          displayRecoveryCodes(codes);
+          await loadTwoFaStatus();
+          showToast('Yeni kurtarma kodları başarıyla üretildi.', 'success');
+        } else {
+          showToast(result?.message || payload?.message || 'Kodlar üretilemedi.', 'error');
+        }
+      } catch (e) {
+        showToast(e.message || 'Bağlantı hatası.', 'error');
+      }
+    }
+
+    // Disable 2FA
+    function openDisable2FaModal() {
+      openModal('modalDisable2Fa');
+    }
+
+    // Discord 2FA Setup
+    async function startDiscord2FaSetup() {
+      const btn = document.getElementById('actionDiscord2Fa')?.querySelector('button');
+      if (btn) { btn.disabled = true; btn.innerText = 'Aktifleştiriliyor...'; }
+      try {
+        const discordId = window.__currentUserDiscordId || '';
+        const result = await window.crafter.users.enableDiscord2Fa(discordId);
+        const payload = result?.data || result;
+
+        showToast(result?.message || payload?.message || 'Discord 2FA başarıyla aktifleştirildi!', 'success');
+        await loadTwoFaStatus();
+        const codes = result?.recoveryCodes || payload?.recoveryCodes || [];
+        if (codes && codes.length > 0) displayRecoveryCodes(codes);
+      } catch (e) {
+        showToast(e.message || 'Bağlantı hatası.', 'error');
+      } finally {
+        if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fa-brands fa-discord"></i><span>Discord 2FA Aktifleştir</span>'; }
+      }
+    }
+
+    document.getElementById('formDisable2Fa')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const code = document.getElementById('disable2FaCodeInput').value.trim();
+      const btn = document.getElementById('btnSubmitDisable2Fa');
+      btn.disabled = true;
+      btn.innerText = 'Kapatılıyor...';
+
+      try {
+        await window.crafter.users.disable2Fa({ code });
+        closeModal('modalDisable2Fa');
+        document.getElementById('disable2FaCodeInput').value = '';
+        showToast('2FA başarıyla devre dışı bırakıldı.', 'success');
+        await loadTwoFaStatus();
+      } catch (e) {
+        showToast(e.message || 'Geçersiz 2FA kodu.', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerText = '2FA\'yı Kapat';
+      }
+    });
+
+    // ==========================================
+    // GENEL PROFİL FORMU SUBMIT & INITIAL LOAD
+    // ==========================================
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('settings-form');
+      const btnSave = document.getElementById('btn-save-settings');
+      const inputEmail = document.getElementById('input-email');
+      const inputPassword = document.getElementById('input-new-password');
+      const successBox = document.getElementById('settings-success');
+      const errorBox = document.getElementById('settings-error');
+      const errorText = document.getElementById('settings-error-text');
+      const customerId = '{{ customer.id }}';
+
+      // Load dynamic statuses
+      loadDiscordStatus();
+      loadTwoFaStatus();
+
+      if (window.crafter) {
+        window.crafter.on('2fa:enabled', () => loadTwoFaStatus());
+        window.crafter.on('2fa:disabled', () => loadTwoFaStatus());
+        window.crafter.on('discord:unlinked', () => loadDiscordStatus());
+        window.crafter.on('user:updated', () => {
+          window.showToast?.('Profil ayarları başarıyla güncellendi.', 'success');
+        });
+      }
+
+      // Check URL parameters for tab or discord redirect status
+      const params = new URLSearchParams(window.location.search);
+      const discordStatus = params.get('discord_status');
+      const discordErr = params.get('discord_error');
+      const tabParam = params.get('tab');
+
+      if (discordStatus === 'connected') {
+        showToast('Discord hesabınız başarıyla bağlandı!', 'success');
+        switchSettingsTab('tab-discord');
+        window.history.replaceState({}, '', '/profile/settings');
+      } else if (discordErr) {
+        showToast(decodeURIComponent(discordErr), 'error');
+        switchSettingsTab('tab-discord');
+      } else if (tabParam === 'discord') {
+        switchSettingsTab('tab-discord');
+      } else if (tabParam === '2fa') {
+        switchSettingsTab('tab-2fa');
+      }
+
+      form?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        successBox.classList.add('hidden');
+        errorBox.classList.add('hidden');
+        btnSave.disabled = true;
+        btnSave.innerText = 'Kaydediliyor...';
+
+        const email = inputEmail.value.trim();
+        const currentPassword = document.getElementById('input-current-password')?.value.trim();
+        const password = inputPassword.value.trim();
+
+        try {
+          if (email !== '{{ customer.email }}') {
+            await window.crafter.users.updateProfile({ email }, customerId);
+          }
+
+          if (password || currentPassword) {
+            if (!currentPassword || !password) {
+              throw new Error('Şifrenizi değiştirmek için hem mevcut hem de yeni şifrenizi girmelisiniz.');
+            }
+            if (password.length < 8) {
+              throw new Error('Yeni şifre en az 8 karakter olmalıdır.');
+            }
+
+            await window.crafter.users.changePassword({ currentPassword, newPassword: password }, customerId);
+          }
+
+          successBox.classList.remove('hidden');
+          if (password) {
+            document.getElementById('input-current-password').value = '';
+            inputPassword.value = '';
+          }
+        } catch (err) {
+          errorText.innerText = err.message || 'Bilinmeyen bir hata oluştu.';
+          errorBox.classList.remove('hidden');
+        } finally {
+          btnSave.disabled = false;
+          btnSave.innerText = 'Değişiklikleri Kaydet';
+        }
+      });
+    });
+  </script>
+{% else %}
+  <div class="max-w-[1360px] mx-auto px-4 sm:px-6 pt-12 pb-24 font-sans flex items-center justify-center min-h-[50vh]">
+    <div class="realm-card p-8 sm:p-12 text-center max-w-md w-full border-white/10">
+      <div class="w-16 h-16 rounded-2xl bg-primary/10 border border-primary/20 text-primary flex items-center justify-center mx-auto mb-4 text-2xl">
+        <i class="fa-solid fa-lock"></i>
+      </div>
+      <h2 class="text-2xl font-black text-white font-heading uppercase tracking-wide mb-2">Giriş Yapmalısınız</h2>
+      <p class="text-slate-400 text-xs sm:text-sm font-medium mb-6">Ayarlarınızı görüntülemek ve düzenlemek için lütfen hesabınıza giriş yapın.</p>
+      <a href="/auth" class="inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-primary text-white font-bold rounded-xl hover:brightness-110 transition-all shadow-lg shadow-primary/20 font-mono text-xs uppercase tracking-wider">
+        <i class="fa-solid fa-right-to-bracket"></i>
+        <span>Giriş Yap</span>
+      </a>
+    </div>
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "profile / settings"
+}
+{% endschema %}

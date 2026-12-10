@@ -17,13 +17,13 @@ export class CrafterApi {
         this.transport = o.transport ?? axiosTransport;
     }
 
-    async request<T = any>(method: HttpRequest['method'], path: string, body?: unknown, query?: Record<string, string>): Promise<T> {
+    async request<T = any>(method: HttpRequest['method'], path: string, body?: unknown, query?: Record<string, string>, headers?: Record<string, string>): Promise<T> {
         let url = joinUrl(this.apiUrl, path);
         if (query) {
             const qs = new URLSearchParams(query).toString();
             if (qs) url += `?${qs}`;
         }
-        const send = (token: string) => this.transport({ method, url, body, headers: { Authorization: `Bearer ${token}` } });
+        const send = (token: string) => this.transport({ method, url, body, headers: { ...headers, Authorization: `Bearer ${token}` } });
 
         const token = await this.auth.getAccessToken();
         let res = await send(token);
@@ -53,6 +53,10 @@ export class CrafterApi {
     }
     post<T = any>(path: string, body?: unknown) {
         return this.request<T>('POST', path, body ?? {});
+    }
+    /** multipart/form-data upload of one file (the body is a prebuilt Buffer, see utils/multipart.ts) */
+    postMultipart<T = any>(path: string, form: { body: Buffer; contentType: string }) {
+        return this.request<T>('POST', path, form.body, undefined, { 'Content-Type': form.contentType });
     }
     put<T = any>(path: string, body?: unknown) {
         return this.request<T>('PUT', path, body);

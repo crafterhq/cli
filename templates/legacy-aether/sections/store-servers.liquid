@@ -1,0 +1,55 @@
+<div class="ax-section__head">
+  <div>
+    <div class="ax-kicker">{{ section.settings.kicker | default: 'Kategoriler' }}</div>
+    <h2 class="ax-title">{{ section.settings.title | default: 'Sunucular' }}</h2>
+  </div>
+</div>
+
+<div class="ax-store-grid">
+  {% if servers and servers.size > 0 %}
+    {% for server in servers %}
+      <a href="/store/{{ server.slug }}" class="ax-store-card">
+        {% if server.image != blank %}
+          <img class="ax-store-card__img" src="{{ server.image }}" alt="{{ server.name }}" loading="lazy">
+        {% else %}
+          <div class="ax-store-card__fallback"></div>
+        {% endif %}
+        <div class="ax-store-card__shade"></div>
+        <div class="ax-store-card__body">
+          <div class="ax-store-card__head">
+            <h3 class="ax-store-card__title">{{ server.name }}</h3>
+            {% if server.description != blank %}
+              <p class="ax-store-card__desc">{{ server.description | truncate: 90 }}</p>
+            {% endif %}
+          </div>
+          <span class="ax-store-card__cta">Mağazaya Gir →</span>
+        </div>
+      </a>
+    {% endfor %}
+  {% else %}
+    <div class="ax-panel ax-empty ax-store-empty">
+      <i class="fa-solid fa-store"></i>
+      <h3>Henüz Sunucu Yok</h3>
+      <p>Mağazaya henüz sunucu eklenmemiş.</p>
+    </div>
+  {% endif %}
+</div>
+{% schema %}
+{
+  "name": "Sunucu listesi",
+  "class": "ax-shell ax-seg",
+  "settings": [
+      {
+          "type": "text",
+          "id": "kicker",
+          "label": "Üst etiket"
+      },
+      {
+          "type": "text",
+          "id": "title",
+          "label": "Başlık"
+      }
+  ],
+  "presets": [{ "name": "Sunucu listesi" }]
+}
+{% endschema %}

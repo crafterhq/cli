@@ -9,18 +9,20 @@
     "sections/main-forum-topic.liquid",
     "templates/forum.json",
     "templates/forum/category.json",
-    "templates/forum/topic.json"
+    "templates/forum/topic.json",
+    "sections/main-forum-new.liquid",
+    "templates/forum/new.json"
   ],
   "themeInfo": {
     "theme_name": "Crafter Digital Products Starter",
-    "theme_version": "1.0.0",
+    "theme_version": "1.2.2",
     "theme_author": "Crafter",
     "theme_documentation_url": "https://docs.crafter.net.tr/en/developers/themes",
     "theme_support_url": "https://crafter.net.tr"
   },
   "manifest": {
     "name": "Crafter Digital Products Starter",
-    "version": "1.0.0",
+    "version": "1.2.2",
     "description": "Starter theme for license, SaaS and digital product sellers: pricing plans, product features, license keys and downloads, release notes and docs links.",
     "preview": { "defaultDataset": "digital_goods" }
   }

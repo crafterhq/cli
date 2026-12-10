@@ -19,7 +19,7 @@
       <ul>
         {%- for block in section.blocks -%}
           {%- assign item_url = block.settings.url | default: '/' | locale_url -%}
-          <li {{ block.crafter_attributes }}>
+          <li {{ block.crafter_attributes }} data-crafter-feature="{% render 'feature-key', url: item_url %}">
             <a
               href="{{ item_url }}"
               class="{% if block.type == 'cta' %}button button--primary button--sm{% else %}nav-link{% endif %}"

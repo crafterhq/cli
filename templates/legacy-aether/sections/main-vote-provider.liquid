@@ -1,0 +1,262 @@
+<style>
+  .vtp .hidden { display: none !important; }
+  .vtp-card {
+    max-width: 640px;
+    padding: 1.5rem;
+  }
+  .vtp-brand {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.15rem;
+  }
+  .vtp-brand__logo {
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border: 2px solid #111;
+    background: #10141c;
+    overflow: hidden;
+    color: var(--mc-gold);
+    font-size: 1.5rem;
+  }
+  .vtp-brand__logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 0.35rem;
+  }
+  .vtp-brand h2 {
+    margin: 0 0 0.25rem;
+    font-family: 'Teko', sans-serif;
+    font-size: 1.55rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    line-height: 1;
+  }
+  .vtp-brand p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.88rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .vtp-status { margin-bottom: 1rem; }
+  .vtp-banner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.9rem 1rem;
+    border: 2px solid #111;
+    text-align: center;
+    font-weight: 800;
+  }
+  .vtp-banner--ok {
+    background: rgba(34,197,94,0.12);
+    color: #86efac;
+  }
+  .vtp-banner--wait {
+    background: color-mix(in srgb, var(--mc-gold) 12%, transparent);
+    color: var(--mc-gold);
+  }
+  .vtp-banner small {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .vtp-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border: 2px solid #111;
+  }
+  .vtp-alert--ok { background: rgba(34,197,94,0.12); }
+  .vtp-alert--err { background: rgba(239,68,68,0.12); }
+  .vtp-alert__icon {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border: 2px solid #111;
+    background: rgba(0,0,0,0.25);
+  }
+  .vtp-alert--ok .vtp-alert__icon { color: #86efac; }
+  .vtp-alert--err .vtp-alert__icon { color: #fca5a5; }
+  .vtp-alert h4 {
+    margin: 0 0 0.25rem;
+    font-size: 1rem;
+    font-weight: 800;
+  }
+  .vtp-alert p {
+    margin: 0;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+  .vtp-actions {
+    display: grid;
+    gap: 0.65rem;
+  }
+  .vtp-actions .ax-btn {
+    width: 100%;
+    min-height: 48px;
+    justify-content: center;
+  }
+  .vtp-actions .ax-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    filter: grayscale(0.35);
+  }
+  @keyframes vtpSpin { to { transform: rotate(360deg); } }
+  .vtp-spin { animation: vtpSpin 0.8s linear infinite; }
+</style>
+
+{% assign provider_name = provider.type %}
+{% if provider.type == 'serversmc' %}{% assign provider_name = 'ServersMC' %}{% endif %}
+
+<div class="ax-shell ax-section vtp">
+  <div class="ax-panel ax-crumb">
+    <a href="/">Ana Sayfa</a>
+    <span>/</span>
+    <a href="/vote">Oy Ver</a>
+    <span>/</span>
+    <span class="ax-crumb__current">{{ provider_name }}</span>
+  </div>
+
+  <div class="ax-section__head">
+    <div>
+      <div class="ax-kicker">Oy Platformu</div>
+      <h1 class="ax-title">{{ provider_name }}</h1>
+      <p style="color: var(--muted); margin-top: 0.35rem;">
+        Bu siteden oy at.
+      </p>
+    </div>
+  </div>
+
+  <div class="ax-panel vtp-card">
+    <div class="vtp-brand">
+      <div class="vtp-brand__logo">
+        {% if provider.logo %}
+          <img src="{{ provider.logo }}" alt="{{ provider_name }}">
+        {% elsif provider.type == 'serversmc' %}
+          <img src="/images/vote-providers/smc.webp" alt="ServersMC">
+        {% else %}
+          <i class="fa-solid fa-check-to-slot"></i>
+        {% endif %}
+      </div>
+      <div>
+        <h2>Oy Verme İşlemi</h2>
+        <p>Bekleme süresine dikkat et, sonra Oy Ver'e bas.</p>
+      </div>
+    </div>
+
+    <div id="vote-status-container" class="vtp-status"></div>
+
+    <div id="vote-success" class="vtp-alert vtp-alert--ok hidden">
+      <div class="vtp-alert__icon"><i class="fa-solid fa-check"></i></div>
+      <div>
+        <h4>Oy Gönderildi!</h4>
+        <p id="vote-success-text">Oy gitti. Ödül sandığa düşmüş olmalı.</p>
+      </div>
+    </div>
+
+    <div id="vote-error" class="vtp-alert vtp-alert--err hidden">
+      <div class="vtp-alert__icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+      <div>
+        <h4>Gönderim Başarısız</h4>
+        <p id="vote-error-text">Oy gönderilirken bir hata oluştu.</p>
+      </div>
+    </div>
+
+    <div class="vtp-actions">
+      <button type="button" id="btn-submit-vote" class="ax-btn ax-btn--primary">
+        <i class="fa-solid fa-check-to-slot"></i>
+        Oy Ver & Ödülü Al
+      </button>
+      <a href="/vote" class="ax-btn ax-btn--ghost">Geri Dön</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const btnSubmit = document.getElementById('btn-submit-vote');
+    const boxSuccess = document.getElementById('vote-success');
+    const boxError = document.getElementById('vote-error');
+    const textSuccess = document.getElementById('vote-success-text');
+    const textError = document.getElementById('vote-error-text');
+    const statusContainer = document.getElementById('vote-status-container');
+    const providerId = '{{ provider.id | default: provider._id }}';
+    let canVote = true;
+
+    {% if customer.nextVoteAt %}
+      const nextVote = new Date('{{ customer.nextVoteAt }}');
+      if (nextVote > new Date()) {
+        canVote = false;
+        statusContainer.innerHTML = `
+          <div class="vtp-banner vtp-banner--wait">
+            <span><i class="fa-solid fa-clock"></i> Bekleme Süresi</span>
+            <small>Sonraki oy: ${nextVote.toLocaleString('tr-TR')}</small>
+          </div>`;
+        btnSubmit.disabled = true;
+        btnSubmit.innerHTML = '<i class="fa-solid fa-clock"></i> Şu an oy veremezsiniz';
+      } else {
+        statusContainer.innerHTML = `
+          <div class="vtp-banner vtp-banner--ok">
+            <span><i class="fa-solid fa-circle-check"></i> Şimdi Oy Verebilirsiniz</span>
+          </div>`;
+      }
+    {% else %}
+      statusContainer.innerHTML = `
+        <div class="vtp-banner vtp-banner--ok">
+          <span><i class="fa-solid fa-circle-check"></i> Şimdi Oy Verebilirsiniz</span>
+        </div>`;
+    {% endif %}
+
+    btnSubmit.addEventListener('click', async () => {
+      if (!canVote) return;
+      boxError.classList.add('hidden');
+      boxSuccess.classList.add('hidden');
+      btnSubmit.disabled = true;
+      btnSubmit.innerHTML = '<i class="fa-solid fa-spinner vtp-spin"></i> İşleniyor...';
+
+      try {
+        const res = await fetch('/api/storefront/config/vote-providers/vote', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ providerId })
+        });
+        const data = await res.json();
+
+        if (res.ok && !data.error && data.status !== false) {
+          boxSuccess.classList.remove('hidden');
+          if (data.message) textSuccess.innerText = data.message;
+          setTimeout(() => { window.location.reload(); }, 2000);
+        } else {
+          boxError.classList.remove('hidden');
+          textError.innerText = data.message || data.error || 'Oy gönderilirken bir hata oluştu.';
+          btnSubmit.disabled = false;
+          btnSubmit.innerHTML = '<i class="fa-solid fa-rotate-right"></i> Tekrar Dene';
+        }
+      } catch (err) {
+        boxError.classList.remove('hidden');
+        textError.innerText = 'Sunucuyla bağlantı kurulamadı.';
+        btnSubmit.disabled = false;
+        btnSubmit.innerHTML = '<i class="fa-solid fa-rotate-right"></i> Tekrar Dene';
+      }
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "vote / provider"
+}
+{% endschema %}

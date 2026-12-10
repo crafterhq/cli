@@ -539,6 +539,10 @@
         }
       }
     },
+    "main-legal": {
+      "name": "Rechtliche Seite",
+      "settings": {}
+    },
     "main-help": {
       "name": "Hilfecenter",
       "settings": {
@@ -654,6 +658,9 @@
               "label": "Text"
             }
           }
+        },
+        "facts": {
+          "name": "Produktdetails"
         }
       }
     },
@@ -668,6 +675,9 @@
         },
         "show_wall": {
           "label": "Pinnwand"
+        },
+        "show_redeem": {
+          "label": "Formular zum Einlösen von Codes anzeigen"
         }
       }
     },
@@ -861,7 +871,138 @@
     "shared": {
       "muted_background": {
         "label": "Getönter Hintergrund"
+      },
+      "show_amounts": {
+        "label": "Beträge anzeigen",
+        "info": "Nur sichtbar, wenn der Shop Beträge in den Community-Einstellungen freigibt."
+      },
+      "hide_empty": {
+        "label": "Abschnitt ausblenden, wenn nichts anzuzeigen ist"
+      },
+      "list_limit": {
+        "label": "Anzahl der Einträge",
+        "info": "Der Shop legt fest, wie viele Einträge er teilt (bis zu 20); es können weniger angezeigt werden."
       }
+    },
+    "main-account-orders": {
+      "name": "Bestellverlauf"
+    },
+    "main-account-order": {
+      "name": "Bestelldetails"
+    },
+    "sale-countdown": {
+      "name": "Aktions-Countdown",
+      "settings": {
+        "heading": {
+          "label": "Überschrift"
+        },
+        "show_discount": {
+          "label": "Rabatt anzeigen"
+        },
+        "store_wide_only": {
+          "label": "Nur shopweite Aktionen",
+          "info": "Kategorie- und Produktaktionen werden übersprungen"
+        },
+        "link": {
+          "label": "Link"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Aktions-Countdown"
+        }
+      }
+    },
+    "community-goal": {
+      "name": "Community-Ziel",
+      "settings": {
+        "heading": {
+          "label": "Überschrift"
+        },
+        "goal_id": {
+          "label": "Ziel-ID",
+          "info": "Füge eine Ziel-ID aus „Community-Ziele“ im Shop-Panel ein. Leer lassen, um alle aktiven Ziele zu zeigen."
+        },
+        "limit": {
+          "label": "Maximale Anzahl Ziele"
+        },
+        "show_description": {
+          "label": "Beschreibung anzeigen"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Community-Ziel"
+        }
+      }
+    },
+    "top-donators": {
+      "name": "Top-Unterstützer",
+      "settings": {
+        "heading": {
+          "label": "Überschrift"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Top-Unterstützer"
+        }
+      }
+    },
+    "recent-payments": {
+      "name": "Letzte Zahlungen",
+      "settings": {
+        "heading": {
+          "label": "Überschrift"
+        },
+        "show_items": {
+          "label": "Gekaufte Artikel anzeigen"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Letzte Zahlungen"
+        }
+      }
+    },
+    "apps": {
+      "name": "Apps",
+      "settings": {
+        "narrow": {
+          "label": "Schmale Spalte"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "App-Blöcke"
+        }
+      }
+    },
+    "main-support": {
+      "name": "Support-Tickets"
+    },
+    "main-support-new": {
+      "name": "Neues Support-Ticket"
+    },
+    "main-support-ticket": {
+      "name": "Support-Ticket"
+    },
+    "main-applications": {
+      "name": "Bewerbungen",
+      "settings": {
+        "heading": {
+          "label": "Überschrift"
+        },
+        "show_mine": {
+          "label": "Meine Bewerbungen anzeigen"
+        }
+      }
+    },
+    "main-application": {
+      "name": "Bewerbungsformular"
+    },
+    "main-forum-new": {
+      "name": "Forum: neues Thema"
     }
   },
   "settings_schema": {

@@ -1,0 +1,670 @@
+<style>
+  .gft { max-width: 1100px; }
+  .gft-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.25rem;
+    margin: 0 0 1.5rem;
+  }
+  .gft-head p {
+    margin: 0.45rem 0 0;
+    max-width: 34rem;
+    color: var(--muted);
+    font-size: 0.92rem;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .gft-balance {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.85rem 1.1rem;
+  }
+  .gft-balance__label {
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .gft-balance__value {
+    font-family: 'Teko', sans-serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--mc-gold);
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .gft-card {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+  }
+  .gft .hidden { display: none !important; }
+  .gft-section { display: flex; flex-direction: column; gap: 0.9rem; }
+  .gft-title {
+    margin: 0;
+    font-family: 'Teko', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    line-height: 1;
+    color: var(--ink);
+  }
+  .gft-types {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.85rem;
+  }
+  @media (max-width: 640px) {
+    .gft-types { grid-template-columns: 1fr; }
+  }
+  .gft-type {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    width: 100%;
+    min-height: 84px;
+    padding: 1rem 2.4rem 1rem 1rem;
+    text-align: left;
+    cursor: pointer;
+    color: var(--ink);
+    background: rgba(0, 0, 0, 0.28);
+    border: 2px solid #111;
+    box-shadow: inset 1px 1px 0 rgba(255,255,255,0.08), inset -1px -1px 0 rgba(0,0,0,0.3);
+    transition: border-color 0.12s ease, background 0.12s ease, filter 0.12s ease;
+  }
+  .gft-type:hover { filter: brightness(1.08); border-color: #8a6a14; }
+  .gft-type.is-active {
+    border-color: var(--mc-gold);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--mc-gold) 16%, transparent), transparent 72%), rgba(0,0,0,0.22);
+  }
+  .gft-type__icon {
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border: 2px solid #111;
+    background: rgba(0,0,0,0.4);
+    color: var(--mc-gold);
+    font-size: 1.15rem;
+  }
+  .gft-type__text { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
+  .gft-type__label { font-size: 1rem; font-weight: 800; line-height: 1.2; }
+  .gft-type__desc { font-size: 0.8rem; font-weight: 600; color: var(--muted); line-height: 1.35; }
+  .gft-type .type-check {
+    position: absolute;
+    top: 0.7rem;
+    right: 0.7rem;
+    color: var(--mc-gold);
+    font-size: 1.05rem;
+    line-height: 1;
+  }
+  .gft-type .type-check.hidden { display: none !important; }
+
+  .gft-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid rgba(255,255,255,0.08);
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .gft-grid { grid-template-columns: 1fr; }
+  }
+  .gft-grid__main { min-width: 0; }
+
+  .gft-amount {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    width: 100%;
+    border: 2px solid #111;
+    background: rgba(0,0,0,0.28);
+    box-shadow: inset 1px 1px 0 rgba(0,0,0,0.35);
+  }
+  .gft-amount__cur {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 1rem;
+    min-width: 4rem;
+    border-right: 2px solid #111;
+    color: var(--mc-gold);
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    background: rgba(0,0,0,0.25);
+    white-space: nowrap;
+  }
+  .gft-amount input {
+    flex: 1 1 auto;
+    width: 100% !important;
+    min-width: 0;
+    min-height: 52px;
+    border: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    color: var(--ink);
+    font-size: 1.2rem;
+    font-weight: 800;
+    padding: 0.75rem 1rem;
+    outline: none;
+  }
+  .gft-amount:focus-within {
+    border-color: var(--mc-gold);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--mc-gold) 28%, transparent);
+  }
+
+  .gft-search {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+  @media (max-width: 560px) {
+    .gft-search { flex-direction: column; }
+  }
+  .gft-search__field {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .gft-search__field > i {
+    position: absolute;
+    left: 0.95rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    pointer-events: none;
+    z-index: 2;
+  }
+  .gft-search__field input {
+    width: 100%;
+    min-height: 48px;
+    padding-left: 2.6rem !important;
+  }
+  .gft-search .ax-btn { flex: 0 0 auto; white-space: nowrap; }
+
+  .gft-user {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.9rem;
+    border: 2px solid color-mix(in srgb, var(--mc-gold) 45%, transparent);
+    background: color-mix(in srgb, var(--mc-gold) 10%, transparent);
+  }
+  .gft-user img {
+    width: 52px;
+    height: 52px;
+    object-fit: cover;
+    border: 2px solid #111;
+    background: #10141c;
+    flex-shrink: 0;
+  }
+  .gft-user__name { margin: 0; font-size: 1.05rem; font-weight: 800; }
+  .gft-user__email { margin: 0.2rem 0 0; font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+
+  .gft-items {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.7rem;
+    max-height: 280px;
+    overflow: auto;
+  }
+  @media (max-width: 640px) {
+    .gft-items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .gft-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.9rem 0.6rem;
+    text-align: center;
+    cursor: pointer;
+    color: var(--ink);
+    border: 2px solid #111;
+    background: rgba(0,0,0,0.28);
+  }
+  .gft-item.is-active { border-color: var(--mc-gold); background: color-mix(in srgb, var(--mc-gold) 12%, transparent); }
+  .gft-item__icon {
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    border: 2px solid #111;
+    background: #10141c;
+    color: var(--mc-gold);
+    overflow: hidden;
+  }
+  .gft-item__icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+  .gft-item__name { font-size: 0.78rem; font-weight: 800; line-height: 1.25; }
+  .gft-item .item-check {
+    position: absolute; top: 0.4rem; right: 0.4rem;
+    width: 18px; height: 18px; display: grid; place-items: center;
+    background: var(--mc-gold); color: #141414; font-size: 0.65rem;
+  }
+  .gft-item .item-check.hidden { display: none !important; }
+
+  .gft-warn {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .gft-submit {
+    width: 100%;
+    min-height: 54px;
+    font-size: 1.05rem;
+  }
+  .gft-notif {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-bottom: 1rem;
+  }
+</style>
+
+<div class="ax-shell ax-section gft min-h-[50vh]">
+  <div class="ax-panel ax-crumb">
+    <a href="/">Ana Sayfa</a>
+    <span>/</span>
+    <span class="ax-crumb__current">{{ settings.pages.gift_title | default: 'Hediye Gönder' }}</span>
+  </div>
+
+  {% if customer %}
+    <div class="gft-head">
+      <div>
+        <div class="ax-kicker">{{ settings.pages.gift_kicker | default: 'Transfer' }}</div>
+        <h1 class="ax-title">{{ settings.pages.gift_title | default: 'Hediye Gönder' }}</h1>
+        <p>{{ settings.pages.gift_description | default: 'Arkadaşa kredi veya eşya gönder. Seçtiğin kullanıcıya anında gider.' }}</p>
+      </div>
+      <div class="ax-panel gft-balance">
+        <span class="gft-balance__label">Mevcut Bakiye</span>
+        <span class="gft-balance__value">
+          {{ customer.balance | default: 0 | round: 2 }}&nbsp;{{ store.currency | default: 'TRY' }}
+        </span>
+      </div>
+    </div>
+
+    <div id="notification-container" class="ax-alert gft-notif hidden">
+      <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path id="notification-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d=""/>
+      </svg>
+      <span id="notification-message"></span>
+    </div>
+
+    <form id="gift-form" class="ax-panel gft-card">
+      <section class="gft-section">
+        <h3 class="gft-title">Hediye Türü Seçin</h3>
+        <div class="gft-types">
+          <button type="button" id="btn-type-balance" class="gift-type-btn gft-type is-active" data-type="balance">
+            <span class="gft-type__icon"><i class="fa-solid fa-coins"></i></span>
+            <span class="gft-type__text">
+              <span class="gft-type__label">Kredi Gönder</span>
+              <span class="gft-type__desc">Bakiyenden istediğin miktarı gönder</span>
+            </span>
+            <span class="type-check"><i class="fa-solid fa-circle-check"></i></span>
+          </button>
+          <button type="button" id="btn-type-item" class="gift-type-btn gft-type" data-type="item">
+            <span class="gft-type__icon"><i class="fa-solid fa-gift"></i></span>
+            <span class="gft-type__text">
+              <span class="gft-type__label">Eşya Gönder</span>
+              <span class="gft-type__desc">Sandığındaki eşyalardan birini gönder</span>
+            </span>
+            <span class="type-check hidden"><i class="fa-solid fa-circle-check"></i></span>
+          </button>
+        </div>
+      </section>
+
+      <div class="gft-grid">
+        <div class="gft-grid__main">
+          <section id="panel-balance" class="gft-section">
+            <h3 class="gft-title">Gönderilecek Miktar</h3>
+            <div class="gft-amount">
+              <span class="gft-amount__cur">{{ store.currency | default: 'TRY' }}</span>
+              <input type="number" id="amount-input" min="1" step="1" placeholder="0.00">
+            </div>
+            <div id="insufficient-balance-warning" class="ax-alert ax-alert--err gft-warn hidden">
+              <span>Yetersiz bakiye. Bu miktarı göndermek için bakiyeniz yetmiyor.</span>
+              <a href="/wallet" class="ax-btn ax-btn--primary ax-btn--sm">Kredi Satın Al</a>
+            </div>
+          </section>
+
+          <section id="panel-item" class="gft-section hidden">
+            <h3 class="gft-title">Gönderilecek Eşya</h3>
+            {% assign unused_items_count = 0 %}
+            {% for item in customer.chest %}
+              {% unless item.used %}
+                {% assign unused_items_count = unused_items_count | plus: 1 %}
+              {% endunless %}
+            {% endfor %}
+
+            {% if unused_items_count == 0 %}
+              <div class="ax-empty" style="padding: 1.25rem 0.5rem;">
+                <i class="fa-solid fa-box-open"></i>
+                <h3>Sandık boş</h3>
+                <p>Sandığınızda gönderilebilir hiç eşya yok.</p>
+              </div>
+            {% else %}
+              <div class="gft-items" id="chest-items-grid">
+                {% for item in customer.chest %}
+                  {% unless item.used %}
+                    <button type="button" class="chest-item-btn gft-item" data-item-id="{{ item.id }}">
+                      <span class="item-check hidden"><i class="fa-solid fa-check"></i></span>
+                      <span class="gft-item__icon">
+                        {% assign gift_img = item.product.image %}
+                        {% if item.product.images and item.product.images.size > 0 %}
+                          {% assign gift_img = item.product.images[0] %}
+                        {% endif %}
+                        {% if gift_img != blank %}
+                          <img src="{{ gift_img }}" alt="{{ item.product.name }}" loading="lazy">
+                        {% else %}
+                          <i class="fa-solid fa-gift"></i>
+                        {% endif %}
+                      </span>
+                      <span class="gft-item__name">{{ item.product.name | default: 'Eşya' }}</span>
+                    </button>
+                  {% endunless %}
+                {% endfor %}
+              </div>
+            {% endif %}
+          </section>
+        </div>
+
+        <section class="gft-section">
+          <h3 class="gft-title">Kime Gönderilecek?</h3>
+          <div class="gft-search">
+            <div class="gft-search__field">
+              <i class="fa-solid fa-magnifying-glass" id="search-icon-idle"></i>
+              <i class="fa-solid fa-spinner fa-spin hidden" id="search-icon-loading"></i>
+              <input
+                type="text"
+                id="search-input"
+                class="ax-input"
+                placeholder="Kullanıcı adını @ olmadan yazın..."
+                autocomplete="off"
+              >
+            </div>
+            <button type="button" id="search-btn" class="ax-btn ax-btn--ghost">Kullanıcı Bul</button>
+          </div>
+          <div id="selected-user-card" class="gft-user hidden">
+            <img
+              id="selected-user-avatar"
+              src="https://mc-heads.net/avatar/MHF_Steve/64"
+              alt=""
+              onerror="this.onerror=null;this.src='https://mc-heads.net/avatar/MHF_Steve/64';"
+            >
+            <div style="flex:1;min-width:0;">
+              <h4 id="selected-user-username" class="gft-user__name"></h4>
+              <p id="selected-user-email" class="gft-user__email"></p>
+            </div>
+            <button type="button" id="clear-user-btn" class="ax-icon-btn" aria-label="Temizle">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <button type="submit" id="submit-btn" disabled class="ax-btn ax-btn--primary gft-submit">
+        <i class="fa-solid fa-paper-plane" id="submit-icon-idle"></i>
+        <i class="fa-solid fa-spinner fa-spin hidden" id="submit-icon-loading"></i>
+        <span id="submit-text">Hediyeyi Gönder</span>
+      </button>
+    </form>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        let currentGiftType = 'balance';
+        let currentSelectedUser = null;
+        let currentSelectedChestItemId = null;
+        const currentUserBalance = {{ customer.balance | default: 0 }};
+        const currentUserId = '{{ customer.id }}';
+
+        const typeBtns = document.querySelectorAll('.gift-type-btn');
+        const panelBalance = document.getElementById('panel-balance');
+        const panelItem = document.getElementById('panel-item');
+        const chestItemBtns = document.querySelectorAll('.chest-item-btn');
+        const amountInput = document.getElementById('amount-input');
+        const searchInput = document.getElementById('search-input');
+        const searchBtn = document.getElementById('search-btn');
+        const iconIdle = document.getElementById('search-icon-idle');
+        const iconLoading = document.getElementById('search-icon-loading');
+        const selectedUserCard = document.getElementById('selected-user-card');
+        const clearUserBtn = document.getElementById('clear-user-btn');
+        const submitBtn = document.getElementById('submit-btn');
+        const submitText = document.getElementById('submit-text');
+        const submitIdle = document.getElementById('submit-icon-idle');
+        const submitLoading = document.getElementById('submit-icon-loading');
+        const notifContainer = document.getElementById('notification-container');
+        const notifMessage = document.getElementById('notification-message');
+        const notifIcon = document.getElementById('notification-icon');
+
+        function showNotification(msg, isError = true) {
+          notifContainer.classList.remove('hidden', 'ax-alert--err', 'ax-alert--ok');
+          notifMessage.textContent = msg;
+          notifContainer.classList.add(isError ? 'ax-alert--err' : 'ax-alert--ok');
+          if (notifIcon) {
+            notifIcon.setAttribute(
+              'd',
+              isError
+                ? 'M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z'
+                : 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z'
+            );
+          }
+        }
+
+        function updateSubmitButtonState() {
+          let isValid = false;
+          const amt = parseFloat(amountInput.value) || 0;
+          const warningBox = document.getElementById('insufficient-balance-warning');
+
+          if (currentGiftType === 'balance') {
+            if (amt > 0 && currentUserBalance < amt) warningBox.classList.remove('hidden');
+            else warningBox.classList.add('hidden');
+          } else {
+            warningBox.classList.add('hidden');
+          }
+
+          if (currentSelectedUser) {
+            if (currentGiftType === 'balance') {
+              if (amt > 0 && currentUserBalance >= amt) isValid = true;
+            } else if (currentGiftType === 'item' && currentSelectedChestItemId) {
+              isValid = true;
+            }
+          }
+          submitBtn.disabled = !isValid;
+        }
+
+        typeBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            currentGiftType = btn.getAttribute('data-type');
+            typeBtns.forEach((b) => {
+              b.classList.remove('is-active');
+              b.querySelector('.type-check').classList.add('hidden');
+            });
+            btn.classList.add('is-active');
+            btn.querySelector('.type-check').classList.remove('hidden');
+
+            if (currentGiftType === 'balance') {
+              panelBalance.classList.remove('hidden');
+              panelItem.classList.add('hidden');
+            } else {
+              panelBalance.classList.add('hidden');
+              panelItem.classList.remove('hidden');
+            }
+            updateSubmitButtonState();
+            notifContainer.classList.add('hidden');
+          });
+        });
+
+        chestItemBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            currentSelectedChestItemId = btn.getAttribute('data-item-id');
+            chestItemBtns.forEach((b) => {
+              b.classList.remove('is-active');
+              b.querySelector('.item-check').classList.add('hidden');
+            });
+            btn.classList.add('is-active');
+            btn.querySelector('.item-check').classList.remove('hidden');
+            updateSubmitButtonState();
+          });
+        });
+
+        amountInput.addEventListener('input', updateSubmitButtonState);
+
+        async function performSearch() {
+          const query = searchInput.value.trim();
+          if (!query) {
+            showNotification('Lütfen bir kullanıcı adı girin.');
+            return;
+          }
+          iconIdle.classList.add('hidden');
+          iconLoading.classList.remove('hidden');
+          searchBtn.disabled = true;
+          searchInput.disabled = true;
+          notifContainer.classList.add('hidden');
+
+          try {
+            const res = await fetch(`/api/storefront/v2/users/@${query}`);
+            const data = await res.json();
+            const foundUser = data.data ? data.data : (data.id ? data : null);
+            if (!res.ok || !foundUser) throw new Error('not found');
+
+            if (foundUser.id === currentUserId) {
+              showNotification('Kendinize hediye gönderemezsiniz.');
+              currentSelectedUser = null;
+              selectedUserCard.classList.add('hidden');
+              return;
+            }
+
+            currentSelectedUser = foundUser;
+            const avatarEl = document.getElementById('selected-user-avatar');
+            const uname = foundUser.username || foundUser.name || '';
+            avatarEl.src = uname
+              ? `https://mc-heads.net/avatar/${encodeURIComponent(uname)}/64`
+              : 'https://mc-heads.net/avatar/MHF_Steve/64';
+            document.getElementById('selected-user-username').textContent = uname;
+            document.getElementById('selected-user-email').textContent = foundUser.email || 'E-posta belirtilmemiş';
+            selectedUserCard.classList.remove('hidden');
+            searchInput.value = '';
+          } catch (err) {
+            showNotification('Kullanıcı bulunamadı.');
+            currentSelectedUser = null;
+            selectedUserCard.classList.add('hidden');
+          } finally {
+            iconIdle.classList.remove('hidden');
+            iconLoading.classList.add('hidden');
+            searchBtn.disabled = false;
+            searchInput.disabled = false;
+            updateSubmitButtonState();
+          }
+        }
+
+        searchBtn.addEventListener('click', performSearch);
+        searchInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            performSearch();
+          }
+        });
+
+        clearUserBtn.addEventListener('click', () => {
+          currentSelectedUser = null;
+          selectedUserCard.classList.add('hidden');
+          updateSubmitButtonState();
+        });
+
+        document.getElementById('gift-form').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          if (!currentSelectedUser) return;
+
+          submitBtn.disabled = true;
+          submitIdle.classList.add('hidden');
+          submitLoading.classList.remove('hidden');
+          submitText.textContent = 'İşleniyor...';
+          notifContainer.classList.add('hidden');
+
+          try {
+            if (currentGiftType === 'balance') {
+              const amt = parseFloat(amountInput.value);
+              const res = await fetch(`/api/storefront/users/me/balance/send`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ targetUserId: currentSelectedUser.id, amount: amt })
+              });
+              const data = await res.json();
+              if (res.ok && data.success) {
+                showNotification(
+                  `${amt.toFixed(2)} {{ store.currency | default: 'TRY' }} başarıyla ${currentSelectedUser.username} adlı kullanıcıya gönderildi!`,
+                  false
+                );
+                setTimeout(() => window.location.reload(), 2000);
+              } else {
+                showNotification(data.message || 'Hediye gönderilemedi.');
+                resetSubmitBtn();
+              }
+            } else {
+              const res = await fetch(
+                `/api/storefront/chest/me/gift/${currentSelectedUser.id}/${currentSelectedChestItemId}`,
+                { method: 'POST', headers: { 'Content-Type': 'application/json' } }
+              );
+              const data = await res.json();
+              if (res.ok && data.success) {
+                showNotification('Eşya başarıyla hediye edildi!', false);
+                setTimeout(() => window.location.reload(), 2000);
+              } else {
+                showNotification(data.message || 'Hediye gönderilemedi.');
+                resetSubmitBtn();
+              }
+            }
+          } catch (err) {
+            showNotification('Beklenmeyen bir sunucu hatası oluştu. Lütfen tekrar deneyin.');
+            resetSubmitBtn();
+          }
+        });
+
+        function resetSubmitBtn() {
+          submitIdle.classList.remove('hidden');
+          submitLoading.classList.add('hidden');
+          submitText.textContent = 'Hediyeyi Gönder';
+          updateSubmitButtonState();
+        }
+      });
+    </script>
+  {% else %}
+    <div class="ax-panel ax-empty" style="max-width: 36rem; margin: 2rem auto; padding: 2rem;">
+      <i class="fa-solid fa-lock"></i>
+      <h3>Giriş Gerekli</h3>
+      <p style="margin-bottom: 1.25rem;">
+        Arkadaşlarınıza hediye gönderebilmek için öncelikle hesabınıza giriş yapmanız gerekmektedir.
+      </p>
+      <a href="/login?redirect=/gift" class="ax-btn ax-btn--primary">Giriş Yap / Kayıt Ol</a>
+    </div>
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "gift"
+}
+{% endschema %}

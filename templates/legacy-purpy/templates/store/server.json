@@ -1,0 +1,18 @@
+{
+  "sections": {
+    "server-breadcrumb": {
+      "type": "server-breadcrumb"
+    },
+    "server-header": {
+      "type": "server-header"
+    },
+    "server-categories": {
+      "type": "server-categories"
+    }
+  },
+  "order": [
+    "server-breadcrumb",
+    "server-header",
+    "server-categories"
+  ]
+}

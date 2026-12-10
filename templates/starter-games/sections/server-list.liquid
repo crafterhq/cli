@@ -2,16 +2,26 @@
   Server selector and status. Lists the store's servers (`catalog.servers`: id, name, slug, ip, port, image, game,
   url) as cards that open the server's store (/store/<server>). Players copy the address with one click.
 
-  Status: the storefront exposes store-wide numbers only (`website.stats.online_players`, `online_servers`, #444);
-  there is no public per-server status yet, so the cards show the address and the summary shows the totals.
-  A number that has no value is hidden, never shown as 0.
+  Status: per server (`server.status`: online | offline | stale | unknown, `server.players`, `server.max_players`, only
+  when the store owner shows the status publicly: `server.show_status`) and store-wide (`website.stats.online_players`,
+  `online_servers`, #444) in the summary. Crafter queries the game server on its backend; assets/server-status.js
+  refreshes the cards every 30 seconds. A number that has no value is hidden, never shown as 0. For a full status
+  card (map, version, join button) add the `server-status` section.
 {%- endcomment -%}
 {%- liquid
   assign s = section.settings
   assign servers_list = catalog.servers
   assign stats = website.stats
 -%}
-<div class="section">
+<div
+  class="section"
+  data-server-status
+  data-endpoint="/api/storefront/v1/config/servers/status"
+  data-label-online="{{ 'games.server_status.online' | t }}"
+  data-label-offline="{{ 'games.server_status.offline' | t }}"
+  data-label-stale="{{ 'games.server_status.stale' | t }}"
+  data-label-checking="{{ 'games.server_status.checking' | t }}"
+>
   <div class="container">
     {%- if s.heading != blank or s.show_status -%}
       <div class="section-heading">
@@ -35,7 +45,7 @@
               assign address = server.ip | append: ':' | append: server.port
             endif
           -%}
-          <article class="card server-card">
+          <article class="card server-card" data-server-id="{{ server.id }}" data-state="{{ server.status }}">
             <a class="card__media" href="{{ server.url | locale_url }}" tabindex="-1" aria-hidden="true">
               {%- if server.image != blank -%}
                 <img src="{{ server.image }}" alt="" loading="lazy" width="800" height="450">
@@ -48,6 +58,20 @@
                 <h3 class="h3"><a href="{{ server.url | locale_url }}">{{ server.name }}</a></h3>
                 {%- if s.show_game and server.game != blank -%}<p class="muted">{{ server.game | capitalize }}</p>{%- endif -%}
               </div>
+              {%- if s.show_live_status and server.show_status -%}
+                <p class="server-status__state" role="status">
+                  <span class="status-dot server-status__dot" aria-hidden="true"></span>
+                  <span data-ss="state-label">
+                    {%- case server.status -%}
+                      {%- when 'online' -%}{{ 'games.server_status.online' | t }}
+                      {%- when 'offline' -%}{{ 'games.server_status.offline' | t }}
+                      {%- when 'stale' -%}{{ 'games.server_status.stale' | t }}
+                      {%- else -%}{{ 'games.server_status.checking' | t }}
+                    {%- endcase -%}
+                  </span>
+                  <span class="muted" data-ss-row="players"{% if server.players == nil %} hidden{% endif %}>&middot; <span data-ss="players">{% if server.max_players != nil %}{{ server.players }} / {{ server.max_players }}{% else %}{{ server.players }}{% endif %}</span></span>
+                </p>
+              {%- endif -%}
               {%- if s.show_address and address != blank -%}
                 <div>
                   <p class="muted" id="ServerAddress-{{ section.id }}-{{ forloop.index }}">{{ 'games.servers.address' | t }}</p>
@@ -67,6 +91,9 @@
     {%- endif -%}
   </div>
 </div>
+
+<link rel="stylesheet" href="{{ 'server-status.css' | asset_url }}">
+<script src="{{ 'server-status.js' | asset_url }}" defer></script>
 
 {% schema %}
 {
@@ -89,6 +116,12 @@
       "type": "checkbox",
       "id": "show_address",
       "label": "t:sections.server-list.settings.show_address.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_live_status",
+      "label": "t:sections.server-list.settings.show_live_status.label",
       "default": true
     },
     {

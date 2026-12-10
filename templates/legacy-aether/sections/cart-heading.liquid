@@ -1,0 +1,21 @@
+<div class="ax-panel ax-crumb">
+  <a href="/store">Mağaza</a>
+  <span>/</span>
+  <span class="ax-crumb__current">{{ section.settings.title | default: settings.pages.cart_title | default: 'Sepetim' }}</span>
+</div>
+
+<div class="ax-section__head">
+  <div>
+    <div class="ax-kicker">{{ section.settings.kicker | default: settings.pages.cart_kicker | default: 'Mağaza' }}</div>
+    <h1 class="ax-title">{{ section.settings.title | default: settings.pages.cart_title | default: 'Sepetim' }}</h1>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Sepet başlığı",
+  "class": "ax-shell ax-seg crt",
+  "settings": [{"type": "text", "id": "kicker", "label": "Üst etiket (boşsa genel ayar)"}, {"type": "text", "id": "title", "label": "Başlık (boşsa genel ayar)"}],
+  "presets": [{ "name": "Sepet başlığı" }]
+}
+{% endschema %}

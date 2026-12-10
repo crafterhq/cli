@@ -1,0 +1,475 @@
+<style>
+  .frm .hidden { display: none !important; }
+  .frm-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+  .frm-head p {
+    margin: 0.35rem 0 0;
+    max-width: 34rem;
+    color: var(--muted);
+    font-size: 0.92rem;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .frm-layout {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 1rem;
+    align-items: start;
+  }
+  @media (max-width: 960px) {
+    .frm-layout { grid-template-columns: 1fr; }
+  }
+  .frm-block { margin-bottom: 1.5rem; }
+  .frm-block:last-child { margin-bottom: 0; }
+  .frm-block__title {
+    margin: 0 0 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: 'Teko', sans-serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    line-height: 1;
+    color: var(--ink);
+  }
+  .frm-block__title i { color: var(--mc-gold); }
+  .frm-cats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  @media (max-width: 640px) {
+    .frm-cats { grid-template-columns: 1fr; }
+    .frm-head {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .frm-head .ax-btn {
+      width: 100%;
+      justify-content: center;
+    }
+    .frm-topic__title {
+      white-space: normal;
+      overflow: visible;
+      text-overflow: unset;
+    }
+  }
+  .frm-cat {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    padding: 1rem;
+    text-decoration: none;
+    color: inherit;
+    border: 2px solid #111;
+    background: rgba(0,0,0,0.28);
+    box-shadow: inset 1px 1px 0 rgba(255,255,255,0.06);
+    transition: border-color 0.12s ease, filter 0.12s ease, background 0.12s ease;
+  }
+  .frm-cat:hover {
+    filter: brightness(1.08);
+    border-color: #8a6a14;
+    background: rgba(0,0,0,0.22);
+  }
+  .frm-cat__icon {
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border: 2px solid #111;
+    background: rgba(0,0,0,0.4);
+    color: var(--mc-gold);
+    font-size: 1.15rem;
+  }
+  .frm-cat__body { min-width: 0; }
+  .frm-cat__name {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1.2;
+    transition: color 0.12s ease;
+  }
+  .frm-cat:hover .frm-cat__name { color: var(--mc-gold); }
+  .frm-cat__desc {
+    margin: 0.3rem 0 0;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--muted);
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .frm-cat__meta {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: 0.55rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .frm-topics { display: flex; flex-direction: column; gap: 0.55rem; }
+  .frm-topic {
+    display: block;
+    padding: 0.9rem 1rem;
+    text-decoration: none;
+    color: inherit;
+    border: 2px solid #111;
+    background: rgba(0,0,0,0.28);
+    transition: border-color 0.12s ease, background 0.12s ease;
+  }
+  .frm-topic:hover {
+    border-color: #8a6a14;
+    background: rgba(0,0,0,0.22);
+  }
+  .frm-topic__row {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+  .frm-topic__avatar {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border: 2px solid #111;
+    background: #10141c;
+    image-rendering: pixelated;
+  }
+  .frm-topic__body { flex: 1; min-width: 0; }
+  .frm-topic__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 0.35rem;
+  }
+  .frm-topic__title {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 800;
+    line-height: 1.3;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .frm-topic:hover .frm-topic__title { color: var(--mc-gold); }
+  .frm-topic__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .frm-topic__meta strong { color: var(--ink); font-weight: 800; }
+  .frm-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.15rem 0.45rem;
+    border: 2px solid #111;
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    line-height: 1.2;
+  }
+  .frm-badge--pin { background: color-mix(in srgb, var(--mc-gold) 16%, transparent); color: var(--mc-gold); }
+  .frm-badge--lock { background: rgba(239,68,68,0.16); color: #fca5a5; }
+  .frm-sidebar { display: flex; flex-direction: column; gap: 0.85rem; }
+  .frm-side-card { padding: 1.15rem; }
+  .frm-side-card h3 {
+    margin: 0 0 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: 'Teko', sans-serif;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    line-height: 1;
+  }
+  .frm-side-card h3 i { color: var(--mc-gold); }
+  .frm-join {
+    text-align: center;
+    padding: 1.35rem 1.15rem;
+  }
+  .frm-join__icon {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 0.85rem;
+    display: grid;
+    place-items: center;
+    border: 2px solid #111;
+    background: color-mix(in srgb, var(--mc-gold) 12%, transparent);
+    color: var(--mc-gold);
+    font-size: 1.35rem;
+  }
+  .frm-join h3 {
+    margin: 0 0 0.4rem;
+    font-size: 1rem;
+    font-weight: 800;
+    justify-content: center;
+  }
+  .frm-join p {
+    margin: 0 0 1rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+  .frm-join .ax-btn { width: 100%; }
+  .frm-activity { display: flex; flex-direction: column; gap: 0.75rem; }
+  .frm-activity__item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+  }
+  .frm-activity__item img {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    border: 2px solid #111;
+    background: #10141c;
+    image-rendering: pixelated;
+  }
+  .frm-activity__item p {
+    margin: 0;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--muted);
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .frm-activity__item strong { color: var(--ink); font-weight: 800; }
+  .frm-activity__time {
+    margin-top: 0.2rem;
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .frm-leader { display: flex; flex-direction: column; gap: 0.55rem; }
+  .frm-leader__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .frm-leader__user {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-width: 0;
+  }
+  .frm-leader__rank {
+    width: 1.1rem;
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--muted);
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .frm-leader__user img {
+    width: 24px;
+    height: 24px;
+    border: 2px solid #111;
+    background: #10141c;
+    image-rendering: pixelated;
+    flex-shrink: 0;
+  }
+  .frm-leader__user span {
+    font-size: 0.84rem;
+    font-weight: 800;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .frm-leader__count {
+    padding: 0.15rem 0.45rem;
+    border: 2px solid #111;
+    background: rgba(0,0,0,0.25);
+    font-size: 0.68rem;
+    font-weight: 800;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .frm-empty-inline {
+    padding: 2rem 1.25rem;
+    text-align: center;
+    border: 2px solid #111;
+    background: rgba(0,0,0,0.22);
+  }
+  .frm-empty-inline p {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+</style>
+
+<div class="ax-shell ax-section frm">
+  <div class="ax-panel ax-crumb">
+    <a href="/">Ana Sayfa</a>
+    <span>/</span>
+    <span class="ax-crumb__current">{{ settings.pages.forum_title | default: 'Forum' }}</span>
+  </div>
+
+  <div class="frm-head">
+    <div>
+      <div class="ax-kicker">{{ settings.pages.forum_kicker | default: 'Topluluk' }}</div>
+      <h1 class="ax-title">{{ settings.pages.forum_title | default: 'Forum' }}</h1>
+      <p>{{ settings.pages.forum_description | default: 'Soru sor, duyuru oku, sohbet et.' }}</p>
+    </div>
+    {% if customer %}
+      <a href="/forum/new" class="ax-btn ax-btn--primary">
+        <i class="fa-solid fa-plus"></i>
+        {{ settings.pages.forum_new_btn | default: 'Yeni Konu' }}
+      </a>
+    {% endif %}
+  </div>
+
+  <div class="frm-layout">
+    <div>
+      <section class="frm-block">
+        <h2 class="frm-block__title"><i class="fa-solid fa-folder-open"></i> Kategoriler</h2>
+        {% if forumCategories and forumCategories.size > 0 %}
+          <div class="frm-cats">
+            {% for category in forumCategories %}
+              <a href="/forum/{{ category.slug | default: category.id }}" class="frm-cat">
+                <span class="frm-cat__icon">
+                  {% if category.icon %}
+                    <i class="{{ category.icon }}"></i>
+                  {% else %}
+                    <i class="fa-solid fa-comments"></i>
+                  {% endif %}
+                </span>
+                <span class="frm-cat__body">
+                  <h3 class="frm-cat__name">{{ category.name }}</h3>
+                  <p class="frm-cat__desc">{{ category.description }}</p>
+                  <span class="frm-cat__meta">
+                    <i class="fa-solid fa-layer-group"></i>
+                    {{ category.topics.size | default: 0 }} Konu
+                  </span>
+                </span>
+              </a>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="frm-empty-inline">
+            <p>Henüz kategori bulunmuyor.</p>
+          </div>
+        {% endif %}
+      </section>
+
+      <section class="frm-block">
+        <h2 class="frm-block__title"><i class="fa-solid fa-fire"></i> Son Konular</h2>
+        {% if forumStatistics.lastTopics and forumStatistics.lastTopics.size > 0 %}
+          <div class="frm-topics">
+            {% for topic in forumStatistics.lastTopics %}
+              {% assign catSlug = topic.categoryId | default: 't' %}
+              <a href="/forum/{{ catSlug }}/{{ topic.slug | default: topic.id }}" class="frm-topic">
+                <div class="frm-topic__row">
+                  <img
+                    src="https://mc-heads.net/avatar/{{ topic.authorName }}/40"
+                    class="frm-topic__avatar"
+                    alt="{{ topic.authorName }}"
+                  >
+                  <div class="frm-topic__body">
+                    <div class="frm-topic__head">
+                      {% if topic.isPinned %}
+                        <span class="frm-badge frm-badge--pin">Sabit</span>
+                      {% endif %}
+                      {% if topic.isLocked %}
+                        <span class="frm-badge frm-badge--lock">Kilitli</span>
+                      {% endif %}
+                      <h3 class="frm-topic__title">{{ topic.title }}</h3>
+                    </div>
+                    <div class="frm-topic__meta">
+                      <strong>{{ topic.authorName }}</strong>
+                      <span>•</span>
+                      <span>{{ topic.createdAt | date: '%d.%m.%Y %H:%M' }}</span>
+                      <span>•</span>
+                      <span><i class="fa-solid fa-eye"></i> {{ topic.viewCount | default: 0 }}</span>
+                      <span><i class="fa-solid fa-comment"></i> {{ topic.replyCount | default: 0 }}</span>
+                    </div>
+                  </div>
+                </div>
+              </a>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="frm-empty-inline">
+            <p>Henüz konu bulunmuyor.</p>
+          </div>
+        {% endif %}
+      </section>
+    </div>
+
+    <aside class="frm-sidebar">
+      {% unless customer %}
+        <div class="ax-panel frm-side-card frm-join">
+          <div class="frm-join__icon"><i class="fa-solid fa-right-to-bracket"></i></div>
+          <h3>{{ settings.pages.forum_guest_title | default: 'Giriş lazım' }}</h3>
+          <p>{{ settings.pages.forum_guest_text | default: 'Konu açmak veya cevap yazmak için hesabınla gir.' }}</p>
+          <a href="/auth/sign-in" class="ax-btn ax-btn--primary">Giriş Yap</a>
+        </div>
+      {% endunless %}
+
+      {% if forumStatistics.lastMessages and forumStatistics.lastMessages.size > 0 %}
+        <div class="ax-panel frm-side-card">
+          <h3><i class="fa-solid fa-clock"></i> Son Aktiviteler</h3>
+          <div class="frm-activity">
+            {% for msg in forumStatistics.lastMessages limit: 5 %}
+              <div class="frm-activity__item">
+                <img src="https://mc-heads.net/avatar/{{ msg.authorName }}/24" alt="">
+                <div>
+                  <p><strong>{{ msg.authorName }}</strong> yanıtladı.</p>
+                  <div class="frm-activity__time">{{ msg.createdAt | date: '%d.%m.%Y %H:%M' }}</div>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      {% endif %}
+
+      {% if forumStatistics.topMessageUsers and forumStatistics.topMessageUsers.size > 0 %}
+        <div class="ax-panel frm-side-card">
+          <h3><i class="fa-solid fa-users"></i> En Aktif Kullanıcılar</h3>
+          <div class="frm-leader">
+            {% for user in forumStatistics.topMessageUsers limit: 5 %}
+              <div class="frm-leader__row">
+                <div class="frm-leader__user">
+                  <span class="frm-leader__rank">{{ forloop.index }}</span>
+                  <img src="https://mc-heads.net/avatar/{{ user.username }}/24" alt="">
+                  <span>{{ user.username }}</span>
+                </div>
+                <span class="frm-leader__count">{{ user.count }} msg</span>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      {% endif %}
+    </aside>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "forum"
+}
+{% endschema %}

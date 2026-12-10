@@ -1,0 +1,75 @@
+<div class="lp-page">
+{%- comment -%}
+  /account/orders/<id>: one of the signed-in buyer's orders. `order` is nil when it is not found (another buyer's
+  order looks the same); `order_load_failed` is true when it could not be loaded. Fields as in main-account-orders,
+  plus subtotal_formatted, discount_formatted, coupon, tax_formatted, tax_included and, per item,
+  unit_price_formatted. receipt_url and invoice_url open the hosted receipt and invoice when they are available.
+{%- endcomment -%}
+<div class="section">
+  <div class="container container--narrow stack">
+    <p><a class="muted" href="{{ routes.account_orders_url }}">&larr; {{ 'account.back_to_orders' | t }}</a></p>
+    {%- if order -%}
+      <div class="card stack">
+        <div class="order-card__head">
+          <div>
+            <h1 class="h2">{{ 'account.order_number' | t: number: order.number }}</h1>
+            <p class="muted">{% render 'date', value: order.created_at %}</p>
+          </div>
+        </div>
+        <div class="order-card__badges">
+          {% render 'order-status-badge', status: order.status, label: order.status_label %}
+          {%- if order.subscription -%}<span class="badge badge--muted">{{ order.subscription.label }}</span>{%- endif -%}
+        </div>
+        <h2 class="h3">{{ 'account.order_items' | t }}</h2>
+        <div class="table-wrap">
+          <table class="table">
+            <tbody>
+              {%- for item in order.items -%}
+                <tr>
+                  <td>{{ item.name }}{% if item.quantity > 1 %} <span class="muted">&times; {{ item.quantity }}</span>{% endif %}</td>
+                  <td>{%- if item.delivery_status -%}{% render 'order-status-badge', status: item.delivery_status, label: item.delivery_status_label %}{%- endif -%}</td>
+                  <td class="table__number">{{ item.line_total_formatted }}</td>
+                </tr>
+              {%- endfor -%}
+            </tbody>
+            <tfoot>
+              {%- if order.subtotal_formatted -%}
+                <tr><th colspan="2">{{ 'account.order_subtotal' | t }}</th><td class="table__number">{{ order.subtotal_formatted }}</td></tr>
+              {%- endif -%}
+              {%- if order.discount_formatted -%}
+                <tr><th colspan="2">{{ 'account.order_discount' | t }}{% if order.coupon %} ({{ order.coupon }}){% endif %}</th><td class="table__number">&minus;{{ order.discount_formatted }}</td></tr>
+              {%- endif -%}
+              {%- if order.tax_formatted -%}
+                <tr><th colspan="2">{{ 'account.order_tax' | t }}</th><td class="table__number">{{ order.tax_formatted }}</td></tr>
+              {%- endif -%}
+              <tr><th colspan="2">{{ 'account.order_total' | t }}</th><td class="table__number"><strong>{{ order.total_formatted }}</strong></td></tr>
+              {%- if order.refunded -%}
+                <tr><th colspan="2">{{ 'account.order_refunded' | t }}</th><td class="table__number">&minus;{{ order.refunded_amount_formatted }}</td></tr>
+              {%- endif -%}
+            </tfoot>
+          </table>
+        </div>
+        {%- if order.receipt_url or order.invoice_url -%}
+          <p class="order-card__badges">
+            {%- if order.receipt_url -%}<a class="button button--secondary button--sm" href="{{ order.receipt_url }}" target="_blank" rel="noopener noreferrer">{{ 'account.order_receipt' | t }}</a>{%- endif -%}
+            {%- if order.invoice_url -%}<a class="button button--secondary button--sm" href="{{ order.invoice_url }}" target="_blank" rel="noopener noreferrer">{{ 'account.order_invoice' | t }}</a>{%- endif -%}
+          </p>
+        {%- endif -%}
+      </div>
+    {%- elsif order_load_failed -%}
+      <p class="empty" role="alert">{{ 'account.orders_load_failed' | t }}</p>
+    {%- else -%}
+      <p class="empty">{{ 'account.order_not_found' | t }}</p>
+    {%- endif -%}
+  </div>
+</div>
+
+
+</div>
+{% schema %}
+{
+  "name": "t:sections.main-account-order.name",
+  "limit": 1,
+  "settings": []
+}
+{% endschema %}

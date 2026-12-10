@@ -56,12 +56,24 @@
       "connect": "Collega l'account Microsoft",
       "connect_hint": "Il tuo nome utente sul sito deve corrispondere al tuo nome Minecraft.",
       "unlink": "Scollega"
+    },
+    "server_status": {
+      "online": "Online",
+      "offline": "Offline",
+      "stale": "Ultimo stato noto",
+      "checking": "Controllo dello stato…",
+      "players": "Giocatori",
+      "map": "Mappa",
+      "version": "Versione",
+      "join": "Entra",
+      "copy_address": "Copia indirizzo",
+      "offline_hint": "Questo server è offline in questo momento."
     }
   },
   "content": {
     "games": {
       "hero_heading": "Il tuo server, la tua community",
-      "hero_subheading": "Gradi, cosmetici e casse consegnati in gioco appena paghi.",
+      "hero_subheading": "Gradi, cosmetici e vantaggi consegnati in gioco appena paghi.",
       "vote_button": "Vota per noi",
       "servers_heading": "I nostri server",
       "ranks_heading": "Gradi",
@@ -82,7 +94,8 @@
       "open_chest": "Apri il mio baule",
       "vote": "Vota",
       "punishments": "Sanzioni",
-      "chest": "Baule"
+      "chest": "Baule",
+      "server_status_heading": "Stato del server"
     }
   }
 }

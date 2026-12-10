@@ -1,0 +1,630 @@
+<style>
+  .frm .hidden { display: none !important; }
+  .frm-layout {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 1rem;
+    align-items: start;
+  }
+  @media (max-width: 960px) {
+    .frm-layout { grid-template-columns: 1fr; }
+  }
+  .frm-topic-head {
+    padding: 1.35rem 1.5rem;
+    margin-bottom: 0.85rem;
+  }
+  .frm-topic-head__tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: 0.75rem;
+  }
+  .frm-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.2rem 0.55rem;
+    border: 2px solid #111;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    line-height: 1.2;
+  }
+  .frm-badge--pin { background: color-mix(in srgb, var(--mc-gold) 16%, transparent); color: var(--mc-gold); }
+  .frm-badge--lock { background: rgba(239,68,68,0.16); color: #fca5a5; }
+  .frm-topic-head__date {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .frm-topic-head__date i { color: var(--mc-gold); }
+  .frm-topic-head h1 {
+    margin: 0;
+    font-family: 'Teko', sans-serif;
+    font-size: clamp(1.75rem, 4vw, 2.35rem);
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    line-height: 1.05;
+    color: var(--ink);
+  }
+  .frm-post {
+    display: flex;
+    flex-direction: column;
+    border: 2px solid #111;
+    background: rgba(0,0,0,0.28);
+    overflow: hidden;
+    margin-bottom: 0.85rem;
+  }
+  @media (min-width: 768px) {
+    .frm-post { flex-direction: row; }
+  }
+  .frm-post__author {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 1.25rem 1rem;
+    border-bottom: 2px solid rgba(255,255,255,0.06);
+    background: rgba(0,0,0,0.18);
+    flex-shrink: 0;
+  }
+  @media (min-width: 768px) {
+    .frm-post__author {
+      width: 220px;
+      border-bottom: 0;
+      border-right: 2px solid rgba(255,255,255,0.06);
+    }
+  }
+  .frm-post__avatar-wrap {
+    position: relative;
+    width: 88px;
+    height: 88px;
+    margin-bottom: 0.75rem;
+  }
+  .frm-post__avatar-wrap::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: rotate(6deg);
+    border: 2px solid #111;
+    background: color-mix(in srgb, var(--mc-gold) 12%, transparent);
+  }
+  .frm-post__avatar-wrap img {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 2px solid #111;
+    background: #10141c;
+    image-rendering: pixelated;
+  }
+  .frm-post__author-name {
+    margin: 0 0 0.45rem;
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+  .frm-post__role {
+    display: inline-flex;
+    padding: 0.2rem 0.55rem;
+    border: 2px solid #111;
+    background: color-mix(in srgb, var(--mc-gold) 12%, transparent);
+    color: var(--mc-gold);
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .frm-post__date {
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    width: 100%;
+    border-top: 2px solid rgba(255,255,255,0.06);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .frm-post__body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 1.25rem 1.35rem;
+  }
+  .frm-post__content {
+    flex: 1;
+    color: var(--ink);
+    font-size: 0.92rem;
+    font-weight: 600;
+    line-height: 1.65;
+    word-break: break-word;
+  }
+  .frm-post__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+    padding-top: 0.85rem;
+    border-top: 2px solid rgba(255,255,255,0.06);
+  }
+  .frm-post__num {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--muted);
+  }
+  .frm-like-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.75rem;
+    border: 2px solid #111;
+    background: rgba(0,0,0,0.22);
+    color: var(--muted);
+    font-size: 0.82rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: color 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+  }
+  .frm-like-btn:hover {
+    color: #fca5a5;
+    border-color: rgba(239,68,68,0.45);
+    background: rgba(239,68,68,0.1);
+  }
+  .frm-replies { margin-top: 0.5rem; }
+  .frm-locked,
+  .frm-guest-cta {
+    padding: 2rem 1.5rem;
+    text-align: center;
+    border: 2px solid #111;
+    background: rgba(0,0,0,0.22);
+    margin-top: 0.85rem;
+  }
+  .frm-locked__icon,
+  .frm-guest-cta__icon {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 0.85rem;
+    display: grid;
+    place-items: center;
+    border: 2px solid #111;
+    font-size: 1.35rem;
+  }
+  .frm-locked__icon {
+    background: rgba(239,68,68,0.12);
+    color: #fca5a5;
+  }
+  .frm-guest-cta__icon {
+    background: color-mix(in srgb, var(--mc-gold) 12%, transparent);
+    color: var(--mc-gold);
+  }
+  .frm-locked h3,
+  .frm-guest-cta h3 {
+    margin: 0 0 0.45rem;
+    font-family: 'Teko', sans-serif;
+    font-size: 1.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    line-height: 1;
+  }
+  .frm-locked p,
+  .frm-guest-cta p {
+    margin: 0;
+    max-width: 26rem;
+    margin-inline: auto;
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+  .frm-guest-cta p { margin-bottom: 1.25rem; }
+  .frm-reply-panel {
+    padding: 0;
+    overflow: hidden;
+    margin-top: 0.85rem;
+    border-color: color-mix(in srgb, var(--mc-gold) 35%, transparent);
+  }
+  .frm-reply-panel__head {
+    padding: 1.15rem 1.35rem;
+    border-bottom: 2px solid rgba(255,255,255,0.08);
+    background: rgba(0,0,0,0.18);
+  }
+  .frm-reply-panel__head h3 {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-family: 'Teko', sans-serif;
+    font-size: 1.45rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    line-height: 1;
+  }
+  .frm-reply-panel__head h3 i { color: var(--mc-gold); }
+  .frm-reply-form { padding: 1.35rem; display: flex; flex-direction: column; gap: 1rem; }
+  .frm-editor {
+    border: 2px solid #111;
+    background: rgba(0,0,0,0.28);
+    box-shadow: inset 1px 1px 0 rgba(0,0,0,0.35);
+  }
+  .frm-editor:focus-within {
+    border-color: var(--mc-gold);
+    box-shadow: inset 1px 1px 0 rgba(0,0,0,0.35), 0 0 0 2px color-mix(in srgb, var(--mc-gold) 28%, transparent);
+  }
+  .frm-editor__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.2rem;
+    padding: 0.45rem;
+    border-bottom: 2px solid #111;
+    background: rgba(0,0,0,0.22);
+  }
+  .frm-editor__bar button {
+    padding: 0.45rem;
+    border: 2px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: color 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+  }
+  .frm-editor__bar button:hover {
+    color: var(--ink);
+    background: rgba(255,255,255,0.06);
+    border-color: rgba(255,255,255,0.08);
+  }
+  .frm-editor__bar .frm-editor__sep {
+    width: 2px;
+    height: 1.25rem;
+    margin: 0 0.25rem;
+    background: rgba(255,255,255,0.08);
+  }
+  #lexical-editor {
+    min-height: 180px;
+    padding: 1rem 1.15rem;
+    outline: none;
+    color: var(--ink);
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: text;
+  }
+  .frm-reply-form__actions {
+    display: flex;
+    justify-content: flex-end;
+  }
+  .frm-loading {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+  }
+  .frm-stats {
+    padding: 1.15rem;
+    position: sticky;
+    top: 1rem;
+  }
+  .frm-stats h3 {
+    margin: 0 0 1rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 2px solid rgba(255,255,255,0.08);
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: 'Teko', sans-serif;
+    font-size: 1.25rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    line-height: 1;
+  }
+  .frm-stats h3 i { color: var(--mc-gold); }
+  .frm-stat {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.85rem;
+    margin-bottom: 0.55rem;
+    border: 2px solid #111;
+    background: rgba(0,0,0,0.22);
+  }
+  .frm-stat:last-child { margin-bottom: 0; }
+  .frm-stat__label {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--muted);
+  }
+  .frm-stat__label i { width: 1rem; text-align: center; }
+  .frm-stat__value {
+    font-family: 'Teko', sans-serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .editor-text-bold { font-weight: bold; }
+  .editor-text-italic { font-style: italic; }
+  .editor-text-underline { text-decoration: underline; }
+  .editor-text-strikethrough { text-decoration: line-through; }
+  .editor-text-underlineStrikethrough { text-decoration: underline line-through; }
+  .lexical-content p { margin-bottom: 1rem; line-height: 1.7; }
+  .lexical-content p:last-child { margin-bottom: 0; }
+  .ax-crumb__current {
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    display: inline-block;
+    vertical-align: bottom;
+  }
+</style>
+
+<div class="ax-shell ax-section frm">
+  <div class="ax-panel ax-crumb">
+    <a href="/">Ana Sayfa</a>
+    <span>/</span>
+    <a href="/forum">Forum</a>
+    {% if forumTopic.categoryId %}
+      <span>/</span>
+      <a href="/forum/{{ forumTopic.categoryId }}">Kategori</a>
+    {% endif %}
+    <span>/</span>
+    <span class="ax-crumb__current">{{ forumTopic.title }}</span>
+  </div>
+
+  <div class="frm-layout">
+    <main>
+      <div class="ax-panel frm-topic-head">
+        <div class="frm-topic-head__tags">
+          {% if forumTopic.isPinned %}
+            <span class="frm-badge frm-badge--pin"><i class="fa-solid fa-thumbtack"></i> Sabit</span>
+          {% endif %}
+          {% if forumTopic.isLocked %}
+            <span class="frm-badge frm-badge--lock"><i class="fa-solid fa-lock"></i> Kilitli</span>
+          {% endif %}
+          <span class="frm-topic-head__date">
+            <i class="fa-solid fa-clock"></i>
+            {{ forumTopic.createdAt | date: "%d.%m.%Y %H:%M" }}
+          </span>
+        </div>
+        <h1>{{ forumTopic.title }}</h1>
+      </div>
+
+      <article class="frm-post">
+        <aside class="frm-post__author">
+          <div class="frm-post__avatar-wrap">
+            <img src="https://mc-heads.net/avatar/{{ forumTopic.authorName }}/100" alt="{{ forumTopic.authorName }}">
+          </div>
+          <div class="frm-post__author-name">{{ forumTopic.authorName }}</div>
+          <span class="frm-post__role">Konu Sahibi</span>
+        </aside>
+        <div class="frm-post__body">
+          <div class="frm-post__content lexical-content">
+            {{ forumTopic.content | lexical_html }}
+          </div>
+          <div class="frm-post__foot">
+            <span class="frm-post__num">#1</span>
+            <button type="button" class="frm-like-btn">
+              <i class="fa-solid fa-heart"></i>
+              <span>Beğen ({{ forumTopic.likeCount | default: 0 }})</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      {% if forumTopic.messages and forumTopic.messages.size > 0 %}
+        <div class="frm-replies">
+          {% for message in forumTopic.messages %}
+            <article class="frm-post">
+              <aside class="frm-post__author">
+                <div class="frm-post__avatar-wrap" style="width:72px;height:72px;">
+                  <img src="https://mc-heads.net/avatar/{{ message.authorName }}/80" alt="{{ message.authorName }}">
+                </div>
+                <div class="frm-post__author-name">{{ message.authorName }}</div>
+                <span class="frm-post__role" style="background:rgba(0,0,0,0.25);color:var(--muted);">Üye</span>
+                <div class="frm-post__date">{{ message.createdAt | date: "%d.%m.%Y %H:%M" }}</div>
+              </aside>
+              <div class="frm-post__body">
+                <div class="frm-post__content lexical-content">
+                  {{ message.content | lexical_html }}
+                </div>
+                <div class="frm-post__foot">
+                  <span class="frm-post__num">#{{ forloop.index | plus: 1 }}</span>
+                  <button type="button" class="frm-like-btn">
+                    <i class="fa-solid fa-heart"></i>
+                    {{ message.likeCount | default: 0 }}
+                  </button>
+                </div>
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      {% if forumTopic.isLocked %}
+        <div class="frm-locked">
+          <div class="frm-locked__icon"><i class="fa-solid fa-lock"></i></div>
+          <h3>Bu Konu Kilitlenmiş</h3>
+          <p>Bu konuya yeni yanıt gönderilemez. İlgili tartışma sonlandırılmıştır.</p>
+        </div>
+      {% elsif customer %}
+        <div class="ax-panel frm-reply-panel">
+          <div class="frm-reply-panel__head">
+            <h3><i class="fa-solid fa-reply"></i> Cevap Yaz</h3>
+          </div>
+          <form id="replyForm" class="frm-reply-form">
+            <div class="frm-editor">
+              <div class="frm-editor__bar">
+                <button type="button" id="bold-btn" title="Kalın"><i class="fa-solid fa-bold"></i></button>
+                <button type="button" id="italic-btn" title="İtalik"><i class="fa-solid fa-italic"></i></button>
+                <button type="button" id="underline-btn" title="Altı Çizili"><i class="fa-solid fa-underline"></i></button>
+                <button type="button" id="strike-btn" title="Üstü Çizili"><i class="fa-solid fa-strikethrough"></i></button>
+                <span class="frm-editor__sep"></span>
+                <button type="button" id="left-btn" title="Sola Hizala"><i class="fa-solid fa-align-left"></i></button>
+                <button type="button" id="center-btn" title="Ortala"><i class="fa-solid fa-align-center"></i></button>
+                <button type="button" id="right-btn" title="Sağa Hizala"><i class="fa-solid fa-align-right"></i></button>
+              </div>
+              <div id="lexical-editor" contenteditable="true"></div>
+            </div>
+            <div class="frm-reply-form__actions">
+              <button type="submit" class="ax-btn ax-btn--primary ax-btn--lg">
+                <i class="fa-solid fa-paper-plane"></i>
+                Gönder
+              </button>
+            </div>
+          </form>
+        </div>
+      {% else %}
+        <div class="frm-guest-cta">
+          <div class="frm-guest-cta__icon"><i class="fa-solid fa-right-to-bracket"></i></div>
+          <h3>Cevap yazmak için giriş yap</h3>
+          <p>Hesabın yoksa önce kayıt ol.</p>
+          <a href="/auth/sign-in" class="ax-btn ax-btn--primary ax-btn--lg">Giriş Yap</a>
+        </div>
+      {% endif %}
+    </main>
+
+    <aside>
+      <div class="ax-panel frm-stats">
+        <h3><i class="fa-solid fa-chart-column"></i> Konu İstatistikleri</h3>
+        <div class="frm-stat">
+          <span class="frm-stat__label"><i class="fa-solid fa-eye"></i> Okunma</span>
+          <span class="frm-stat__value">{{ forumTopic.viewCount | default: 0 }}</span>
+        </div>
+        <div class="frm-stat">
+          <span class="frm-stat__label"><i class="fa-solid fa-comment"></i> Yanıt</span>
+          <span class="frm-stat__value">{{ forumTopic.replyCount | default: 0 }}</span>
+        </div>
+        <div class="frm-stat">
+          <span class="frm-stat__label"><i class="fa-solid fa-heart"></i> Beğeni</span>
+          <span class="frm-stat__value">{{ forumTopic.likeCount | default: 0 }}</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script type="module">
+  import { createEditor, FORMAT_TEXT_COMMAND, FORMAT_ELEMENT_COMMAND } from 'https://esm.sh/lexical@0.14.5';
+  import { registerRichText } from 'https://esm.sh/@lexical/rich-text@0.14.5';
+
+  window.lexicalContentJSON = null;
+
+  const myTheme = {
+    text: {
+      bold: 'editor-text-bold',
+      italic: 'editor-text-italic',
+      underline: 'editor-text-underline',
+      strikethrough: 'editor-text-strikethrough',
+      underlineStrikethrough: 'editor-text-underlineStrikethrough',
+    },
+  };
+
+  const config = {
+    namespace: 'ForumReply',
+    theme: myTheme,
+    onError: (error) => {
+      console.error('Lexical Hatası:', error);
+    },
+  };
+
+  const editor = createEditor(config);
+  const editorElement = document.getElementById('lexical-editor');
+
+  if (editorElement) {
+    editor.setRootElement(editorElement);
+
+    // Kayıt
+    registerRichText(editor);
+
+    // Toolbars
+    document.getElementById('bold-btn')?.addEventListener('mousedown', (e) => {
+      e.preventDefault();
+      editor.dispatchCommand(FORMAT_TEXT_COMMAND, 'bold');
+    });
+    document.getElementById('italic-btn')?.addEventListener('mousedown', (e) => {
+      e.preventDefault();
+      editor.dispatchCommand(FORMAT_TEXT_COMMAND, 'italic');
+    });
+    document.getElementById('underline-btn')?.addEventListener('mousedown', (e) => {
+      e.preventDefault();
+      editor.dispatchCommand(FORMAT_TEXT_COMMAND, 'underline');
+    });
+    document.getElementById('strike-btn')?.addEventListener('mousedown', (e) => {
+      e.preventDefault();
+      editor.dispatchCommand(FORMAT_TEXT_COMMAND, 'strikethrough');
+    });
+
+    document.getElementById('left-btn')?.addEventListener('mousedown', (e) => {
+      e.preventDefault();
+      editor.dispatchCommand(FORMAT_ELEMENT_COMMAND, 'left');
+    });
+    document.getElementById('center-btn')?.addEventListener('mousedown', (e) => {
+      e.preventDefault();
+      editor.dispatchCommand(FORMAT_ELEMENT_COMMAND, 'center');
+    });
+    document.getElementById('right-btn')?.addEventListener('mousedown', (e) => {
+      e.preventDefault();
+      editor.dispatchCommand(FORMAT_ELEMENT_COMMAND, 'right');
+    });
+
+    editor.registerUpdateListener(({ editorState }) => {
+      editorState.read(() => {
+        window.lexicalContentJSON = editorState.toJSON();
+      });
+    });
+
+    document.getElementById('replyForm')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      if (!window.lexicalContentJSON || !window.lexicalContentJSON.root.children.length) {
+        window.showToast?.('Lütfen bir mesaj girin.', 'error');
+        return;
+      }
+
+      const btn = e.target.querySelector('button[type="submit"]');
+      const originalText = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '<span class="frm-loading"><i class="fa-solid fa-spinner fa-spin"></i> Gönderiliyor...</span>';
+
+      const topicId = '{{ forumTopic.id }}';
+
+      try {
+        const res = await fetch(`/api/storefront/v1/forum/topic/${topicId}/message`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ content: window.lexicalContentJSON }),
+        });
+        const result = await res.json();
+
+        if (result.success || res.ok) {
+          window.showToast?.('Cevabınız gönderildi!', 'success');
+          window.location.reload();
+        } else {
+          window.showToast?.(result.message || 'Bir hata oluştu.', 'error');
+          btn.disabled = false;
+          btn.innerHTML = originalText;
+        }
+      } catch (err) {
+        window.showToast?.('Bağlantı hatası.', 'error');
+        btn.disabled = false;
+        btn.innerHTML = originalText;
+      }
+    });
+  }
+</script>
+
+{% schema %}
+{
+  "name": "forum / topic"
+}
+{% endschema %}

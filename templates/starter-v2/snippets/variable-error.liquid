@@ -1,0 +1,16 @@
+{%- comment -%}
+  Text of a product variable problem (#689) for a reason the server reports (cart item.variable_issues[].reason).
+  Usage: {% render 'variable-error', reason: issue.reason %}. assets/theme.js uses the same texts (theme-strings).
+{%- endcomment -%}
+{%- case reason -%}
+  {%- when 'required' -%}{{ 'product.variables.errors.required' | t }}
+  {%- when 'unknown' -%}{{ 'product.variables.errors.unknown' | t }}
+  {%- when 'pattern' -%}{{ 'product.variables.errors.pattern' | t }}
+  {%- when 'unsafe' -%}{{ 'product.variables.errors.unsafe' | t }}
+  {%- when 'too_short' -%}{{ 'product.variables.errors.too_short' | t }}
+  {%- when 'too_long' -%}{{ 'product.variables.errors.too_long' | t }}
+  {%- when 'too_small' -%}{{ 'product.variables.errors.too_small' | t }}
+  {%- when 'too_large' -%}{{ 'product.variables.errors.too_large' | t }}
+  {%- when 'option' -%}{{ 'product.variables.errors.option' | t }}
+  {%- else -%}{{ 'product.variables.errors.type' | t }}
+{%- endcase -%}

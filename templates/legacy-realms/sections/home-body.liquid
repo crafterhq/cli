@@ -1,0 +1,1258 @@
+<div id="main-content" class="max-w-[1360px] mx-auto px-4 sm:px-6 py-14 scroll-mt-20">
+{% for block in section.blocks %}{% if block.type == 'stats-strip' %}
+    {% if settings.home.show_stats_strip != false %}
+      <!-- 2.0 CANLI İSTATİSTİKLER ŞERİDİ (GRAND SERVER METRICS STRIP) -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
+        <div class="realm-card p-4 sm:p-5 flex items-center gap-4 border-white/10 hover:border-indigo-500/30">
+          <div class="w-12 h-12 rounded-2xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center text-xl shrink-0">
+            <i class="fa-solid fa-users"></i>
+          </div>
+          <div>
+            <div class="text-[10px] font-mono text-gray-400 uppercase tracking-widest font-bold">Toplam Savaşçı</div>
+            <div class="text-xl sm:text-2xl font-black text-white font-mono mt-0.5">
+              {{ stats.totalUsers | default: 0 }}
+            </div>
+          </div>
+        </div>
+
+        <div class="realm-card p-4 sm:p-5 flex items-center gap-4 border-white/10 hover:border-emerald-500/30">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-xl shrink-0">
+            <i class="fa-solid fa-signal"></i>
+          </div>
+          <div>
+            <div class="text-[10px] font-mono text-gray-400 uppercase tracking-widest font-bold">Canlı Oyuncu</div>
+            <div class="text-xl sm:text-2xl font-black text-emerald-400 font-mono mt-0.5 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span class="server-online-count">{{ statistics.onlinePlayers | default: 0 }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="realm-card p-4 sm:p-5 flex items-center gap-4 border-white/10 hover:border-amber-500/30">
+          <div class="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-xl shrink-0">
+            <i class="fa-solid fa-hourglass-half"></i>
+          </div>
+          <div>
+            <div class="text-[10px] font-mono text-gray-400 uppercase tracking-widest font-bold">Toplam Oynama</div>
+            <div class="text-xl sm:text-2xl font-black text-amber-400 font-mono mt-0.5">
+              {{ stats.playTime.allTime | default: 0 }} Saat
+            </div>
+          </div>
+        </div>
+
+        <div class="realm-card p-4 sm:p-5 flex items-center gap-4 border-white/10 hover:border-[#5865F2]/30">
+          <div class="w-12 h-12 rounded-2xl bg-[#5865F2]/15 text-[#5865F2] flex items-center justify-center text-xl shrink-0">
+            <i class="fa-brands fa-discord"></i>
+          </div>
+          <div>
+            <div class="text-[10px] font-mono text-gray-400 uppercase tracking-widest font-bold">Discord Loncası</div>
+            <div class="text-xl sm:text-2xl font-black text-white font-mono mt-0.5 discord-live-count discord-online-count">
+              0 Çevrimiçi
+            </div>
+          </div>
+        </div>
+      </div>
+    {% endif %}
+{% endif %}{% endfor %}
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<div class="lg:col-span-8 space-y-14">
+{% for block in section.blocks %}{% case block.type %}
+{% when 'game-modes' %}
+        {% if settings.home.show_game_modes != false and servers and servers.size > 0 %}
+          <section>
+            <div class="flex items-center justify-between mb-6">
+              <div>
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-mono font-bold uppercase tracking-wider mb-2">
+                  <i class="fa-solid fa-earth-americas text-[10px]"></i>
+                  Oyun Evrenleri
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-black text-white font-heading tracking-wide uppercase">
+                  {{ block.settings.title | default: settings.home.game_modes_title | default: 'Realm Dünyaları' }}
+                </h2>
+              </div>
+              <a
+                href="/store"
+                class="text-xs font-bold font-mono text-indigo-400 hover:text-indigo-300 flex items-center gap-1 group"
+              >
+                <span>Tüm Dünyalar</span>
+                <i class="fa-solid fa-arrow-right text-[10px] group-hover:translate-x-1 transition-transform"></i>
+              </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              {% for server in servers %}
+                <a
+                  href="/store/{{ server.slug }}"
+                  class="realm-card group relative h-[220px] rounded-3xl overflow-hidden block border border-white/10 hover:border-indigo-500/50 shadow-xl"
+                >
+                  {% if server.image != blank %}
+                    <img
+                      src="{{ server.image }}"
+                      alt="{{ server.name }}"
+                      class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                    >
+                  {% else %}
+                    <div class="absolute inset-0 w-full h-full bg-gradient-to-br from-[#101524] to-[#07090e]"></div>
+                  {% endif %}
+
+                  <div
+                    class="absolute inset-0 bg-gradient-to-t from-[#07090e] via-[#07090e]/75 to-transparent group-hover:via-[#07090e]/65 transition-all"
+                  ></div>
+
+                  <div class="relative z-10 w-full h-full flex flex-col justify-between p-6">
+                    <div class="flex items-center justify-between">
+                      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/10 text-[10px] font-extrabold uppercase tracking-widest text-indigo-400 font-mono">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                        Aktif Dünya
+                      </span>
+                      <span class="w-8 h-8 rounded-xl bg-white/10 text-white flex items-center justify-center text-xs group-hover:bg-indigo-600 transition-colors">
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                      </span>
+                    </div>
+
+                    <div>
+                      <h3 class="text-2xl font-black text-white font-heading tracking-wide group-hover:text-indigo-300 transition-colors drop-shadow-md mb-2">
+                        {{ server.name }}
+                      </h3>
+                      <div class="flex items-center justify-between text-xs font-mono text-gray-400">
+                        <span class="text-emerald-400 font-bold flex items-center gap-1">
+                          <i class="fa-solid fa-shield text-[10px]"></i> Özel Eşyalar
+                        </span>
+                        <span class="text-indigo-400 font-bold group-hover:translate-x-1 transition-transform flex items-center gap-1">
+                          Mağazaya Git <i class="fa-solid fa-chevron-right text-[9px]"></i>
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </a>
+              {% endfor %}
+            </div>
+          </section>
+        {% endif %}
+{% when 'featured-products' %}
+        {% if settings.home.show_featured_products != false and category_products and category_products.size > 0 %}
+          <section>
+            <div class="flex items-center justify-between mb-6">
+              <div>
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-mono font-bold uppercase tracking-wider mb-2">
+                  <i class="fa-solid fa-wand-magic-sparkles text-[10px]"></i>
+                  Büyülü Paketler
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-black text-white font-heading tracking-wide uppercase">
+                  {{ block.settings.title | default: settings.home.featured_products_title | default: 'Sezon Cephaneliği' }}
+                </h2>
+              </div>
+              <a
+                href="/store"
+                class="text-xs font-bold font-mono text-amber-400 hover:text-amber-300 flex items-center gap-1 group"
+              >
+                <span>Mağazaya Git</span>
+                <i class="fa-solid fa-arrow-right text-[10px] group-hover:translate-x-1 transition-transform"></i>
+              </a>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
+              {% for product in category_products limit: 6 %}
+                <div class="realm-card p-4 sm:p-5 group flex flex-col h-full hover:border-amber-500/40">
+                  <!-- Badges -->
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    {% if product.discountValue and product.discountValue > 0 %}
+                      <span class="px-2 py-0.5 rounded-md bg-rose-500 text-white text-[10px] font-mono font-bold">
+                        -%{{ product.discountValue }}
+                      </span>
+                    {% else %}
+                      <span class="px-2 py-0.5 rounded-md bg-white/5 text-gray-400 text-[10px] font-mono font-bold">
+                        PAKET
+                      </span>
+                    {% endif %}
+
+                    {% if product.stock <= 0 %}
+                      <span class="text-[10px] font-mono text-emerald-400 font-bold flex items-center gap-1">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Sınırsız
+                      </span>
+                    {% elsif product.stock <= 10 %}
+                      <span class="text-[10px] font-mono text-amber-400 font-bold flex items-center gap-1">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span> Son
+                        {{ product.stock }}
+                      </span>
+                    {% endif %}
+                  </div>
+
+                  <!-- Product Visual -->
+                  <a
+                    href="/store/{{ product.serverSlug }}/{{ product.categorySlug }}/{{ product.slug }}"
+                    class="w-full aspect-square rounded-2xl bg-white/[0.02] border border-white/5 flex items-center justify-center p-5 mb-4 overflow-hidden group-hover:border-amber-500/30 transition-colors block"
+                  >
+                    {% if product.images and product.images.size > 0 %}
+                      <img
+                        src="{{ product.images[0] }}"
+                        alt="{{ product.name }}"
+                        class="max-w-[85%] max-h-[85%] object-contain group-hover:scale-110 transition-transform duration-500 filter drop-shadow-xl"
+                      >
+                    {% elsif product.image != blank %}
+                      <img
+                        src="{{ product.image }}"
+                        alt="{{ product.name }}"
+                        class="max-w-[85%] max-h-[85%] object-contain group-hover:scale-110 transition-transform duration-500 filter drop-shadow-xl"
+                      >
+                    {% else %}
+                      <i class="fa-solid fa-cube text-5xl text-gray-600"></i>
+                    {% endif %}
+                  </a>
+
+                  <!-- Info -->
+                  <div class="flex flex-col flex-grow">
+                    <a href="/store/{{ product.serverSlug }}/{{ product.categorySlug }}/{{ product.slug }}">
+                      <h3 class="text-base font-extrabold text-white group-hover:text-amber-300 transition-colors line-clamp-1 mb-1">
+                        {{ product.name }}
+                      </h3>
+                    </a>
+                    <div class="text-[11px] text-gray-500 line-clamp-1 mb-4 font-mono">
+                      {{ product.categoryName | default: 'Özel Oyun Paketi' }}
+                    </div>
+
+                    <div class="mt-auto pt-3 border-t border-white/5 flex items-center justify-between">
+                      <div class="flex flex-col">
+                        {% if product.discountValue and product.discountValue > 0 %}
+                          <span class="text-[10px] text-gray-500 line-through font-mono">{{ product.price | money }}</span>
+                          <span class="text-base font-black text-amber-400 font-mono leading-none">
+                            {% if product.discountType == 'percentage' %}
+                              {{- product.price
+                                | times: product.discountValue
+                                | divided_by: 100
+                                | minus: product.price
+                                | abs | money }}
+                            {% else %}
+                              {{ product.price | minus: product.discountValue | money }}
+                            {% endif %}
+                          </span>
+                        {% else %}
+                          <span class="text-base font-black text-amber-400 font-mono leading-none"
+                            >{{ product.price | money -}}
+                          </span>
+                        {% endif %}
+                      </div>
+
+                      <a
+                        href="/store/{{ product.serverSlug }}/{{ product.categorySlug }}/{{ product.slug }}"
+                        class="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs font-mono transition-colors"
+                      >
+                        İncele
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              {% endfor %}
+            </div>
+          </section>
+        {% endif %}
+{% when 'top-supporters' %}
+        {% if settings.home.show_top_supporters != false %}
+          <section class="space-y-6">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-mono font-bold uppercase tracking-wider mb-2">
+                  <i class="fa-solid fa-crown text-[10px]"></i>
+                  Onur Kürsüsü
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-black text-white font-heading tracking-wide uppercase">
+                  {{ block.settings.title | default: settings.home.top_supporters_title | default: 'En Çok Destekleyenler' }}
+                </h2>
+              </div>
+              <span class="text-xs font-mono text-gray-400 bg-white/5 border border-white/10 px-3 py-1.5 rounded-xl font-bold flex items-center gap-2">
+                <i class="fa-solid fa-trophy text-amber-400 text-xs"></i>
+                <span>Ayın Şampiyonları</span>
+              </span>
+            </div>
+
+            <!-- 4. 2. 1. 3. 5. COMPACT PODIUM ARENA -->
+            <div class="realm-card p-4 sm:p-6 bg-gradient-to-b from-[#141208]/60 via-[#0e121b] to-[#07090e] border-amber-500/30 shadow-[0_15px_40px_rgba(0,0,0,0.7)] relative overflow-hidden">
+              <!-- Radiant Background Glows behind #1 -->
+              <div
+                class="absolute top-0 left-1/2 -translate-x-1/2 w-72 h-72 rounded-full bg-amber-500/10 blur-3xl pointer-events-none"
+              ></div>
+
+              {% assign loader1 = stats.topCreditLoaders[0] %}
+              {% assign loader2 = stats.topCreditLoaders[1] %}
+              {% assign loader3 = stats.topCreditLoaders[2] %}
+              {% assign loader4 = stats.topCreditLoaders[3] %}
+              {% assign loader5 = stats.topCreditLoaders[4] %}
+
+              <div class="grid grid-cols-5 gap-1.5 sm:gap-3 items-end pt-4 sm:pt-6">
+                <!-- 4. SIRA (Rank #4) -->
+                <div class="flex flex-col items-center text-center group">
+                  <!-- Character / Skin (Compact) -->
+                  <div class="relative w-10 sm:w-14 h-12 sm:h-14 flex items-center justify-center mb-1.5 group-hover:-translate-y-1 transition-transform duration-300">
+                    <img
+                      src="https://api.mcheads.org/avatar/{{ loader4.username | default: 'Alex' }}/left/120"
+                      onerror="this.onerror=null; this.src='https://mc-heads.net/avatar/{{ loader4.username | default: 'Alex' }}/64';"
+                      alt="{{ loader4.username | default: 'Maceracı' }}"
+                      class="h-full object-contain filter drop-shadow-[0_4px_10px_rgba(0,0,0,0.8)]"
+                      loading="lazy"
+                    >
+                  </div>
+
+                  <!-- Info Plaque -->
+                  <div class="w-full mb-1.5 px-0.5 min-h-[34px] flex flex-col justify-end">
+                    <div class="font-extrabold text-white text-[10px] sm:text-xs truncate font-mono">
+                      {{ loader4.username | default: 'Maceracı #4' }}
+                    </div>
+                    <div class="text-[9px] sm:text-[11px] font-mono font-black text-indigo-300">
+                      {% if loader4.totalAmount %}{{ loader4.totalAmount | money }}{% else %}-- {{ localization.available_currencies.first.symbol }}{% endif %}
+                    </div>
+                  </div>
+
+                  <!-- Pedestal 4 (Height: 48px / sm: 56px) -->
+                  <div class="w-full h-12 sm:h-14 rounded-t-xl bg-gradient-to-t from-slate-900 to-[#151a28] border-t-2 border-x border-indigo-400/30 flex flex-col items-center justify-center p-1 shadow-inner group-hover:border-indigo-400/60 transition-colors">
+                    <div class="w-5 h-5 sm:w-6 sm:h-6 rounded-lg bg-indigo-500/20 border border-indigo-400/40 text-indigo-300 font-mono font-black text-[11px] sm:text-xs flex items-center justify-center shadow">
+                      4
+                    </div>
+                    <span class="text-[8px] font-mono text-gray-500 uppercase mt-0.5 hidden sm:block">Muhafız</span>
+                  </div>
+                </div>
+
+                <!-- 2. SIRA (Rank #2 - GÜMÜŞ) -->
+                <div class="flex flex-col items-center text-center group">
+                  <!-- Character / Skin -->
+                  <div class="relative w-12 sm:w-16 h-14 sm:h-18 flex items-center justify-center mb-1.5 group-hover:-translate-y-1.5 transition-transform duration-300">
+                    <img
+                      src="https://api.mcheads.org/avatar/{{ loader2.username | default: 'Steve' }}/left/120"
+                      onerror="this.onerror=null; this.src='https://mc-heads.net/avatar/{{ loader2.username | default: 'Steve' }}/80';"
+                      alt="{{ loader2.username | default: 'Gümüş Şampiyon' }}"
+                      class="h-full object-contain filter drop-shadow-[0_6px_14px_rgba(0,0,0,0.9)]"
+                      loading="lazy"
+                    >
+                  </div>
+
+                  <!-- Info Plaque -->
+                  <div class="w-full mb-1.5 px-0.5 min-h-[34px] flex flex-col justify-end">
+                    <div class="font-black text-white text-[11px] sm:text-xs truncate font-mono">
+                      {{ loader2.username | default: 'Gümüş Lider' }}
+                    </div>
+                    <div class="text-[10px] sm:text-xs font-mono font-black text-slate-300">
+                      {% if loader2.totalAmount %}{{ loader2.totalAmount | money }}{% else %}-- {{ localization.available_currencies.first.symbol }}{% endif %}
+                    </div>
+                  </div>
+
+                  <!-- Pedestal 2 (Height: 80px / sm: 96px) -->
+                  <div class="w-full h-20 sm:h-24 rounded-t-xl bg-gradient-to-t from-slate-900 via-[#1a2130] to-slate-700/30 border-t-2 border-x border-slate-300/50 flex flex-col items-center justify-center p-1 shadow-[0_0_15px_rgba(203,213,225,0.15)] group-hover:border-slate-300 transition-colors">
+                    <div class="w-6 h-6 sm:w-7 sm:h-7 rounded-xl bg-slate-200 text-gray-950 font-mono font-black text-xs sm:text-sm flex items-center justify-center shadow">
+                      2
+                    </div>
+                    <span class="text-[9px] font-mono text-slate-300 font-bold uppercase mt-0.5 hidden sm:block"
+                      >Gümüş</span
+                    >
+                  </div>
+                </div>
+
+                <!-- 1. SIRA (Rank #1 - ALTIN ŞAMPİYON - EN YÜKSEK ZİRVE) -->
+                <div class="flex flex-col items-center text-center group relative z-10">
+                  <!-- Floating Crown -->
+                  <div class="text-amber-400 text-base sm:text-xl animate-bounce mb-1">
+                    <i class="fa-solid fa-crown drop-shadow-[0_0_10px_rgba(245,158,11,0.9)]"></i>
+                  </div>
+
+                  <!-- Character / Skin with Radiant Ring -->
+                  <div class="relative w-14 sm:w-20 h-18 sm:h-24 flex items-center justify-center mb-1.5 group-hover:-translate-y-2 transition-transform duration-300">
+                    <div class="absolute inset-0 bg-amber-400/25 rounded-full blur-md animate-pulse"></div>
+                    <img
+                      src="https://api.mcheads.org/avatar/{{ loader1.username | default: 'Notch' }}/left/140"
+                      onerror="this.onerror=null; this.src='https://mc-heads.net/avatar/{{ loader1.username | default: 'Notch' }}/100';"
+                      alt="{{ loader1.username | default: 'Altın Şampiyon' }}"
+                      class="h-full object-contain relative z-10 filter drop-shadow-[0_8px_18px_rgba(245,158,11,0.6)] group-hover:scale-105 transition-transform"
+                      loading="lazy"
+                    >
+                  </div>
+
+                  <!-- Info Plaque -->
+                  <div class="w-full mb-1.5 px-0.5 min-h-[34px] flex flex-col justify-end">
+                    <div class="font-black text-amber-300 text-xs sm:text-sm truncate font-mono drop-shadow">
+                      {{ loader1.username | default: 'Altın Kral' }}
+                    </div>
+                    <div class="text-[11px] sm:text-sm font-mono font-black text-amber-400">
+                      {% if loader1.totalAmount %}{{ loader1.totalAmount | money }}{% else %}-- {{ localization.available_currencies.first.symbol }}{% endif %}
+                    </div>
+                  </div>
+
+                  <!-- Pedestal 1 (Height: 112px / sm: 144px - ZİRVE) -->
+                  <div class="w-full h-28 sm:h-36 rounded-t-2xl bg-gradient-to-t from-[#1b1506] via-[#2c1d07] to-amber-500/35 border-t-2 border-x-2 border-amber-400/90 flex flex-col items-center justify-center p-1.5 shadow-[0_0_25px_rgba(245,158,11,0.4)] group-hover:border-amber-300 transition-colors">
+                    <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-gradient-to-br from-amber-300 to-yellow-500 text-gray-950 font-mono font-black text-xs sm:text-sm flex items-center justify-center shadow-[0_0_15px_rgba(245,158,11,0.8)] border border-amber-200">
+                      1
+                    </div>
+                    <span class="text-[9px] sm:text-[10px] font-mono text-amber-300 font-black uppercase mt-1 tracking-wider"
+                      >ŞAMPİYON</span
+                    >
+                  </div>
+                </div>
+
+                <!-- 3. SIRA (Rank #3 - BRONZ) -->
+                <div class="flex flex-col items-center text-center group">
+                  <!-- Character / Skin -->
+                  <div class="relative w-12 sm:w-16 h-14 sm:h-18 flex items-center justify-center mb-1.5 group-hover:-translate-y-1.5 transition-transform duration-300">
+                    <img
+                      src="https://api.mcheads.org/avatar/{{ loader3.username | default: 'Dinnerbone' }}/left/120"
+                      onerror="this.onerror=null; this.src='https://mc-heads.net/avatar/{{ loader3.username | default: 'Dinnerbone' }}/80';"
+                      alt="{{ loader3.username | default: 'Bronz Şampiyon' }}"
+                      class="h-full object-contain filter drop-shadow-[0_6px_14px_rgba(0,0,0,0.9)]"
+                      loading="lazy"
+                    >
+                  </div>
+
+                  <!-- Info Plaque -->
+                  <div class="w-full mb-1.5 px-0.5 min-h-[34px] flex flex-col justify-end">
+                    <div class="font-black text-white text-[11px] sm:text-xs truncate font-mono">
+                      {{ loader3.username | default: 'Bronz Lider' }}
+                    </div>
+                    <div class="text-[10px] sm:text-xs font-mono font-black text-amber-600">
+                      {% if loader3.totalAmount %}{{ loader3.totalAmount | money }}{% else %}-- {{ localization.available_currencies.first.symbol }}{% endif %}
+                    </div>
+                  </div>
+
+                  <!-- Pedestal 3 (Height: 64px / sm: 80px) -->
+                  <div class="w-full h-16 sm:h-20 rounded-t-xl bg-gradient-to-t from-slate-900 via-[#23150f] to-amber-900/30 border-t-2 border-x border-amber-600/50 flex flex-col items-center justify-center p-1 shadow-[0_0_15px_rgba(217,119,6,0.15)] group-hover:border-amber-500 transition-colors">
+                    <div class="w-6 h-6 sm:w-7 sm:h-7 rounded-xl bg-amber-700 text-amber-100 font-mono font-black text-xs sm:text-sm flex items-center justify-center shadow border border-amber-600">
+                      3
+                    </div>
+                    <span class="text-[9px] font-mono text-amber-400 font-bold uppercase mt-0.5 hidden sm:block"
+                      >Bronz</span
+                    >
+                  </div>
+                </div>
+
+                <!-- 5. SIRA (Rank #5) -->
+                <div class="flex flex-col items-center text-center group">
+                  <!-- Character / Skin -->
+                  <div class="relative w-10 sm:w-14 h-12 sm:h-14 flex items-center justify-center mb-1.5 group-hover:-translate-y-1 transition-transform duration-300">
+                    <img
+                      src="https://api.mcheads.org/avatar/{{ loader5.username | default: 'Jeb_' }}/left/120"
+                      onerror="this.onerror=null; this.src='https://mc-heads.net/avatar/{{ loader5.username | default: 'Jeb_' }}/64';"
+                      alt="{{ loader5.username | default: 'Maceracı' }}"
+                      class="h-full object-contain filter drop-shadow-[0_4px_10px_rgba(0,0,0,0.8)]"
+                      loading="lazy"
+                    >
+                  </div>
+
+                  <!-- Info Plaque -->
+                  <div class="w-full mb-1.5 px-0.5 min-h-[34px] flex flex-col justify-end">
+                    <div class="font-extrabold text-white text-[10px] sm:text-xs truncate font-mono">
+                      {{ loader5.username | default: 'Maceracı #5' }}
+                    </div>
+                    <div class="text-[9px] sm:text-[11px] font-mono font-black text-indigo-300">
+                      {% if loader5.totalAmount %}{{ loader5.totalAmount | money }}{% else %}-- {{ localization.available_currencies.first.symbol }}{% endif %}
+                    </div>
+                  </div>
+
+                  <!-- Pedestal 5 (Height: 32px / sm: 40px) -->
+                  <div class="w-full h-8 sm:h-10 rounded-t-xl bg-gradient-to-t from-slate-900 to-[#121622] border-t-2 border-x border-slate-700/40 flex flex-col items-center justify-center p-1 shadow-inner group-hover:border-slate-500 transition-colors">
+                    <div class="w-5 h-5 sm:w-6 sm:h-6 rounded-lg bg-white/10 border border-white/20 text-gray-300 font-mono font-black text-[11px] sm:text-xs flex items-center justify-center shadow">
+                      5
+                    </div>
+                    <span class="text-[8px] font-mono text-gray-500 uppercase mt-0.5 hidden sm:block">Savaşçı</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        {% endif %}
+{% when 'recent-signups' %}
+        {% if settings.home.show_recent_signups != false %}
+          <section>
+            <div class="flex items-center justify-between mb-6">
+              <div>
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-mono font-bold uppercase tracking-wider mb-2">
+                  <i class="fa-solid fa-user-plus text-[10px]"></i>
+                  Yeni Maceracılar
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-black text-white font-heading tracking-wide uppercase">
+                  {{ block.settings.title | default: settings.home.recent_signups_title | default: 'Son Kayıt Olanlar' }}
+                </h2>
+              </div>
+              <span class="text-xs font-mono text-gray-400 bg-white/5 border border-white/10 px-3 py-1.5 rounded-xl font-bold flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>Canlı Katılımlar</span>
+              </span>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+              {% assign recentUsers = stats.latest.signups
+                | default: stats.latest.registers
+                | default: stats.latest.users
+                | default: statistics.latestRegisters
+                | default: statistics.latestUsers
+              %}
+              {% if recentUsers and recentUsers.size > 0 %}
+                {% for user in recentUsers limit: 4 %}
+                  <div class="realm-card p-4 flex flex-col items-center text-center group relative overflow-hidden hover:border-emerald-500/40 transition-all">
+                    <div class="absolute top-2 right-2 px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 text-[10px] font-mono font-extrabold uppercase">
+                      Yeni
+                    </div>
+
+                    <!-- 3D Skin Rendering -->
+                    <div class="w-20 h-24 sm:w-24 sm:h-28 flex items-center justify-center my-2 relative">
+                      <div
+                        class="absolute inset-0 bg-emerald-500/10 rounded-full blur-xl group-hover:bg-emerald-500/20 transition-all"
+                      ></div>
+                      <img
+                        src="https://api.mcheads.org/avatar/{{ user.username }}/left/160"
+                        onerror="this.onerror=null; this.src='https://mc-heads.net/avatar/{{ user.username }}/80';"
+                        alt="{{ user.username }}"
+                        class="h-full object-contain relative z-10 filter drop-shadow-[0_10px_15px_rgba(0,0,0,0.8)] group-hover:scale-110 transition-transform duration-500"
+                        loading="lazy"
+                      >
+                    </div>
+
+                    <div class="w-full pt-2 border-t border-white/5">
+                      <div class="font-extrabold text-white text-xs sm:text-sm font-mono truncate group-hover:text-emerald-300 transition-colors">
+                        {{ user.username }}
+                      </div>
+                      <div class="text-[10px] font-mono text-gray-400 mt-0.5">
+                        {% if user.createdAt -%}
+                          {{- user.createdAt | date: '%d.%m %H:%M' -}}
+                        {%- else -%}
+                          Aramıza Katıldı
+                        {%- endif %}
+                      </div>
+                    </div>
+                  </div>
+                {% endfor %}
+              {% else %}
+                <!-- Fallback demo adventurer cards -->
+                <div class="realm-card p-4 flex flex-col items-center text-center group relative overflow-hidden hover:border-emerald-500/40">
+                  <div class="absolute top-2 right-2 px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 text-[10px] font-mono font-extrabold">
+                    Yeni
+                  </div>
+                  <img
+                    src="https://api.mcheads.org/avatar/Alex/left/160"
+                    class="h-24 object-contain my-2 filter drop-shadow group-hover:scale-110 transition-transform"
+                    alt="Alex"
+                  >
+                  <div class="w-full pt-2 border-t border-white/5">
+                    <div class="font-extrabold text-white text-xs font-mono">Alex</div>
+                    <div class="text-[10px] font-mono text-gray-400 mt-0.5">Yeni Maceracı</div>
+                  </div>
+                </div>
+                <div class="realm-card p-4 flex flex-col items-center text-center group relative overflow-hidden hover:border-emerald-500/40">
+                  <div class="absolute top-2 right-2 px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 text-[10px] font-mono font-extrabold">
+                    Yeni
+                  </div>
+                  <img
+                    src="https://api.mcheads.org/avatar/Steve/left/160"
+                    class="h-24 object-contain my-2 filter drop-shadow group-hover:scale-110 transition-transform"
+                    alt="Steve"
+                  >
+                  <div class="w-full pt-2 border-t border-white/5">
+                    <div class="font-extrabold text-white text-xs font-mono">Steve</div>
+                    <div class="text-[10px] font-mono text-gray-400 mt-0.5">Yeni Maceracı</div>
+                  </div>
+                </div>
+                <div class="realm-card p-4 flex flex-col items-center text-center group relative overflow-hidden hover:border-emerald-500/40">
+                  <div class="absolute top-2 right-2 px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 text-[10px] font-mono font-extrabold">
+                    Yeni
+                  </div>
+                  <img
+                    src="https://api.mcheads.org/avatar/Notch/left/160"
+                    class="h-24 object-contain my-2 filter drop-shadow group-hover:scale-110 transition-transform"
+                    alt="Notch"
+                  >
+                  <div class="w-full pt-2 border-t border-white/5">
+                    <div class="font-extrabold text-white text-xs font-mono">Notch</div>
+                    <div class="text-[10px] font-mono text-gray-400 mt-0.5">Yeni Maceracı</div>
+                  </div>
+                </div>
+                <div class="realm-card p-4 flex flex-col items-center text-center group relative overflow-hidden hover:border-emerald-500/40">
+                  <div class="absolute top-2 right-2 px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 text-[10px] font-mono font-extrabold">
+                    Yeni
+                  </div>
+                  <img
+                    src="https://api.mcheads.org/avatar/Dinnerbone/left/160"
+                    class="h-24 object-contain my-2 filter drop-shadow group-hover:scale-110 transition-transform"
+                    alt="Dinnerbone"
+                  >
+                  <div class="w-full pt-2 border-t border-white/5">
+                    <div class="font-extrabold text-white text-xs font-mono">Dinnerbone</div>
+                    <div class="text-[10px] font-mono text-gray-400 mt-0.5">Yeni Maceracı</div>
+                  </div>
+                </div>
+              {% endif %}
+            </div>
+          </section>
+        {% endif %}
+{% when 'news' %}
+        {% if settings.home.show_news != false %}
+          <section>
+            <div class="flex items-center justify-between mb-6">
+              <div>
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-mono font-bold uppercase tracking-wider mb-2">
+                  <i class="fa-solid fa-newspaper text-[10px]"></i>
+                  Bülten & Duyurular
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-black text-white font-heading tracking-wide uppercase">
+                  {{ block.settings.title | default: settings.home.news_title | default: 'Realm Günlükleri' }}
+                </h2>
+              </div>
+              <a
+                href="/posts"
+                class="text-xs font-bold font-mono text-cyan-400 hover:text-cyan-300 flex items-center gap-1 group"
+              >
+                <span>Tüm Yazılar</span>
+                <i class="fa-solid fa-arrow-right text-[10px] group-hover:translate-x-1 transition-transform"></i>
+              </a>
+            </div>
+
+            <div class="space-y-5">
+              {% if posts.size > 0 %}
+                <!-- Öne Çıkan Ana Haber -->
+                {% assign heroPost = posts[0] %}
+                <div class="realm-card group overflow-hidden flex flex-col sm:flex-row hover:border-cyan-500/40">
+                  <a
+                    href="/posts/{{ heroPost.slug }}"
+                    class="sm:w-2/5 h-48 sm:h-auto overflow-hidden relative block shrink-0"
+                  >
+                    <img
+                      src="{% if heroPost.featuredImage != blank %}{{ heroPost.featuredImage }}{% else %}data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 9'%3E%3Crect width='16' height='9' fill='%23e5e7eb'/%3E%3C/svg%3E{% endif %}"
+                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                      alt="{{ heroPost.title }}"
+                    >
+                    <div
+                      class="absolute inset-0 bg-gradient-to-t sm:bg-gradient-to-r from-transparent to-[#0e121b]/80"
+                    ></div>
+                  </a>
+
+                  <div class="p-5 sm:p-6 flex flex-col justify-between flex-grow">
+                    <div>
+                      <div class="flex items-center gap-2 text-[11px] font-mono text-gray-400 mb-2">
+                        <span class="text-cyan-400 font-bold uppercase">
+                          {{- heroPost.author.username | default: heroPost.authorName | default: shop.name -}}
+                        </span>
+                        <span>&bull;</span>
+                        <span>{{ heroPost.createdAt | date: '%d.%m.%Y' }}</span>
+                      </div>
+
+                      <a href="/posts/{{ heroPost.slug }}">
+                        <h3 class="text-lg sm:text-xl font-black text-white group-hover:text-cyan-300 transition-colors mb-2">
+                          {{ heroPost.title }}
+                        </h3>
+                      </a>
+
+                      <p class="text-xs text-gray-400 line-clamp-2 leading-relaxed mb-4">
+                        {% if heroPost.metaDescription != blank %}
+                          {{ heroPost.metaDescription }}
+                        {% else %}
+                          {{
+                            heroPost.content
+                            | lexical_text
+                            | truncate: 140
+                            | default: 'Detayları okumak için tıklayın...'
+                          }}
+                        {% endif %}
+                      </p>
+                    </div>
+
+                    <div class="pt-3 border-t border-white/5 flex items-center justify-between text-xs text-gray-400 font-mono">
+                      <span class="flex items-center gap-2 text-[11px]">
+                        <i class="fa-regular fa-eye"></i> {{ heroPost.viewCount | default: 0 }} görüntüleme
+                      </span>
+                      <a
+                        href="/posts/{{ heroPost.slug }}"
+                        class="text-cyan-400 font-bold flex items-center gap-1 group-hover:translate-x-1 transition-transform"
+                      >
+                        <span>Devamını Oku</span>
+                        <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- İkincil Haberler -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {% for post in posts offset: 1 limit: 2 %}
+                    <a
+                      href="/posts/{{ post.slug }}"
+                      class="realm-card p-4 flex gap-3.5 group hover:border-indigo-500/40 block"
+                    >
+                      <div class="w-20 h-20 rounded-xl overflow-hidden bg-black/40 shrink-0 relative">
+                        <img
+                          src="{% if post.featuredImage != blank %}{{ post.featuredImage }}{% else %}data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 9'%3E%3Crect width='16' height='9' fill='%23e5e7eb'/%3E%3C/svg%3E{% endif %}"
+                          class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                          alt="{{ post.title }}"
+                        >
+                      </div>
+                      <div class="flex flex-col justify-center min-w-0 flex-grow">
+                        <div class="text-[10px] font-mono text-gray-400 mb-1">
+                          {{ post.createdAt | date: '%d.%m.%Y' }}
+                        </div>
+                        <h4 class="text-xs sm:text-sm font-extrabold text-white group-hover:text-indigo-300 transition-colors line-clamp-2 leading-snug">
+                          {{ post.title }}
+                        </h4>
+                        <div class="text-[11px] font-mono text-indigo-400 font-bold flex items-center gap-1 mt-auto pt-1">
+                          <span>İncele</span>
+                          <i class="fa-solid fa-chevron-right text-[8px]"></i>
+                        </div>
+                      </div>
+                    </a>
+                  {% endfor %}
+                </div>
+              {% else %}
+                <div class="realm-card p-8 text-center text-xs font-mono text-gray-500">
+                  Henüz yayınlanmış bülten bulunmuyor.
+                </div>
+              {% endif %}
+            </div>
+          </section>
+        {% endif %}
+{% when 'features' %}
+        {% if settings.home.show_features != false %}
+          <section class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+            <div class="realm-card p-5 group hover:border-indigo-500/40">
+              <div class="w-10 h-10 rounded-xl bg-indigo-500/15 border border-indigo-500/30 text-indigo-400 flex items-center justify-center text-lg mb-3">
+                <i class="fa-solid fa-scale-balanced"></i>
+              </div>
+              <h4 class="text-sm font-black text-white font-heading uppercase mb-1">
+                {{ block.settings.title_1 | default: settings.home.feature_1_title | default: 'Adil & Dengeli Ekonomi' }}
+              </h4>
+              <p class="text-xs text-gray-400 leading-relaxed">
+                {{
+                  block.settings.description_1 | default: settings.home.feature_1_desc
+                  | default: 'Pay-to-Win yok. Emek ve ticaret ile herkes zirveye çıkabilir.'
+                }}
+              </p>
+            </div>
+
+            <div class="realm-card p-5 group hover:border-cyan-500/40">
+              <div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 flex items-center justify-center text-lg mb-3">
+                <i class="fa-solid fa-bolt-lightning"></i>
+              </div>
+              <h4 class="text-sm font-black text-white font-heading uppercase mb-1">
+                {{ block.settings.title_2 | default: settings.home.feature_2_title | default: 'Düşük Ping & 0 Gecikme' }}
+              </h4>
+              <p class="text-xs text-gray-400 leading-relaxed">
+                {{
+                  block.settings.description_2 | default: settings.home.feature_2_desc
+                  | default: 'Yüksek performanslı altyapı ve optimize edilmiş akıcı PvP deneyimi.'
+                }}
+              </p>
+            </div>
+          </section>
+        {% endif %}
+{% endcase %}{% endfor %}
+</div>
+
+<aside class="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
+{% for block in section.blocks %}{% case block.type %}
+{% when 'user-cockpit' %}
+        {% if settings.home.show_user_cockpit != false %}
+          <div class="realm-card p-5 border-white/15 bg-gradient-to-b from-[#111625] to-[#0e121b]">
+            {% if customer %}
+              <!-- Giriş Yapmış Kullanıcı -->
+              <div class="flex items-center gap-3 pb-4 mb-4 border-b border-white/10">
+                <img
+                  src="https://mc-heads.net/avatar/{{ customer.username }}/56"
+                  class="w-12 h-12 rounded-2xl border-2 border-indigo-500/40 shadow-lg bg-gray-900"
+                  alt="{{ customer.username }}"
+                >
+                <div class="overflow-hidden flex-grow">
+                  <div class="font-black text-white truncate text-base">{{ customer.username }}</div>
+                  <div class="inline-flex items-center gap-1.5 mt-0.5 px-2.5 py-0.5 rounded-md bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-mono font-black">
+                    <i class="fa-solid fa-coins text-[10px]"></i> {{ customer.balance | default: '0' | store_money }} Kredi
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2 mb-4 font-mono text-xs">
+                <a
+                  href="/wallet"
+                  class="flex flex-col items-center justify-center p-2.5 rounded-xl bg-white/[0.04] hover:bg-indigo-600/20 border border-white/10 hover:border-indigo-500/40 text-gray-200 hover:text-white transition-all"
+                >
+                  <i class="fa-solid fa-credit-card text-indigo-400 mb-1"></i>
+                  <span>Kredi Satın Al</span>
+                </a>
+                <a
+                  href="/chest"
+                  class="flex flex-col items-center justify-center p-2.5 rounded-xl bg-white/[0.04] hover:bg-amber-600/20 border border-white/10 hover:border-amber-500/40 text-gray-200 hover:text-white transition-all"
+                >
+                  <i class="fa-solid fa-box-open text-amber-400 mb-1"></i>
+                  <span>Sandığım</span>
+                </a>
+              </div>
+
+              <div class="space-y-1.5">
+                <a
+                  href="/profile"
+                  class="w-full flex items-center justify-between py-2 px-3 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] text-xs font-bold text-gray-300 hover:text-white transition-colors"
+                >
+                  <span class="flex items-center gap-2"
+                    ><i class="fa-solid fa-user-shield text-indigo-400"></i> Profil Sayfası</span
+                  >
+                  <i class="fa-solid fa-chevron-right text-[10px] text-gray-500"></i>
+                </a>
+                <button
+                  onclick="logoutAccount()"
+                  class="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-xl hover:bg-rose-500/15 text-rose-400 text-xs font-bold transition-all"
+                >
+                  <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                  <span>Çıkış Yap</span>
+                </button>
+              </div>
+            {% else %}
+              <!-- Ziyaretçi: Hızlı Giriş & Kayıt -->
+              <div class="text-center pb-4 mb-4 border-b border-white/10">
+                <div class="w-12 h-12 rounded-2xl bg-indigo-500/15 border border-indigo-500/30 text-indigo-400 flex items-center justify-center text-xl mx-auto mb-2.5 shadow-md">
+                  <i class="fa-solid fa-user-lock"></i>
+                </div>
+                <h3 class="text-base font-black text-white font-heading uppercase">Topluluğa Katıl</h3>
+                <p class="text-xs text-gray-400 mt-1">Özel paketler ve indirimler için hesabına giriş yap.</p>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <a
+                  href="/auth/sign-in"
+                  class="py-2.5 px-3 rounded-xl bg-white/5 hover:bg-white/10 text-white text-center text-xs font-mono font-bold border border-white/10 transition-colors"
+                >
+                  Giriş Yap
+                </a>
+                <a
+                  href="/auth/sign-up"
+                  class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-500 hover:to-indigo-600 text-white text-center text-xs font-bold shadow-md transition-all"
+                >
+                  Kayıt Ol
+                </a>
+              </div>
+            {% endif %}
+          </div>
+        {% endif %}
+{% when 'server-status' %}
+        {% if settings.home.show_server_status != false %}
+          <div class="realm-card p-5 border-white/15">
+            <div class="flex items-center justify-between mb-4">
+              <span class="inline-flex items-center gap-2 text-xs font-mono font-bold text-gray-300 uppercase">
+                <span class="live-pulse"></span>
+                Sunucu Durumu
+              </span>
+              <span class="text-emerald-400 text-xs font-mono font-extrabold">ÇEVRİMİÇİ</span>
+            </div>
+
+            <div class="p-3 rounded-2xl bg-black/40 border border-white/10 mb-4 flex items-center justify-between">
+              <div class="font-mono text-xs font-bold text-white tracking-wider">
+                {{ settings.server_ip | default: '' }}
+              </div>
+              <button
+                onclick="copyIp('{{ settings.server_ip | default: '' }}')"
+                class="px-2.5 py-1 rounded-lg bg-indigo-600/30 hover:bg-indigo-600 border border-indigo-500/40 text-indigo-300 hover:text-white text-[11px] font-mono font-bold transition-all cursor-pointer"
+                title="Kopyala"
+              >
+                <i class="fa-regular fa-copy"></i>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between text-xs font-mono text-gray-400">
+              <span>Desteklenen Sürüm:</span>
+              <span class="text-white font-bold">{{ settings.server_version | default: '1.16 - 1.21+' }}</span>
+            </div>
+          </div>
+        {% endif %}
+{% when 'recent-purchases' %}
+        {% if settings.home.show_recent_purchases != false %}
+          <div class="realm-card p-5 border-emerald-500/30 bg-gradient-to-b from-emerald-500/10 via-[#0d1618] to-[#0e121b] shadow-xl">
+            <div class="flex items-center justify-between pb-3.5 mb-3.5 border-b border-white/10">
+              <span class="inline-flex items-center gap-2 text-xs font-mono font-bold text-emerald-400 uppercase tracking-wider">
+                <i class="fa-solid fa-basket-shopping text-[11px]"></i>
+                Son Satın Alımlar
+              </span>
+              <span class="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-md font-bold flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                Canlı Akış
+              </span>
+            </div>
+
+            <div class="space-y-2.5">
+              {% if stats.latest.purchases and stats.latest.purchases.size > 0 %}
+                {% for purchase in stats.latest.purchases limit: 4 %}
+                  <div class="flex items-center gap-3 p-2.5 rounded-xl bg-white/[0.03] border border-white/5 hover:border-emerald-500/30 transition-all group">
+                    <img
+                      src="https://mc-heads.net/avatar/{{ purchase.username }}/36"
+                      class="w-9 h-9 rounded-xl border border-white/10 bg-gray-900 group-hover:scale-105 transition-transform"
+                      alt="{{ purchase.username }}"
+                    >
+                    <div class="flex-grow min-w-0">
+                      <div class="font-extrabold text-white text-xs truncate group-hover:text-emerald-300 transition-colors">
+                        {{ purchase.username }}
+                      </div>
+                      <div class="text-[10px] font-mono text-gray-400 truncate">
+                        {{ purchase.productName | default: 'Özel Paket' }}
+                      </div>
+                    </div>
+                    <div class="text-xs font-mono font-black text-emerald-400 shrink-0">{{ purchase.amount | money }}</div>
+                  </div>
+                {% endfor %}
+              {% else %}
+                <div class="text-center py-6 text-xs font-mono text-gray-500">Henüz satın alım bulunmuyor.</div>
+              {% endif %}
+            </div>
+          </div>
+        {% endif %}
+{% when 'discord-widget' %}
+        {% if settings.home.show_discord_widget != false %}
+          <div class="realm-card p-5 border-[#5865F2]/40 bg-gradient-to-b from-[#5865F2]/10 via-[#0d1222] to-[#0e121b] shadow-xl">
+            <!-- Widget Header -->
+            <div class="flex items-center justify-between pb-3.5 mb-3.5 border-b border-white/10">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-[#5865F2] text-white flex items-center justify-center text-lg shadow-md shrink-0">
+                  <i class="fa-brands fa-discord"></i>
+                </div>
+                <div class="overflow-hidden">
+                  <h4 class="text-xs font-black text-white font-heading uppercase truncate discord-server-name leading-tight">
+                    {{ shop.name | default: 'Realms' }} Discord
+                  </h4>
+                  <div class="text-[10px] font-mono text-emerald-400 font-bold flex items-center gap-1">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span class="discord-live-count discord-online-count">0 Çevrimiçi</span>
+                  </div>
+                </div>
+              </div>
+              <span class="px-2 py-0.5 rounded-md bg-[#5865F2]/20 border border-[#5865F2]/40 text-[#828cf8] text-[10px] font-mono font-bold uppercase">
+                Resmi
+              </span>
+            </div>
+
+            <!-- Canlı Çevrimiçi Üyeler Listesi (Widget API'den gelen gerçek avatarlar) -->
+            <div class="mb-3.5">
+              <div class="text-[11px] font-mono text-gray-400 font-bold uppercase tracking-wider mb-2 flex items-center justify-between">
+                <span>Aktif Üyeler</span>
+                <span class="text-[10px] text-emerald-400 font-bold flex items-center gap-1">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                  Canlı
+                </span>
+              </div>
+              <div id="discord-members-preview" class="grid grid-cols-5 gap-2.5 min-h-[40px] items-center">
+                <!-- Animated Skeletons until API returns -->
+                <div class="w-9 h-9 mx-auto rounded-xl bg-white/5 border border-white/10 animate-pulse"></div>
+                <div class="w-9 h-9 mx-auto rounded-xl bg-white/5 border border-white/10 animate-pulse"></div>
+                <div class="w-9 h-9 mx-auto rounded-xl bg-white/5 border border-white/10 animate-pulse"></div>
+                <div class="w-9 h-9 mx-auto rounded-xl bg-white/5 border border-white/10 animate-pulse"></div>
+                <div class="w-9 h-9 mx-auto rounded-xl bg-white/5 border border-white/10 animate-pulse"></div>
+              </div>
+            </div>
+
+            <!-- Canlı Ses / Topluluk Kanalları (Widget API'den dinamik çekilir) -->
+            <div class="mb-4">
+              <div id="discord-channels-preview" class="space-y-1.5">
+                <div class="flex items-center justify-between p-2.5 rounded-xl bg-white/[0.03] border border-white/5 text-xs text-gray-400 font-mono animate-pulse">
+                  <span class="flex items-center gap-2"
+                    ><i class="fa-solid fa-circle-notch fa-spin text-indigo-400 text-xs"></i> Kanallar yükleniyor...</span
+                  >
+                </div>
+              </div>
+            </div>
+
+            <!-- Join Button -->
+            <a
+              href="{{ settings.discord_url | default: settings.discord.url | default: 'https://discord.gg' }}"
+              target="_blank"
+              class="discord-invite-link w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#5865F2] hover:bg-[#4752c4] text-white font-bold text-xs font-mono shadow-lg shadow-[#5865F2]/30 transition-all hover:scale-[1.02] active:scale-95"
+            >
+              <i class="fa-brands fa-discord text-sm"></i>
+              <span>Sunucuya Katıl</span>
+            </a>
+          </div>
+        {% endif %}
+{% endcase %}{% endfor %}
+</aside>
+</div>
+
+{% for block in section.blocks %}{% if block.type == 'cta' %}
+    {% if settings.home.show_cta != false %}
+      <div class="mt-16 relative rounded-3xl overflow-hidden border border-indigo-500/30 bg-gradient-to-r from-[#0d1222] via-[#090e1c] to-[#120f26] p-8 sm:p-12 shadow-[0_20px_60px_rgba(0,0,0,0.8)]">
+        <!-- Ambient Lighting Glows -->
+        <div
+          class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-indigo-600/20 blur-3xl pointer-events-none"
+        ></div>
+        <div
+          class="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-cyan-600/15 blur-3xl pointer-events-none"
+        ></div>
+
+        <div class="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8">
+          <!-- Sol: Başlık & Açıklama -->
+          <div class="text-center lg:text-left max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-xs font-mono font-bold text-indigo-300 uppercase tracking-widest mb-4">
+              <i class="fa-brands fa-discord text-xs"></i>
+              <span>{{ block.settings.badge | default: settings.home.cta_badge | default: 'RESMİ TOPLULUK' }}</span>
+            </div>
+
+            <h2 class="text-3xl sm:text-4xl font-black text-white font-heading tracking-wide uppercase mb-3">
+              {{ block.settings.title | default: settings.home.cta_title | default: 'REALMS DÜNYASINDA YERİNİ AL' }}
+            </h2>
+
+            <p class="text-gray-300 text-xs sm:text-sm font-sans leading-relaxed">
+              {{
+                block.settings.description | default: settings.home.cta_description
+                | default: 'Gelişmiş ekonomi, zorlu zindanlar ve devasa lonca savaşlarıyla dolu sunucumuza hemen katıl, klanınla birlikte zirveye oyna.'
+              }}
+            </p>
+
+            <!-- Canlı İstatistik Rozetleri -->
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 mt-5 text-xs font-mono text-gray-400">
+              <span class="flex items-center gap-1.5 text-emerald-400 font-bold">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span class="server-online-count">{{ statistics.onlinePlayers | default: 0 }}</span> Oyuncu Aktif
+              </span>
+              <span class="text-gray-600">&bull;</span>
+              <span class="flex items-center gap-1.5 text-[#5865F2] font-bold">
+                <i class="fa-brands fa-discord"></i>
+                <span class="discord-live-count discord-online-count">0 Çevrimiçi</span>
+              </span>
+              <span class="text-gray-600">&bull;</span>
+              <span class="flex items-center gap-1.5 text-amber-400 font-bold">
+                <i class="fa-solid fa-bolt"></i> {{ settings.server_version | default: '1.16 - 1.21+' }}
+              </span>
+            </div>
+          </div>
+
+          <!-- Sağ: Aksiyon Butonları -->
+          <div class="flex flex-wrap sm:flex-nowrap items-center justify-center gap-4 shrink-0 w-full sm:w-auto">
+            <a
+              href="{{ settings.discord_url | default: settings.discord.url | default: 'https://discord.gg' }}"
+              target="_blank"
+              class="discord-invite-link h-12 px-8 rounded-2xl bg-[#5865F2] hover:bg-[#4752c4] text-white font-bold text-xs sm:text-sm font-mono uppercase tracking-wider flex items-center justify-center gap-2.5 shadow-[0_0_25px_rgba(88,101,242,0.4)] transition-all hover:scale-105 active:scale-95 w-full sm:w-auto cursor-pointer"
+            >
+              <i class="fa-brands fa-discord text-base"></i>
+              <span>{{ block.settings.btn1_text | default: settings.home.cta_btn1_text | default: 'DISCORD SUNUCUMUZ' }}</span>
+            </a>
+
+            <a
+              href="{{ block.settings.btn2_url | default: settings.home.cta_btn2_url | default: '/auth/sign-up' }}"
+              class="h-12 px-8 rounded-2xl bg-white/10 hover:bg-white/15 text-white font-bold text-xs sm:text-sm font-mono uppercase tracking-wider backdrop-blur-md border border-white/20 hover:border-white/40 flex items-center justify-center gap-2 transition-all hover:scale-105 active:scale-95 w-full sm:w-auto cursor-pointer"
+            >
+              <span>{{ block.settings.btn2_text | default: settings.home.cta_btn2_text | default: 'MACERAYA BAŞLA' }}</span>
+              <i class="fa-solid fa-arrow-right text-xs text-indigo-400"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    {% endif %}
+{% endif %}{% endfor %}
+</div>
+
+{% schema %}
+{
+  "name": "Ana sayfa içeriği",
+  "enabled_on": {
+    "templates": [
+      "index"
+    ]
+  },
+  "limit": 1,
+  "blocks": [
+    {
+      "type": "stats-strip",
+      "name": "Canlı istatistik şeridi",
+      "settings": [],
+      "limit": 1
+    },
+    {
+      "type": "game-modes",
+      "name": "Realm dünyaları",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Başlık",
+          "info": "Boş bırakılırsa genel tema ayarı kullanılır."
+        }
+      ],
+      "limit": 1
+    },
+    {
+      "type": "featured-products",
+      "name": "Öne çıkan ürünler",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Başlık",
+          "info": "Boş bırakılırsa genel tema ayarı kullanılır."
+        }
+      ],
+      "limit": 1
+    },
+    {
+      "type": "top-supporters",
+      "name": "En çok destekleyenler",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Başlık",
+          "info": "Boş bırakılırsa genel tema ayarı kullanılır."
+        }
+      ],
+      "limit": 1
+    },
+    {
+      "type": "recent-signups",
+      "name": "Son kayıt olanlar",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Başlık",
+          "info": "Boş bırakılırsa genel tema ayarı kullanılır."
+        }
+      ],
+      "limit": 1
+    },
+    {
+      "type": "news",
+      "name": "Haberler",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Başlık",
+          "info": "Boş bırakılırsa genel tema ayarı kullanılır."
+        }
+      ],
+      "limit": 1
+    },
+    {
+      "type": "features",
+      "name": "Neden biz? kartları",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title_1",
+          "label": "1. başlık",
+          "info": "Boş bırakılırsa genel tema ayarı kullanılır."
+        },
+        {
+          "type": "textarea",
+          "id": "description_1",
+          "label": "1. açıklama",
+          "info": "Boş bırakılırsa genel tema ayarı kullanılır."
+        },
+        {
+          "type": "text",
+          "id": "title_2",
+          "label": "2. başlık",
+          "info": "Boş bırakılırsa genel tema ayarı kullanılır."
+        },
+        {
+          "type": "textarea",
+          "id": "description_2",
+          "label": "2. açıklama",
+          "info": "Boş bırakılırsa genel tema ayarı kullanılır."
+        }
+      ],
+      "limit": 1
+    },
+    {
+      "type": "user-cockpit",
+      "name": "Oyuncu kokpiti (yan)",
+      "settings": [],
+      "limit": 1
+    },
+    {
+      "type": "server-status",
+      "name": "Sunucu durumu (yan)",
+      "settings": [],
+      "limit": 1
+    },
+    {
+      "type": "recent-purchases",
+      "name": "Son satın alımlar (yan)",
+      "settings": [],
+      "limit": 1
+    },
+    {
+      "type": "discord-widget",
+      "name": "Discord widget (yan)",
+      "settings": [],
+      "limit": 1
+    },
+    {
+      "type": "cta",
+      "name": "Topluluğa katıl bandı",
+      "settings": [
+        {
+          "type": "text",
+          "id": "badge",
+          "label": "Rozet",
+          "info": "Boş bırakılırsa genel tema ayarı kullanılır."
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Başlık",
+          "info": "Boş bırakılırsa genel tema ayarı kullanılır."
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Açıklama",
+          "info": "Boş bırakılırsa genel tema ayarı kullanılır."
+        },
+        {
+          "type": "text",
+          "id": "btn1_text",
+          "label": "1. buton yazısı",
+          "info": "Boş bırakılırsa genel tema ayarı kullanılır."
+        },
+        {
+          "type": "text",
+          "id": "btn2_text",
+          "label": "2. buton yazısı",
+          "info": "Boş bırakılırsa genel tema ayarı kullanılır."
+        },
+        {
+          "type": "url",
+          "id": "btn2_url",
+          "label": "2. buton bağlantısı"
+        }
+      ],
+      "limit": 1
+    }
+  ],
+  "presets": [
+    {
+      "name": "Ana sayfa içeriği",
+      "blocks": [
+        {
+          "type": "stats-strip"
+        },
+        {
+          "type": "game-modes"
+        },
+        {
+          "type": "featured-products"
+        },
+        {
+          "type": "top-supporters"
+        },
+        {
+          "type": "recent-signups"
+        },
+        {
+          "type": "news"
+        },
+        {
+          "type": "features"
+        },
+        {
+          "type": "user-cockpit"
+        },
+        {
+          "type": "server-status"
+        },
+        {
+          "type": "recent-purchases"
+        },
+        {
+          "type": "discord-widget"
+        },
+        {
+          "type": "cta"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

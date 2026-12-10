@@ -1,0 +1,10 @@
+{%- comment -%}Compatibility: stores that saved the old one-section product template keep working. New stores use templates/store/product.json.{%- endcomment -%}
+{% section 'product-breadcrumb' %}
+{% section 'product-detail' %}
+
+{% schema %}
+{
+  "name": "Product (all sections)",
+  "enabled_on": { "templates": [] }
+}
+{% endschema %}

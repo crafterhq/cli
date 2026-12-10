@@ -24,6 +24,7 @@
   <div class="product-card__body">
     <h3 class="product-card__title"><a href="{{ card_url }}">{{ product.name }}</a></h3>
     {%- if product.sold_out -%}<span class="badge badge--danger">{{ 'product.sold_out' | t }}</span>{%- endif -%}
+    {%- render 'credits-only-badge', product: product -%}
     <div class="product-card__footer">
       {% render 'price', product: product %}
       {%- unless product.sold_out -%}{% render 'buy-button', product: product, size: 'sm' %}{%- endunless -%}

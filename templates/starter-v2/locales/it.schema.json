@@ -539,6 +539,10 @@
         }
       }
     },
+    "main-legal": {
+      "name": "Pagina legale",
+      "settings": {}
+    },
     "main-help": {
       "name": "Centro assistenza",
       "settings": {
@@ -654,6 +658,9 @@
               "label": "Testo"
             }
           }
+        },
+        "facts": {
+          "name": "Dettagli del prodotto"
         }
       }
     },
@@ -668,6 +675,9 @@
         },
         "show_wall": {
           "label": "Bacheca del profilo"
+        },
+        "show_redeem": {
+          "label": "Mostra il modulo per riscattare i codici"
         }
       }
     },
@@ -861,7 +871,138 @@
     "shared": {
       "muted_background": {
         "label": "Sfondo ombreggiato"
+      },
+      "show_amounts": {
+        "label": "Mostra importi",
+        "info": "Visibili solo se il negozio condivide gli importi nelle impostazioni della community."
+      },
+      "hide_empty": {
+        "label": "Nascondi la sezione quando non c’è nulla da mostrare"
+      },
+      "list_limit": {
+        "label": "Numero di voci",
+        "info": "Il negozio decide quante voci condividere (fino a 20); potrebbero esserne mostrate meno."
       }
+    },
+    "main-account-orders": {
+      "name": "Cronologia ordini"
+    },
+    "main-account-order": {
+      "name": "Dettagli ordine"
+    },
+    "sale-countdown": {
+      "name": "Conto alla rovescia dei saldi",
+      "settings": {
+        "heading": {
+          "label": "Titolo"
+        },
+        "show_discount": {
+          "label": "Mostra lo sconto"
+        },
+        "store_wide_only": {
+          "label": "Solo saldi su tutto il negozio",
+          "info": "I saldi di categorie e prodotti vengono ignorati"
+        },
+        "link": {
+          "label": "Link"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Conto alla rovescia dei saldi"
+        }
+      }
+    },
+    "community-goal": {
+      "name": "Obiettivo della community",
+      "settings": {
+        "heading": {
+          "label": "Titolo"
+        },
+        "goal_id": {
+          "label": "ID obiettivo",
+          "info": "Incolla l'ID di un obiettivo da Obiettivi della community nel pannello del negozio. Lascia vuoto per mostrare tutti gli obiettivi attivi."
+        },
+        "limit": {
+          "label": "Numero massimo di obiettivi"
+        },
+        "show_description": {
+          "label": "Mostra descrizione"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Obiettivo della community"
+        }
+      }
+    },
+    "top-donators": {
+      "name": "Migliori donatori",
+      "settings": {
+        "heading": {
+          "label": "Titolo"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Migliori donatori"
+        }
+      }
+    },
+    "recent-payments": {
+      "name": "Pagamenti recenti",
+      "settings": {
+        "heading": {
+          "label": "Titolo"
+        },
+        "show_items": {
+          "label": "Mostra articoli acquistati"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Pagamenti recenti"
+        }
+      }
+    },
+    "apps": {
+      "name": "App",
+      "settings": {
+        "narrow": {
+          "label": "Colonna stretta"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Blocchi app"
+        }
+      }
+    },
+    "main-support": {
+      "name": "Ticket di assistenza"
+    },
+    "main-support-new": {
+      "name": "Nuovo ticket di assistenza"
+    },
+    "main-support-ticket": {
+      "name": "Ticket di assistenza"
+    },
+    "main-applications": {
+      "name": "Candidature",
+      "settings": {
+        "heading": {
+          "label": "Titolo"
+        },
+        "show_mine": {
+          "label": "Mostra le mie candidature"
+        }
+      }
+    },
+    "main-application": {
+      "name": "Modulo di candidatura"
+    },
+    "main-forum-new": {
+      "name": "Forum: nuovo argomento"
     }
   },
   "settings_schema": {

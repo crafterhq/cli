@@ -1,0 +1,18 @@
+{
+  "sections": {
+    "category-breadcrumb": {
+      "type": "category-breadcrumb"
+    },
+    "category-header": {
+      "type": "category-header"
+    },
+    "category-products": {
+      "type": "category-products"
+    }
+  },
+  "order": [
+    "category-breadcrumb",
+    "category-header",
+    "category-products"
+  ]
+}

@@ -1,0 +1,211 @@
+  {% if category.type != 'listed_products' or category.addons == blank %}
+    {% render 'catalog-browser', catalog_category_id: category.id, catalog_category_slug: category.slug, catalog_title: 'Ürünler' %}
+  {% else %}
+  <header class="nb-market-section__head nb-market-products-head">
+    <div><span class="nb-market-eyebrow">MAĞAZA ÜRÜNLERİ</span><h2>Ürünler</h2></div>
+    {% if products and products.size > 0 %}<span class="nb-market-count">{{ products.size }} ürün listeleniyor</span>{% endif %}
+  </header>
+  <!-- ÜRÜNLER -->
+  {% if products.size > 0 %}
+    <!--
+      ============================================================
+      LİSTE / KARŞILAŞTIRMA TABLOSU FORMATI (Beyaz Premium Tema)
+      ============================================================
+    -->
+    {% if category.type == 'listed_products' %}
+      {% if category.addons and category.addons.size > 0 %}
+        <div data-lenis-prevent class="overflow-x-auto w-full pb-4">
+          <div style="min-width:760px">
+            <!-- Ürün Kartları (Tablo Başlıkları) -->
+            <div class="grid gap-4 mb-4" style="grid-template-columns: 220px repeat({{ products.size }}, 1fr)">
+              <div></div>
+              <!-- Sol boşluk (Özellik isimleri için) -->
+              {% for product in products %}
+                {% assign product_unavailable = false %}
+                {% if product.available == false %}{% assign product_unavailable = true %}{% elsif product.type == 'digital' or product.type == 'downloadable' %}{% if product.stock == 0 %}{% assign product_unavailable = true %}{% endif %}{% endif %}
+                <div class="bg-white border border-gray-100 rounded-3xl p-5 flex flex-col items-center gap-3 text-center shadow-sm relative hover:border-gray-300 transition-colors">
+                  <a
+                    href="/store/{{ server.slug }}/{{ category.slug }}/{{ product.slug }}"
+                    class="w-20 h-20 bg-gray-50 rounded-2xl flex items-center justify-center p-2 border border-gray-100 mb-2 group-hover:border-primary transition-colors"
+                  >
+                    {% if product.images and product.images.size > 0 %}
+                      <img src="{{ product.images[0] }}" alt="{{ product.name }}" class="w-full h-full object-contain">
+                    {% elsif product.image %}
+                      <img src="{{ product.image }}" alt="{{ product.name }}" class="w-full h-full object-contain">
+                    {% else %}
+                      <svg class="w-10 h-10 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                      </svg>
+                    {% endif %}
+                  </a>
+
+                  <a href="/store/{{ server.slug }}/{{ category.slug }}/{{ product.slug }}">
+                    <h3 class="font-black text-lg text-gray-900 leading-tight hover:text-primary transition-colors">
+                      {{ product.name }}
+                    </h3>
+                  </a>
+                      {% render 'credits-only-badge', product: product %}
+                  <span class="nb-market-eyebrow">{% render 'product-type-label', type: product.type, settings: settings %}</span>
+                  <p class="nebula-product-description text-xs text-gray-500 leading-relaxed line-clamp-3 mb-2">{{ product.description | lexical_text | truncate: 150 }}</p>
+
+                  <div class="mt-auto mb-2 flex flex-col items-center justify-center gap-2">
+                    {% if product_unavailable %}
+                      <span class="nb-product-badge nb-product-badge--low">Stokta yok</span>
+                    {% elsif product.stock <= 0 %}
+                      <span class="bg-emerald-50 text-emerald-600 border border-emerald-200 text-[10px] font-black uppercase tracking-widest px-2 py-1 rounded-lg"
+                        >Stok Sınırsız</span
+                      >
+                    {% elsif product.stock <= 10 %}
+                      <span class="bg-orange-50 text-orange-600 border border-orange-200 text-[10px] font-black uppercase tracking-widest px-2 py-1 rounded-lg animate-pulse"
+                        >Son {{ product.stock }} Adet</span
+                      >
+                    {% else %}
+                      <span class="bg-gray-50 text-gray-500 border border-gray-200 text-[10px] font-black uppercase tracking-widest px-2 py-1 rounded-lg"
+                        >Stok: {{ product.stock -}}
+                      </span>
+                    {% endif %}
+
+                    <div class="flex items-center gap-2 mt-1">
+                      {% if product.discountValue and product.discountValue > 0 %}
+                        <div class="bg-red-500 text-white text-[10px] font-black uppercase tracking-widest px-2 py-1 rounded-lg shadow-sm">
+                          -{{ product.discountValue -}}
+                          {%- if product.discountType == 'percentage' %}%{% else %}{{ localization.available_currencies.first.symbol }}{% endif %} İndirim
+                        </div>
+                      {% endif %}
+                      <div class="text-2xl font-black text-primary">{{ product.price | money }}</div>
+                    </div>
+                  </div>
+
+                  <button
+                    data-product="{{ product | json | escape }}"
+                    onclick="window.addToCart(JSON.parse(this.dataset.product))"
+                    {% if product_unavailable %}disabled{% endif %}
+                    class="w-full justify-center text-sm font-bold py-2 px-4 rounded-xl transition-colors shadow-sm flex items-center gap-2 bg-gray-100 text-gray-700 hover:bg-gray-200"
+                  >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                    </svg>
+                    {% if product_unavailable %}Stokta yok{% else %}Sepete Ekle{% endif %}
+                  </button>
+                </div>
+              {% endfor %}
+            </div>
+
+            <!-- Özellikler Tablosu (Beyaz Tema) -->
+            <div class="bg-white border border-gray-100 rounded-3xl overflow-hidden shadow-sm">
+              {% for addon in category.addons %}
+                <div>
+                  <!-- Bölüm Başlığı -->
+                  <div class="px-6 py-3 bg-gray-50 border-b border-gray-100">
+                    <h4 class="font-black text-xs uppercase tracking-widest text-gray-500">{{ addon.title }}</h4>
+                  </div>
+
+                  {% for feature in addon.features %}
+                    <div
+                      class="grid hover:bg-gray-50/50 transition-colors border-b border-gray-100 last:border-b-0"
+                      style="grid-template-columns: 220px repeat({{ products.size }}, 1fr);"
+                    >
+                      <!-- Özellik Adı -->
+                      <div class="px-6 py-4 flex items-center gap-2 group relative border-r border-gray-100">
+                        <span class="text-sm font-bold text-gray-700">{{ feature.title }}</span>
+                        {% if feature.info %}
+                          <div class="relative">
+                            <svg
+                              class="w-4 h-4 cursor-pointer text-gray-400 hover:text-primary transition-colors"
+                              fill="none"
+                              stroke="currentColor"
+                              viewBox="0 0 24 24"
+                            >
+                              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <!-- Tooltip -->
+                            <div class="absolute left-full ml-2 top-1/2 -translate-y-1/2 w-56 p-3 rounded-xl text-xs leading-relaxed opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-50 shadow-xl bg-gray-900 text-white font-medium">
+                              {{ feature.info }}
+                            </div>
+                          </div>
+                        {% endif %}
+                      </div>
+
+                      <!-- Ürün Değerleri -->
+                      {% for product in products %}
+                        {% assign found_addon = null %}
+                        {% assign found_feature = null %}
+                        {% for pa in product.selectedAddons %}
+                          {% if pa.addonId == addon.id %}{% assign found_addon = pa %}{% endif %}
+                        {% endfor %}
+                        {% if found_addon %}
+                          {% for pf in found_addon.features %}
+                            {% if pf.featureId == feature.id %}{% assign found_feature = pf %}{% endif %}
+                          {% endfor %}
+                        {% endif %}
+
+                        <div class="px-5 py-4 flex items-center justify-center border-r border-gray-50 last:border-r-0">
+                          {% if found_feature and found_feature.included %}
+                            {% if found_feature.customValue and found_feature.customValue != '' %}
+                              <span class="text-sm font-black text-primary px-3 py-1 rounded-lg bg-blue-50">
+                                {{ found_feature.customValue }}
+                              </span>
+                            {% else %}
+                              <div class="w-8 h-8 rounded-full bg-green-50 flex items-center justify-center text-green-500">
+                                <svg
+                                  class="w-5 h-5"
+                                  fill="none"
+                                  stroke="currentColor"
+                                  viewBox="0 0 24 24"
+                                  stroke-width="3"
+                                >
+                                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                                </svg>
+                              </div>
+                            {% endif %}
+                          {% else %}
+                            <div class="w-8 h-8 rounded-full flex items-center justify-center text-gray-300">
+                              <svg
+                                class="w-5 h-5"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                                stroke-width="2.5"
+                              >
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                              </svg>
+                            </div>
+                          {% endif %}
+                        </div>
+                      {% endfor %}
+                    </div>
+                  {% endfor %}
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      {% endif %}
+
+    {% endif %}
+
+  {% else %}
+    <div class="nb-market-empty">
+      <span><i class="fa-solid fa-box-open"></i></span>
+      <h3>Bu kategoride ürün yok</h3>
+      <p>Henüz satışa sunulmuş ürün bulunmuyor. Lütfen daha sonra tekrar kontrol edin.</p>
+      <a class="nb-market-empty__link" href="/store/{{ server.slug }}"><i class="fa-solid fa-arrow-left"></i> {{ server.name }} kategorilerine dön</a>
+    </div>
+  {% endif %}
+  {% endif %}
+
+{% schema %}
+{
+  "name": "Kategori ürünleri",
+  "enabled_on": {
+    "templates": [
+      "store/category"
+    ]
+  },
+  "presets": [
+    {
+      "name": "Kategori ürünleri"
+    }
+  ]
+}
+{% endschema %}

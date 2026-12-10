@@ -131,7 +131,7 @@
         "type": "select",
         "id": "appearance.color_scheme",
         "label": "t:settings_schema.appearance.settings.color_scheme.label",
-        "default": "auto",
+        "default": "light",
         "options": [
           {
             "value": "auto",

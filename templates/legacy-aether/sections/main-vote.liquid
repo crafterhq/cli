@@ -1,0 +1,95 @@
+<div class="ax-shell ax-section">
+  <div class="ax-panel ax-crumb">
+    <a href="/">Ana Sayfa</a>
+    <span>/</span>
+    <span class="ax-crumb__current">{{ settings.pages.vote_title | default: 'Sunucuya Oy Ver' }}</span>
+  </div>
+
+  <div class="ax-section__head">
+    <div>
+      <div class="ax-kicker">{{ settings.pages.vote_kicker | default: 'Destek' }}</div>
+      <h1 class="ax-title">{{ settings.pages.vote_title | default: 'Sunucuya Oy Ver' }}</h1>
+      <p style="color: var(--muted); margin-top: 0.35rem;">
+        {{ settings.pages.vote_description | default: 'Oy ver, bekleme dolunca tekrar bas. Ödül sandığa düşer.' }}
+      </p>
+    </div>
+  </div>
+
+  {% if customer.nextVoteAt %}
+    <script>
+      (function() {
+        const nextVote = new Date('{{ customer.nextVoteAt }}');
+        if (nextVote > new Date()) {
+          document.write(`
+            <div class="ax-alert ax-alert--warn" style="width: fit-content; margin-bottom: 1.25rem;">
+              Bekleme süresi — Sonraki oy: ${nextVote.toLocaleString('tr-TR')}
+            </div>
+          `);
+        } else {
+          document.write(`
+            <div class="ax-alert ax-alert--ok" style="width: fit-content; margin-bottom: 1.25rem;">
+              Şimdi oy verebilirsiniz
+            </div>
+          `);
+        }
+      })();
+    </script>
+  {% else %}
+    <div class="ax-alert ax-alert--ok" style="width: fit-content; margin-bottom: 1.25rem;">
+      Şimdi oy verebilirsiniz
+    </div>
+  {% endif %}
+
+  {% if voteProviders.size == 0 %}
+    <div class="ax-panel ax-empty">
+      <h3>Platform Bulunamadı</h3>
+      <p>Şu anda aktif bir oy verme platformu bulunmuyor.</p>
+    </div>
+  {% else %}
+    <div class="ax-store-grid">
+      {% for provider in voteProviders %}
+        {% if provider.isActive %}
+          <div class="ax-panel" style="padding: 1.25rem; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.75rem;">
+            {% if provider.logo %}
+              <img src="{{ provider.logo }}" alt="{{ provider.type }}" style="width: 64px; height: 64px; object-fit: contain; border: 2px solid var(--mc-border); background: #10141c; padding: 0.35rem;">
+            {% elsif provider.type == 'serversmc' %}
+              <img src="/images/vote-providers/smc.webp" alt="ServersMC" style="width: 64px; height: 64px; object-fit: contain; border: 2px solid var(--mc-border); background: #10141c; padding: 0.35rem;">
+            {% else %}
+              <div style="width: 64px; height: 64px; display: grid; place-items: center; border: 2px solid var(--mc-border); background: #10141c; color: var(--mc-gold);">
+                <i class="fa-solid fa-check-to-slot" style="font-size: 1.4rem;"></i>
+              </div>
+            {% endif %}
+            <h3 class="font-display" style="font-size: 1.5rem; text-transform: uppercase;">
+              {% if provider.type == 'serversmc' %}ServersMC{% else %}{{ provider.type }}{% endif %}
+            </h3>
+            <p style="color: var(--muted); font-size: 0.86rem; flex: 1;">Bu siteden oy at, ödülü al.</p>
+            <a href="/vote/{{ provider.id }}" class="ax-btn ax-btn--primary vote-btn" style="width: 100%;">Devam Et</a>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  {% endif %}
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    {% if customer.nextVoteAt %}
+      const nextVote = new Date('{{ customer.nextVoteAt }}');
+      if (nextVote > new Date()) {
+        document.querySelectorAll('.vote-btn').forEach((btn) => {
+          btn.classList.add('ax-btn--ghost');
+          btn.classList.remove('ax-btn--primary');
+          btn.style.pointerEvents = 'none';
+          btn.style.opacity = '0.55';
+          btn.textContent = 'Bekleniyor...';
+        });
+      }
+    {% endif %}
+  });
+</script>
+
+{% schema %}
+{
+  "name": "vote"
+}
+{% endschema %}

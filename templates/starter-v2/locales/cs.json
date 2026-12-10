@@ -28,7 +28,82 @@
     "description": "Popis",
     "empty": "Zatím zde nejsou žádné produkty.",
     "not_found": "Produkt nebyl nalezen",
-    "delivery_servers": "Doručováno na"
+    "delivery_servers": "Doručováno na",
+    "purchase_limit": {
+      "lifetime": "Limit: {{ max }} na zákazníka",
+      "day": "Limit: {{ max }} na zákazníka za den",
+      "week": "Limit: {{ max }} na zákazníka za týden",
+      "month": "Limit: {{ max }} na zákazníka za měsíc"
+    },
+    "limit_reached": "Dosáhli jste limitu nákupu tohoto produktu.",
+    "requires_products": "Vyžaduje: {{ products }}",
+    "requires_any_product": "Vyžaduje jeden z: {{ products }}",
+    "add_error": "Tento produkt se nepodařilo přidat do košíku.",
+    "variables": {
+      "heading": "Možnosti produktu",
+      "required": "povinné",
+      "choose": "Vyberte možnost",
+      "choose_options": "Vybrat možnosti",
+      "price_up": "+{{ amount }}",
+      "price_down": "−{{ amount }}",
+      "price_options": "{{ amount }} za vybrané možnosti",
+      "price_now": "Cena s vybranými možnostmi: {{ amount }}",
+      "yes": "Ano",
+      "invalid": "Zkontrolujte označená pole.",
+      "errors": {
+        "required": "Toto pole je povinné.",
+        "unknown": "Tato možnost není pro produkt dostupná.",
+        "type": "Hodnota má nesprávný formát.",
+        "pattern": "Hodnota neodpovídá požadovanému formátu.",
+        "unsafe": "Použijte jedno slovo: pouze písmena, číslice, _ . - a bez mezer.",
+        "too_short": "Hodnota je příliš krátká.",
+        "too_long": "Hodnota je příliš dlouhá.",
+        "too_small": "Hodnota je příliš malá.",
+        "too_large": "Hodnota je příliš velká.",
+        "option": "Vyberte jednu z uvedených možností."
+      }
+    },
+    "tier": {
+      "upgrade_for": "Vylepšení za",
+      "upgrade": "Vylepšit",
+      "higher_owned": "Vlastníte vyšší úroveň",
+      "higher_owned_note": "Již vlastníte vyšší úroveň této skupiny.",
+      "owned": "vlastněno",
+      "ladder_label": "Úrovně {{ group }}",
+      "credit_note": "Váš {{ tier }} se započítá: sleva {{ amount }}."
+    },
+    "gallery_show": "Zobrazit obrázek {{ number }}",
+    "facts": {
+      "billing": "Fakturace",
+      "billed_month": "Každý měsíc",
+      "billed_year": "Každý rok",
+      "billed_months": "Každé {{ count }} měsíce",
+      "billed_years": "Každých {{ count }} let",
+      "short_month": "/ měsíc",
+      "short_year": "/ rok",
+      "short_months": "každé {{ count }} měsíce",
+      "short_years": "každých {{ count }} let",
+      "duration": "Doba trvání (dny)",
+      "gift_card": "Dárková karta",
+      "gift_card_custom": "Při platbě si zvol libovolnou částku od {{ min }} do {{ max }}",
+      "gift_card_fixed": "Kód uplatni při platbě",
+      "gift": "Dárek",
+      "giftable": "Při platbě to můžeš poslat jinému hráči",
+      "requirement": "Požadavek",
+      "verified_minecraft": "Je vyžadován ověřený účet Minecraft",
+      "download": "Stažení",
+      "license": "Licence",
+      "license_key": "Klíč je doručen po nákupu",
+      "activations": "Aktivací: {{ count }}",
+      "downloads": "Stažení",
+      "download_limit": "Až {{ count }} stažení"
+    },
+    "buy_with_credits": "Koupit za kredity",
+    "credits_only": "Bedna: odměny jsou herní předměty, nelze je vyplatit · 18+",
+    "odds": {
+      "title": "Šance na drop",
+      "note": "Odměny jsou náhodné herní předměty a nelze je vyplatit. Zaplatit můžeš kartou nebo kredity obchodu."
+    }
   },
   "cart": {
     "title": "Košík",
@@ -62,6 +137,12 @@
         "invalid_for_product": "Tento slevový kód neplatí pro produkty ve vašem košíku.",
         "invalid_type": "Tento slevový kód nelze u této objednávky použít."
       }
+    },
+    "variable_issue_hint": "Odeberte tuto položku a přidejte ji znovu s platnými možnostmi.",
+    "upgrade": {
+      "from": "Vylepšení z {{ tier }}",
+      "generic": "Cena vylepšení",
+      "credit": "Kredit za úroveň: −{{ amount }}"
     }
   },
   "store": {
@@ -116,17 +197,58 @@
     "microsoft": "Přihlásit se přes Microsoft",
     "microsoft_hint": "Použij svůj účet Minecraft: Java Edition. Nákupy se doručí na tvůj ověřený účet.",
     "microsoft_bedrock_hint": "Hráči Bedrock se mohou přihlásit účtem Xbox.",
-    "connected": "Propojeno: {{ username }}"
+    "connected": "Propojeno: {{ username }}",
+    "challenge": {
+      "two_factor_title": "Dvoustupňové ověření",
+      "two_factor_hint": "Zadej 6místný kód z ověřovací aplikace.",
+      "two_factor_email_hint": "Zadej 6místný kód odeslaný na tvůj e-mail.",
+      "two_factor_discord_hint": "Zadej 6místný kód odeslaný přes Discord.",
+      "email_title": "Ověření e-mailu",
+      "email_hint": "Zadej 6místný kód odeslaný na {{ email }}.",
+      "email_temp_hint": "Tvůj účet nemá ověřenou e-mailovou adresu. Pro pokračování kontaktuj obsluhu obchodu.",
+      "code_label": "Ověřovací kód",
+      "submit": "Ověřit",
+      "resend": "Poslat kód znovu",
+      "resent": "Kód byl odeslán znovu.",
+      "back": "Přihlásit se jiným účtem",
+      "recovery": "Funguje i záchranný kód."
+    }
   },
   "account": {
     "title": "Můj účet",
     "guest": "Pro zobrazení profilu se přihlaste",
     "member_since": "Členem od",
     "balance": "Zůstatek",
-    "top_up": "Dobít zůstatek",
+    "top_up": "Koupit kredity",
     "wall": "Profilová zeď",
     "no_wall": "Zatím žádné zprávy.",
-    "data_export": "Stáhnout moje data"
+    "data_export": "Stáhnout moje data",
+    "orders": "Objednávky",
+    "orders_lead": "Vaše nákupy v tomto obchodě.",
+    "orders_empty": "Zatím nemáte žádné objednávky.",
+    "orders_load_failed": "Objednávky se nepodařilo načíst. Obnovte stránku.",
+    "order_not_found": "Tuto objednávku jsme nenašli.",
+    "order_number": "Objednávka {{ number }}",
+    "older_orders": "Zobrazit starší objednávky",
+    "back_to_account": "Zpět na můj účet",
+    "back_to_orders": "Všechny objednávky",
+    "order_items": "Položky",
+    "order_subtotal": "Mezisoučet",
+    "order_discount": "Sleva",
+    "order_tax": "Daň",
+    "order_total": "Celkem",
+    "order_refunded": "Vráceno",
+    "order_receipt": "Účtenka",
+    "order_invoice": "Faktura",
+    "community_privacy": "Soukromí v komunitě",
+    "subscriptions": "Předplatná",
+    "redeem": {
+      "title": "Uplatnit kód",
+      "help": "Máš kód? Zadej ho a získej odměnu.",
+      "label": "Kód",
+      "submit": "Uplatnit",
+      "success": "Kód byl uplatněn. Tvůj účet je aktualizován."
+    }
   },
   "blog": {
     "title": "Blog",
@@ -145,7 +267,18 @@
     "not_found": "Téma nebylo nalezeno.",
     "pinned": "Připnuto",
     "locked": "Zamčeno",
-    "login_to_reply": "Pro odpověď se přihlaste"
+    "login_to_reply": "Pro odpověď se přihlaste",
+    "new_topic": "Nové téma",
+    "new_title": "Založit téma",
+    "category": "Kategorie",
+    "topic_title": "Název",
+    "message": "Zpráva",
+    "post_topic": "Zveřejnit téma",
+    "reply": "Odpovědět",
+    "send_reply": "Odeslat odpověď",
+    "pending_notice": "Tvé téma bylo odesláno a čeká na schválení.",
+    "locked_notice": "Toto téma je uzamčeno.",
+    "login_to_post": "Pro založení tématu se přihlas"
   },
   "help": {
     "title": "Nápověda",
@@ -168,6 +301,16 @@
   },
   "page": {
     "empty": "Obsah stránky nebyl nalezen."
+  },
+  "legal": {
+    "rules": "Pravidla",
+    "privacy_policy": "Zásady ochrany osobních údajů",
+    "terms_of_service": "Podmínky služby",
+    "empty": "Tato stránka zatím nebyla vytvořena.",
+    "index_title": "Zásady",
+    "platform_heading": "Dokumenty Crafter",
+    "version": "Verze {{ version }}",
+    "back_to_index": "Všechny zásady"
   },
   "errors": {
     "not_found_title": "Stránka nenalezena",
@@ -211,7 +354,8 @@
       "blog": "Blog",
       "forum": "Fórum",
       "help": "Nápověda",
-      "contact": "Kontakt"
+      "contact": "Kontakt",
+      "applications": "Přihlášky"
     },
     "footer": {
       "text": "<p>Rychlý a bezpečný obchod pro hráče.</p>",
@@ -224,7 +368,7 @@
     },
     "hero": {
       "heading": "Vítejte na našem serveru",
-      "subheading": "Ranky, bedny a další, doručené <strong>okamžitě</strong>.",
+      "subheading": "Ranky, kosmetika a další, doručené <strong>okamžitě</strong>.",
       "shop_button": "Přejít do obchodu",
       "join_server": "Připojit se k serveru",
       "how_to_join": "Jak se připojit?"
@@ -271,6 +415,11 @@
     },
     "order": {
       "account_label": "Přejít na můj účet"
+    },
+    "community": {
+      "goals_heading": "Cíle komunity",
+      "donators_heading": "Nejlepší dárci",
+      "payments_heading": "Nedávné platby"
     }
   },
   "formats": {
@@ -299,5 +448,79 @@
       "failed": "Doručení se nezdařilo. Náš tým byl informován.",
       "refunded": "Vráceno"
     }
+  },
+  "sale": {
+    "ends_in": "Končí za {{ time }}",
+    "ends_in_days": "Končí za {{ days }} d {{ hours }} h",
+    "ended": "Akce skončila",
+    "off": "Sleva {{ amount }}",
+    "shop_now": "Zobrazit akci"
+  },
+  "community": {
+    "anonymous": "Anonym",
+    "goal_reached": "Cíl splněn!",
+    "goal_monthly": "Měsíční cíl",
+    "goal_progress": "{{ progress }} z {{ target }}",
+    "goal_percent": "Splněno {{ percent }} %",
+    "goal_ends": "Končí",
+    "goals_empty": "Momentálně nejsou žádné aktivní cíle.",
+    "donators_empty": "Zatím žádní nejlepší dárci.",
+    "payments_empty": "Zatím žádné nedávné platby.",
+    "just_now": "právě teď",
+    "minutes_ago": "před {{ count }} min",
+    "hours_ago": "před {{ count }} h",
+    "days_ago": "před {{ count }} d"
+  },
+  "support": {
+    "title": "Podpora",
+    "lead": "Tvoje požadavky na podporu v tomto obchodě.",
+    "new": "Nový požadavek",
+    "login": "Přihlas se, abys viděl své požadavky.",
+    "empty": "Zatím jsi neotevřel žádný požadavek.",
+    "new_title": "Otevřít požadavek na podporu",
+    "no_categories": "Požadavky na podporu zatím v tomto obchodě nejsou dostupné.",
+    "subject": "Předmět",
+    "category": "Kategorie",
+    "message": "Zpráva",
+    "attachments": "Přílohy",
+    "attachments_hint": "PNG, JPG, WEBP nebo PDF, každý do 10 MB, nejvýše 5 souborů.",
+    "create_submit": "Odeslat požadavek",
+    "reply_title": "Odpovědět",
+    "reply_submit": "Odeslat odpověď",
+    "close": "Uzavřít požadavek",
+    "reopen": "Znovu otevřít",
+    "closed_note": "Tento požadavek je uzavřený. Pokud stále potřebuješ pomoc, otevři ho znovu.",
+    "system": "Automatická odpověď",
+    "you": "Ty",
+    "not_found": "Tento požadavek nebyl nalezen.",
+    "status": {
+      "open": "Otevřený",
+      "replied": "Zodpovězený",
+      "in_progress": "Řeší se",
+      "closed": "Uzavřený"
+    },
+    "errors": {
+      "file_type": "Přiložit lze jen soubory PNG, JPG, WEBP a PDF.",
+      "file_size": "Každý soubor může mít nejvýše 10 MB.",
+      "too_many": "Přiložit můžeš nejvýše 5 souborů.",
+      "upload_failed": "Soubor se nepodařilo nahrát. Zkus to znovu."
+    }
+  },
+  "applications": {
+    "title": "Přihlášky",
+    "lead": "Přihlas se do týmu. Pro začátek vyber formulář.",
+    "apply": "Přihlásit se",
+    "empty": "Momentálně nejsou otevřeny žádné přihlášky.",
+    "mine": "Tvé přihlášky",
+    "team_note": "Poznámka týmu",
+    "status": {
+      "pending": "Čeká",
+      "approved": "Schváleno",
+      "rejected": "Zamítnuto"
+    },
+    "login": "Pro podání přihlášky se přihlas",
+    "submit": "Odeslat přihlášku",
+    "sent": "Tvá přihláška byla odeslána.",
+    "not_found": "Tento formulář přihlášky nebyl nalezen."
   }
 }

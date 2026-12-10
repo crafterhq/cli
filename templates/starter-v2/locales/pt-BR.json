@@ -28,7 +28,82 @@
     "description": "Descrição",
     "empty": "Ainda não há produtos aqui.",
     "not_found": "Produto não encontrado",
-    "delivery_servers": "Entregue em"
+    "delivery_servers": "Entregue em",
+    "purchase_limit": {
+      "lifetime": "Limite: {{ max }} por cliente",
+      "day": "Limite: {{ max }} por cliente por dia",
+      "week": "Limite: {{ max }} por cliente por semana",
+      "month": "Limite: {{ max }} por cliente por mês"
+    },
+    "limit_reached": "Você atingiu o limite de compra deste produto.",
+    "requires_products": "Requer: {{ products }}",
+    "requires_any_product": "Requer um de: {{ products }}",
+    "add_error": "Não foi possível adicionar este produto ao carrinho.",
+    "variables": {
+      "heading": "Opções do produto",
+      "required": "obrigatório",
+      "choose": "Escolha uma opção",
+      "choose_options": "Escolher opções",
+      "price_up": "+{{ amount }}",
+      "price_down": "−{{ amount }}",
+      "price_options": "{{ amount }} pelas opções escolhidas",
+      "price_now": "Preço com as opções escolhidas: {{ amount }}",
+      "yes": "Sim",
+      "invalid": "Verifique os campos destacados.",
+      "errors": {
+        "required": "Este campo é obrigatório.",
+        "unknown": "Esta opção não está disponível para o produto.",
+        "type": "O valor está em um formato incorreto.",
+        "pattern": "O valor não corresponde ao formato exigido.",
+        "unsafe": "Use uma única palavra: apenas letras, números, _ . - e sem espaços.",
+        "too_short": "O valor é curto demais.",
+        "too_long": "O valor é longo demais.",
+        "too_small": "O valor é pequeno demais.",
+        "too_large": "O valor é grande demais.",
+        "option": "Escolha uma das opções da lista."
+      }
+    },
+    "tier": {
+      "upgrade_for": "Upgrade por",
+      "upgrade": "Fazer upgrade",
+      "higher_owned": "Nível superior adquirido",
+      "higher_owned_note": "Você já tem um nível superior deste grupo.",
+      "owned": "adquirido",
+      "ladder_label": "Níveis de {{ group }}",
+      "credit_note": "Seu {{ tier }} é abatido: {{ amount }} de desconto."
+    },
+    "gallery_show": "Mostrar imagem {{ number }}",
+    "facts": {
+      "billing": "Cobrança",
+      "billed_month": "Todo mês",
+      "billed_year": "Todo ano",
+      "billed_months": "A cada {{ count }} meses",
+      "billed_years": "A cada {{ count }} anos",
+      "short_month": "/ mês",
+      "short_year": "/ ano",
+      "short_months": "a cada {{ count }} meses",
+      "short_years": "a cada {{ count }} anos",
+      "duration": "Duração (dias)",
+      "gift_card": "Cartão-presente",
+      "gift_card_custom": "Escolha qualquer valor de {{ min }} a {{ max }} no checkout",
+      "gift_card_fixed": "Aplique o código no checkout",
+      "gift": "Presente",
+      "giftable": "Você pode enviar isto para outro jogador no checkout",
+      "requirement": "Requisito",
+      "verified_minecraft": "É necessária uma conta Minecraft verificada",
+      "download": "Download",
+      "license": "Licença",
+      "license_key": "Chave entregue após a compra",
+      "activations": "{{ count }} ativações",
+      "downloads": "Downloads",
+      "download_limit": "Até {{ count }} downloads"
+    },
+    "buy_with_credits": "Comprar com créditos",
+    "credits_only": "Caixa: as recompensas são itens do jogo, não convertíveis em dinheiro · 18+",
+    "odds": {
+      "title": "Chances de drop",
+      "note": "As recompensas são itens do jogo aleatórios e não podem ser convertidas em dinheiro. Você pode pagar com cartão ou com créditos da loja."
+    }
   },
   "cart": {
     "title": "Carrinho",
@@ -62,6 +137,12 @@
         "invalid_for_product": "Este cupom não vale para os produtos do seu carrinho.",
         "invalid_type": "Este cupom não pode ser usado neste pedido."
       }
+    },
+    "variable_issue_hint": "Remova este item e adicione-o novamente com opções válidas.",
+    "upgrade": {
+      "from": "Upgrade de {{ tier }}",
+      "generic": "Preço do upgrade",
+      "credit": "Crédito de nível: −{{ amount }}"
     }
   },
   "store": {
@@ -116,17 +197,58 @@
     "microsoft": "Entrar com a Microsoft",
     "microsoft_hint": "Use sua conta do Minecraft: Java Edition. As compras são entregues na sua conta verificada.",
     "microsoft_bedrock_hint": "Jogadores do Bedrock podem entrar com a conta Xbox.",
-    "connected": "Conectado: {{ username }}"
+    "connected": "Conectado: {{ username }}",
+    "challenge": {
+      "two_factor_title": "Verificação em duas etapas",
+      "two_factor_hint": "Digite o código de 6 dígitos do seu aplicativo autenticador.",
+      "two_factor_email_hint": "Digite o código de 6 dígitos enviado para o seu e-mail.",
+      "two_factor_discord_hint": "Digite o código de 6 dígitos enviado pelo Discord.",
+      "email_title": "Verificação de e-mail",
+      "email_hint": "Digite o código de 6 dígitos enviado para {{ email }}.",
+      "email_temp_hint": "Sua conta não tem um e-mail verificado. Entre em contato com a equipe da loja para continuar.",
+      "code_label": "Código de verificação",
+      "submit": "Verificar",
+      "resend": "Reenviar código",
+      "resent": "O código foi reenviado.",
+      "back": "Entrar com outra conta",
+      "recovery": "Um código de recuperação também funciona."
+    }
   },
   "account": {
     "title": "Minha conta",
     "guest": "Entre para ver o perfil",
     "member_since": "Membro desde",
     "balance": "Saldo",
-    "top_up": "Recarregar saldo",
+    "top_up": "Comprar créditos",
     "wall": "Mural do perfil",
     "no_wall": "Nenhuma mensagem ainda.",
-    "data_export": "Baixar seus dados"
+    "data_export": "Baixar seus dados",
+    "orders": "Pedidos",
+    "orders_lead": "Suas compras nesta loja.",
+    "orders_empty": "Você ainda não fez nenhum pedido.",
+    "orders_load_failed": "Não foi possível carregar seus pedidos. Atualize a página.",
+    "order_not_found": "Não encontramos este pedido.",
+    "order_number": "Pedido {{ number }}",
+    "older_orders": "Mostrar pedidos anteriores",
+    "back_to_account": "Voltar para minha conta",
+    "back_to_orders": "Todos os pedidos",
+    "order_items": "Itens",
+    "order_subtotal": "Subtotal",
+    "order_discount": "Desconto",
+    "order_tax": "Imposto",
+    "order_total": "Total",
+    "order_refunded": "Reembolsado",
+    "order_receipt": "Recibo",
+    "order_invoice": "Nota fiscal",
+    "community_privacy": "Privacidade na comunidade",
+    "subscriptions": "Assinaturas",
+    "redeem": {
+      "title": "Resgatar um código",
+      "help": "Tem um código? Digite-o para receber sua recompensa.",
+      "label": "Código",
+      "submit": "Resgatar",
+      "success": "Código resgatado. Sua conta foi atualizada."
+    }
   },
   "blog": {
     "title": "Blog",
@@ -145,7 +267,18 @@
     "not_found": "Tópico não encontrado.",
     "pinned": "Fixado",
     "locked": "Trancado",
-    "login_to_reply": "Entre para responder"
+    "login_to_reply": "Entre para responder",
+    "new_topic": "Novo tópico",
+    "new_title": "Criar um tópico",
+    "category": "Categoria",
+    "topic_title": "Título",
+    "message": "Mensagem",
+    "post_topic": "Publicar tópico",
+    "reply": "Responder",
+    "send_reply": "Enviar resposta",
+    "pending_notice": "Seu tópico foi enviado e aguarda aprovação.",
+    "locked_notice": "Este tópico está bloqueado.",
+    "login_to_post": "Entre para criar um tópico"
   },
   "help": {
     "title": "Ajuda",
@@ -168,6 +301,16 @@
   },
   "page": {
     "empty": "Conteúdo da página não encontrado."
+  },
+  "legal": {
+    "rules": "Regras",
+    "privacy_policy": "Política de privacidade",
+    "terms_of_service": "Termos de serviço",
+    "empty": "Esta página ainda não foi criada.",
+    "index_title": "Políticas",
+    "platform_heading": "Documentos da Crafter",
+    "version": "Versão {{ version }}",
+    "back_to_index": "Todas as políticas"
   },
   "errors": {
     "not_found_title": "Página não encontrada",
@@ -211,7 +354,8 @@
       "blog": "Blog",
       "forum": "Fórum",
       "help": "Ajuda",
-      "contact": "Contato"
+      "contact": "Contato",
+      "applications": "Candidaturas"
     },
     "footer": {
       "text": "<p>Uma loja rápida e segura para jogadores.</p>",
@@ -224,7 +368,7 @@
     },
     "hero": {
       "heading": "Bem-vindo ao nosso servidor",
-      "subheading": "Ranks, caixas e muito mais, entregues <strong>na hora</strong>.",
+      "subheading": "Ranks, cosméticos e muito mais, entregues <strong>na hora</strong>.",
       "shop_button": "Ir para a loja",
       "join_server": "Entrar no servidor",
       "how_to_join": "Como eu entro?"
@@ -271,6 +415,11 @@
     },
     "order": {
       "account_label": "Ir para minha conta"
+    },
+    "community": {
+      "goals_heading": "Metas da comunidade",
+      "donators_heading": "Maiores apoiadores",
+      "payments_heading": "Pagamentos recentes"
     }
   },
   "formats": {
@@ -299,5 +448,79 @@
       "failed": "A entrega falhou. Nossa equipe foi avisada.",
       "refunded": "Reembolsado"
     }
+  },
+  "sale": {
+    "ends_in": "Termina em {{ time }}",
+    "ends_in_days": "Termina em {{ days }} d {{ hours }} h",
+    "ended": "Promoção encerrada",
+    "off": "{{ amount }} de desconto",
+    "shop_now": "Ver a promoção"
+  },
+  "community": {
+    "anonymous": "Anônimo",
+    "goal_reached": "Meta alcançada!",
+    "goal_monthly": "Meta mensal",
+    "goal_progress": "{{ progress }} de {{ target }}",
+    "goal_percent": "{{ percent }}% concluído",
+    "goal_ends": "Termina em",
+    "goals_empty": "Não há metas ativas no momento.",
+    "donators_empty": "Ainda não há maiores apoiadores.",
+    "payments_empty": "Ainda não há pagamentos recentes.",
+    "just_now": "agora mesmo",
+    "minutes_ago": "há {{ count }} min",
+    "hours_ago": "há {{ count }} h",
+    "days_ago": "há {{ count }} d"
+  },
+  "support": {
+    "title": "Suporte",
+    "lead": "Seus tickets de suporte nesta loja.",
+    "new": "Novo ticket",
+    "login": "Entre para ver seus tickets de suporte.",
+    "empty": "Você ainda não abriu nenhum ticket de suporte.",
+    "new_title": "Abrir um ticket de suporte",
+    "no_categories": "Os tickets de suporte ainda não estão disponíveis nesta loja.",
+    "subject": "Assunto",
+    "category": "Categoria",
+    "message": "Mensagem",
+    "attachments": "Anexos",
+    "attachments_hint": "PNG, JPG, WEBP ou PDF, até 10 MB cada, no máximo 5 arquivos.",
+    "create_submit": "Enviar ticket",
+    "reply_title": "Responder",
+    "reply_submit": "Enviar resposta",
+    "close": "Fechar ticket",
+    "reopen": "Reabrir ticket",
+    "closed_note": "Este ticket está fechado. Reabra-o se ainda precisar de ajuda.",
+    "system": "Resposta automática",
+    "you": "Você",
+    "not_found": "Este ticket não foi encontrado.",
+    "status": {
+      "open": "Aberto",
+      "replied": "Respondido",
+      "in_progress": "Em andamento",
+      "closed": "Fechado"
+    },
+    "errors": {
+      "file_type": "Só é possível anexar arquivos PNG, JPG, WEBP e PDF.",
+      "file_size": "Cada arquivo pode ter no máximo 10 MB.",
+      "too_many": "Você pode anexar no máximo 5 arquivos.",
+      "upload_failed": "Não foi possível enviar um arquivo. Tente novamente."
+    }
+  },
+  "applications": {
+    "title": "Candidaturas",
+    "lead": "Candidate-se para entrar na equipe. Escolha um formulário para começar.",
+    "apply": "Candidatar-se",
+    "empty": "Não há candidaturas abertas no momento.",
+    "mine": "Suas candidaturas",
+    "team_note": "Nota da equipe",
+    "status": {
+      "pending": "Pendente",
+      "approved": "Aprovada",
+      "rejected": "Recusada"
+    },
+    "login": "Entre para se candidatar",
+    "submit": "Enviar candidatura",
+    "sent": "Sua candidatura foi enviada.",
+    "not_found": "Não foi possível encontrar este formulário de candidatura."
   }
 }

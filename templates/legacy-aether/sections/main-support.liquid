@@ -1,0 +1,326 @@
+<style>
+  .sp .hidden { display: none !important; }
+  .sp-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+  .sp-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 1rem;
+    align-items: start;
+  }
+  @media (max-width: 900px) { .sp-layout { grid-template-columns: 1fr; } }
+  .sp-card { padding: 1.15rem; }
+  .sp-user {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.85rem;
+  }
+  .sp-user img {
+    width: 48px;
+    height: 48px;
+    border: 2px solid #111;
+    background: #10141c;
+    image-rendering: pixelated;
+  }
+  .sp-user strong { display: block; font-size: 1rem; font-weight: 800; }
+  .sp-user small { color: var(--muted); font-size: 0.75rem; font-weight: 700; }
+  .sp-card h3 {
+    margin: 0 0 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: 'Teko', sans-serif;
+    font-size: 1.25rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    line-height: 1;
+  }
+  .sp-filters { display: flex; flex-direction: column; gap: 0.35rem; }
+  .sp-filter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.65rem 0.75rem;
+    border: 2px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    font-size: 0.86rem;
+    font-weight: 800;
+    text-align: left;
+    cursor: pointer;
+    transition: color 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+  }
+  .sp-filter:hover { color: var(--ink); background: rgba(0,0,0,0.22); }
+  .sp-filter.is-active {
+    color: #141414;
+    border-color: #111;
+    background: linear-gradient(180deg, var(--mc-gold-hi), var(--mc-gold) 42%, var(--mc-gold-lo));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 3px 0 #0d0d0d;
+  }
+  .sp-filter span {
+    min-width: 1.4rem;
+    padding: 0.1rem 0.4rem;
+    border: 2px solid #111;
+    background: rgba(0,0,0,0.25);
+    font-size: 0.7rem;
+    text-align: center;
+  }
+  .sp-filter.is-active span {
+    background: rgba(0,0,0,0.18);
+    color: #141414;
+  }
+  .sp-info {
+    margin-top: 0.85rem;
+    padding: 0.9rem;
+    border: 2px solid #111;
+    background: color-mix(in srgb, var(--mc-gold) 10%, transparent);
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+  .sp-info strong { color: var(--mc-gold); }
+  .sp-main { padding: 0; overflow: hidden; min-height: 360px; position: relative; }
+  .sp-list { display: flex; flex-direction: column; }
+  .sp-ticket {
+    display: block;
+    padding: 1.1rem 1.2rem;
+    text-decoration: none;
+    color: inherit;
+    border-bottom: 2px solid rgba(255,255,255,0.06);
+    transition: background 0.12s ease;
+  }
+  .sp-ticket:last-child { border-bottom: 0; }
+  .sp-ticket:hover { background: rgba(0,0,0,0.22); }
+  .sp-ticket__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem;
+  }
+  .sp-ticket__left { display: flex; align-items: flex-start; gap: 0.75rem; min-width: 0; }
+  .sp-ticket__icon {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border: 2px solid #111;
+    background: rgba(0,0,0,0.35);
+    color: var(--mc-gold);
+    flex-shrink: 0;
+  }
+  .sp-ticket h4 {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 800;
+    line-height: 1.3;
+  }
+  .sp-ticket__meta {
+    margin-top: 0.3rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .sp-badge {
+    display: inline-flex;
+    padding: 0.2rem 0.55rem;
+    border: 2px solid #111;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .sp-badge--open { background: rgba(34,197,94,0.16); color: #86efac; }
+  .sp-badge--replied { background: rgba(59,130,246,0.16); color: #93c5fd; }
+  .sp-badge--closed { background: rgba(255,255,255,0.06); color: var(--muted); }
+  .sp-empty {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    min-height: 360px;
+    padding: 2rem 1.25rem;
+    text-align: center;
+  }
+  .sp-empty.is-open { display: flex; }
+  .sp-empty i { font-size: 2rem; color: var(--mc-gold); opacity: 0.85; }
+  .sp-empty h3 {
+    margin: 0;
+    font-family: 'Teko', sans-serif;
+    font-size: 1.6rem;
+    text-transform: uppercase;
+  }
+  .sp-empty p { margin: 0 0 0.5rem; color: var(--muted); font-weight: 600; max-width: 22rem; }
+</style>
+
+<div class="ax-shell ax-section sp">
+  <div class="ax-panel ax-crumb">
+    <a href="/">Ana Sayfa</a>
+    <span>/</span>
+    <span class="ax-crumb__current">{{ settings.pages.support_title | default: 'Destek Taleplerim' }}</span>
+  </div>
+
+  <div class="sp-head">
+    <div>
+      <div class="ax-kicker">{{ settings.pages.support_kicker | default: 'Destek' }}</div>
+      <h1 class="ax-title">{{ settings.pages.support_title | default: 'Destek Taleplerim' }}</h1>
+      <p style="color: var(--muted); margin-top: 0.35rem;">Yardıma ihtiyacın olan konularda uzman ekibimizle iletişime geç.</p>
+    </div>
+    {% if customer %}
+      <a href="/support/new" class="ax-btn ax-btn--primary">
+        <i class="fa-solid fa-plus"></i>
+        Yeni Talep Oluştur
+      </a>
+    {% endif %}
+  </div>
+
+  <div class="sp-layout">
+    <aside>
+      {% if customer %}
+        <div class="ax-panel sp-card" style="margin-bottom: 0.85rem;">
+          <div class="sp-user">
+            <img src="https://mc-heads.net/avatar/{{ customer.username }}/48" alt="">
+            <div>
+              <strong>{{ customer.username }}</strong>
+              <small>Oyuncu</small>
+            </div>
+          </div>
+          <a href="/profile" class="ax-btn ax-btn--ghost" style="width:100%;">Profile Git</a>
+        </div>
+      {% endif %}
+
+      <div class="ax-panel sp-card">
+        <h3><i class="fa-solid fa-filter" style="color:var(--mc-gold);"></i> Durum Filtresi</h3>
+        <div class="sp-filters" id="statusFilters">
+          <button type="button" data-status="ALL" class="sp-filter filter-btn is-active">Tümü <span id="count-ALL">0</span></button>
+          <button type="button" data-status="OPEN" class="sp-filter filter-btn">Açık <span id="count-OPEN">0</span></button>
+          <button type="button" data-status="REPLIED" class="sp-filter filter-btn">Yanıtlandı <span id="count-REPLIED">0</span></button>
+          <button type="button" data-status="CLOSED" class="sp-filter filter-btn">Kapalı <span id="count-CLOSED">0</span></button>
+        </div>
+        <div class="sp-info">
+          Destek taleplerinize ortalama <strong>12-24 saat</strong> içerisinde dönüş yapılmaktadır.
+        </div>
+      </div>
+    </aside>
+
+    <main>
+      {% if customer %}
+        <div class="ax-panel sp-main">
+          <div id="tickets-empty" class="sp-empty">
+            <i class="fa-regular fa-envelope"></i>
+            <h3>Gösterilecek Talep Yok</h3>
+            <p>Bu filtreye uygun herhangi bir destek talebi bulunamadı.</p>
+            <a href="/support/new" class="ax-btn ax-btn--primary">Yeni Talep Oluştur</a>
+          </div>
+          <div id="tickets-list" class="sp-list hidden"></div>
+        </div>
+      {% else %}
+        <div class="ax-panel ax-empty">
+          <i class="fa-solid fa-lock"></i>
+          <h3>Giriş Yapmalısın</h3>
+          <p style="margin-bottom: 1rem;">Destek taleplerini görüntülemek için hesabına giriş yapman gerekiyor.</p>
+          <a href="/auth/sign-in" class="ax-btn ax-btn--primary">Giriş Yap veya Kayıt Ol</a>
+        </div>
+      {% endif %}
+    </main>
+  </div>
+</div>
+
+<script>
+  let allTickets = [];
+  let currentFilter = 'ALL';
+
+  function formatDate(isoStr) {
+    const d = new Date(isoStr);
+    return d.toLocaleDateString('tr-TR', {
+      day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit'
+    });
+  }
+
+  function getStatusBadge(status) {
+    if (status === 'OPEN') return '<span class="sp-badge sp-badge--open">Açık</span>';
+    if (status === 'REPLIED') return '<span class="sp-badge sp-badge--replied">Yanıtlandı</span>';
+    if (status === 'CLOSED') return '<span class="sp-badge sp-badge--closed">Kapalı</span>';
+    return `<span class="sp-badge sp-badge--closed">${status}</span>`;
+  }
+
+  function updateCounts() {
+    const counts = { ALL: allTickets.length, OPEN: 0, REPLIED: 0, CLOSED: 0 };
+    allTickets.forEach((t) => {
+      if (counts[t.status] !== undefined) counts[t.status]++;
+    });
+    document.getElementById('count-ALL').innerText = counts.ALL;
+    document.getElementById('count-OPEN').innerText = counts.OPEN;
+    document.getElementById('count-REPLIED').innerText = counts.REPLIED;
+    document.getElementById('count-CLOSED').innerText = counts.CLOSED;
+  }
+
+  function renderTickets() {
+    const listEl = document.getElementById('tickets-list');
+    const emptyEl = document.getElementById('tickets-empty');
+    if (!listEl || !emptyEl) return;
+
+    let filtered = allTickets;
+    if (currentFilter !== 'ALL') filtered = allTickets.filter((t) => t.status === currentFilter);
+
+    if (filtered.length === 0) {
+      listEl.classList.add('hidden');
+      emptyEl.classList.add('is-open');
+    } else {
+      emptyEl.classList.remove('is-open');
+      listEl.classList.remove('hidden');
+      listEl.innerHTML = filtered.map((t) => `
+        <a href="/support/${t.id}" class="sp-ticket">
+          <div class="sp-ticket__row">
+            <div class="sp-ticket__left">
+              <div class="sp-ticket__icon"><i class="fa-solid fa-envelope"></i></div>
+              <div>
+                <h4>${t.title}</h4>
+                <div class="sp-ticket__meta">#${String(t.id).substring(0, 6)} · ${formatDate(t.createdAt)}</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:0.65rem;">
+              ${getStatusBadge(t.status)}
+              <i class="fa-solid fa-chevron-right" style="color:var(--muted);font-size:0.8rem;"></i>
+            </div>
+          </div>
+        </a>
+      `).join('');
+    }
+  }
+
+  function initTickets() {
+    allTickets = {{ tickets | json | raw }} || [];
+    allTickets.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+    updateCounts();
+    renderTickets();
+  }
+
+  document.querySelectorAll('#statusFilters .filter-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#statusFilters .filter-btn').forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      currentFilter = btn.dataset.status;
+      renderTickets();
+    });
+  });
+
+  initTickets();
+</script>
+
+{% schema %}
+{
+  "name": "support"
+}
+{% endschema %}

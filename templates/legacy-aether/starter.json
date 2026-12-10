@@ -1,0 +1,31 @@
+{
+  "extends": "starter-v2",
+  "themeInfo": {
+    "theme_name": "Aether",
+    "theme_version": "4.0.3",
+    "theme_author": "Crafter",
+    "theme_documentation_url": "https://docs.crafter.net.tr/en/developers/themes",
+    "theme_support_url": "https://crafter.net.tr"
+  },
+  "manifest": {
+    "name": "Aether",
+    "version": "4.0.3",
+    "description": "Aether: the Crafter game server theme on theme engine v2.",
+    "preview": {
+      "defaultDataset": "minecraft"
+    }
+  },
+  "remove": [
+    "README.md",
+    "llms.txt",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "CHANGELOG.md",
+    "listing/screenshots",
+    "sections",
+    "templates",
+    "assets",
+    "layout",
+    "config"
+  ]
+}

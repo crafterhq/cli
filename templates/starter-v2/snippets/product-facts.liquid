@@ -1,0 +1,74 @@
+{%- comment -%}
+  Product facts: the delivery and billing details a buyer needs before paying, read from the product itself.
+  Usage: {% render 'product-facts', product: product %}
+  Fields (all optional, a row is printed only when the product has the value):
+    product.billing            { interval: 'month' | 'year', intervalCount }  subscription (recurring) product
+    product.duration           days the purchase lasts (ranks, passes)
+    product.giftCard           { customAmount: { min, max } | nil }           gift card product (amount and code at checkout)
+    product.giftable           the buyer can send the purchase to another player at checkout
+    product.requiresVerifiedMinecraft   the buyer needs a verified Minecraft account
+    product.files / fileName   downloadable file (current version)
+    product.licenseKey         { maxActivations }                              license key product
+    product.downloadLimit      number of downloads per purchase
+  Amounts are store-currency values: `| money` converts them for the buyer.
+{%- endcomment -%}
+{%- liquid
+  assign facts_file = product.files | where: 'current', true | first
+  assign facts_file_name = facts_file.fileName | default: product.fileName
+  assign facts_count = 0
+  if product.billing.interval != blank or product.duration > 0 or product.giftCard or product.giftable or product.requiresVerifiedMinecraft or facts_file_name != blank or product.licenseKey or product.downloadLimit > 0
+    assign facts_count = 1
+  endif
+-%}
+{%- if facts_count > 0 -%}
+  <dl class="product-facts">
+    {%- if product.billing.interval != blank -%}
+      {%- assign billing_count = product.billing.intervalCount | default: 1 -%}
+      <div><dt>{{ 'product.facts.billing' | t }}</dt>
+        <dd>
+          {%- if product.billing.interval == 'year' -%}
+            {%- if billing_count > 1 -%}{{ 'product.facts.billed_years' | t: count: billing_count }}{%- else -%}{{ 'product.facts.billed_year' | t }}{%- endif -%}
+          {%- else -%}
+            {%- if billing_count > 1 -%}{{ 'product.facts.billed_months' | t: count: billing_count }}{%- else -%}{{ 'product.facts.billed_month' | t }}{%- endif -%}
+          {%- endif -%}
+        </dd>
+      </div>
+    {%- endif -%}
+    {%- if product.duration > 0 -%}
+      <div><dt>{{ 'product.facts.duration' | t }}</dt><dd>{{ product.duration }}</dd></div>
+    {%- endif -%}
+    {%- if product.giftCard -%}
+      <div><dt>{{ 'product.facts.gift_card' | t }}</dt>
+        <dd>
+          {%- if product.giftCard.customAmount -%}
+            {%- assign gift_min = product.giftCard.customAmount.min | money -%}
+            {%- assign gift_max = product.giftCard.customAmount.max | money -%}
+            {{ 'product.facts.gift_card_custom' | t: min: gift_min, max: gift_max }}
+          {%- else -%}
+            {{ 'product.facts.gift_card_fixed' | t }}
+          {%- endif -%}
+        </dd>
+      </div>
+    {%- endif -%}
+    {%- if product.giftable and product.giftCard == blank -%}
+      <div><dt>{{ 'product.facts.gift' | t }}</dt><dd>{{ 'product.facts.giftable' | t }}</dd></div>
+    {%- endif -%}
+    {%- if product.requiresVerifiedMinecraft -%}
+      <div><dt>{{ 'product.facts.requirement' | t }}</dt><dd>{{ 'product.facts.verified_minecraft' | t }}</dd></div>
+    {%- endif -%}
+    {%- if facts_file_name != blank -%}
+      <div><dt>{{ 'product.facts.download' | t }}</dt><dd>{{ facts_file_name }}{% if facts_file.version != blank %} <span class="muted">{{ facts_file.version }}</span>{% endif %}</dd></div>
+    {%- endif -%}
+    {%- if product.licenseKey -%}
+      <div><dt>{{ 'product.facts.license' | t }}</dt>
+        <dd>
+          {{ 'product.facts.license_key' | t }}
+          {%- if product.licenseKey.maxActivations > 0 %} <span class="muted">({{ 'product.facts.activations' | t: count: product.licenseKey.maxActivations }})</span>{% endif -%}
+        </dd>
+      </div>
+    {%- endif -%}
+    {%- if product.downloadLimit > 0 -%}
+      <div><dt>{{ 'product.facts.downloads' | t }}</dt><dd>{{ 'product.facts.download_limit' | t: count: product.downloadLimit }}</dd></div>
+    {%- endif -%}
+  </dl>
+{%- endif -%}

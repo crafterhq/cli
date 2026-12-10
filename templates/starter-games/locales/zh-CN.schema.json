@@ -8,6 +8,9 @@
         },
         "show_game": {
           "label": "显示游戏"
+        },
+        "show_live_status": {
+          "label": "显示实时状态"
         }
       }
     },
@@ -71,6 +74,67 @@
       "settings": {
         "show_uuid": {
           "label": "显示 UUID 及复制按钮"
+        }
+      }
+    },
+    "server-status": {
+      "name": "服务器状态",
+      "settings": {
+        "heading": {
+          "label": "标题"
+        },
+        "server": {
+          "label": "服务器",
+          "info": "留空则显示所有服务器，或添加服务器区块以选择多个。"
+        },
+        "layout": {
+          "label": "布局",
+          "options": {
+            "card": "卡片",
+            "list": "列表",
+            "banner": "紧凑横幅"
+          }
+        },
+        "show_players": {
+          "label": "显示在线玩家"
+        },
+        "show_max_players": {
+          "label": "显示最大玩家数"
+        },
+        "show_map": {
+          "label": "显示地图"
+        },
+        "show_version": {
+          "label": "显示版本"
+        },
+        "show_join": {
+          "label": "显示加入按钮"
+        },
+        "show_copy": {
+          "label": "显示复制地址按钮"
+        },
+        "accent": {
+          "label": "强调色",
+          "options": {
+            "primary": "主色",
+            "accent": "强调",
+            "success": "成功"
+          }
+        }
+      },
+      "blocks": {
+        "server": {
+          "name": "服务器",
+          "settings": {
+            "server": {
+              "label": "服务器"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "服务器状态"
         }
       }
     }

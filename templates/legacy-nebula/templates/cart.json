@@ -1,0 +1,18 @@
+{
+  "sections": {
+    "breadcrumb": {
+      "type": "cart-breadcrumb"
+    },
+    "heading": {
+      "type": "cart-heading"
+    },
+    "items": {
+      "type": "cart-items"
+    }
+  },
+  "order": [
+    "breadcrumb",
+    "heading",
+    "items"
+  ]
+}

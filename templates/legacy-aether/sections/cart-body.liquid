@@ -1,0 +1,700 @@
+<style>
+  .crt .hidden { display: none !important; }
+  .crt-layout {
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 1rem;
+    align-items: start;
+  }
+  @media (max-width: 960px) { .crt-layout { grid-template-columns: 1fr; } }
+  .crt-panel { padding: 0; overflow: hidden; }
+  .crt-panel__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 1rem 1.15rem;
+    border-bottom: 2px solid rgba(255,255,255,0.06);
+    background: rgba(0,0,0,0.22);
+  }
+  .crt-panel__head h2 {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: 'Teko', sans-serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+  .crt-panel__head h2 i { color: var(--mc-gold); }
+  .crt-clear {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.4rem 0.7rem;
+    border: 2px solid #111;
+    background: rgba(239,68,68,0.12);
+    color: #fca5a5;
+    font-size: 0.75rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .crt-clear:hover { filter: brightness(1.1); }
+  .crt-clear.confirm-mode {
+    background: #dc2626;
+    color: #fff;
+  }
+  .crt-items { display: flex; flex-direction: column; }
+  .crt-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 1rem 1.15rem;
+    border-bottom: 2px solid rgba(255,255,255,0.05);
+  }
+  .crt-item:last-child { border-bottom: 0; }
+  .crt-item:hover { background: rgba(0,0,0,0.18); }
+  .crt-item__img {
+    width: 72px;
+    height: 72px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border: 2px solid #111;
+    background: rgba(0,0,0,0.35);
+    overflow: hidden;
+  }
+  .crt-item__img img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 0.35rem;
+    image-rendering: pixelated;
+  }
+  .crt-item__img i { color: var(--muted); font-size: 1.4rem; }
+  .crt-item__info { flex: 1; min-width: 140px; }
+  .crt-item__info h3 {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 800;
+  }
+  .crt-item__info h3 a { color: inherit; text-decoration: none; }
+  .crt-item__info h3 a:hover { color: var(--mc-gold); }
+  .crt-item__price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.35rem;
+  }
+  .crt-item__price .old {
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-decoration: line-through;
+    font-weight: 600;
+  }
+  .crt-item__price .now {
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .crt-badge {
+    display: inline-flex;
+    padding: 0.12rem 0.4rem;
+    border: 2px solid #111;
+    font-size: 0.65rem;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+  .crt-badge--sale { background: rgba(239,68,68,0.18); color: #fca5a5; }
+  .crt-badge--coupon { background: rgba(34,197,94,0.16); color: #86efac; }
+  .crt-item__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+  }
+  .crt-qty {
+    display: inline-flex;
+    align-items: center;
+    border: 2px solid #111;
+    background: rgba(0,0,0,0.3);
+  }
+  .crt-qty button {
+    width: 32px;
+    height: 32px;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .crt-qty button:hover { color: var(--mc-gold); background: rgba(255,255,255,0.05); }
+  .crt-qty span {
+    width: 28px;
+    text-align: center;
+    font-weight: 800;
+    font-size: 0.9rem;
+  }
+  .crt-item__line {
+    min-width: 5.5rem;
+    text-align: right;
+    font-family: 'Teko', sans-serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--mc-gold);
+    line-height: 1;
+  }
+  .crt-item__remove {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border: 2px solid #111;
+    background: rgba(0,0,0,0.25);
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .crt-item__remove:hover { color: #fca5a5; border-color: #7f1d1d; }
+  .crt-summary {
+    padding: 1.15rem;
+    position: sticky;
+    top: 5.5rem;
+  }
+  .crt-summary h2 {
+    margin: 0 0 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: 'Teko', sans-serif;
+    font-size: 1.35rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    line-height: 1;
+  }
+  .crt-summary h2 i { color: var(--mc-gold); }
+  .crt-coupon { margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 2px solid rgba(255,255,255,0.06); }
+  .crt-coupon__applied {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.85rem;
+    border: 2px solid #111;
+    background: rgba(34,197,94,0.12);
+    margin-bottom: 0.75rem;
+  }
+  .crt-coupon__applied strong { color: #86efac; font-size: 0.9rem; }
+  .crt-coupon__applied p { margin: 0.25rem 0 0; font-size: 0.75rem; color: var(--muted); font-weight: 600; }
+  .crt-coupon__applied button {
+    border: 0;
+    background: transparent;
+    color: #86efac;
+    cursor: pointer;
+    font-size: 1rem;
+  }
+  .crt-coupon__row {
+    display: flex;
+    gap: 0.45rem;
+  }
+  .crt-coupon__row input {
+    flex: 1;
+    min-height: 42px;
+    padding: 0.55rem 0.75rem;
+    border: 2px solid #111;
+    background: rgba(0,0,0,0.35);
+    color: var(--ink);
+    font: inherit;
+    font-weight: 700;
+    outline: none;
+  }
+  .crt-coupon__row input:focus { border-color: var(--mc-gold); }
+  .crt-rows { display: grid; gap: 0.55rem; margin-bottom: 1rem; }
+  .crt-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .crt-row span:last-child { color: var(--ink); }
+  .crt-row--discount span:last-child { color: #86efac; }
+  .crt-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 1rem;
+    margin-bottom: 1rem;
+    border-top: 2px solid rgba(255,255,255,0.08);
+  }
+  .crt-total strong {
+    font-size: 0.9rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .crt-total em {
+    font-style: normal;
+    font-family: 'Teko', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--mc-gold);
+    line-height: 1;
+  }
+  .crt-buy {
+    width: 100%;
+    min-height: 48px;
+    justify-content: center;
+  }
+  .crt-buy.confirm-mode {
+    background: linear-gradient(180deg, #86efac, #22c55e 45%, #15803d) !important;
+    color: #052e16 !important;
+  }
+  .crt-loading, .crt-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 3rem 1.5rem;
+    text-align: center;
+  }
+  .crt-loading i, .crt-empty > i {
+    font-size: 2.5rem;
+    color: var(--mc-gold);
+  }
+  .crt-loading p, .crt-empty p {
+    margin: 0;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .crt-empty h3 {
+    margin: 0;
+    font-family: 'Teko', sans-serif;
+    font-size: 1.8rem;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+  @keyframes crtSpin { to { transform: rotate(360deg); } }
+  .crt-spin { animation: crtSpin 0.8s linear infinite; }
+  @media (max-width: 640px) {
+    .crt-item {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.75rem;
+    }
+    .crt-item__actions {
+      width: 100%;
+      justify-content: space-between;
+    }
+    .crt-item__line { text-align: left; min-width: 0; }
+    .crt-summary { position: static; }
+    .crt-panel__head {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .crt-clear { justify-content: center; }
+  }
+</style>
+<div id="cart-loading" class="ax-panel crt-loading">
+  <i class="fa-solid fa-spinner crt-spin"></i>
+  <p>Sepetiniz yükleniyor...</p>
+</div>
+
+<div id="cart-empty" class="ax-panel crt-empty hidden">
+  <i class="fa-solid fa-bag-shopping"></i>
+  <h3>Sepetiniz boş</h3>
+  <p>Henüz sepete bir şey yok. Mağazaya uğra.</p>
+  <a href="/store" class="ax-btn ax-btn--primary">
+    <i class="fa-solid fa-store"></i>
+    Mağazaya Git
+  </a>
+</div>
+
+<div id="cart-content" class="crt-layout hidden">
+  <div class="ax-panel crt-panel">
+    <div class="crt-panel__head">
+      <h2><i class="fa-solid fa-cart-shopping"></i> Ürünler (<span id="cart-count">0</span>)</h2>
+      <button type="button" id="clearCartBtn" class="crt-clear" onclick="clearCart(this)">
+        <i class="fa-solid fa-trash"></i> Temizle
+      </button>
+    </div>
+    <div id="cart-items" class="crt-items"></div>
+  </div>
+
+  <aside class="ax-panel crt-summary">
+    <h2><i class="fa-solid fa-receipt"></i> Sipariş Özeti</h2>
+
+    <div class="crt-coupon">
+      <div id="applied-coupon" class="crt-coupon__applied hidden">
+        <div>
+          <strong id="coupon-code-display"></strong>
+          <p id="coupon-description"></p>
+        </div>
+        <button type="button" onclick="removeCoupon()" aria-label="Kuponu kaldır"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div id="coupon-input-container" class="crt-coupon__row">
+        <input type="text" id="couponCode" placeholder="Kupon kodu">
+        <button type="button" id="applyCouponBtn" class="ax-btn ax-btn--ghost" onclick="applyCoupon()">Uygula</button>
+      </div>
+    </div>
+
+    <div class="crt-rows">
+      <div class="crt-row">
+        <span>Ara Toplam</span>
+        <span id="subtotal">0.00 ₺</span>
+      </div>
+      <div id="coupon-discount-row" class="crt-row crt-row--discount hidden">
+        <span>Kupon İndirimi</span>
+        <span id="coupon-discount">-0.00 ₺</span>
+      </div>
+    </div>
+
+    <div class="crt-total">
+      <strong>Toplam</strong>
+      <em id="total">0.00 ₺</em>
+    </div>
+
+    <button type="button" id="purchaseBtn" class="ax-btn ax-btn--primary crt-buy" onclick="purchase()">
+      <i class="fa-solid fa-check"></i>
+      Siparişi Tamamla
+    </button>
+  </aside>
+</div>
+
+<script>
+  const bulkDiscount = {{ marketplace.bulkDiscount | json | default: 'null' }};
+  const isCustomer = {% if customer %}true{% else %}false{% endif %};
+  let cartProducts = [];
+  let appliedCoupon = null;
+
+  async function loadCart() {
+    const cartStr = JSON.stringify(LegacyCart.read());
+    let cart = [];
+    if (cartStr) {
+      try {
+        cart = JSON.parse(cartStr);
+        const originalLength = cart.length;
+        cart = cart.filter(item => item && item.id && item.id.trim() !== '');
+        if (cart.length !== originalLength) LegacyCart.write(cart);
+      } catch (e) {}
+    }
+
+    if (cart.length === 0) {
+      document.getElementById('cart-loading').classList.add('hidden');
+      document.getElementById('cart-empty').classList.remove('hidden');
+      document.getElementById('cart-content').classList.add('hidden');
+      updateCartHeaderCount();
+      return;
+    }
+
+    try {
+      cartProducts = cart;
+      document.getElementById('cart-loading').classList.add('hidden');
+      if (cartProducts.length === 0) {
+        document.getElementById('cart-empty').classList.remove('hidden');
+        document.getElementById('cart-content').classList.add('hidden');
+      } else {
+        document.getElementById('cart-empty').classList.add('hidden');
+        document.getElementById('cart-content').classList.remove('hidden');
+        renderCart();
+      }
+    } catch (err) {
+      console.error(err);
+      document.getElementById('cart-loading').classList.add('hidden');
+      window.showToast?.('Sepet yüklenirken hata oluştu', 'error');
+    }
+  }
+
+  function renderCart() {
+    const itemsContainer = document.getElementById('cart-items');
+    itemsContainer.innerHTML = '';
+    let totalSubtotal = 0;
+
+    cartProducts.forEach(product => {
+      const originalPrice = Number(product.price) || 0;
+      const discountValue = Number(product.discountValue) || 0;
+      const hasProductDiscount = discountValue > 0;
+
+      let productDiscountedPrice = originalPrice;
+      if (hasProductDiscount) {
+        productDiscountedPrice = product.discountType === 'percentage'
+          ? originalPrice - (originalPrice * discountValue / 100)
+          : originalPrice - discountValue;
+      }
+
+      let bulkDiscountedPrice = originalPrice;
+      let hasBulk = false;
+      let bulkDiscountAmount = 0;
+      if (bulkDiscount && bulkDiscount.amount > 0 && (!bulkDiscount.products || bulkDiscount.products.length === 0 || bulkDiscount.products.includes(product.id))) {
+        hasBulk = true;
+        bulkDiscountAmount = bulkDiscount.type === 'percentage'
+          ? (originalPrice * bulkDiscount.amount) / 100
+          : bulkDiscount.amount;
+        bulkDiscountedPrice = originalPrice - bulkDiscountAmount;
+      }
+
+      let finalPrice = originalPrice;
+      let badgeHtml = '';
+      if (hasProductDiscount && hasBulk) {
+        if (bulkDiscountedPrice < productDiscountedPrice) {
+          finalPrice = bulkDiscountedPrice;
+          badgeHtml = `<span class="crt-badge crt-badge--sale">${bulkDiscount.type === 'percentage' ? `%${bulkDiscount.amount}` : `${bulkDiscount.amount}₺`} İndirim</span>`;
+        } else {
+          finalPrice = productDiscountedPrice;
+          badgeHtml = `<span class="crt-badge crt-badge--sale">${product.discountType === 'percentage' ? `%${discountValue}` : `${discountValue}₺`} İndirim</span>`;
+        }
+      } else if (hasBulk) {
+        finalPrice = bulkDiscountedPrice;
+        badgeHtml = `<span class="crt-badge crt-badge--sale">${bulkDiscount.type === 'percentage' ? `%${bulkDiscount.amount}` : `${bulkDiscount.amount}₺`} İndirim</span>`;
+      } else if (hasProductDiscount) {
+        finalPrice = productDiscountedPrice;
+        badgeHtml = `<span class="crt-badge crt-badge--sale">${product.discountType === 'percentage' ? `%${discountValue}` : `${discountValue}₺`} İndirim</span>`;
+      }
+
+      let couponDiscount = 0;
+      let hasCouponDiscount = false;
+      if (appliedCoupon && appliedCoupon.type === 'product_discount') {
+        if (!appliedCoupon.productId || product.id === appliedCoupon.productId) {
+          hasCouponDiscount = true;
+          couponDiscount = appliedCoupon.discountType === 'percentage'
+            ? (finalPrice * appliedCoupon.discountValue) / 100
+            : appliedCoupon.discountValue;
+        }
+      }
+
+      const finalPriceWithCoupon = finalPrice - couponDiscount;
+      const lineTotal = finalPriceWithCoupon * product.quantity;
+      totalSubtotal += lineTotal;
+
+      const imgUrl = product.image;
+      const imgHtml = imgUrl
+        ? `<img src="${imgUrl}" alt="">`
+        : `<i class="fa-solid fa-cube"></i>`;
+
+      let priceHtml = '';
+      if (finalPrice < originalPrice || hasCouponDiscount) {
+        priceHtml = `
+          <div class="crt-item__price">
+            <span class="old">${originalPrice.toFixed(2)} ₺</span>
+            <span class="now">${Math.max(0, finalPriceWithCoupon).toFixed(2)} ₺</span>
+            ${badgeHtml}
+            ${hasCouponDiscount ? `<span class="crt-badge crt-badge--coupon">Kuponlu</span>` : ''}
+          </div>`;
+      } else {
+        priceHtml = `<div class="crt-item__price"><span class="now">${originalPrice.toFixed(2)} ₺</span></div>`;
+      }
+
+      const safeId = String(product.id).replace(/'/g, "\\'");
+      itemsContainer.innerHTML += `
+        <div class="crt-item">
+          <div class="crt-item__img">${imgHtml}</div>
+          <div class="crt-item__info">
+            <h3><a href="/store/product/${product.id}">${product.name}</a></h3>
+            ${priceHtml}
+          </div>
+          <div class="crt-item__actions">
+            <div class="crt-qty">
+              <button type="button" onclick="updateQty('${safeId}', ${product.quantity - 1})" aria-label="Azalt"><i class="fa-solid fa-minus"></i></button>
+              <span>${product.quantity}</span>
+              <button type="button" onclick="updateQty('${safeId}', ${product.quantity + 1})" aria-label="Artır"><i class="fa-solid fa-plus"></i></button>
+            </div>
+            <div class="crt-item__line">${Math.max(0, lineTotal).toFixed(2)} ₺</div>
+            <button type="button" class="crt-item__remove" onclick="removeFromCart('${safeId}')" aria-label="Kaldır"><i class="fa-solid fa-trash"></i></button>
+          </div>
+        </div>`;
+    });
+
+    document.getElementById('cart-count').innerText = cartProducts.length;
+
+    let cartCouponDiscount = 0;
+    if (appliedCoupon && appliedCoupon.type === 'cart_discount') {
+      cartCouponDiscount = appliedCoupon.discountType === 'percentage'
+        ? (totalSubtotal * appliedCoupon.discountValue) / 100
+        : appliedCoupon.discountValue;
+    }
+    const grandTotal = Math.max(0, totalSubtotal - cartCouponDiscount);
+
+    document.getElementById('subtotal').innerText = `${totalSubtotal.toFixed(2)} ₺`;
+    const discountRow = document.getElementById('coupon-discount-row');
+    if (cartCouponDiscount > 0) {
+      discountRow.classList.remove('hidden');
+      document.getElementById('coupon-discount').innerText = `-${cartCouponDiscount.toFixed(2)} ₺`;
+    } else {
+      discountRow.classList.add('hidden');
+    }
+    document.getElementById('total').innerText = `${grandTotal.toFixed(2)} ₺`;
+    updateCartHeaderCount();
+  }
+
+  function updateQty(id, newQty) {
+    if (newQty < 1) { removeFromCart(id); return; }
+    const idx = cartProducts.findIndex(p => p.id === id);
+    if (idx !== -1) {
+      cartProducts[idx].quantity = newQty;
+      saveCart();
+      renderCart();
+    }
+  }
+
+  function removeFromCart(id) {
+    cartProducts = cartProducts.filter(p => p.id !== id);
+    saveCart();
+    if (cartProducts.length === 0) loadCart();
+    else renderCart();
+  }
+
+  let clearCartTimeout;
+  function clearCart(btn) {
+    if (btn.classList.contains('confirm-mode')) {
+      cartProducts = [];
+      appliedCoupon = null;
+      saveCart();
+      loadCart();
+      btn.classList.remove('confirm-mode');
+      btn.innerHTML = '<i class="fa-solid fa-trash"></i> Temizle';
+      clearTimeout(clearCartTimeout);
+    } else {
+      btn.classList.add('confirm-mode');
+      btn.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> Emin misin?';
+      clearCartTimeout = setTimeout(() => {
+        btn.classList.remove('confirm-mode');
+        btn.innerHTML = '<i class="fa-solid fa-trash"></i> Temizle';
+      }, 3000);
+    }
+  }
+
+  function saveCart() {
+    LegacyCart.write(cartProducts);
+    updateCartHeaderCount();
+  }
+
+  function updateCartHeaderCount() {
+    const minCart = LegacyCart.read();
+    document.querySelectorAll('.header-cart-badge').forEach(b => {
+      b.innerText = minCart.length;
+      b.classList.toggle('hidden', minCart.length <= 0);
+    });
+  }
+
+  async function applyCoupon() {
+    const code = document.getElementById('couponCode').value.trim();
+    if (!code) return;
+    const btn = document.getElementById('applyCouponBtn');
+    const ogText = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = '...';
+    try {
+      const res = await fetch(`/api/storefront/v1/coupons/${code}`);
+      const data = await res.json();
+      if (data && data.success && data.data) {
+        const c = data.data;
+        if (!c.isActive) { window.showToast?.('Kupon artık aktif değil.', 'error'); return; }
+        const currentSubtotal = cartProducts.reduce((sum, p) => sum + (Number(p.price) || 0) * p.quantity, 0);
+        if (c.minCartValue && currentSubtotal < c.minCartValue) {
+          window.showToast?.(`Minimum sepet tutarı: ${c.minCartValue}₺`, 'warning');
+          return;
+        }
+        if (c.type === 'product_discount' && c.productId && !cartProducts.some(p => p.id === c.productId)) {
+          window.showToast?.('Bu kupon sepetinizdeki ürünler için geçerli değil.', 'error');
+          return;
+        }
+        appliedCoupon = c;
+        document.getElementById('coupon-input-container').classList.add('hidden');
+        document.getElementById('applied-coupon').classList.remove('hidden');
+        document.getElementById('coupon-code-display').innerText = c.code;
+        let desc = 'İndirim uygulandı';
+        if (c.type === 'product_discount') desc = `Belirli ürünlere ${c.discountType === 'percentage' ? `%${c.discountValue}` : `${c.discountValue}₺`} indirim`;
+        if (c.type === 'cart_discount') desc = `Sepete ${c.discountType === 'percentage' ? `%${c.discountValue}` : `${c.discountValue}₺`} indirim`;
+        if (c.type === 'free_product') desc = 'Ücretsiz ürün hediyesi!';
+        document.getElementById('coupon-description').innerText = desc;
+        renderCart();
+        window.showToast?.('Kupon uygulandı!', 'success');
+      } else {
+        window.showToast?.(data.message || 'Geçersiz kupon kodu.', 'error');
+      }
+    } catch (e) {
+      window.showToast?.('Kupon kontrol edilemedi.', 'error');
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = ogText;
+    }
+  }
+
+  function removeCoupon() {
+    appliedCoupon = null;
+    document.getElementById('couponCode').value = '';
+    document.getElementById('coupon-input-container').classList.remove('hidden');
+    document.getElementById('applied-coupon').classList.add('hidden');
+    renderCart();
+  }
+
+  let purchaseTimeout;
+  async function purchase() {
+    if (!isCustomer) {
+      window.location.href = '/auth/sign-in?return=/cart';
+      return;
+    }
+    if (cartProducts.length === 0) return;
+
+    const btn = document.getElementById('purchaseBtn');
+    const ogText = '<i class="fa-solid fa-check"></i> Siparişi Tamamla';
+
+    if (!btn.classList.contains('confirm-mode')) {
+      btn.classList.add('confirm-mode');
+      btn.innerHTML = '<i class="fa-solid fa-circle-check"></i> Onaylıyor musunuz?';
+      purchaseTimeout = setTimeout(() => {
+        btn.classList.remove('confirm-mode');
+        btn.innerHTML = ogText;
+      }, 3000);
+      return;
+    }
+
+    clearTimeout(purchaseTimeout);
+    btn.disabled = true;
+    btn.classList.remove('confirm-mode');
+    btn.innerHTML = '<i class="fa-solid fa-spinner crt-spin"></i> İşleniyor...';
+
+    try {
+      const payload = { productIds: cartProducts.map(p => p.id) };
+      if (appliedCoupon) payload.coupon = appliedCoupon.code;
+      if (appliedCoupon && appliedCoupon.code) LegacyCart.setCoupon(appliedCoupon.code);
+      if (window.Crafter && window.Crafter.checkout) { await window.Crafter.checkout({ purpose: 'cart' }); } else { window.location.href = '/checkout?purpose=cart'; }
+      return;
+      const res = await fetch('/api/storefront/v1/marketplace/purchase', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (data.success || res.ok) {
+        window.showToast?.('Sipariş başarıyla tamamlandı! Sandığa yönlendiriliyorsunuz.', 'success');
+        LegacyCart.clear();
+        setTimeout(() => { window.location.href = '/chest'; }, 2000);
+      } else {
+        window.showToast?.(data.message || 'Sipariş tamamlanamadı.', 'error');
+        btn.disabled = false;
+        btn.innerHTML = ogText;
+      }
+    } catch (e) {
+      window.showToast?.('Bağlantı hatası.', 'error');
+      btn.disabled = false;
+      btn.innerHTML = ogText;
+    }
+  }
+
+  LegacyCart.onReady(loadCart);
+</script>
+
+{% schema %}
+{
+  "name": "Sepet içeriği",
+  "class": "ax-shell ax-seg crt",
+  "settings": [],
+  "presets": [{ "name": "Sepet içeriği" }]
+}
+{% endschema %}

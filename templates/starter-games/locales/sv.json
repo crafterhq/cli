@@ -56,12 +56,24 @@
       "connect": "Koppla Microsoft-konto",
       "connect_hint": "Ditt användarnamn på sajten måste vara samma som ditt Minecraft-namn.",
       "unlink": "Koppla från"
+    },
+    "server_status": {
+      "online": "Online",
+      "offline": "Offline",
+      "stale": "Senast kända status",
+      "checking": "Kontrollerar status…",
+      "players": "Spelare",
+      "map": "Karta",
+      "version": "Version",
+      "join": "Gå med",
+      "copy_address": "Kopiera adress",
+      "offline_hint": "Den här servern är offline just nu."
     }
   },
   "content": {
     "games": {
       "hero_heading": "Din server, din community",
-      "hero_subheading": "Ranker, kosmetik och lådor levereras i spelet så fort du betalar.",
+      "hero_subheading": "Ranker, kosmetik och förmåner levereras i spelet så fort du betalar.",
       "vote_button": "Rösta på oss",
       "servers_heading": "Våra servrar",
       "ranks_heading": "Ranker",
@@ -82,7 +94,8 @@
       "open_chest": "Öppna min kista",
       "vote": "Rösta",
       "punishments": "Straff",
-      "chest": "Kista"
+      "chest": "Kista",
+      "server_status_heading": "Serverstatus"
     }
   }
 }

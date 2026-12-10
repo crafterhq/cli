@@ -1,0 +1,49 @@
+<!-- ============================================================
+     500 - SUNUCU HATASI (Purpy Remastered Dark Luxury)
+     ============================================================ -->
+<div class="flex-grow flex items-center justify-center p-4 py-16 min-h-[60vh]">
+  <div
+    class="max-w-xl w-full rounded-3xl border-2 p-8 sm:p-12 shadow-2xl text-center backdrop-blur-xl relative overflow-hidden"
+    style="
+      background: linear-gradient(135deg, rgba(32, 14, 22, 0.95), rgba(18, 10, 24, 0.95));
+      border-color: rgba(239, 68, 68, 0.30);
+    "
+  >
+    <div class="relative z-10">
+      <div class="text-8xl sm:text-9xl font-black text-rose-500/10 tracking-tighter mb-2 select-none">500</div>
+      <h1 class="text-2xl sm:text-3xl font-black text-white tracking-tight mb-3 -mt-10 sm:-mt-14 relative z-10" style="color: #ffffff !important;">
+        Sunucu Hatası
+      </h1>
+      <p class="text-xs sm:text-sm text-gray-300 font-medium mb-8 max-w-md mx-auto leading-relaxed">
+        İsteğinizi işlerken beklenmedik bir hata oluştu. Lütfen daha sonra tekrar deneyin veya sistem yöneticisiyle iletişime geçin.
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <button
+          onclick="window.location.reload()"
+          class="px-7 py-3.5 rounded-2xl text-xs font-bold uppercase tracking-wider text-gray-300 hover:text-white border border-white/10 hover:border-primary/40 bg-white/5 hover:bg-white/10 transition-all cursor-pointer flex items-center gap-2"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          <span>Sayfayı Yenile</span>
+        </button>
+        <a
+          href="/"
+          class="px-8 py-3.5 rounded-2xl font-black text-xs uppercase tracking-wider text-white shadow-2xl transition-all duration-300 hover:scale-105 border border-white/20 flex items-center gap-2"
+          style="
+            background: linear-gradient(135deg, var(--color-primary), #9333ea);
+            box-shadow: 0 10px 25px rgba(var(--color-primary-rgb, 124, 58, 237), 0.4);
+          "
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          <span>Ana Sayfaya Dön</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "errors / 500"
+}
+{% endschema %}

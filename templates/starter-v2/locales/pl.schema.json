@@ -539,6 +539,10 @@
         }
       }
     },
+    "main-legal": {
+      "name": "Strona prawna",
+      "settings": {}
+    },
     "main-help": {
       "name": "Centrum pomocy",
       "settings": {
@@ -654,6 +658,9 @@
               "label": "Tekst"
             }
           }
+        },
+        "facts": {
+          "name": "Szczegóły produktu"
         }
       }
     },
@@ -668,6 +675,9 @@
         },
         "show_wall": {
           "label": "Tablica profilu"
+        },
+        "show_redeem": {
+          "label": "Pokaż formularz realizacji kodu"
         }
       }
     },
@@ -861,7 +871,138 @@
     "shared": {
       "muted_background": {
         "label": "Zacienione tło"
+      },
+      "show_amounts": {
+        "label": "Pokaż kwoty",
+        "info": "Widoczne tylko, gdy sklep udostępnia kwoty w ustawieniach społeczności."
+      },
+      "hide_empty": {
+        "label": "Ukryj sekcję, gdy nie ma nic do pokazania"
+      },
+      "list_limit": {
+        "label": "Liczba pozycji",
+        "info": "Sklep decyduje, ile pozycji udostępnia (do 20); może być pokazanych mniej."
       }
+    },
+    "main-account-orders": {
+      "name": "Historia zamówień"
+    },
+    "main-account-order": {
+      "name": "Szczegóły zamówienia"
+    },
+    "sale-countdown": {
+      "name": "Odliczanie promocji",
+      "settings": {
+        "heading": {
+          "label": "Nagłówek"
+        },
+        "show_discount": {
+          "label": "Pokaż rabat"
+        },
+        "store_wide_only": {
+          "label": "Tylko promocje na cały sklep",
+          "info": "Promocje kategorii i produktów są pomijane"
+        },
+        "link": {
+          "label": "Link"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Odliczanie promocji"
+        }
+      }
+    },
+    "community-goal": {
+      "name": "Cel społeczności",
+      "settings": {
+        "heading": {
+          "label": "Nagłówek"
+        },
+        "goal_id": {
+          "label": "ID celu",
+          "info": "Wklej ID celu z sekcji Cele społeczności w panelu sklepu. Pozostaw puste, aby pokazać wszystkie aktywne cele."
+        },
+        "limit": {
+          "label": "Maksymalna liczba celów"
+        },
+        "show_description": {
+          "label": "Pokaż opis"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Cel społeczności"
+        }
+      }
+    },
+    "top-donators": {
+      "name": "Najlepsi darczyńcy",
+      "settings": {
+        "heading": {
+          "label": "Nagłówek"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Najlepsi darczyńcy"
+        }
+      }
+    },
+    "recent-payments": {
+      "name": "Ostatnie płatności",
+      "settings": {
+        "heading": {
+          "label": "Nagłówek"
+        },
+        "show_items": {
+          "label": "Pokaż kupione przedmioty"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Ostatnie płatności"
+        }
+      }
+    },
+    "apps": {
+      "name": "Aplikacje",
+      "settings": {
+        "narrow": {
+          "label": "Wąska kolumna"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Bloki aplikacji"
+        }
+      }
+    },
+    "main-support": {
+      "name": "Zgłoszenia do pomocy"
+    },
+    "main-support-new": {
+      "name": "Nowe zgłoszenie do pomocy"
+    },
+    "main-support-ticket": {
+      "name": "Zgłoszenie do pomocy"
+    },
+    "main-applications": {
+      "name": "Podania",
+      "settings": {
+        "heading": {
+          "label": "Nagłówek"
+        },
+        "show_mine": {
+          "label": "Pokaż moje podania"
+        }
+      }
+    },
+    "main-application": {
+      "name": "Formularz podania"
+    },
+    "main-forum-new": {
+      "name": "Forum: nowy temat"
     }
   },
   "settings_schema": {

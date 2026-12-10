@@ -10,7 +10,13 @@
   Coupon (#476): the code is applied with Crafter.cart.setCoupon and validated on the server immediately (if invalid the
   cart does not change and the error is shown below the form). An applied coupon appears as a tag with a remove button.
   cart.total_price is the amount after the coupon discount, cart.items_subtotal_price the subtotal before discount.
+  Tier upgrade (#688): a line with item.upgrade is priced as an upgrade from the owned lower tier (signed-in buyers);
+  line_price already includes item.upgrade.credit. theme.js renders the same note from the cart JSON (upgrade).
+  If the buyer owns a higher tier, checkout refuses the line (tier_lower_than_owned) and shows the store's message.
   The form needs JS; it is shown once the SDK is ready.
+  Product variables (#689): each line lists the buyer's values (item.variables: label, display) and, when the store
+  changed the rules after the item was added, the problems (item.variable_issues: label, reason) with a hint to remove
+  and add the item again; the checkout refuses such lines. Lines are changed by their key (item.key).
   data-cart-state: the cart signature of this render (coupon|line:qty). When an older SDK (no discount field) changes
   the cart, theme.js re-renders the section from the server; if the signature is unchanged it does not (no loop).
 {%- endcomment -%}
@@ -23,7 +29,7 @@
     {%- assign cart_lines = cart_items.size | default: 0 -%}
     {%- assign cart_coupon = cart.coupon -%}
     {%- assign coupon_discount = cart.coupon_discount | default: 0 -%}
-    {%- capture cart_state -%}{{ cart_coupon }}|{%- for item in cart_items -%}{{ item.id }}:{{ item.quantity }},{%- endfor -%}{%- endcapture -%}
+    {%- capture cart_state -%}{{ cart_coupon }}|{%- for item in cart_items -%}{{ item.key | default: item.id }}:{{ item.quantity }},{%- endfor -%}{%- endcapture -%}
     <div data-cart data-cart-state="{{ cart_state }}">
       <p class="empty" data-cart-empty{% if cart_lines > 0 %} hidden{% endif %}>
         {{ 'cart.empty' | t }}
@@ -32,12 +38,36 @@
       <div class="cart-layout" data-cart-content{% if cart_lines == 0 %} hidden{% endif %}>
         <ul class="cart-lines" data-cart-lines aria-live="polite">
           {%- for item in cart_items -%}
-            <li class="cart-line" data-line-id="{{ item.id }}" data-line-quantity-value="{{ item.quantity }}">
+            <li class="cart-line" data-line-id="{{ item.key | default: item.id }}" data-line-quantity-value="{{ item.quantity }}">
               <div class="cart-line__media">
                 {%- if item.image -%}<img src="{{ item.image }}" alt="" width="64" height="64" data-line-image>{%- else -%}<img alt="" width="64" height="64" data-line-image hidden>{%- endif -%}
               </div>
               <div>
                 <p class="cart-line__title" data-line-name>{%- if item.url -%}<a href="{{ item.url | locale_url }}">{{ item.title | default: item.name }}</a>{%- else -%}{{ item.title | default: item.name }}{%- endif -%}</p>
+                <dl class="cart-line__variables" data-line-variables{% if item.variables.size == 0 %} hidden{% endif %}>
+                  {%- for variable in item.variables -%}
+                    {%- if variable.type == 'checkbox' -%}
+                      {%- if variable.value == 'true' -%}<div><dt>{{ variable.label }}:</dt> <dd>{{ 'product.variables.yes' | t }}</dd></div>{%- endif -%}
+                    {%- elsif variable.display != blank -%}
+                      <div><dt>{{ variable.label }}:</dt> <dd>{{ variable.display }}</dd></div>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </dl>
+                <ul class="cart-line__issues" role="alert" data-line-issues{% if item.variable_issues.size == 0 %} hidden{% endif %}>
+                  {%- for issue in item.variable_issues -%}
+                    <li>{{ issue.label }}: {% render 'variable-error', reason: issue.reason %}</li>
+                  {%- endfor -%}
+                  {%- if item.variable_issues.size > 0 -%}<li>{{ 'cart.variable_issue_hint' | t }}</li>{%- endif -%}
+                </ul>
+                {%- if item.upgrade -%}
+                  {%- capture line_credit -%}{{ item.upgrade.credit | money }}{%- endcapture -%}
+                  <p class="cart-line__upgrade" data-line-upgrade>
+                    <span data-line-upgrade-from>{%- if item.upgrade.from_product_name != blank -%}{{ 'cart.upgrade.from' | t: tier: item.upgrade.from_product_name }}{%- else -%}{{ 'cart.upgrade.generic' | t }}{%- endif -%}</span>
+                    <span class="muted" data-line-upgrade-credit>{{ 'cart.upgrade.credit' | t: amount: line_credit }}</span>
+                  </p>
+                {%- else -%}
+                  <p class="cart-line__upgrade" data-line-upgrade hidden><span data-line-upgrade-from></span> <span class="muted" data-line-upgrade-credit></span></p>
+                {%- endif -%}
                 <div class="cart-line__qty">
                   <button type="button" data-line-decrease aria-label="{{ 'cart.decrease' | t }}">−</button>
                   <span data-line-quantity>{{ item.quantity }}</span>
@@ -84,6 +114,9 @@
           <div class="cart-line__media"><img alt="" width="64" height="64" data-line-image hidden></div>
           <div>
             <p class="cart-line__title" data-line-name></p>
+            <dl class="cart-line__variables" data-line-variables hidden></dl>
+            <ul class="cart-line__issues" role="alert" data-line-issues hidden></ul>
+            <p class="cart-line__upgrade" data-line-upgrade hidden><span data-line-upgrade-from></span> <span class="muted" data-line-upgrade-credit></span></p>
             <div class="cart-line__qty">
               <button type="button" data-line-decrease>−</button>
               <span data-line-quantity></span>

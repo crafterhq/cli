@@ -1,0 +1,1067 @@
+{% if websiteData.security.cf_turnstile.site_key %}
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+{% endif %}
+
+<div class="flex w-full min-h-screen bg-[#07090e] text-gray-200 overflow-hidden font-sans">
+  <!-- LEFT SIDE: Obsidian Auth Forms Container -->
+  <div class="w-full lg:w-1/2 flex flex-col justify-between p-6 sm:p-10 lg:p-14 relative overflow-y-auto max-h-screen z-10">
+    <!-- Top Bar: Logo & Back to Home -->
+    <div class="flex items-center justify-between mb-8">
+      <a href="/" class="flex items-center gap-3 group">
+        {% assign default_logo = 'https://avatars.githubusercontent.com/u/3840546?s=280&v=4' %}
+        <img
+          src="{{ settings.logo_light | default: default_logo }}"
+          alt="{{ shop.name }}"
+          class="object-contain drop-shadow-[0_2px_12px_rgba(99,102,241,0.5)] transition-transform duration-300 group-hover:scale-105"
+          style="width: {{ settings.logo_width | default: 130 }}px; max-height: 40px;"
+        >
+      </a>
+
+      <a
+        href="/"
+        class="inline-flex items-center gap-2 text-gray-400 hover:text-white transition-colors font-mono font-bold text-xs px-3.5 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10"
+      >
+        <i class="fa-solid fa-arrow-left text-[10px]"></i>
+        <span>Ana Sayfa</span>
+      </a>
+    </div>
+
+    <!-- Main Auth Card -->
+    <div class="w-full max-w-md mx-auto my-auto py-4">
+      <!-- Tab Switcher (Giriş Yap / Kayıt Ol) -->
+      <div class="flex items-center p-1 rounded-2xl bg-white/[0.03] border border-white/10 mb-8 font-mono text-xs font-bold">
+        <button
+          type="button"
+          onclick="toggleAuth('login')"
+          id="tab-btn-login"
+          class="flex-1 py-2.5 rounded-xl transition-all flex items-center justify-center gap-2 {% unless request.path contains 'sign-up' %}bg-gradient-to-r from-indigo-600 to-indigo-700 text-white shadow-lg shadow-indigo-600/30{% else %}text-gray-400 hover:text-white{% endunless %}"
+        >
+          <i class="fa-solid fa-arrow-right-to-bracket text-xs"></i>
+          <span>Giriş Yap</span>
+        </button>
+        <button
+          type="button"
+          onclick="toggleAuth('register')"
+          id="tab-btn-register"
+          class="flex-1 py-2.5 rounded-xl transition-all flex items-center justify-center gap-2 {% if request.path contains 'sign-up' %}bg-gradient-to-r from-indigo-600 to-indigo-700 text-white shadow-lg shadow-indigo-600/30{% else %}text-gray-400 hover:text-white{% endif %}"
+        >
+          <i class="fa-solid fa-user-plus text-xs"></i>
+          <span>Kayıt Ol</span>
+        </button>
+      </div>
+
+      <!-- Alert Banner -->
+      <div
+        id="auth-alert-banner"
+        class="hidden mb-6 p-4 rounded-2xl border text-xs font-mono font-medium animate-[fade-in_300ms_ease-out] flex items-start gap-3"
+      >
+        <div id="auth-alert-icon" class="w-5 h-5 shrink-0 mt-0.5"></div>
+        <div class="flex-grow">
+          <div id="auth-alert-title" class="font-bold text-sm"></div>
+          <div id="auth-alert-desc" class="text-xs mt-0.5 opacity-90"></div>
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- 1. LOGIN CONTAINER -->
+      <!-- ========================================== -->
+      <div
+        id="login-container"
+        class="{% if request.path contains 'sign-up' %}hidden{% endif %} auth-step space-y-5"
+      >
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-black text-white font-heading tracking-wide uppercase mb-1">
+            {{ settings.auth.login_title | default: 'Tekrar Hoş Geldin' }}
+          </h1>
+          <p class="text-xs sm:text-sm text-gray-400">
+            {{ settings.auth.login_description | default: 'Hesabına giriş yap ve maceraya kaldığın yerden devam et.' }}
+          </p>
+        </div>
+
+        <form id="loginForm" class="space-y-4"{% if auth.allowClassic == false %} hidden style="display:none"{% endif %}>
+          <div>
+            <label class="block text-xs font-mono font-bold text-gray-300 mb-1.5">Kullanıcı Adı veya E-Posta</label>
+            <div class="relative">
+              <input
+                type="text"
+                name="username"
+                id="loginUsernameInput"
+                required
+                placeholder="Steve"
+                autocomplete="username"
+                class="w-full bg-white/[0.04] border border-white/10 text-white text-xs sm:text-sm rounded-xl pl-10 pr-4 py-3 focus:outline-none focus:border-indigo-500 transition-colors font-mono placeholder-gray-500"
+              >
+              <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-500">
+                <i class="fa-solid fa-user text-xs"></i>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label class="block text-xs font-mono font-bold text-gray-300">Şifre</label>
+              <a
+                href="/auth/password/forgot"
+                class="text-xs font-mono font-bold text-indigo-400 hover:text-indigo-300 transition-colors"
+                >Şifremi Unuttum?</a
+              >
+            </div>
+            <div class="relative">
+              <input
+                type="password"
+                name="password"
+                required
+                placeholder="••••••••"
+                autocomplete="current-password"
+                class="w-full bg-white/[0.04] border border-white/10 text-white text-xs sm:text-sm rounded-xl pl-10 pr-4 py-3 focus:outline-none focus:border-indigo-500 transition-colors font-mono placeholder-gray-500"
+              >
+              <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-500">
+                <i class="fa-solid fa-lock text-xs"></i>
+              </div>
+            </div>
+          </div>
+
+          {% if websiteData.security.cf_turnstile.site_key %}
+            <div class="cf-turnstile mt-2" data-sitekey="{{ websiteData.security.cf_turnstile.site_key }}"></div>
+          {% endif %}
+
+          <button
+            type="submit"
+            id="loginSubmitBtn"
+            class="w-full py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 via-indigo-500 to-indigo-600 hover:from-indigo-500 hover:to-indigo-400 text-white font-extrabold text-xs font-mono uppercase tracking-wider shadow-[0_0_20px_rgba(99,102,241,0.5)] border border-indigo-300/30 flex items-center justify-center gap-2 cursor-pointer transition-all hover:scale-[1.01] active:scale-98"
+          >
+            <span>Giriş Yap</span>
+            <i class="fa-solid fa-arrow-right text-xs"></i>
+          </button>
+        </form>
+
+        {% render 'auth-providers' %}
+
+      </div>
+
+      <!-- ========================================== -->
+      <!-- 2. REGISTER CONTAINER -->
+      <!-- ========================================== -->
+      <div
+        id="register-container"
+        class="{% unless request.path contains 'sign-up' %}hidden{% endunless %} auth-step space-y-5"
+      >
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-black text-white font-heading tracking-wide uppercase mb-1">
+            {{ settings.auth.register_title | default: 'Maceraya Katıl' }}
+          </h1>
+          <p class="text-xs sm:text-sm text-gray-400">
+            {{ settings.auth.register_description | default: 'Ücretsiz bir hesap oluştur ve hemen oynamaya başla.' }}
+          </p>
+        </div>
+
+        <!-- Live Skin Preview Mini-Box -->
+        <div class="flex items-center gap-3 p-3 rounded-2xl bg-white/[0.03] border border-white/10">
+          <img
+            id="register-skin-avatar"
+            src="https://mc-heads.net/avatar/Steve/44"
+            class="w-11 h-11 rounded-xl border border-indigo-500/30 bg-gray-900 shadow"
+            alt="Skin"
+          >
+          <div>
+            <div id="register-skin-name" class="font-extrabold text-white text-xs font-mono">Steve</div>
+            <div class="text-[10px] text-emerald-400 font-mono font-bold flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              Minecraft Karakter Önizlemesi
+            </div>
+          </div>
+        </div>
+
+        <form id="registerForm" class="space-y-3.5"{% if auth.allowClassic == false %} hidden style="display:none"{% endif %}>
+          <div>
+            <label class="block text-xs font-mono font-bold text-gray-300 mb-1.5">Minecraft Oyuncu Adı</label>
+            <input
+              type="text"
+              name="username"
+              id="registerUsernameInput"
+              required
+              placeholder="Steve"
+              autocomplete="username"
+              oninput="updateRegisterAvatar(this.value)"
+              class="w-full bg-white/[0.04] border border-white/10 text-white text-xs sm:text-sm rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition-colors font-mono placeholder-gray-500"
+            >
+          </div>
+
+          <div>
+            <label class="block text-xs font-mono font-bold text-gray-300 mb-1.5">E-posta Adresi</label>
+            <input
+              type="email"
+              name="email"
+              required
+              placeholder="oyuncu@mail.com"
+              autocomplete="email"
+              class="w-full bg-white/[0.04] border border-white/10 text-white text-xs sm:text-sm rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition-colors font-mono placeholder-gray-500"
+            >
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-mono font-bold text-gray-300 mb-1.5">Şifre</label>
+              <input
+                type="password"
+                name="password"
+                id="registerPassword"
+                required
+                placeholder="••••••••"
+                autocomplete="new-password"
+                class="w-full bg-white/[0.04] border border-white/10 text-white text-xs sm:text-sm rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition-colors font-mono placeholder-gray-500"
+              >
+            </div>
+            <div>
+              <label class="block text-xs font-mono font-bold text-gray-300 mb-1.5">Şifre (Tekrar)</label>
+              <input
+                type="password"
+                name="confirm_password"
+                id="register-confirm-password"
+                required
+                placeholder="••••••••"
+                autocomplete="new-password"
+                class="w-full bg-white/[0.04] border border-white/10 text-white text-xs sm:text-sm rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition-colors font-mono placeholder-gray-500"
+              >
+            </div>
+          </div>
+
+          {% if websiteData.security.cf_turnstile.site_key %}
+            <div class="cf-turnstile mt-2" data-sitekey="{{ websiteData.security.cf_turnstile.site_key }}"></div>
+          {% endif %}
+
+          <button
+            type="submit"
+            id="registerSubmitBtn"
+            class="w-full py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 via-indigo-500 to-indigo-600 hover:from-indigo-500 hover:to-indigo-400 text-white font-extrabold text-xs font-mono uppercase tracking-wider shadow-[0_0_20px_rgba(99,102,241,0.5)] border border-indigo-300/30 flex items-center justify-center gap-2 cursor-pointer transition-all hover:scale-[1.01] active:scale-98"
+          >
+            <span>Hesap Oluştur</span>
+            <i class="fa-solid fa-bolt text-xs"></i>
+          </button>
+        </form>
+
+        {% render 'auth-providers' %}
+      </div>
+
+      <!-- ========================================== -->
+      <!-- 3. EMAIL OTP VERIFICATION CONTAINER -->
+      <!-- ========================================== -->
+      <div id="email-otp-container" class="hidden auth-step space-y-5">
+        <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center text-xl shadow-md">
+          <i class="fa-solid fa-envelope-open-text"></i>
+        </div>
+
+        <div>
+          <h1 class="text-2xl font-black text-white font-heading uppercase tracking-wide mb-1">E-Posta Doğrulama</h1>
+          <p class="text-xs text-gray-400">
+            Hesabına güvenle erişebilmen için
+            <strong id="otpMaskedEmail" class="text-white font-mono">e-posta adresine</strong> 6 haneli doğrulama kodu
+            gönderildi.
+          </p>
+        </div>
+
+        <form id="emailOtpForm" class="space-y-4">
+          <div>
+            <label class="block text-xs font-mono font-bold text-gray-300 mb-2">6 Haneli Doğrulama Kodu</label>
+            <input
+              type="text"
+              name="otpCode"
+              id="otpCodeInput"
+              required
+              maxlength="8"
+              placeholder="123456"
+              autocomplete="one-time-code"
+              class="w-full text-center tracking-[0.4em] font-mono text-2xl font-black bg-white/[0.05] border border-white/10 text-white rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition-all"
+            >
+          </div>
+
+          <button
+            type="submit"
+            id="otpSubmitBtn"
+            class="w-full py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-700 text-white font-bold text-xs font-mono uppercase tracking-wider shadow-lg flex items-center justify-center gap-2"
+          >
+            <span>Doğrula ve Giriş Yap</span>
+            <i class="fa-solid fa-check text-xs"></i>
+          </button>
+        </form>
+
+        <div class="flex items-center justify-between text-xs font-mono pt-3 border-t border-white/10">
+          <button type="button" id="resendOtpBtn" onclick="resendEmailOtp()" class="text-indigo-400 hover:underline">
+            Kodu Tekrar Gönder
+          </button>
+          <button type="button" onclick="switchAuthStep('login-container')" class="text-gray-400 hover:text-white">
+            Girişe Dön
+          </button>
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- 4. TEMP EMAIL UPDATE CONTAINER -->
+      <!-- ========================================== -->
+      <div id="temp-email-container" class="hidden auth-step space-y-5">
+        <div class="w-12 h-12 rounded-2xl bg-purple-500/15 border border-purple-500/30 text-purple-400 flex items-center justify-center text-xl shadow-md">
+          <i class="fa-solid fa-at"></i>
+        </div>
+
+        <div>
+          <h1 class="text-2xl font-black text-white font-heading uppercase tracking-wide mb-1">E-Posta Tanımlayın</h1>
+          <p class="text-xs text-gray-400">
+            Hesabınızı web sitemizde güvenceye almak için lütfen geçerli bir e-posta adresi giriniz.
+          </p>
+        </div>
+
+        <form id="tempEmailForm" class="space-y-4">
+          <div>
+            <label class="block text-xs font-mono font-bold text-gray-300 mb-1.5">Geçerli E-Posta Adresiniz</label>
+            <input
+              type="email"
+              name="tempEmailInput"
+              id="tempEmailInput"
+              required
+              placeholder="ornek@gmail.com"
+              class="w-full bg-white/[0.04] border border-white/10 text-white text-xs sm:text-sm rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition-colors font-mono placeholder-gray-500"
+            >
+          </div>
+
+          <button
+            type="submit"
+            id="tempEmailSubmitBtn"
+            class="w-full py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-700 text-white font-bold text-xs font-mono uppercase tracking-wider shadow-lg flex items-center justify-center gap-2"
+          >
+            <span>Kaydet ve Kod İste</span>
+            <i class="fa-solid fa-arrow-right text-xs"></i>
+          </button>
+        </form>
+
+        <div class="text-center pt-3 border-t border-white/10">
+          <button
+            type="button"
+            onclick="switchAuthStep('login-container')"
+            class="text-xs font-mono text-gray-400 hover:text-white"
+          >
+            Girişe Dön
+          </button>
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- 5. 2FA VERIFICATION CONTAINER -->
+      <!-- ========================================== -->
+      <div id="twofa-container" class="hidden auth-step space-y-5">
+        <div class="w-12 h-12 rounded-2xl bg-indigo-500/15 border border-indigo-500/30 text-indigo-400 flex items-center justify-center text-xl shadow-md">
+          <i class="fa-solid fa-shield-halved"></i>
+        </div>
+
+        <div>
+          <h1 class="text-2xl font-black text-white font-heading uppercase tracking-wide mb-1">
+            İki Aşamalı Doğrulama (2FA)
+          </h1>
+          <p class="text-xs text-gray-400" id="twofaDescription">
+            Hesabınız 2FA ile korunmaktadır. Lütfen güvenlik kodunuzu giriniz.
+          </p>
+        </div>
+
+        <!-- 2FA Methods Picker -->
+        <div id="twofaMethodsContainer" class="flex flex-wrap gap-2"></div>
+
+        <form id="twofaForm" class="space-y-4">
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label id="twofaInputLabel" class="block text-xs font-mono font-bold text-gray-300">6 Haneli Kod</label>
+              <button
+                type="button"
+                id="twofaEmailSendBtn"
+                onclick="sendTwoFaEmailCode()"
+                class="hidden text-xs font-mono font-bold text-indigo-400 hover:underline"
+              >
+                Kodu E-Postama Gönder
+              </button>
+            </div>
+            <input
+              type="text"
+              name="twofaCode"
+              id="twofaCodeInput"
+              required
+              placeholder="123456"
+              autocomplete="one-time-code"
+              class="w-full text-center tracking-[0.3em] font-mono text-2xl font-black bg-white/[0.05] border border-white/10 text-white rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition-all"
+            >
+          </div>
+
+          <button
+            type="submit"
+            id="twofaSubmitBtn"
+            class="w-full py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-700 text-white font-bold text-xs font-mono uppercase tracking-wider shadow-lg flex items-center justify-center gap-2"
+          >
+            <span>Doğrula ve Giriş Yap</span>
+            <i class="fa-solid fa-check text-xs"></i>
+          </button>
+        </form>
+
+        <div class="text-center pt-3 border-t border-white/10">
+          <button
+            type="button"
+            onclick="switchAuthStep('login-container')"
+            class="text-xs font-mono text-gray-400 hover:text-white"
+          >
+            Girişe Dön
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Footer Inside Auth -->
+    <div class="text-center text-xs font-mono text-gray-500 pt-6">
+      © 2026 {{ shop.name }}. 256-Bit SSL ile korunmaktadır.
+    </div>
+  </div>
+
+  <!-- RIGHT SIDE: Epic Dark Fantasy Promo Section -->
+  <div class="hidden lg:flex lg:w-1/2 relative bg-[#090d18] overflow-hidden rounded-l-[3rem] shadow-2xl m-3 border-l border-white/10">
+    <img
+      src="{% if settings.auth.background %}{{ settings.auth.background }}{% elsif settings.header.banner %}{{ settings.header.banner }}{% else %}https://i.pinimg.com/originals/de/17/5d/de175de475f78c2cf034e7f38e95d929.png{% endif %}"
+      alt="Realms Background"
+      class="absolute inset-0 w-full h-full object-cover opacity-45 filter brightness-75 scale-105"
+    >
+    <div class="absolute inset-0 bg-gradient-to-t from-[#07090e] via-[#07090e]/60 to-transparent"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(99,102,241,0.25),transparent_60%)]"></div>
+
+    <div class="relative z-10 flex flex-col justify-between p-14 h-full text-white">
+      <!-- Top Season Badge -->
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-mono font-bold text-indigo-300 w-fit backdrop-blur-md">
+        <span class="live-pulse"></span>
+        <span>{{ settings.header.season_badge | default: 'SEZON IV &bull; REALMS ÇAĞI' }}</span>
+      </div>
+
+      <!-- Center Promo Text -->
+      <div class="max-w-md">
+        <h2 class="text-4xl font-black mb-4 tracking-wide font-heading uppercase leading-tight">
+          {{ settings.auth.right_title | default: 'Sınırsız Evren,\nSonsuz Mücadele' }}
+        </h2>
+        <p class="text-gray-300 font-medium text-sm leading-relaxed mb-6">
+          {{
+            settings.auth.right_description
+            | default: 'Hemen aramıza katıl, arkadaşlarınla birlikte krallığını kur, zindan savaşlarında yeteneklerini göster ve sezonluk ödülleri kazan!'
+          }}
+        </p>
+
+        <!-- Live Server Status Bar -->
+        <div class="p-4 rounded-2xl bg-white/[0.04] border border-white/10 backdrop-blur-xl flex items-center justify-between font-mono">
+          <div class="flex items-center gap-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <div>
+              <div class="text-[10px] text-gray-400 uppercase font-bold">Sunucu Durumu</div>
+              <div class="text-sm font-extrabold text-white flex items-center gap-1.5">
+                <span id="auth-online-count" class="text-emerald-400">...</span>
+                <span class="text-xs text-gray-300">Oyuncu Aktif</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-right">
+            <div class="text-[10px] text-gray-400 uppercase font-bold">Discord</div>
+            <div class="text-xs font-extrabold text-[#828cf8] discord-live-count discord-online-count">0 Çevrimiçi</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Perks Badges -->
+      <div class="grid grid-cols-3 gap-3 text-center font-mono text-[11px] text-gray-300">
+        <div class="p-3 rounded-xl bg-white/[0.03] border border-white/5">
+          <i class="fa-solid fa-shield-halved text-cyan-400 mb-1 text-sm block"></i>
+          <span>DDoS Koruması</span>
+        </div>
+        <div class="p-3 rounded-xl bg-white/[0.03] border border-white/5">
+          <i class="fa-solid fa-bolt text-amber-400 mb-1 text-sm block"></i>
+          <span>Anında Teslimat</span>
+        </div>
+        <div class="p-3 rounded-xl bg-white/[0.03] border border-white/5">
+          <i class="fa-solid fa-lock text-emerald-400 mb-1 text-sm block"></i>
+          <span>256-Bit SSL</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Dynamic Skin Preview function
+  function updateRegisterAvatar(username) {
+    const clean = (username || '').trim() || 'Steve';
+    const avatarEl = document.getElementById('register-skin-avatar');
+    const nameEl = document.getElementById('register-skin-name');
+    if (avatarEl) avatarEl.src = `https://mc-heads.net/avatar/${encodeURIComponent(clean)}/44`;
+    if (nameEl) nameEl.textContent = clean;
+  }
+
+  // State variables for Auth Flows
+  let currentAuthTokens = {
+    emailToken: null,
+    tempToken: null,
+    maskedEmail: null,
+    twoFaMethods: [],
+    currentTwoFaMethod: 'authenticator',
+  };
+
+  // Dynamic Online Players
+  const serverIp = '{{ settings.server_ip | default: '' }}';
+  async function fetchAuthServerStatus() {
+    try {
+      const res = await fetch(`https://mcapi.tr/api/v1/status/${serverIp}`);
+      if (!res.ok) throw new Error('Primary API error');
+      const data = await res.json();
+      if (data.online && data.players) return data.players.online;
+    } catch (e) {
+      try {
+        const res2 = await fetch(`https://api.mcsrvstat.us/3/${serverIp}`);
+        if (!res2.ok) throw new Error('Fallback API error');
+        const data2 = await res2.json();
+        if (data2.online && data2.players) return data2.players.online;
+      } catch (e2) {}
+    }
+    return null;
+  }
+
+  fetchAuthServerStatus().then((online) => {
+    const el = document.getElementById('auth-online-count');
+    if (el) {
+      el.classList.remove('animate-pulse');
+      el.innerText = online !== null ? online : 'Aktif';
+    }
+  });
+
+  // Dynamic Discord Presence Count
+  const discordGuildId = '{{ settings.discord_guild_id | default: settings.discord.guild_id | default: "" }}'.trim();
+  const discordInviteUrl = '{{ settings.discord_url | default: settings.discord.url | default: "" }}'.trim();
+
+  if (discordGuildId) {
+    fetch(`https://discord.com/api/guilds/${discordGuildId}/widget.json`)
+      .then((res) => res.json())
+      .then((data) => {
+        if (data && data.presence_count != null) {
+          const formatted = Number(data.presence_count).toLocaleString();
+          document.querySelectorAll('.discord-live-count, .discord-online-count').forEach((el) => {
+            el.textContent = `${formatted} Çevrimiçi`;
+          });
+        }
+      })
+      .catch(() => {});
+  } else if (discordInviteUrl) {
+    const match = discordInviteUrl.match(/(?:discord\.gg\/|discord\.com\/invite\/)([a-zA-Z0-9-]+)/i);
+    const code = match ? match[1] : null;
+    if (code) {
+      fetch('https://discord.com/api/v9/invites/' + encodeURIComponent(code) + '?with_counts=true')
+        .then((res) => res.json())
+        .then((inv) => {
+          if (inv && inv.approximate_presence_count != null) {
+            const formatted = Number(inv.approximate_presence_count).toLocaleString();
+            document.querySelectorAll('.discord-live-count, .discord-online-count').forEach((el) => {
+              el.textContent = `${formatted} Çevrimiçi`;
+            });
+          }
+        })
+        .catch(() => {});
+    }
+  }
+
+  // Switch between auth steps
+  function switchAuthStep(stepId) {
+    document.querySelectorAll('.auth-step').forEach((el) => el.classList.add('hidden'));
+    const target = document.getElementById(stepId);
+    if (target) {
+      target.classList.remove('hidden');
+    }
+  }
+
+  function toggleAuth(type) {
+    const isReg = type === 'register';
+    const newPath = isReg ? '/auth/sign-up' : '/auth/sign-in';
+    window.history.pushState({}, '', newPath);
+    switchAuthStep(isReg ? 'register-container' : 'login-container');
+
+    const btnLogin = document.getElementById('tab-btn-login');
+    const btnRegister = document.getElementById('tab-btn-register');
+    const activeClass = 'bg-gradient-to-r from-indigo-600 to-indigo-700 text-white shadow-lg shadow-indigo-600/30';
+    const inactiveClass = 'text-gray-400 hover:text-white';
+
+    if (isReg) {
+      btnRegister.className = `flex-1 py-2.5 rounded-xl transition-all flex items-center justify-center gap-2 ${activeClass}`;
+      btnLogin.className = `flex-1 py-2.5 rounded-xl transition-all flex items-center justify-center gap-2 ${inactiveClass}`;
+    } else {
+      btnLogin.className = `flex-1 py-2.5 rounded-xl transition-all flex items-center justify-center gap-2 ${activeClass}`;
+      btnRegister.className = `flex-1 py-2.5 rounded-xl transition-all flex items-center justify-center gap-2 ${inactiveClass}`;
+    }
+  }
+
+  // Show Alert Banner
+  function showAlert(title, description, type = 'error') {
+    const banner = document.getElementById('auth-alert-banner');
+    const titleEl = document.getElementById('auth-alert-title');
+    const descEl = document.getElementById('auth-alert-desc');
+    const iconEl = document.getElementById('auth-alert-icon');
+
+    if (!banner || !titleEl || !descEl) return;
+
+    if (type === 'error') {
+      banner.className =
+        'mb-6 p-4 rounded-2xl border bg-rose-950/80 border-rose-500/40 text-rose-200 text-xs font-mono flex items-start gap-3 animate-[fade-in_300ms_ease-out] shadow-xl';
+      iconEl.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-rose-400 text-sm"></i>`;
+    } else if (type === 'success') {
+      banner.className =
+        'mb-6 p-4 rounded-2xl border bg-emerald-950/80 border-emerald-500/40 text-emerald-200 text-xs font-mono flex items-start gap-3 animate-[fade-in_300ms_ease-out] shadow-xl';
+      iconEl.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400 text-sm"></i>`;
+    } else {
+      banner.className =
+        'mb-6 p-4 rounded-2xl border bg-indigo-950/80 border-indigo-500/40 text-indigo-200 text-xs font-mono flex items-start gap-3 animate-[fade-in_300ms_ease-out] shadow-xl';
+      iconEl.innerHTML = `<i class="fa-solid fa-circle-info text-indigo-400 text-sm"></i>`;
+    }
+
+    titleEl.innerText = title;
+    descEl.innerText = description;
+    banner.classList.remove('hidden');
+
+    if (window.showToast) {
+      window.showToast(description || title, type);
+    }
+  }
+
+  // Save tokens and redirect
+  function handleSuccessfulLogin(result) {
+    const payload = result.data || result;
+    if (payload.accessToken || result.accessToken) {
+      try {
+        localStorage.setItem('accessToken', payload.accessToken || result.accessToken);
+        if (payload.refreshToken || result.refreshToken) {
+          localStorage.setItem('refreshToken', payload.refreshToken || result.refreshToken);
+        }
+        if (payload.user || result.user) {
+          localStorage.setItem('user', JSON.stringify(payload.user || result.user));
+        }
+      } catch (e) {}
+    }
+
+    showAlert(
+      'Giriş Başarılı',
+      payload.message || result.message || 'Giriş başarılı! Yönlendiriliyorsunuz...',
+      'success'
+    );
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const returnUrl = urlParams.get('return') || '/';
+    setTimeout(() => {
+      window.location.href = returnUrl;
+    }, 600);
+  }
+
+  // Check URL params for Discord Callback or other states
+  document.addEventListener('DOMContentLoaded', () => {
+    const params = new URLSearchParams(window.location.search);
+    const accessToken = params.get('accessToken');
+    const refreshToken = params.get('refreshToken');
+    const discordError = params.get('discord_error');
+    const discordUsername = params.get('discord_username');
+    const generalError = params.get('error');
+
+    if (accessToken) {
+      handleSuccessfulLogin({
+        accessToken,
+        refreshToken,
+        message: 'Discord ile giriş başarılı!',
+      });
+      return;
+    }
+
+    if (discordError === 'NOT_LINKED') {
+      const uName = discordUsername ? decodeURIComponent(discordUsername) : 'Discord';
+      showAlert(
+        'Discord Hesabı Bağlı Değil',
+        `"${uName}" Discord hesabınız ile eşleşen bir kullanıcı bulunamadı. Lütfen önce standart kullanıcı adınız ve şifrenizle giriş yapıp profil ayarlarınızdan Discord hesabınızı bağlayınız.`,
+        'error'
+      );
+    } else if (discordError) {
+      showAlert('Discord Bağlantı Hatası', decodeURIComponent(discordError), 'error');
+    } else if (generalError) {
+      showAlert('Giriş Hatası', decodeURIComponent(generalError), 'error');
+    }
+  });
+
+  // Discord OAuth Redirect
+  async function handleDiscordAuth(action = 'login') {
+    try {
+      const redirectUri = window.location.origin + '/';
+      const res = await window.crafter.http.get('/v2/auth/discord', { params: { action, redirectUri } });
+      if (res?.success && res.data?.oauthUrl) {
+        window.location.href = res.data.oauthUrl;
+      } else if (res?.oauthUrl) {
+        window.location.href = res.oauthUrl;
+      } else {
+        showToast(res?.message || 'Discord giriş bağlantısı alınamadı!', 'error');
+      }
+    } catch (e) {
+      showToast(e.message || 'Discord servisine bağlanılamadı!', 'error');
+    }
+  }
+
+  function handleSigninResult(result) {
+    const payload = result?.data || result || {};
+    const type = payload.type || result?.type;
+    const requires2FA = payload.requires2FA || result?.requires2FA || type === '2FA_REQUIRED';
+    const requiresEmail = payload.requiresEmailVerification || result?.requiresEmailVerification || type === 'EMAIL_VERIFICATION_REQUIRED';
+    const isTempEmail = payload.isTempEmail || result?.isTempEmail || type === 'TEMP_EMAIL_UPDATE_REQUIRED';
+
+    if (payload.accessToken || result?.accessToken) {
+      handleSuccessfulLogin(payload.accessToken ? payload : result);
+      return;
+    }
+
+    if (requires2FA) {
+      currentAuthTokens.tempToken = payload.tempToken;
+      currentAuthTokens.twoFaMethods = payload.twoFaMethods || payload.methods || ['authenticator'];
+      currentAuthTokens.currentTwoFaMethod = payload.primaryMethod || currentAuthTokens.twoFaMethods[0] || 'authenticator';
+      currentAuthTokens.discordUsername = payload.discordUsername;
+      currentAuthTokens.maskedEmail = payload.maskedEmail || '';
+      renderTwoFaMethodPicker();
+      switchAuthStep('twofa-container');
+      showAlert('2FA Doğrulama', payload.message || 'Lütfen iki aşamalı doğrulama kodunuzu giriniz.', 'info');
+      return;
+    }
+
+    if (requiresEmail && !isTempEmail) {
+      currentAuthTokens.emailToken = payload.emailToken;
+      currentAuthTokens.maskedEmail = payload.maskedEmail;
+      const el = document.getElementById('otpMaskedEmail');
+      if (el) el.innerText = payload.maskedEmail || 'e-posta adresinize';
+      switchAuthStep('email-otp-container');
+      showAlert('Doğrulama Gerekli', payload.message || 'E-posta adresinize 6 haneli doğrulama kodu gönderildi.', 'info');
+      return;
+    }
+
+    if (isTempEmail) {
+      currentAuthTokens.tempToken = payload.tempToken;
+      switchAuthStep('temp-email-container');
+      showAlert('E-Posta Tanımlaması Gerekli', payload.message || 'Lütfen geçerli bir e-posta adresi tanımlayınız.', 'info');
+      return;
+    }
+
+    showAlert(
+      'Giriş Başarısız',
+      payload.message || result?.message || 'Kullanıcı adı veya şifre hatalı!',
+      'error'
+    );
+    if (window.turnstile) turnstile.reset();
+  }
+
+  // SIGN IN HANDLER
+  document.getElementById('loginForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const formData = new FormData(e.target);
+    const data = Object.fromEntries(formData.entries());
+
+    if (data['cf-turnstile-response']) {
+      data.turnstileToken = data['cf-turnstile-response'];
+      delete data['cf-turnstile-response'];
+    }
+
+    const btn = document.getElementById('loginSubmitBtn');
+    const originalText = btn.innerHTML;
+
+    btn.disabled = true;
+    btn.innerHTML = '<span class="animate-pulse">Kontrol ediliyor...</span>';
+
+    try {
+      const result = await window.crafter.auth.signin(data);
+      handleSigninResult(result);
+    } catch (err) {
+      const payload = err.details?.data || err.details;
+      if (payload && (payload.requires2FA || payload.requiresEmailVerification || payload.type)) {
+        handleSigninResult(payload);
+        return;
+      }
+      showAlert('Giriş Başarısız', err.message || 'Sunucuya bağlanırken bir hata oluştu.', 'error');
+      if (window.turnstile) turnstile.reset();
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = originalText;
+    }
+  });
+
+  // SIGN UP HANDLER
+  document.getElementById('registerForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const formData = new FormData(e.target);
+    const data = Object.fromEntries(formData.entries());
+
+    if (data.password !== data.confirm_password) {
+      showAlert('Şifre Uyuşmazlığı', 'Girdiğiniz şifreler birbiriyle eşleşmiyor!', 'error');
+      return;
+    }
+
+    if (data['cf-turnstile-response']) {
+      data.turnstileToken = data['cf-turnstile-response'];
+      delete data['cf-turnstile-response'];
+    }
+
+    const btn = document.getElementById('registerSubmitBtn');
+    const originalText = btn.innerHTML;
+
+    btn.disabled = true;
+    btn.innerHTML = '<span class="animate-pulse">Hesap Oluşturuluyor...</span>';
+
+    try {
+      const result = await window.crafter.auth.signup(data);
+      const payload = result?.data || result || {};
+      const type = payload.type || result?.type;
+
+      if (type === 'EMAIL_VERIFICATION_REQUIRED' || payload.requiresEmailVerification || result?.requiresEmailVerification) {
+        currentAuthTokens.emailToken = payload.emailToken;
+        currentAuthTokens.maskedEmail = payload.maskedEmail || data.email;
+        const el = document.getElementById('otpMaskedEmail');
+        if (el) el.innerText = currentAuthTokens.maskedEmail;
+        switchAuthStep('email-otp-container');
+        showAlert('Doğrulama Gerekli', payload.message || 'Hesabınızı aktifleştirmek için e-posta kodunuzu giriniz.', 'info');
+      } else if (payload.accessToken || result?.accessToken) {
+        handleSuccessfulLogin(payload.accessToken ? payload : result);
+      } else if (result?.success || result) {
+        showAlert('Kayıt Başarılı', payload.message || result?.message || 'Hesabınız başarıyla oluşturuldu! Şimdi giriş yapabilirsiniz.', 'success');
+        toggleAuth('login');
+        const loginUserInput = document.querySelector('#loginForm input[name="username"]');
+        if (loginUserInput) loginUserInput.value = data.username;
+      } else {
+        showAlert('Kayıt Başarısız', payload.message || result?.message || 'Kayıt işlemi gerçekleştirilemedi!', 'error');
+        if (window.turnstile) turnstile.reset();
+      }
+    } catch (err) {
+      showAlert('Kayıt Başarısız', err.message || 'Kayıt servisine bağlanırken bir hata oluştu.', 'error');
+      if (window.turnstile) turnstile.reset();
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = originalText;
+    }
+  });
+
+  // OTP Verification Submit
+  document.getElementById('emailOtpForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const code = document.getElementById('otpCodeInput').value.trim();
+
+    if (!code || !currentAuthTokens.emailToken) {
+      showAlert('Geçersiz Kod', 'Lütfen 6 haneli doğrulama kodunuzu giriniz.', 'error');
+      return;
+    }
+
+    const btn = document.getElementById('otpSubmitBtn');
+    const originalText = btn.innerHTML;
+
+    btn.disabled = true;
+    btn.innerHTML = '<span class="animate-pulse">Doğrulanıyor...</span>';
+
+    try {
+      const result = await window.crafter.auth.verifyEmail({ tempToken: currentAuthTokens.emailToken, code: code });
+      if (result.accessToken || (result.success && result.accessToken) || result.data?.accessToken) {
+        handleSuccessfulLogin(result.data || result);
+      } else {
+        showAlert(
+          'Doğrulama Başarısız',
+          result.message || result.data?.message || 'Girdiğiniz kod hatalı veya süresi dolmuş!',
+          'error'
+        );
+      }
+    } catch (err) {
+      showAlert('Doğrulama Başarısız', err.message || 'Doğrulama servisine bağlanırken hata oluştu.', 'error');
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = originalText;
+    }
+  });
+
+  // Resend OTP
+  async function resendEmailOtp() {
+    if (!currentAuthTokens.emailToken) {
+      showAlert('Hata', 'Oturum süresi dolmuş olabilir. Lütfen tekrar giriş yapınız.', 'error');
+      return;
+    }
+    const btn = document.getElementById('resendOtpBtn');
+    btn.disabled = true;
+    btn.innerText = 'Gönderiliyor...';
+
+    try {
+      const data = await window.crafter.auth.resendEmail(currentAuthTokens.emailToken);
+      showToast(data?.message || 'Yeni doğrulama kodu e-posta adresinize gönderildi.', 'success');
+    } catch (e) {
+      showToast(e.message || 'Bağlantı hatası!', 'error');
+    } finally {
+      btn.disabled = false;
+      btn.innerText = 'Kodu Tekrar Gönder';
+    }
+  }
+
+  document.getElementById('tempEmailForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = document.getElementById('tempEmailInput')?.value.trim();
+    if (!email || !currentAuthTokens.tempToken) return;
+
+    const btn = document.getElementById('tempEmailSubmitBtn');
+    const originalText = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = '<span class="animate-pulse">Güncelleniyor...</span>';
+
+    try {
+      const result = await window.crafter.auth.updateTempEmail(currentAuthTokens.tempToken, email);
+      const payload = result.data || result;
+      if (result.success || payload.emailToken) {
+        currentAuthTokens.emailToken = payload.emailToken;
+        currentAuthTokens.maskedEmail = email;
+        const el = document.getElementById('otpMaskedEmail');
+        if (el) el.innerText = email;
+        switchAuthStep('email-otp-container');
+        showAlert('E-Posta Güncellendi', result.message || 'Doğrulama kodu e-postanıza gönderildi.', 'success');
+      } else {
+        showAlert('Güncelleme Başarısız', result.message || 'E-posta güncellenemedi.', 'error');
+      }
+    } catch (err) {
+      showAlert('Bağlantı Hatası', err.message || 'E-posta güncellenemedi!', 'error');
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = originalText;
+    }
+  });
+
+  // 2FA Methods Picker Rendering
+  function renderTwoFaMethodPicker() {
+    const container = document.getElementById('twofaMethodsContainer');
+    const inputLabel = document.getElementById('twofaInputLabel');
+    const emailSendBtn = document.getElementById('twofaEmailSendBtn');
+    if (!container) return;
+
+    container.innerHTML = '';
+    const methods = currentAuthTokens.twoFaMethods || ['authenticator'];
+
+    if (methods.includes('authenticator')) {
+      const authBtn = document.createElement('button');
+      authBtn.type = 'button';
+      authBtn.className = `px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition-all border ${
+        currentAuthTokens.currentTwoFaMethod === 'authenticator'
+          ? 'bg-indigo-600 text-white border-indigo-500 shadow-md'
+          : 'bg-white/5 text-gray-400 border-white/10 hover:bg-white/10'
+      }`;
+      authBtn.innerText = 'Authenticator';
+      authBtn.onclick = () => {
+        currentAuthTokens.currentTwoFaMethod = 'authenticator';
+        renderTwoFaMethodPicker();
+      };
+      container.appendChild(authBtn);
+    }
+
+    if (methods.includes('discord')) {
+      const discBtn = document.createElement('button');
+      discBtn.type = 'button';
+      discBtn.className = `px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition-all border ${
+        currentAuthTokens.currentTwoFaMethod === 'discord'
+          ? 'bg-[#5865F2] text-white border-[#5865F2] shadow-md'
+          : 'bg-white/5 text-gray-400 border-white/10 hover:bg-white/10'
+      }`;
+      discBtn.innerText = 'Discord DM';
+      discBtn.onclick = () => {
+        currentAuthTokens.currentTwoFaMethod = 'discord';
+        renderTwoFaMethodPicker();
+      };
+      container.appendChild(discBtn);
+    }
+
+    if (methods.includes('email')) {
+      const mailBtn = document.createElement('button');
+      mailBtn.type = 'button';
+      mailBtn.className = `px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition-all border ${
+        currentAuthTokens.currentTwoFaMethod === 'email'
+          ? 'bg-amber-600 text-white border-amber-500 shadow-md'
+          : 'bg-white/5 text-gray-400 border-white/10 hover:bg-white/10'
+      }`;
+      mailBtn.innerText = 'E-Posta Kodu';
+      mailBtn.onclick = () => {
+        currentAuthTokens.currentTwoFaMethod = 'email';
+        renderTwoFaMethodPicker();
+      };
+      container.appendChild(mailBtn);
+    }
+
+    if (currentAuthTokens.currentTwoFaMethod === 'discord') {
+      if (emailSendBtn) {
+        emailSendBtn.classList.remove('hidden');
+        emailSendBtn.innerText = "Discord DM'den Tekrar Gönder";
+        emailSendBtn.onclick = sendTwoFaDiscordCode;
+      }
+      if (inputLabel) inputLabel.innerText = 'Discord Güvenlik Kodu';
+    } else if (currentAuthTokens.currentTwoFaMethod === 'email') {
+      if (emailSendBtn) {
+        emailSendBtn.classList.remove('hidden');
+        emailSendBtn.innerText = 'Kodu E-Postama Gönder';
+        emailSendBtn.onclick = sendTwoFaEmailCode;
+      }
+      if (inputLabel) inputLabel.innerText = 'E-Posta Kodu';
+    } else {
+      if (emailSendBtn) emailSendBtn.classList.add('hidden');
+      if (inputLabel) inputLabel.innerText = 'Authenticator Kodu';
+    }
+  }
+
+  async function sendTwoFaDiscordCode() {
+    if (!currentAuthTokens.tempToken) return;
+    try {
+      const data = await window.crafter.auth.send2FaDiscordCode(currentAuthTokens.tempToken);
+      showToast(data?.message || 'Kod Discord DM kutunuza gönderildi.', 'success');
+    } catch (e) {
+      showToast(e.message || 'Bağlantı hatası!', 'error');
+    }
+  }
+
+  async function sendTwoFaEmailCode() {
+    if (!currentAuthTokens.tempToken) return;
+    try {
+      const data = await window.crafter.auth.send2FaEmailCode(currentAuthTokens.tempToken);
+      showToast(data?.message || 'Kod e-postanıza gönderildi.', 'success');
+    } catch (e) {
+      showToast(e.message || 'Bağlantı hatası!', 'error');
+    }
+  }
+
+  // 2FA Submit
+  document.getElementById('twofaForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const code = document.getElementById('twofaCodeInput').value.trim();
+
+    if (!code || !currentAuthTokens.tempToken) {
+      showAlert('Hata', 'Lütfen geçerli bir kod giriniz.', 'error');
+      return;
+    }
+
+    const btn = document.getElementById('twofaSubmitBtn');
+    const originalText = btn.innerHTML;
+
+    btn.disabled = true;
+    btn.innerHTML = '<span class="animate-pulse">Doğrulanıyor...</span>';
+
+    try {
+      const result = await window.crafter.auth.validate2Fa({
+        tempToken: currentAuthTokens.tempToken,
+        method: currentAuthTokens.currentTwoFaMethod,
+        code: code,
+      });
+      if (result.accessToken || (result.success && result.accessToken) || result.data?.accessToken) {
+        handleSuccessfulLogin(result.data || result);
+      } else {
+        showAlert('Doğrulama Başarısız', result.message || result.data?.message || 'Doğrulama kodu hatalı!', 'error');
+      }
+    } catch (err) {
+      showAlert('Doğrulama Başarısız', err.message || '2FA doğrulama sırasında bir hata oluştu!', 'error');
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = originalText;
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "auth"
+}
+{% endschema %}

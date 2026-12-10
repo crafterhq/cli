@@ -1,0 +1,25 @@
+<!-- Breadcrumb -->
+<div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-semibold mb-6 px-4 py-2.5 rounded-xl border backdrop-blur-md w-fit"
+     style="background: rgba(26, 16, 32, 0.7); border-color: rgba(var(--color-primary-rgb, 124, 58, 237), 0.20);">
+  <a href="/store" class="hover:text-primary transition-colors flex items-center gap-1.5" style="color: #cbd5e1;">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+    </svg>
+    <span>Mağaza</span>
+  </a>
+  <span class="text-gray-500">/</span>
+  <a href="/store/{{ server.slug }}" class="hover:text-primary transition-colors" style="color: #cbd5e1;">
+    {{ server.name | default: 'Sunucu' }}
+  </a>
+  <span class="text-gray-500">/</span>
+  <span class="font-bold" style="color: var(--color-primary);">{{ category.name | default: 'Kategori' }}</span>
+</div>
+
+{% schema %}
+{
+  "name": "Ekmek kırıntısı (kategori)",
+  "class": "pp-seg pp-seg-s",
+  "settings": [],
+  "presets": [{ "name": "Ekmek kırıntısı (kategori)" }]
+}
+{% endschema %}

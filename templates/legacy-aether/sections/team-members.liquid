@@ -1,0 +1,119 @@
+<style>
+  .tm-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+  @media (max-width: 1100px) { .tm-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 760px) { .tm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 460px) { .tm-grid { grid-template-columns: 1fr; } }
+  .tm-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.35rem;
+    padding: 1.15rem 0.85rem 1.2rem;
+    border: 3px solid #111;
+    background:
+      linear-gradient(180deg, rgba(255,255,255,0.05), transparent 42%),
+      var(--bg-card, #141925);
+    box-shadow: inset 2px 2px 0 rgba(255,255,255,0.06), 0 4px 0 rgba(0,0,0,0.35);
+  }
+  .tm-card img {
+    width: 84px;
+    height: 84px;
+    object-fit: contain;
+    image-rendering: pixelated;
+    margin-bottom: 0.45rem;
+  }
+  .tm-card h3 {
+    margin: 0;
+    font-family: 'Teko', sans-serif;
+    font-size: 1.55rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+  .tm-card p {
+    margin: 0;
+    color: var(--mc-gold);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+</style>
+
+<div class="ax-panel ax-crumb">
+  <a href="/">Ana Sayfa</a>
+  <span>/</span>
+  <span class="ax-crumb__current">{{ section.settings.title | default: settings.pages.team_title | default: 'Ekip' }}</span>
+</div>
+
+<div class="ax-section__head">
+  <div>
+    <div class="ax-kicker">{{ section.settings.kicker | default: settings.pages.team_kicker | default: 'Yetkililer' }}</div>
+    <h1 class="ax-title">{{ section.settings.title | default: settings.pages.team_title | default: 'Ekip' }}</h1>
+    <p style="color: var(--muted); margin-top: 0.35rem;">{{ section.settings.description | default: settings.pages.team_description | default: 'Sunucuyu ayakta tutan isimler.' }}</p>
+  </div>
+</div>
+
+<div class="tm-grid">
+  {% if section.blocks.size > 0 %}
+    {% for block in section.blocks %}
+      {% if block.settings.username != blank %}
+        <article class="tm-card" {{ block.crafter_attributes }}>
+          <img src="https://mc-heads.net/head/{{ block.settings.username }}/128" alt="" loading="lazy">
+          <h3>{{ block.settings.username }}</h3>
+          <p>{{ block.settings.role | default: 'Yetkili' }}</p>
+        </article>
+      {% endif %}
+    {% endfor %}
+  {% elsif settings.team.members != blank and settings.team.members.size > 0 %}
+    {% for member in settings.team.members %}
+      {% if member.username != blank %}
+        <article class="tm-card">
+          <img src="https://mc-heads.net/head/{{ member.username }}/128" alt="" loading="lazy">
+          <h3>{{ member.username }}</h3>
+          <p>{{ member.role | default: 'Yetkili' }}</p>
+        </article>
+      {% endif %}
+    {% endfor %}
+  {% else %}
+    <article class="tm-card">
+      <img src="https://mc-heads.net/head/Steve/128" alt="" loading="lazy">
+      <h3>Steve</h3>
+      <p>Kurucu</p>
+    </article>
+    <article class="tm-card">
+      <img src="https://mc-heads.net/head/Alex/128" alt="" loading="lazy">
+      <h3>Alex</h3>
+      <p>Admin</p>
+    </article>
+    <article class="tm-card">
+      <img src="https://mc-heads.net/head/MHF_Herobrine/128" alt="" loading="lazy">
+      <h3>Herobrine</h3>
+      <p>Moderatör</p>
+    </article>
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "Ekip",
+  "class": "ax-shell ax-section",
+  "settings": [
+    { "type": "paragraph", "content": "Ekip üyelerini blok olarak ekle. Blok yoksa genel ayardaki ekip listesi, o da yoksa örnek üç kişi gösterilir." },
+    { "type": "text", "id": "kicker", "label": "Üst etiket (boşsa genel ayar)" },
+    { "type": "text", "id": "title", "label": "Başlık (boşsa genel ayar)" },
+    { "type": "textarea", "id": "description", "label": "Açıklama (boşsa genel ayar)" }
+  ],
+  "blocks": [
+    { "type": "member", "name": "Üye", "settings": [
+      { "type": "text", "id": "username", "label": "Minecraft kullanıcı adı" },
+      { "type": "text", "id": "role", "label": "Rol" } ] }
+  ],
+  "presets": [{ "name": "Ekip" }]
+}
+{% endschema %}

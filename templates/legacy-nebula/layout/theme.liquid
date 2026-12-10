@@ -1,0 +1,539 @@
+<!doctype html>
+{% assign nebula_brand_name = settings.brand_name | default: shop.name | default: 'HYPIXEL' %}
+{% assign nebula_brand_tagline = settings.brand_tagline | default: 'EĞLENCELİ SUNUCU ORTAMI' %}
+{% assign nebula_page_title = nebula_brand_name %}
+{% case template %}
+  {% when 'play' %}{% assign nebula_page_title = 'Nasıl Oynanır' %}
+  {% when 'store' %}{% assign nebula_page_title = 'Mağaza' %}
+  {% when 'store/server' %}{% assign nebula_page_title = server.name | default: 'Mağaza' %}
+  {% when 'store/category' %}{% assign nebula_page_title = category.name | default: 'Mağaza' %}
+  {% when 'store/product' %}{% assign nebula_page_title = product.name | default: 'Ürün Detayı' %}
+  {% when 'posts' %}{% assign nebula_page_title = settings.posts.title | default: 'Haberler ve Duyurular' %}
+  {% when 'posts/post' %}{% assign nebula_page_title = post.title | default: 'Haber Detayı' %}
+  {% when 'forum' %}{% assign nebula_page_title = settings.forum.title | default: 'Forum' %}
+  {% when 'forum/category' %}{% assign nebula_page_title = forumCategory.name | default: 'Forum Kategorisi' %}
+  {% when 'forum/topic' %}{% assign nebula_page_title = forumTopic.title | default: 'Forum Konusu' %}
+  {% when 'forum/new' %}{% assign nebula_page_title = 'Yeni Forum Konusu' %}
+  {% when 'help' %}{% assign nebula_page_title = settings.help.title | default: 'Yardım Merkezi' %}
+  {% when 'help/category' %}{% assign nebula_page_title = categoryDetail.name | default: 'Yardım Merkezi' %}
+  {% when 'support' %}{% assign nebula_page_title = settings.support.title | default: 'Destek Taleplerim' %}
+  {% when 'support/new' %}{% assign nebula_page_title = 'Yeni Destek Talebi' %}
+  {% when 'support/ticket' %}{% assign nebula_page_title = ticket.title | default: 'Destek Talebi' %}
+  {% when 'vote' %}{% assign nebula_page_title = settings.vote.title | default: 'Sunucuya Oy Ver' %}
+  {% when 'vote/provider' %}{% assign nebula_page_title = 'Oy Ver' %}
+  {% when 'punishments' %}{% assign nebula_page_title = settings.punishments.title | default: 'Cezalar' %}
+  {% when 'punishments/ban' %}{% assign nebula_page_title = 'Yasaklamalar' %}
+  {% when 'punishments/mute' %}{% assign nebula_page_title = 'Susturulmalar' %}
+  {% when 'punishments/warning' %}{% assign nebula_page_title = 'Uyarılar' %}
+  {% when 'applications' %}{% assign nebula_page_title = settings.applications.title | default: 'Başvuru Merkezi' %}
+  {% when 'applications/detail' %}{% assign nebula_page_title = formDetail.title | default: 'Başvuru Formu' %}
+  {% when 'gift' %}{% assign nebula_page_title = settings.gift.title | default: 'Hediye Gönder' %}
+  {% when 'redeem' %}{% assign nebula_page_title = settings.redeem.title | default: 'Kupon Bozdur' %}
+  {% when 'cart' %}{% assign nebula_page_title = 'Sepetim' %}
+  {% when 'chest' %}{% assign nebula_page_title = 'Sandığım' %}
+  {% when 'licenses' %}{% assign nebula_page_title = 'Lisanslarım' %}
+  {% when 'profile' %}{% assign nebula_page_title = displayUser.username | default: 'Oyuncu Profili' %}
+  {% when 'profile/settings' %}{% assign nebula_page_title = 'Hesap Ayarları' %}
+  {% when 'page' %}{% assign nebula_page_title = page.title | default: nebula_brand_name %}
+  {% when 'legal' %}
+    {% if request.path contains 'privacy-policy' %}
+      {% assign nebula_page_title = 'Gizlilik Politikası' %}
+    {% elsif request.path contains 'terms' %}
+      {% assign nebula_page_title = 'Kullanım Şartları' %}
+    {% else %}
+      {% assign nebula_page_title = 'Kurallar' %}
+    {% endif %}
+  {% when 'auth' %}
+    {% if request.path contains 'sign-up' %}
+      {% assign nebula_page_title = 'Kayıt Ol' %}
+    {% else %}
+      {% assign nebula_page_title = 'Giriş Yap' %}
+    {% endif %}
+  {% when 'auth/password/forgot' %}{% assign nebula_page_title = 'Şifremi Unuttum' %}
+  {% when 'auth/password/reset' %}{% assign nebula_page_title = 'Şifreyi Sıfırla' %}
+  {% when 'errors/401' %}{% assign nebula_page_title = 'Giriş Yapılmadı' %}
+  {% when 'errors/403' %}{% assign nebula_page_title = 'Yetkisiz Erişim' %}
+  {% when 'errors/404' %}{% assign nebula_page_title = 'Sayfa Bulunamadı' %}
+  {% when 'errors/500' %}{% assign nebula_page_title = 'Sunucu Hatası' %}
+  {% when 'errors/maintenance' %}{% assign nebula_page_title = settings.maintenance.title | default: 'Bakım Çalışması' %}
+{% endcase %}
+{% if template == 'index' %}
+  {% assign nebula_full_title = nebula_brand_name %}
+{% else %}
+  {% capture nebula_full_title %}{{ nebula_page_title }} | {{ nebula_brand_name }}{% endcapture %}
+{% endif %}
+<html
+  lang="tr"
+  style="--color-primary: {{ settings.colors.primary | default: '#f3b73f' }}; --color-bg: {{ settings.colors.background | default: '#0f1014' }}; --color-surface: {{ settings.colors.surface | default: '#191b22' }}; --color-border: {{ settings.colors.border | default: '#2b2e38' }}; --color-text-primary: {{ settings.colors.text_primary | default: '#f7f7fa' }}; --color-text-secondary: {{ settings.colors.text_secondary | default: '#969baa' }};"
+>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ 'legacy-pages.css' | asset_url }}">
+    <style>#crafter-section-announcement,#crafter-section-header,#crafter-section-hero,#crafter-section-promo,#crafter-section-last-signups,#crafter-section-footer{display:contents}main#MainContent.flex>[id^="crafter-section-"]{flex:1 1 100%;min-width:0;width:100%}</style>
+    <script>
+/* Legacy cart bridge (#863): the 1.x theme scripts read and write the cart as an array. This keeps that shape but stores it through the
+ * Crafter SDK (Crafter.cart), so the theme never touches the cart storage itself. read() is synchronous (a mirror hydrated from
+ * Crafter.cart.get() before DOMContentLoaded); write()/clear() update the mirror at once and send the changes to the SDK in order. */
+(function () {
+  var mirror = [], coupon = null, hydrated = false, waiting = [], chain = Promise.resolve();
+  function sdk() { var c = window.Crafter; return c && c.cart && c.cart.get ? c : null; }
+  function copy(items) { return (items || []).map(function (i) { var o = {}; for (var k in i) o[k] = i[k]; return o; }); }
+  function refresh() {
+    var c = sdk(); if (!c) return;
+    c.cart.get().then(function (st) {
+      mirror = copy(st.items); coupon = st.coupon || null; var first = !hydrated; hydrated = true;
+      if (first) { var f = waiting.splice(0); f.forEach(function (fn) { try { fn(); } catch (e) { console.error(e); } }); }
+      document.dispatchEvent(new CustomEvent('legacycart:changed'));
+    });
+  }
+  function id(l) { return String(l.id != null ? l.id : l._id); }
+  function send(fn) { chain = chain.then(function () { var c = sdk(); return c ? fn(c.cart) : null; }).catch(function (e) { console.error(e); }); }
+  window.LegacyCart = {
+    read: function () { return copy(mirror); },
+    onReady: function (fn) { if (hydrated) fn(); else waiting.push(fn); },
+    write: function (next) {
+      next = (next || []).map(function (l) { var o = {}; for (var k in l) o[k] = l[k]; o.id = id(l); o.quantity = Math.max(1, parseInt(l.quantity, 10) || 1); return o; });
+      var cur = {}; mirror.forEach(function (l) { cur[id(l)] = l; }); var keep = {};
+      next.forEach(function (l) {
+        keep[l.id] = true; var old = cur[l.id];
+        if (!old) send(function (cart) { return cart.add(l, l.quantity); });
+        else if (old.quantity !== l.quantity) send(function (cart) { return cart.update(l.id, l.quantity); });
+      });
+      Object.keys(cur).forEach(function (k) { if (!keep[k]) send(function (cart) { return cart.remove(k); }); });
+      mirror = next;
+      chain = chain.then(refresh);
+    },
+    getCoupon: function () { return coupon; },
+    setCoupon: function (code) { coupon = code || null; send(function (cart) { return cart.setCoupon(code || null); }); },
+    clear: function () { mirror = []; send(function (cart) { return cart.clear(); }); }
+  };
+  document.addEventListener('legacycart:changed', function () { if (window.updateGlobalCartBadge) window.updateGlobalCartBadge(); if (window.renderSidebarCartWidgets) window.renderSidebarCartWidgets(); });
+  document.addEventListener('crafter:ready', refresh);
+  document.addEventListener('crafter:cart:updated', refresh);
+  if (sdk()) refresh();
+})();
+    </script>
+    {% capture nebula_platform_head %}{{ content_for_header }}{% endcapture %}
+    {% if nebula_platform_head contains '<title>' %}
+      {% assign nebula_head_before_title = nebula_platform_head | split: '<title>' | first %}
+      {% assign nebula_head_after_open = nebula_platform_head | split: '<title>' | last %}
+      {% assign nebula_head_after_title = nebula_head_after_open | split: '</title>' | last %}
+      {{ nebula_head_before_title | raw }}<title>{{ nebula_full_title | strip }}</title>{{ nebula_head_after_title | raw }}
+    {% else %}
+      <title>{{ nebula_full_title | strip }}</title>
+      {{ nebula_platform_head | raw }}
+    {% endif %}
+
+    <!-- Compiled Tailwind CSS -->
+    <link rel="stylesheet" href="{{ 'assets/tailwind.css' | asset_url }}?v=nebula-tailwind-v1">
+
+    <!-- Theme CSS -->
+    <link rel="stylesheet" href="{{ 'assets/style.css' | asset_url }}?v=nebula-css-v40">
+
+    <!-- Shared Nebula browser utilities -->
+    <script src="{{ 'assets/nebula.js' | asset_url }}?v=nebula-utils-v2"></script>
+
+    <!-- Pinned official SDK; the storefront supplies tenant and session context. -->
+    <script src="https://cdn.jsdelivr.net/npm/@crafter-cms/sdk@1.1.0/dist/crafter.min.js"></script>
+    <script>
+      if (typeof window.Crafter === 'function') {
+        window.crafter = new window.Crafter();
+        document.documentElement.dataset.crafterSdk = 'ready';
+      } else {
+        document.documentElement.dataset.crafterSdk = 'missing';
+        console.error('[Nebula] Crafter SDK yüklenemedi.');
+      }
+    </script>
+    <script type="application/json" id="nebula-store-config">
+      {"labels": {
+        "in_game": {{ settings.store.type_in_game | default: 'Oyun içi ürün' | json | replace: '<', '\\u003c' }},
+        "digital": {{ settings.store.type_digital | default: 'Dijital kod' | json | replace: '<', '\\u003c' }},
+        "downloadable": {{ settings.store.type_downloadable | default: 'İndirilebilir dosya' | json | replace: '<', '\\u003c' }}
+      }}
+    </script>
+    <script src="{{ 'assets/nebula-store.js' | asset_url }}?v=1.1.0-nebula4"></script>
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- NProgress for smooth page transitions -->
+    <link rel="stylesheet" href="https://unpkg.com/nprogress@0.2.0/nprogress.css">
+    <script src="https://unpkg.com/nprogress@0.2.0/nprogress.js"></script>
+    {% if settings.integrations.google_analytics_id != blank %}
+      <!-- Global site tag (gtag.js) - Google Analytics -->
+      <script
+        async
+        src="https://www.googletagmanager.com/gtag/js?id={{ settings.integrations.google_analytics_id }}"
+      ></script>
+      <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() {
+          dataLayer.push(arguments);
+        }
+        gtag('js', new Date());
+        gtag('config', '{{ settings.integrations.google_analytics_id }}');
+      </script>
+    {% endif %}
+  </head>
+
+  <body class="nebula-theme bg-base text-gray-900 flex flex-col min-h-screen antialiased selection:bg-primary selection:text-white {% if request.path == '/play' %}nebula-play-route{% endif %}">
+    
+    {% sections 'header-group' %}
+
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] flex flex-col gap-2"></div>
+
+    <script src="{{ 'assets/lenis.min.js' | asset_url }}?v=1.3.23-nebula2"></script>
+    <script>
+      // Smooth page scrolling. Touch devices and reduced-motion users keep native scrolling.
+      (() => {
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const usesCoarsePointer = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+
+        if (!window.Lenis || prefersReducedMotion || usesCoarsePointer) return;
+
+        const lenis = new Lenis({
+          autoRaf: true,
+          anchors: false,
+          smoothWheel: true,
+          syncTouch: false,
+          lerp: 0.085,
+          wheelMultiplier: 0.9
+        });
+        window.nebulaLenis = lenis;
+
+        document.addEventListener('click', (event) => {
+          const anchor = event.target.closest('a[href^="#"]');
+          if (!anchor) return;
+
+          const hash = anchor.getAttribute('href');
+          if (!hash || hash === '#') return;
+
+          const target = document.querySelector(hash);
+          if (!target) return;
+
+          event.preventDefault();
+          lenis.scrollTo(target, { offset: -112 });
+          if (window.location.hash !== hash) history.pushState(null, '', hash);
+        });
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) lenis.stop();
+          else lenis.start();
+        });
+      })();
+
+      // Sticky Navbar
+      window.addEventListener('scroll', () => {
+        const nav = document.getElementById('site-navbar');
+        const cartBtn = document.getElementById('nav-cart-btn');
+        const logoLight = document.querySelector('.nav-logo-light');
+        const logoDark = document.querySelector('.nav-logo-dark');
+
+        if (window.scrollY > 40) {
+          nav.classList.remove('bg-transparent', 'border-transparent', 'text-white', 'py-2');
+          nav.classList.add('bg-white', 'border-gray-200', 'shadow-sm', 'text-gray-900', 'backdrop-blur-none');
+          if (logoLight) logoLight.classList.add('hidden');
+          if (logoDark) logoDark.classList.remove('hidden');
+          if (cartBtn) {
+            cartBtn.classList.remove('bg-white/10', 'hover:bg-white/20');
+            cartBtn.classList.add('bg-gray-100', 'hover:bg-gray-200');
+          }
+        } else {
+          nav.classList.add('bg-transparent', 'border-transparent', 'text-white');
+          nav.classList.remove('bg-white', 'border-gray-200', 'shadow-sm', 'text-gray-900', 'backdrop-blur-none');
+          if (logoLight) logoLight.classList.remove('hidden');
+          if (logoDark) logoDark.classList.add('hidden');
+          if (cartBtn) {
+            cartBtn.classList.add('bg-white/10', 'hover:bg-white/20');
+            cartBtn.classList.remove('bg-gray-100', 'hover:bg-gray-200');
+          }
+        }
+      });
+
+      // Mobile Menu Toggle Logic
+      function toggleMobileMenu() {
+        const overlay = document.getElementById('mobile-menu-overlay');
+        const sidebar = document.getElementById('mobile-menu-sidebar');
+        const isClosed = sidebar.classList.contains('-translate-x-full');
+
+        if (isClosed) {
+          // Open menu
+          overlay.classList.remove('opacity-0', 'pointer-events-none');
+          overlay.classList.add('opacity-100');
+          sidebar.classList.remove('-translate-x-full');
+          document.body.style.overflow = 'hidden';
+          window.nebulaLenis?.stop();
+        } else {
+          // Close menu
+          overlay.classList.remove('opacity-100');
+          overlay.classList.add('opacity-0', 'pointer-events-none');
+          sidebar.classList.add('-translate-x-full');
+          document.body.style.overflow = '';
+          window.nebulaLenis?.start();
+        }
+      }
+
+      // Toast Notification Logic
+      window.showToast = function(message, type = 'info') {
+        let container = document.getElementById('toast-container');
+        if (!container) {
+          container = document.createElement('div');
+          container.id = 'toast-container';
+          container.className = 'fixed bottom-6 left-1/2 -translate-x-1/2 z-[999999] flex flex-col items-center gap-2 pointer-events-none';
+          document.body.appendChild(container);
+        }
+
+        const toast = document.createElement('div');
+        let bgStyle = 'bg-gray-900 border-gray-700 text-white shadow-2xl';
+        let icon = `<svg class="w-5 h-5 text-blue-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
+
+        if (type === 'success') {
+          bgStyle = 'bg-emerald-600 border-emerald-500 text-white shadow-emerald-900/50 shadow-xl';
+          icon = `<svg class="w-5 h-5 text-white shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>`;
+        } else if (type === 'error') {
+          bgStyle = 'bg-red-600 border-red-500 text-white shadow-red-900/50 shadow-xl';
+          icon = `<svg class="w-5 h-5 text-white shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
+        } else if (type === 'warning') {
+          bgStyle = 'bg-amber-600 border-amber-500 text-white shadow-amber-900/50 shadow-xl';
+          icon = `<svg class="w-5 h-5 text-white shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>`;
+        }
+
+        toast.className = `pointer-events-auto px-6 py-3.5 rounded-2xl shadow-2xl text-sm font-bold border transform transition-all duration-300 translate-y-6 opacity-0 flex items-center gap-3 max-w-md ${bgStyle}`;
+        toast.innerHTML = icon + `<span>${message}</span>`;
+        container.appendChild(toast);
+
+        requestAnimationFrame(() => {
+          toast.classList.remove('translate-y-6', 'opacity-0');
+          toast.classList.add('translate-y-0', 'opacity-100');
+        });
+
+        setTimeout(() => {
+          toast.classList.remove('translate-y-0', 'opacity-100');
+          toast.classList.add('translate-y-6', 'opacity-0');
+          setTimeout(() => toast.remove(), 300);
+        }, 4000);
+      };
+
+      // Global Callback & URL Params Handler
+      document.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const accessToken = urlParams.get('accessToken');
+        const refreshToken = urlParams.get('refreshToken');
+        const discordStatus = urlParams.get('discord_status');
+        const discordError = urlParams.get('discord_error');
+        const discordUsername = urlParams.get('discord_username');
+        const generalError = urlParams.get('error');
+
+        const isAuthPage = window.location.pathname.includes('/auth');
+
+        if (accessToken) {
+          try {
+            localStorage.setItem('accessToken', accessToken);
+            if (refreshToken) localStorage.setItem('refreshToken', refreshToken);
+          } catch(e) {}
+          if (!isAuthPage) {
+            window.showToast('Giriş başarılı! Hoş geldiniz.', 'success');
+            urlParams.delete('accessToken');
+            urlParams.delete('refreshToken');
+            const cleanUrl = window.location.pathname + (urlParams.toString() ? '?' + urlParams.toString() : '');
+            window.history.replaceState({}, document.title, cleanUrl);
+          }
+        }
+
+        if (discordStatus === 'connected' && !isAuthPage) {
+          const uName = discordUsername ? decodeURIComponent(discordUsername) : '';
+          window.showToast(uName ? `"${uName}" Discord hesabınız başarıyla bağlandı!` : 'Discord hesabınız başarıyla bağlandı!', 'success');
+          urlParams.delete('discord_status');
+          urlParams.delete('discord_username');
+          const cleanUrl = window.location.pathname + (urlParams.toString() ? '?' + urlParams.toString() : '');
+          window.history.replaceState({}, document.title, cleanUrl);
+        }
+
+        if (discordError && !isAuthPage) {
+          if (discordError === 'NOT_LINKED') {
+            const uName = discordUsername ? decodeURIComponent(discordUsername) : 'Discord';
+            window.showToast(`"${uName}" Discord hesabı herhangi bir oyuncu hesabıyla eşleştirilmemiş. Lütfen önce giriş yapıp profilinizden Discord'u bağlayın.`, 'error');
+          } else if (discordError === 'ALREADY_LINKED_TO_ANOTHER_ACCOUNT') {
+            window.showToast('Bu Discord hesabı zaten başka bir oyuncu hesabına bağlı!', 'error');
+          } else if (discordError === 'USER_BANNED') {
+            window.showToast('Hesabınız yasaklanmıştır.', 'error');
+          } else {
+            window.showToast(decodeURIComponent(discordError), 'error');
+          }
+          urlParams.delete('discord_error');
+          urlParams.delete('discord_username');
+          const cleanUrl = window.location.pathname + (urlParams.toString() ? '?' + urlParams.toString() : '');
+          window.history.replaceState({}, document.title, cleanUrl);
+        } else if (generalError && !isAuthPage) {
+          window.showToast(decodeURIComponent(generalError), 'error');
+          urlParams.delete('error');
+          const cleanUrl = window.location.pathname + (urlParams.toString() ? '?' + urlParams.toString() : '');
+          window.history.replaceState({}, document.title, cleanUrl);
+        }
+      });
+    </script>
+
+    <!-- MAIN CONTENT -->
+    <main id="MainContent" class="flex-grow w-full relative z-10 {% if template == 'auth' or template contains 'auth/' %}h-screen flex{% elsif template == 'errors/maintenance' %}flex items-center justify-center min-h-screen{% endif %}">
+      {%- comment -%} Page wrappers: the outer container of each section-based page lives here so its sections keep the original markup and spacing. {%- endcomment -%}
+      {%- assign page_wrap = '' -%}
+      {%- case template -%}
+        {%- when 'index' -%}{%- assign page_wrap = 'nebula-home container max-w-6xl mx-auto px-4' -%}
+        {%- when 'store' -%}{%- assign page_wrap = 'nb-market nb-market-index' -%}
+        {%- when 'store/server' -%}{%- assign page_wrap = 'nb-market nb-market-server' -%}
+        {%- when 'store/category' -%}{%- assign page_wrap = 'nb-market nb-market-category nebula-store-category' -%}
+        {%- when 'store/product' -%}{%- assign page_wrap = 'nb-market nb-market-product' -%}
+        {%- when 'cart' -%}{%- assign page_wrap = 'nb-legacy-page nb-page-cart container max-w-[1400px] mx-auto px-4 mt-8 mb-24 space-y-8 min-h-[50vh]' -%}
+      {%- endcase -%}
+      {%- if page_wrap != blank -%}<div class="{{ page_wrap }}">{{ content_for_layout }}</div>{%- else -%}{{ content_for_layout }}{%- endif -%}
+    </main>
+
+    
+    {% sections 'footer-group' %}
+
+
+    <!-- Global Scripts -->
+    <script>
+      // NProgress Page Load Handling
+      NProgress.configure({ showSpinner: false });
+      NProgress.done();
+      
+      async function logoutAccount() {
+        try {
+          await window.crafter.auth.logout();
+          window.location.reload();
+        } catch (err) {
+          window.location.reload();
+        }
+      }
+
+      function syncNebulaThemeIcon() {
+        const icon = document.querySelector('.nebula-theme-toggle i');
+        if (!icon) return;
+        const light = document.body.classList.contains('nebula-light');
+        icon.className = light ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+      }
+
+      window.toggleNebulaTheme = function () {
+        document.body.classList.toggle('nebula-light');
+        localStorage.setItem('nebula-theme-mode', document.body.classList.contains('nebula-light') ? 'light' : 'dark');
+        syncNebulaThemeIcon();
+      };
+
+      if (localStorage.getItem('nebula-theme-mode') === 'light') document.body.classList.add('nebula-light');
+      document.addEventListener('DOMContentLoaded', syncNebulaThemeIcon);
+      
+      document.addEventListener('click', e => {
+        const a = e.target.closest('a');
+        const isPageAnchor = a && a.hash && a.pathname === window.location.pathname && a.search === window.location.search;
+        if (a && a.href && !isPageAnchor && !a.target && a.host === window.location.host) {
+          if (a.href !== window.location.href) NProgress.start();
+        }
+      });
+
+      // Discord Widget Data Fetcher
+      {% if settings.discord.guild_id != blank %}
+      fetch('https://discord.com/api/guilds/{{ settings.discord.guild_id }}/widget.json')
+        .then(res => res.json())
+        .then(data => {
+          if (data.presence_count !== undefined) {
+            document.querySelectorAll('.discord-live-count').forEach(el => {
+              const format = el.getAttribute('data-format') || '{count}';
+              el.textContent = format.replace('{count}', data.presence_count);
+            });
+          }
+          if (data.instant_invite) {
+            document.querySelectorAll('.discord-invite-link').forEach(el => {
+              el.href = data.instant_invite;
+            });
+          }
+        })
+        .catch(err => console.error('Discord API Hatası:', err));
+      {% endif %}
+
+      // A single status request updates every server indicator on the page.
+      const layoutServerIp = '{{ settings.server_ip | default: '' }}';
+
+      async function updateServerStatus() {
+        const countEls = document.querySelectorAll('.server-player-count, #auth-online-count');
+        const button = document.getElementById('nebulaServerIp');
+        if (countEls.length === 0 && !button) return;
+
+        const status = await window.Nebula.fetchMinecraftStatus(button?.dataset.layoutServerIp || layoutServerIp);
+        const onlineCount = status?.online && status.playersOnline !== null ? status.playersOnline : null;
+
+        countEls.forEach((countEl) => {
+          const statusBlock = countEl.closest('[data-server-status]');
+          if (onlineCount !== null) {
+            const format = countEl.dataset.countFormat || '{count} Çevrim içi';
+            countEl.textContent = format.replace('{count}', onlineCount);
+            if (statusBlock) statusBlock.style.display = 'flex';
+          } else if (countEl.id === 'auth-online-count') {
+            if (statusBlock) statusBlock.style.display = 'none';
+          } else {
+            countEl.textContent = 'BAKIMDA VEYA KAPALI';
+          }
+        });
+
+        if (button) {
+          button.classList.toggle('is-offline', status?.online !== true);
+          const statusText = button.querySelector('.nebula-status');
+          if (statusText) statusText.textContent = status?.online === true ? 'AKTİF' : 'DEAKTİF';
+        }
+      }
+
+      if (layoutServerIp) updateServerStatus();
+      </script>
+      <script>
+        function updateGlobalCartBadge() {
+          try {
+            const cart = window.Nebula.store.readCart();
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.querySelectorAll('.header-cart-badge').forEach((el) => {
+              el.innerText = count;
+              if (count > 0) el.classList.remove('hidden');
+              else el.classList.add('hidden');
+            });
+          } catch (e) {}
+        }
+
+      // Global Add to Cart function
+      window.addToCart = function (product, quantity = 1) {
+        try {
+          window.Nebula.store.addToCart(product, quantity);
+          updateGlobalCartBadge();
+          window.showToast?.('Ürün sepete eklendi!', 'success');
+        } catch (e) {
+          window.showToast?.(e.message || 'Ürün sepete eklenemedi.', 'error');
+        }
+      };
+
+      document.addEventListener('DOMContentLoaded', updateGlobalCartBadge);
+      // Listen for local storage changes across tabs
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'cart') updateGlobalCartBadge();
+      });
+    </script>
+
+    {% if settings.integrations.tawk_to_id != blank %}
+      <!-- Start of Tawk.to Script -->
+      <script type="text/javascript">
+        var Tawk_API = Tawk_API || {},
+          Tawk_LoadStart = new Date();
+        (function () {
+          var s1 = document.createElement('script'),
+            s0 = document.getElementsByTagName('script')[0];
+          s1.async = true;
+          s1.src = 'https://embed.tawk.to/{{ settings.integrations.tawk_to_id }}';
+          s1.charset = 'UTF-8';
+          s1.setAttribute('crossorigin', '*');
+          s0.parentNode.insertBefore(s1, s0);
+        })();
+      </script>
+      <!-- End of Tawk.to Script -->
+    {% endif %}
+  </body>
+</html>

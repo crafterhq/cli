@@ -1,7 +1,20 @@
 {%- comment -%}
   Product price and discount. Discount fields: discountType ('percentage' | 'fixed') + discountValue;
-  discount_price in demo data. Usage: {% render 'price', product: product, size: 'large' %}
+  discount_price in demo data. Scheduled sale (#692): product.salePrice is the price the server charges while
+  product.sale is active (it already beats the product's own discount); product.sale.endsAt drives the countdown on the
+  large price. Usage: {% render 'price', product: product, size: 'large' %}
+  Tier upgrade (#688): for a signed-in buyer who owns a lower tier, product.upgrade.credit > 0 and the buyer pays
+  product.upgrade.upgrade_price ("Upgrade for X") instead of product.upgrade.price (struck through). Guests see the normal
+  price; the server applies the same upgrade price in the cart and at checkout.
+  Subscription (recurring) products show the billing period after the price (product.billing).
+  Live price (#689): on the product page (size 'large') of a product whose variables have price deltas, the price gets
+  data-live-price="<product id>" and the unit amounts it was built from (data-price, data-price-compare,
+  data-upgrade-credit, all store currency). assets/theme.js adds the deltas of the chosen options in the same order as
+  the server (discounted or sale unit + deltas, then the tier credit), formats them with Crafter.money.format, shows
+  "+X for selected options" in the reserved [data-price-options] line and announces the new price in
+  [data-price-status]. Without JS the server-rendered price stays.
 {%- endcomment -%}
+{%- assign price_upgrade = product.upgrade -%}
 {%- liquid
   assign price_base = product.price | default: 0
   assign price_final = price_base
@@ -13,16 +26,65 @@
   elsif product.discountType == 'fixed' and product.discountValue > 0
     assign price_final = price_base | minus: product.discountValue
   endif
+  if product.sale and product.salePrice != nil and product.salePrice < price_final
+    assign price_final = product.salePrice
+  endif
   if price_final < 0
     assign price_final = 0
   endif
+  assign price_live = false
+  if size == 'large' and product.variables.size > 0
+    for price_variable in product.variables
+      if price_variable.price_delta != nil and price_variable.price_delta != 0
+        assign price_live = true
+      endif
+      for price_option in price_variable.options
+        if price_option.price_delta != nil and price_option.price_delta != 0
+          assign price_live = true
+        endif
+      endfor
+    endfor
+  endif
 -%}
-<p class="price{% if size == 'large' %} price--large{% endif %}">
-  {%- if price_final < price_base -%}
-    <span>{% render 'money', amount: price_final %}</span>
-    <s><span class="visually-hidden">{{ 'product.regular_price' | t }}</span>{% render 'money', amount: price_base %}</s>
-    <span class="badge badge--accent">{{ 'product.sale' | t }}</span>
+<p
+  class="price{% if size == 'large' %} price--large{% endif %}"
+  {%- if price_live -%}
+    {%- if price_upgrade.credit > 0 and price_upgrade.blocked == blank %}
+      data-live-price="{{ product.id }}" data-price="{{ price_upgrade.price }}" data-upgrade-credit="{{ price_upgrade.credit }}"
+    {%- elsif price_final < price_base %}
+      data-live-price="{{ product.id }}" data-price="{{ price_final }}" data-price-compare="{{ price_base }}"
+    {%- else %}
+      data-live-price="{{ product.id }}" data-price="{{ price_base }}"
+    {%- endif -%}
+  {%- endif -%}
+>
+  {%- if price_upgrade.credit > 0 and price_upgrade.blocked == blank -%}
+    <span class="price__label">{{ 'product.tier.upgrade_for' | t }}</span>
+    <span data-price-current>{% render 'money', amount: price_upgrade.upgrade_price %}</span>
+    <s><span class="visually-hidden">{{ 'product.regular_price' | t }}</span><span data-price-was>{% render 'money', amount: price_upgrade.price %}</span></s>
+  {%- elsif price_final < price_base -%}
+    <span data-price-current>{% render 'money', amount: price_final %}</span>
+    <s><span class="visually-hidden">{{ 'product.regular_price' | t }}</span><span data-price-was>{% render 'money', amount: price_base %}</span></s>
+    <span class="badge badge--accent">{% if product.sale.name != blank %}{{ product.sale.name }}{% else %}{{ 'product.sale' | t }}{% endif %}</span>
   {%- else -%}
-    <span>{% render 'money', amount: price_base %}</span>
+    <span data-price-current>{% render 'money', amount: price_base %}</span>
+  {%- endif -%}
+  {%- comment -%} Subscription (recurring) product: the price repeats every billing period {%- endcomment -%}
+  {%- if product.billing.interval != blank -%}
+    {%- assign interval_count = product.billing.intervalCount | default: 1 -%}
+    <span class="price__interval">
+      {%- if product.billing.interval == 'year' -%}
+        {%- if interval_count > 1 -%}{{ 'product.facts.short_years' | t: count: interval_count }}{%- else -%}{{ 'product.facts.short_year' | t }}{%- endif -%}
+      {%- else -%}
+        {%- if interval_count > 1 -%}{{ 'product.facts.short_months' | t: count: interval_count }}{%- else -%}{{ 'product.facts.short_month' | t }}{%- endif -%}
+      {%- endif -%}
+    </span>
   {%- endif -%}
 </p>
+{%- if price_live -%}
+  <p class="price__options muted" data-price-options></p>
+  <span class="visually-hidden" data-price-status role="status" aria-live="polite" aria-atomic="true"></span>
+{%- endif -%}
+{%- if size == 'large' and product.sale.endsAt != blank -%}
+  <p class="sale-countdown muted" data-countdown="{{ product.sale.endsAt }}" hidden></p>
+{%- endif -%}

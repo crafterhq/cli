@@ -1,0 +1,101 @@
+{
+  "games": {
+    "servers": {
+      "address": "Server ünvanı",
+      "open_store": "Mağazanı aç",
+      "players_online": "Onlayn oyunçular: {{ online }}",
+      "servers_online": "Onlayn serverlər: {{ online }}"
+    },
+    "ranks": {
+      "most_popular": "Ən məşhur"
+    },
+    "chest": {
+      "title": "Sandıq",
+      "use": "İstifadə et",
+      "used": "İstifadə olunub",
+      "received": "Alınıb",
+      "empty": "Sandığın boşdur.",
+      "login": "Sandığını görmək üçün daxil ol.",
+      "use_success": "Servera göndərildi. Almaq üçün oyuna qoşul."
+    },
+    "vote": {
+      "title": "Səs ver",
+      "open": "Səs ver",
+      "claim": "Mükafatı al",
+      "cooldown": "Gözləmə müddəti: {{ hours }} saat",
+      "empty": "Hələ səsvermə saytı yoxdur.",
+      "claimed": "Mükafat alındı."
+    },
+    "punishments": {
+      "title": "Cəzalar",
+      "player": "Oyunçu",
+      "type": "Növ",
+      "reason": "Səbəb",
+      "staff": "İşçi",
+      "date": "Tarix",
+      "expires": "Bitir",
+      "permanent": "Daimi",
+      "expired": "Bitib",
+      "empty": "Göstəriləcək cəza yoxdur.",
+      "types": {
+        "all": "Hamısı",
+        "ban": "Ban",
+        "mute": "Susdurma",
+        "kick": "Qovma",
+        "warn": "Xəbərdarlıq"
+      }
+    },
+    "discord": {
+      "join": "Discord-umuza qoşul"
+    },
+    "account": {
+      "minecraft_title": "Minecraft hesabı",
+      "verified": "Microsoft ilə təsdiqlənib",
+      "edition_java": "Java Edition",
+      "edition_bedrock": "Bedrock Edition",
+      "connect": "Microsoft hesabını bağla",
+      "connect_hint": "Saytdakı istifadəçi adın Minecraft adınla eyni olmalıdır.",
+      "unlink": "Bağlantını kəs"
+    },
+    "server_status": {
+      "online": "Onlayn",
+      "offline": "Oflayn",
+      "stale": "Son məlum status",
+      "checking": "Status yoxlanılır…",
+      "players": "Oyunçular",
+      "map": "Xəritə",
+      "version": "Versiya",
+      "join": "Qoşul",
+      "copy_address": "Ünvanı kopyala",
+      "offline_hint": "Bu server hazırda oflayndır."
+    }
+  },
+  "content": {
+    "games": {
+      "hero_heading": "Sənin serverin, sənin icman",
+      "hero_subheading": "Rütbələr, kosmetika və üstünlüklər ödədiyin anda oyun daxilində çatdırılır.",
+      "vote_button": "Bizə səs ver",
+      "servers_heading": "Serverlərimiz",
+      "ranks_heading": "Rütbələr",
+      "ranks_text": "Serveri dəstəklə və əlavə üstünlüklərin kilidini aç.",
+      "cosmetics_heading": "Kosmetika",
+      "cosmetics_text": "Ev heyvanları, izlər və papaqlarla fərqlən.",
+      "discord_heading": "İcmaya qoşul",
+      "discord_text": "<p>Tədbirlər, hədiyyə yarışları və dəstək Discord-umuzda keçirilir.</p>",
+      "discord_button": "Discord-a qoşul",
+      "faq_join_question": "Servera necə qoşulum?",
+      "faq_join_answer": "<p>Yuxarıdakı server ünvanını kopyala və oyunundakı server siyahısına əlavə et.</p>",
+      "faq_chest_question": "Sandıq nədir?",
+      "faq_chest_answer": "<p>Aldığın məhsullar oyunda götürənə qədər sandığında gözləyir, ona görə oflayn olanda heç nə itmir.</p>",
+      "chest_text": "Aldığın və ya qazandığın məhsullar oyunda istifadə edənə qədər burada gözləyir.",
+      "vote_text": "Hər gün bu saytlarda bizə səs ver və mükafatını al.",
+      "punishments_text": "Serverlərimizdə verilən banlar, susdurmalar və xəbərdarlıqlar.",
+      "auth_intro": "Alışlarının çatdırılması üçün oyun hesabınla daxil ol.",
+      "open_chest": "Sandığımı aç",
+      "vote": "Səs ver",
+      "punishments": "Cəzalar",
+      "chest": "Sandıq",
+      "server_status_heading": "Server statusu"
+    }
+  }
+}

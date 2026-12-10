@@ -1,0 +1,68 @@
+<div class="lp-page">
+{%- comment -%}
+  /account/orders: the signed-in buyer's orders in this store, newest first (a signed-out visitor is sent to /auth).
+    customer.orders            this page of orders (the page of `?cursor=`), each:
+      { id, number, url, created_at, status, status_label, delivery_status, delivery_status_label, total_formatted,
+        items_count, items: [{ name, quantity, line_total_formatted, delivery_status, delivery_status_label }],
+        refunded, refund_state, refunded_amount_formatted, subscription: { kind, label } | nil, receipt_url, invoice_url }
+    customer.orders_next_url   link to older orders, nil on the last page
+    customer.orders_load_failed  true when the list could not be loaded
+  Amounts are already formatted in the currency the buyer paid in; labels are in the page's language.
+{%- endcomment -%}
+{%- liquid
+  assign orders = customer.orders
+  assign next_url = customer.orders_next_url
+-%}
+<div class="section">
+  <div class="container container--narrow stack">
+    <p><a class="muted" href="{{ routes.account_url }}">&larr; {{ 'account.back_to_account' | t }}</a></p>
+    <div>
+      <h1>{{ 'account.orders' | t }}</h1>
+      <p class="muted">{{ 'account.orders_lead' | t }}</p>
+    </div>
+    {%- if customer.orders_load_failed -%}
+      <p class="empty" role="alert">{{ 'account.orders_load_failed' | t }}</p>
+    {%- elsif orders.size == 0 -%}
+      <p class="empty">{{ 'account.orders_empty' | t }}</p>
+    {%- else -%}
+      <ul class="order-list">
+        {%- for order in orders -%}
+          <li>
+            <a class="card card--link order-card" href="{{ order.url }}">
+              <div class="order-card__head">
+                <div>
+                  <h2 class="h3">{{ 'account.order_number' | t: number: order.number }}</h2>
+                  <p class="muted">{% render 'date', value: order.created_at %}</p>
+                </div>
+                <span class="order-card__total">{{ order.total_formatted }}</span>
+              </div>
+              <div class="order-card__badges">
+                {% render 'order-status-badge', status: order.status, label: order.status_label %}
+                {%- if order.delivery_status and order.delivery_status != 'delivered' and order.status != 'refunded' -%}
+                  {% render 'order-status-badge', status: order.delivery_status, label: order.delivery_status_label %}
+                {%- endif -%}
+                {%- if order.subscription -%}<span class="badge badge--muted">{{ order.subscription.label }}</span>{%- endif -%}
+              </div>
+              <p class="order-card__summary muted">
+                {%- for item in order.items -%}{{ item.name }}{% if item.quantity > 1 %} &times; {{ item.quantity }}{% endif %}{% unless forloop.last %}, {% endunless %}{%- endfor -%}
+              </p>
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+      {%- if next_url -%}
+        <p class="order-list__more"><a class="button button--secondary" rel="next" href="{{ next_url }}">{{ 'account.older_orders' | t }}</a></p>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</div>
+
+
+</div>
+{% schema %}
+{
+  "name": "t:sections.main-account-orders.name",
+  "limit": 1,
+  "settings": []
+}
+{% endschema %}

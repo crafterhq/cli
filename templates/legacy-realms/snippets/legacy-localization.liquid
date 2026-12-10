@@ -1,0 +1,70 @@
+{%- comment -%}
+  Language and currency selector in the Realms navbar style (same pill buttons and card panel as the profile menu).
+  Each option is a submit button of one form (POST /localization), so it works without JavaScript.
+  The selectors only render when the store has more than one language / more than one customer currency.
+{%- endcomment -%}
+{%- liquid
+  assign show_languages = false
+  if localization.available_languages.size > 1
+    assign show_languages = true
+  endif
+  assign show_currencies = false
+  if localization.available_currencies.size > 1
+    assign show_currencies = true
+  endif
+  assign current_language = localization.language
+  for language in localization.available_languages
+    if language.current
+      assign current_language = language
+    endif
+  endfor
+  assign current_currency = localization.currency
+  for currency in localization.available_currencies
+    if currency.current
+      assign current_currency = currency
+    endif
+  endfor
+-%}
+{%- if show_languages or show_currencies -%}
+  <form method="post" action="{{ localization.form_action }}" data-localization class="flex items-center gap-2">
+    <input type="hidden" name="return_to" value="{{ localization.return_to }}">
+    {%- if show_languages -%}
+      <div class="relative group">
+        <button type="button" class="flex items-center gap-2 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-gray-200 hover:text-white transition-all text-xs font-bold font-mono" aria-haspopup="true">
+          <i class="fa-solid fa-globe text-indigo-400"></i>
+          <span class="uppercase hidden sm:inline">{{ current_language.iso_code | split: '-' | first }}</span>
+          <i class="fa-solid fa-chevron-down text-[9px] text-gray-400 group-hover:rotate-180 group-focus-within:rotate-180 transition-transform"></i>
+        </button>
+        <div class="absolute right-0 top-full pt-2 w-48 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200 z-[100]">
+          <div class="realm-card p-2 shadow-2xl bg-[#090d16] border-white/15 max-h-80 overflow-y-auto">
+            {%- for language in localization.available_languages -%}
+              <button type="submit" name="language" value="{{ language.iso_code }}" lang="{{ language.iso_code }}" class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-xs font-bold text-left transition-all {% if language.current %}bg-indigo-600/20 text-indigo-300{% else %}text-gray-300 hover:text-white hover:bg-white/5{% endif %}">
+                <span>{{ language.name | default: language.iso_code }}</span>
+                {%- if language.current -%}<i class="fa-solid fa-check text-[10px]"></i>{%- endif -%}
+              </button>
+            {%- endfor -%}
+          </div>
+        </div>
+      </div>
+    {%- endif -%}
+    {%- if show_currencies -%}
+      <div class="relative group">
+        <button type="button" class="flex items-center gap-2 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-gray-200 hover:text-white transition-all text-xs font-bold font-mono" aria-haspopup="true">
+          <i class="fa-solid fa-coins text-amber-400"></i>
+          <span class="hidden sm:inline">{{ current_currency.iso_code }}</span>
+          <i class="fa-solid fa-chevron-down text-[9px] text-gray-400 group-hover:rotate-180 group-focus-within:rotate-180 transition-transform"></i>
+        </button>
+        <div class="absolute right-0 top-full pt-2 w-48 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200 z-[100]">
+          <div class="realm-card p-2 shadow-2xl bg-[#090d16] border-white/15 max-h-80 overflow-y-auto">
+            {%- for currency in localization.available_currencies -%}
+              <button type="submit" name="currency" value="{{ currency.iso_code }}" class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-xs font-bold font-mono text-left transition-all {% if currency.current %}bg-indigo-600/20 text-indigo-300{% else %}text-gray-300 hover:text-white hover:bg-white/5{% endif %}">
+                <span>{{ currency.iso_code }}{% if currency.symbol != blank and currency.symbol != currency.iso_code %} <span class="text-gray-500">{{ currency.symbol }}</span>{% endif %}</span>
+                {%- if currency.current -%}<i class="fa-solid fa-check text-[10px]"></i>{%- endif -%}
+              </button>
+            {%- endfor -%}
+          </div>
+        </div>
+      </div>
+    {%- endif -%}
+  </form>
+{%- endif -%}

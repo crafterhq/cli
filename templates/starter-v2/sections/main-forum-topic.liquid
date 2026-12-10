@@ -20,9 +20,22 @@
           </div>
         {%- endunless -%}
       {%- endfor -%}
-      {%- unless customer -%}
+      {%- if customer == blank -%}
         <p class="muted" style="margin-top: 1.5rem;"><a href="/auth?return={{ request.path | url_encode }}">{{ 'forum.login_to_reply' | t }}</a></p>
-      {%- endunless -%}
+      {%- elsif forumTopic.isLocked or forumTopic.repliesLocked -%}
+        <p class="muted" style="margin-top: 1.5rem;">{{ 'forum.locked_notice' | t }}</p>
+      {%- else -%}
+        {%- comment -%} Reply: POST /api/storefront/v1/forum/topic/<id>/message { content: <Lexical JSON> } (assets/theme.js, data-content-form) {%- endcomment -%}
+        <form class="form" style="margin-top: 1.5rem;" data-content-form="forum-reply" action="/api/storefront/v1/forum/topic/{{ forumTopic.id | url_encode }}/message" novalidate>
+          <h2 class="h3">{{ 'forum.reply' | t }}</h2>
+          <div class="field">
+            <label for="ForumReply">{{ 'forum.message' | t }}</label>
+            <textarea class="input" id="ForumReply" name="message" rows="5" maxlength="10000" required></textarea>
+          </div>
+          <p class="form__message form__message--error" data-form-error role="alert" hidden></p>
+          <button class="button button--primary" type="submit">{{ 'forum.send_reply' | t }}</button>
+        </form>
+      {%- endif -%}
     {%- else -%}
       <p class="empty">{{ 'forum.not_found' | t }}</p>
     {%- endif -%}

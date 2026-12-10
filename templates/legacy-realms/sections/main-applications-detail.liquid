@@ -1,0 +1,221 @@
+<!-- REALMS CITADEL: BAŞVURU FORMU -->
+<div class="max-w-[1360px] mx-auto px-4 sm:px-6 pt-6 pb-24 space-y-8 font-sans">
+
+  <!-- Breadcrumb -->
+  <div class="flex items-center gap-2 text-xs font-mono font-bold text-gray-400 bg-white/[0.03] py-2 px-4 rounded-full w-fit border border-white/10 backdrop-blur-md">
+    <a href="/" class="hover:text-white transition-colors flex items-center gap-1.5">
+      <i class="fa-solid fa-house text-indigo-400"></i>
+      <span>Ana Sayfa</span>
+    </a>
+    <i class="fa-solid fa-chevron-right text-[9px] text-gray-600"></i>
+    <a href="/applications" class="hover:text-white transition-colors">Başvurular</a>
+    <i class="fa-solid fa-chevron-right text-[9px] text-gray-600"></i>
+    <span class="text-white">{{ formDetail.title }}</span>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-8 items-start">
+
+    <!-- Sol Panel: Form Bilgileri (Sticky) -->
+    <aside class="space-y-5 lg:sticky lg:top-24">
+      <div class="citadel-card p-6">
+        <h3 class="text-sm font-black text-white uppercase tracking-wider mb-4 flex items-center gap-2">
+          <i class="fa-solid fa-circle-info text-indigo-400"></i>
+          Form Bilgileri
+        </h3>
+
+        <div class="space-y-3 font-mono text-xs">
+          <div class="flex items-center justify-between p-3 rounded-xl bg-white/[0.02] border border-white/5">
+            <span class="text-gray-400">Durum</span>
+            {% if formDetail.isActive %}
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 font-bold">Aktif</span>
+            {% else %}
+              <span class="px-2.5 py-1 rounded-lg bg-white/5 text-gray-500 border border-white/10 font-bold">Kapalı</span>
+            {% endif %}
+          </div>
+          <div class="flex items-center justify-between p-3 rounded-xl bg-white/[0.02] border border-white/5">
+            <span class="text-gray-400">Soru Sayısı</span>
+            <span class="text-white font-black">{{ formDetail.inputs.size }}</span>
+          </div>
+          <div class="flex items-center justify-between p-3 rounded-xl bg-white/[0.02] border border-white/5">
+            <span class="text-gray-400">Oluşturulma</span>
+            <span class="text-white font-black">{{ formDetail.createdAt | date: '%d.%m.%Y' }}</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Sağ Panel: Form İçeriği -->
+    <main>
+      <div class="citadel-card p-6 md:p-10 relative overflow-hidden">
+
+        <div class="mb-8">
+          <h2 class="text-2xl sm:text-3xl font-black text-white font-heading mb-2">{{ formDetail.title }}</h2>
+          <p class="text-sm text-gray-400 font-mono leading-relaxed">{{ formDetail.description }}</p>
+        </div>
+
+        {% if formDetail.isActive %}
+          <!-- Başarı Mesajı -->
+          <div
+            id="apply-success"
+            class="hidden absolute inset-0 bg-[#080d1a] z-10 flex-col items-center justify-center p-8 text-center"
+          >
+            <div class="w-20 h-20 rounded-3xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center text-3xl mx-auto mb-6 shadow-lg">
+              <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h3 class="text-2xl font-black text-white font-heading mb-2">Başvurunuz Gönderildi!</h3>
+            <p class="text-sm text-gray-400 font-mono max-w-md mb-8 leading-relaxed">
+              Form başarıyla iletildi. Yetkililerimiz başvurunuzu inceledikten sonra gerekli durumlarda sizinle iletişime geçecektir.
+            </p>
+            <a href="/applications" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-500 hover:to-indigo-600 text-white font-bold text-xs font-mono shadow-lg transition-all">
+              <i class="fa-solid fa-arrow-left text-[10px]"></i>
+              Başvurularıma Dön
+            </a>
+          </div>
+
+          <!-- Hata Mesajı -->
+          <div
+            id="apply-error"
+            class="hidden mb-6 p-4 rounded-2xl bg-red-500/5 border border-red-500/20 flex items-start gap-4"
+          >
+            <div class="w-10 h-10 rounded-xl bg-red-500/15 text-red-400 flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <div>
+              <h4 class="text-sm font-black text-white mb-0.5">Gönderim Başarısız</h4>
+              <p id="apply-error-text" class="text-xs font-mono text-red-400">
+                Lütfen tüm alanları doldurduğunuzdan emin olun.
+              </p>
+            </div>
+          </div>
+
+          <form id="application-form" class="space-y-5">
+            {% for input in formDetail.inputs %}
+              <div class="space-y-2">
+                <label class="block text-xs font-mono font-bold text-gray-300 uppercase tracking-wider">
+                  {{ input.name }}<span class="text-red-400 ml-1">*</span>
+                </label>
+
+                {% if input.type == 'textarea' %}
+                  <textarea
+                    name="{{ input.name }}"
+                    required
+                    rows="4"
+                    placeholder="{{ input.name }} giriniz..."
+                    class="w-full px-4 py-3 bg-white/[0.04] border border-white/10 rounded-xl focus:outline-none focus:border-indigo-500 transition-colors text-white font-mono text-xs placeholder-gray-500 resize-none"
+                  ></textarea>
+                {% elsif input.type == 'checkbox' %}
+                  <label class="flex items-center gap-3 cursor-pointer p-4 rounded-xl border border-white/10 bg-white/[0.02] hover:bg-white/[0.04] transition-colors w-fit">
+                    <input
+                      type="checkbox"
+                      name="{{ input.name }}"
+                      class="w-4 h-4 rounded border-white/20 bg-white/10 text-indigo-500 focus:ring-indigo-500 focus:ring-offset-0"
+                    >
+                    <span class="text-xs font-mono font-bold text-gray-300 select-none">Kabul ediyorum</span>
+                  </label>
+                {% else %}
+                  <input
+                    type="{% if input.type == 'datetime' %}datetime-local{% elsif input.type == 'phone' %}tel{% else %}{{ input.type }}{% endif %}"
+                    name="{{ input.name }}"
+                    required
+                    placeholder="{{ input.name }} giriniz..."
+                    class="w-full px-4 py-3 bg-white/[0.04] border border-white/10 rounded-xl focus:outline-none focus:border-indigo-500 transition-colors text-white font-mono text-xs placeholder-gray-500"
+                  >
+                {% endif %}
+              </div>
+            {% endfor %}
+
+            <div class="pt-6 border-t border-white/5 flex items-center justify-end gap-4 mt-4">
+              <a href="/applications" class="px-5 py-3 font-mono font-bold text-gray-400 hover:text-white transition-colors text-xs">
+                İptal Et
+              </a>
+              <button
+                type="submit"
+                id="btn-submit"
+                class="inline-flex items-center gap-2 px-7 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-500 hover:to-indigo-600 text-white font-bold text-xs font-mono shadow-lg transition-all"
+              >
+                <i class="fa-solid fa-paper-plane text-[10px]"></i>
+                Başvuruyu Gönder
+              </button>
+            </div>
+          </form>
+
+        {% else %}
+          <div class="p-5 rounded-2xl bg-red-500/5 border border-red-500/20 flex items-start gap-4">
+            <div class="w-10 h-10 rounded-xl bg-red-500/15 text-red-400 flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-lock"></i>
+            </div>
+            <div>
+              <h3 class="text-sm font-black text-white mb-0.5">Form Kapalı</h3>
+              <p class="text-xs font-mono text-gray-400">Bu form şu anda aktif değildir ve yeni başvuru kabul etmemektedir.</p>
+              <a href="/applications" class="inline-flex items-center gap-1 mt-3 text-xs font-mono font-bold text-indigo-400 hover:text-indigo-300 transition-colors">
+                <i class="fa-solid fa-arrow-left text-[9px]"></i>
+                Başvurular sayfasına dön
+              </a>
+            </div>
+          </div>
+        {% endif %}
+
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('application-form');
+    if (!form) return;
+
+    const btnSubmit = document.getElementById('btn-submit');
+    const boxSuccess = document.getElementById('apply-success');
+    const boxError = document.getElementById('apply-error');
+    const textError = document.getElementById('apply-error-text');
+    const formId = '{{ formDetail.id | default: formDetail._id }}';
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      boxError.classList.add('hidden');
+
+      const formData = new FormData(form);
+      const values = [];
+
+      {% for input in formDetail.inputs %}
+        (function() {
+          const inputName = `{{ input.name }}`;
+          const inputType = `{{ input.type }}`;
+          let val = formData.get(inputName);
+
+          if (inputType === 'checkbox') {
+            const cb = form.querySelector(`input[name="${inputName.replace(/"/g, '\\"')}"]`);
+            val = (cb && cb.checked) ? "true" : "false";
+          }
+
+          if (val !== null && val !== undefined) {
+            values.push({ inputId: inputName, value: val.toString() });
+          }
+        })();
+      {% endfor %}
+
+      btnSubmit.disabled = true;
+      btnSubmit.innerHTML = `<i class="fa-solid fa-spinner fa-spin text-[10px]"></i> Gönderiliyor...`;
+
+      try {
+        await window.crafter.staffForms.apply(formId, values);
+        boxSuccess.classList.remove('hidden');
+        boxSuccess.classList.add('flex');
+      } catch (err) {
+        boxError.classList.remove('hidden');
+        textError.innerText = err.message || 'Başvuru gönderilirken bir hata oluştu.';
+      } finally {
+        btnSubmit.disabled = false;
+        btnSubmit.innerHTML = `<i class="fa-solid fa-paper-plane text-[10px]"></i> Başvuruyu Gönder`;
+      }
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "applications / detail"
+}
+{% endschema %}

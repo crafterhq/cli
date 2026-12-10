@@ -7,11 +7,12 @@
         "price": { "type": "price" },
         "stock": { "type": "stock", "settings": { "show_count": true } },
         "buy": { "type": "buy_buttons" },
+        "facts": { "type": "facts" },
         "description": { "type": "description" },
         "features": { "type": "features" },
         "delivery": { "type": "text", "settings": { "text": "t:content.product.delivery_text" } }
       },
-      "block_order": ["title", "price", "stock", "buy", "description", "features", "delivery"]
+      "block_order": ["title", "price", "stock", "buy", "facts", "description", "features", "delivery"]
     },
     "faq": {
       "type": "faq",

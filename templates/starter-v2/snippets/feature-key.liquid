@@ -1,0 +1,18 @@
+{%- comment -%}
+  Plan-gated menu links. Prints the plan feature key a link needs: forum, staff_applications or
+  support_tickets_per_month (the keys of website.features); empty for every other link.
+  Put it in data-crafter-feature on the menu item: while the store's plan has the feature off, the storefront hides every
+  element carrying that attribute (no JS, no flash).
+  Usage: <li data-crafter-feature="{% render 'feature-key', url: item_url %}"> ... </li>
+{%- endcomment -%}
+{%- liquid
+  assign feature_key = ''
+  if url contains '/forum'
+    assign feature_key = 'forum'
+  elsif url contains '/applications'
+    assign feature_key = 'staff_applications'
+  elsif url contains '/support'
+    assign feature_key = 'support_tickets_per_month'
+  endif
+-%}
+{{- feature_key -}}

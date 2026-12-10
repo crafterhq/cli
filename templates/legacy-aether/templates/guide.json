@@ -1,0 +1,10 @@
+{
+  "sections": {
+    "main": {
+      "type": "guide-cards"
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

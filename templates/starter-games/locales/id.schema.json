@@ -8,6 +8,9 @@
         },
         "show_game": {
           "label": "Tampilkan game"
+        },
+        "show_live_status": {
+          "label": "Tampilkan status langsung"
         }
       }
     },
@@ -71,6 +74,67 @@
       "settings": {
         "show_uuid": {
           "label": "Tampilkan UUID dengan tombol salin"
+        }
+      }
+    },
+    "server-status": {
+      "name": "Status server",
+      "settings": {
+        "heading": {
+          "label": "Judul"
+        },
+        "server": {
+          "label": "Server",
+          "info": "Kosongkan untuk menampilkan semua server, atau tambahkan blok server untuk memilih beberapa."
+        },
+        "layout": {
+          "label": "Tata letak",
+          "options": {
+            "card": "Kartu",
+            "list": "Daftar",
+            "banner": "Banner ringkas"
+          }
+        },
+        "show_players": {
+          "label": "Tampilkan pemain online"
+        },
+        "show_max_players": {
+          "label": "Tampilkan jumlah pemain maksimum"
+        },
+        "show_map": {
+          "label": "Tampilkan peta"
+        },
+        "show_version": {
+          "label": "Tampilkan versi"
+        },
+        "show_join": {
+          "label": "Tampilkan tombol Gabung"
+        },
+        "show_copy": {
+          "label": "Tampilkan tombol Salin alamat"
+        },
+        "accent": {
+          "label": "Warna aksen",
+          "options": {
+            "primary": "Utama",
+            "accent": "Aksen",
+            "success": "Sukses"
+          }
+        }
+      },
+      "blocks": {
+        "server": {
+          "name": "Server",
+          "settings": {
+            "server": {
+              "label": "Server"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Status server"
         }
       }
     }

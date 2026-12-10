@@ -1,10 +1,27 @@
 {%- comment -%}
   Add to cart button. On click assets/theme.js adds the item with Crafter.cart.add (SDK, #447); product info comes from data-* attributes.
+  Purchase rules (#690): a product with a per-buyer limit (product.purchaseLimit) or required products (product.requiredProducts)
+  gets data-purchase-rules; for a signed-in customer theme.js asks the store whether one more can be bought and, if not,
+  disables the button and shows the reason in [data-buy-note]. The checkout enforces the same rules on the server.
+  Product variables (#689): on the product page pass the id of the product-variables fieldset as variables_form; the
+  values are checked in theme.js and sent as the cart line's options. Elsewhere (product cards) a product with
+  variables links to its page ("Choose options") instead of adding to the cart.
+  Tier upgrade (#688): product.upgrade.blocked means the signed-in buyer already owns a higher tier of the group
+  permanently; the button is disabled (the checkout refuses it too). With product.upgrade.credit > 0 it reads "Upgrade".
   Usage: {% render 'buy-button', product: product, size: 'sm' %}
+         {% render 'buy-button', product: product, variables_form: 'ProductVariables-<section id>' %}
 {%- endcomment -%}
+{%- assign has_purchase_rules = false -%}
+{%- if product.purchaseLimit or product.requiredProducts.productIds.size > 0 -%}{%- assign has_purchase_rules = true -%}{%- endif -%}
 {%- assign buy_image = product.images | first | default: product.image -%}
-{%- if product.sold_out -%}
+{%- assign buy_upgrade = product.upgrade -%}
+{%- if buy_upgrade.blocked -%}
+  <button type="button" class="button button--secondary{% if size == 'sm' %} button--sm{% else %} button--block{% endif %}" disabled>{{ 'product.tier.higher_owned' | t }}</button>
+{%- elsif product.sold_out -%}
   <button type="button" class="button button--secondary{% if size == 'sm' %} button--sm{% else %} button--block{% endif %}" disabled>{{ 'product.sold_out' | t }}</button>
+{%- elsif product.variables.size > 0 and variables_form == blank -%}
+  {%- assign options_url = product.url | default: '/store' | locale_url -%}
+  <a class="button button--primary{% if size == 'sm' %} button--sm{% else %} button--block{% endif %}" href="{{ options_url }}">{{ 'product.variables.choose_options' | t }}</a>
 {%- else -%}
   <button
     type="button"
@@ -16,7 +33,10 @@
     data-discount-type="{{ product.discountType }}"
     data-discount-value="{{ product.discountValue }}"
     data-product-image="{{ buy_image }}"
+    {%- if variables_form != blank and product.variables.size > 0 %} data-variables-form="{{ variables_form }}"{% endif %}
+    {%- if has_purchase_rules %} data-purchase-rules{% if customer %} data-check-eligibility{% endif %}{% endif %}
   >
-    {{- 'product.add_to_cart' | t -}}
+    {%- if buy_upgrade.credit > 0 -%}{{- 'product.tier.upgrade' | t -}}{%- else -%}{{- 'product.add_to_cart' | t -}}{%- endif -%}
   </button>
+  <p class="buy-note" data-buy-note role="status" hidden></p>
 {%- endif -%}

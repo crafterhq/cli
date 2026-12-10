@@ -1,0 +1,461 @@
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
+  <!-- ============================================================
+       SOL SÜTUN: GÖNDERİLER (~65% / 8 Cols)
+       ============================================================ -->
+  <div class="lg:col-span-8 flex flex-col gap-6 w-full">
+    {% if posts.size > 0 %}
+      {% for post in posts limit: 6 %}
+        {% assign post_type = post.type | default: 'haber' %}
+        <a
+          href="/posts/{{ post.slug }}"
+          class="group relative block w-full rounded-2xl overflow-hidden transition-all duration-300 ease-out hover:scale-[1.01] hover:shadow-2xl border-2 cursor-pointer"
+          style="
+            background: var(--bg-card, #1a1020);
+            border-color: rgba(var(--color-primary-rgb, 124, 58, 237), 0.15);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+          "
+          onmouseover="this.style.borderColor='rgba(var(--color-primary-rgb, 124, 58, 237), 0.5)';"
+          onmouseout="this.style.borderColor='rgba(var(--color-primary-rgb, 124, 58, 237), 0.15)';"
+        >
+          <!-- Header Badges (Absolute on top of image) -->
+          <div class="absolute top-3 sm:top-4 left-3 sm:left-4 z-10 flex items-center gap-2">
+            <span
+              class="px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider text-white shadow-lg backdrop-blur-md"
+              style="background: rgba(var(--color-primary-rgb, 124, 58, 237), 0.85); border: 1px solid rgba(255,255,255,0.2);"
+            >
+              {% if post_type == 'update' or post_type == 'guncelleme' -%}
+                GÜNCELLEME
+              {% elsif post_type == 'announcement' or post_type == 'duyuru' -%}
+                DUYURU
+              {% elsif post_type == 'blog' -%}
+                BLOG
+              {% else -%}
+                HABER
+              {%- endif %}
+            </span>
+          </div>
+
+          {% if post.isHot or post.isPinned %}
+            <div class="absolute top-3 sm:top-4 right-3 sm:right-4 z-10 flex items-center gap-2">
+              <span
+                class="px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider text-white shadow-lg backdrop-blur-md {% if post.isHot %}bg-red-600/90{% else %}bg-primary/90{% endif %}"
+                style="border: 1px solid rgba(255,255,255,0.2);"
+              >
+                {% if post.isHot %}🔥 HOT{% else %}📌 SABİT{% endif %}
+              </span>
+            </div>
+          {% endif %}
+
+          <!-- Görsel -->
+          <div class="relative w-full h-44 sm:h-56 md:h-64 overflow-hidden bg-black/40">
+            <img
+              src="{% if post.featuredImage != blank %}{{ post.featuredImage }}{% else %}data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 9'%3E%3Crect width='16' height='9' fill='%23e5e7eb'/%3E%3C/svg%3E{% endif %}"
+              alt="{{ post.title }}"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            >
+            <div class="absolute inset-0 bg-gradient-to-t from-[#1a1020] via-transparent to-black/20"></div>
+          </div>
+
+          <!-- İçerik -->
+          <div class="p-4 sm:p-6">
+            <h2 class="text-lg sm:text-xl md:text-2xl font-black text-white line-clamp-2 group-hover:text-primary transition-colors leading-tight mb-2">
+              {{ post.title }}
+            </h2>
+            <p class="text-xs sm:text-sm line-clamp-2 sm:line-clamp-3 leading-relaxed mb-4" style="color: var(--color-text-secondary, #a89db8);">
+              {% if post.metaDescription != blank %}
+                {{ post.metaDescription }}
+              {% else %}
+                {{ post.content | lexical_text | default: post.excerpt | default: 'Detayları incelemek ve içeriğe göz atmak için tıklayın...' }}
+              {% endif %}
+            </p>
+
+            <!-- Footer Bilgileri -->
+            <div class="flex items-center justify-between pt-4 border-t" style="border-color: rgba(255,255,255,0.06);">
+              <div class="flex items-center gap-2.5">
+                {% assign author_name = post.author.username | default: post.authorName | default: 'Yönetici' %}
+                <img
+                  src="https://mc-heads.net/avatar/{{ author_name }}/32"
+                  alt="{{ author_name }}"
+                  class="rounded-full w-7 h-7 sm:w-8 sm:h-8 border border-primary/30 object-cover"
+                >
+                <span class="font-bold text-xs sm:text-sm text-white truncate max-w-[140px] sm:max-w-none">
+                  {{ author_name }}
+                </span>
+                <span class="text-xs text-muted-foreground hidden sm:inline" style="color: var(--text-muted, #7a6e8a);">
+                  &bull; {{ post.createdAt | date: '%d.%m.%Y' }}
+                </span>
+              </div>
+
+              <div class="flex items-center gap-4 text-xs sm:text-sm font-semibold" style="color: var(--color-text-secondary, #a89db8);">
+                <div class="flex items-center gap-1.5 hover:text-red-400 transition-colors">
+                  <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20" class="text-red-500">
+                    <path d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" />
+                  </svg>
+                  <span>{{ post.likeCount | default: 0 }}</span>
+                </div>
+                <div class="flex items-center gap-1 text-primary font-bold">
+                  <span>Oku</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </a>
+      {% endfor %}
+
+    {% else %}
+      <div
+        class="p-12 text-center rounded-2xl border-2 border-dashed"
+        style="background: rgba(26,16,32,0.5); border-color: rgba(var(--color-primary-rgb, 124, 58, 237), 0.2);"
+      >
+        <svg class="w-16 h-16 mx-auto mb-4 opacity-30 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/>
+        </svg>
+        <h3 class="text-lg font-bold text-white mb-1">Henüz gönderi bulunmuyor</h3>
+        <p class="text-sm text-muted-foreground" style="color: var(--color-text-secondary);">Yakında yeni duyurular ve haberler eklenecektir.</p>
+      </div>
+    {% endif %}
+  </div>
+
+  <!-- ============================================================
+       SAĞ SÜTUN: SPOTLIGHT BANNER + SUPPORTERS CARD + DISCORD (~35% / 4 Cols)
+       ============================================================ -->
+  <div class="lg:col-span-4 flex flex-col gap-6 w-full">
+    {% assign payments_list = statistic.latest.payments | default: statistics.latest.payments | default: stats.latest.payments | default: statistic.payments | default: statistics.payments | default: stats.payments %}
+    {% assign top_payment = payments_list.first %}
+
+    <!-- Öne Çıkan Etkinlik / Tanıtım Banner (Spotlight) -->
+    {% if settings.home.spotlight_enabled != false %}
+      <div
+        class="relative rounded-2xl p-5 sm:p-6 shadow-xl border-2 overflow-hidden group hover:border-primary/60 transition-all duration-300 backdrop-blur-xl"
+        style="
+          background: linear-gradient(135deg, rgba(38, 20, 52, 0.95), rgba(18, 10, 24, 0.95));
+          border-color: rgba(var(--color-primary-rgb, 124, 58, 237), 0.35);
+        "
+      >
+        <!-- Background Ambient Glow -->
+        <div
+          class="absolute -top-12 -right-12 w-36 h-36 rounded-full blur-2xl opacity-30 pointer-events-none"
+          style="background: radial-gradient(circle, var(--color-primary), transparent 70%);"
+        ></div>
+
+        {% assign sp_image = section.settings.spotlight_image | default: settings.home.spotlight_image %}
+{% if sp_image %}
+          <div class="w-full h-32 rounded-xl overflow-hidden mb-4 border border-white/10 relative">
+            <img
+              src="{{ sp_image }}"
+              alt="{{ section.settings.spotlight_title | default: settings.home.spotlight_title | default: 'Etkinlik' }}"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            >
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+          </div>
+        {% endif %}
+
+        <div class="relative z-10">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-[10px] font-black uppercase tracking-wider mb-2.5 shadow"
+               style="background: rgba(var(--color-primary-rgb, 124, 58, 237), 0.2); border-color: rgba(var(--color-primary-rgb, 124, 58, 237), 0.4); color: var(--color-primary);">
+            <div class="w-1.5 h-1.5 rounded-full animate-pulse" style="background-color: var(--color-primary);"></div>
+            <span>{{ section.settings.spotlight_badge | default: settings.home.spotlight_badge | default: 'ÖZEL ETKİNLİK' }}</span>
+          </div>
+
+          <h3 class="text-lg font-black text-white mb-1.5 leading-tight group-hover:text-primary transition-colors" style="color: #ffffff !important;">
+            {{ section.settings.spotlight_title | default: settings.home.spotlight_title | default: 'Yeni Sezon & Turnuva Başladı!' }}
+          </h3>
+
+          <p class="text-xs text-gray-300 font-medium line-clamp-3 mb-4 leading-relaxed">
+            {{ section.settings.spotlight_description | default: settings.home.spotlight_description | default: 'En yeni zindanlar, özel eşyalar ve turnuva ödülleri seni bekliyor. Hemen katıl ve liderlik tablosundaki yerini al!' }}
+          </p>
+
+          <a
+            href="{{ section.settings.spotlight_button_url | default: settings.home.spotlight_button_url | default: '/store' }}"
+            class="w-full py-3 px-4 rounded-xl font-black text-xs uppercase tracking-wider text-white shadow-xl transition-all duration-300 hover:scale-[1.02] flex items-center justify-center gap-2 border border-white/20 text-center"
+            style="
+              background: linear-gradient(135deg, var(--color-primary), #9333ea);
+              box-shadow: 0 8px 20px rgba(var(--color-primary-rgb, 124, 58, 237), 0.35);
+            "
+          >
+            <span>{{ section.settings.spotlight_button_text | default: settings.home.spotlight_button_text | default: 'Hemen Katıl' }}</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </a>
+        </div>
+      </div>
+    {% endif %}
+
+    <!-- SupportersCard (Kredi Alanlar) -->
+    <div
+      id="supporters-card-container"
+      class="relative rounded-2xl p-4 sm:p-6 shadow-xl border-2 overflow-hidden"
+      style="
+        background: linear-gradient(135deg, rgba(26, 16, 32, 0.95), rgba(18, 10, 24, 0.95));
+        border-color: rgba(var(--color-primary-rgb, 124, 58, 237), 0.25);
+      "
+    >
+      <!-- Decorative corner accent -->
+      <div
+        class="absolute top-0 right-0 w-32 h-32 rounded-bl-full pointer-events-none"
+        style="background: rgba(var(--color-primary-rgb, 124, 58, 237), 0.12);"
+      ></div>
+
+      <!-- Header -->
+      <div class="relative flex items-center gap-3 mb-5">
+        <div
+          class="flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-xl"
+          style="background: linear-gradient(135deg, rgba(var(--color-primary-rgb, 124, 58, 237), 0.25), rgba(var(--color-primary-rgb, 124, 58, 237), 0.10)); color: var(--color-primary);"
+        >
+          <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.879 16.121A3 3 0 1012.015 11L11 14H9c0 .768.293 1.536.879 2.121z"/>
+          </svg>
+        </div>
+        <div>
+          <h2 class="text-xl sm:text-2xl font-black uppercase text-white tracking-wide">
+            {{ section.settings.supporters_title | default: settings.home.supporters_title | default: 'Kredi Alanlar' }}
+          </h2>
+          <p class="text-xs text-gray-400">{{ section.settings.supporters_description | default: settings.home.supporters_description | default: 'En son destekleyenler' }}</p>
+        </div>
+      </div>
+
+      <!-- Top Supporter Section (Lider / Son Destekleyen) -->
+      <div id="top-supporter-wrapper">
+        {% if top_payment %}
+          <div
+            class="relative rounded-2xl p-4 sm:p-6 mb-5 flex flex-col items-center gap-4 shadow-2xl border-2 overflow-hidden group hover:border-primary/60 transition-all duration-300"
+            style="
+              background: linear-gradient(135deg, rgba(var(--color-primary-rgb, 124, 58, 237), 0.15), rgba(26, 16, 32, 0.85), rgba(18, 10, 24, 0.90));
+              border-color: rgba(var(--color-primary-rgb, 124, 58, 237), 0.40);
+            "
+          >
+            <!-- Animated background gradient -->
+            <div
+              class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+              style="background: linear-gradient(135deg, rgba(var(--color-primary-rgb, 124, 58, 237), 0.25), transparent, rgba(140, 80, 220, 0.25));"
+            ></div>
+
+            <!-- Spotlight effect -->
+            <div
+              class="absolute -top-20 -right-20 w-40 h-40 rounded-full blur-3xl opacity-50 group-hover:opacity-70 transition-opacity duration-500 pointer-events-none"
+              style="background-color: var(--color-primary);"
+            ></div>
+
+            <!-- Top Badge (Lider) -->
+            <div class="absolute top-3 right-3 z-20">
+              <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-yellow-500/90 to-yellow-600/90 backdrop-blur-sm shadow-lg border border-yellow-400/50">
+                <svg class="w-4 h-4 text-white fill-white drop-shadow-md" viewBox="0 0 24 24">
+                  <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5m14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/>
+                </svg>
+                <span class="text-xs font-black text-white uppercase tracking-wider">Lider</span>
+              </div>
+            </div>
+
+            <!-- Character 3D Render with Glow Ring -->
+            <div class="relative z-10 group/render mt-2">
+              <div class="relative">
+                <!-- Glow ring -->
+                <div
+                  class="absolute inset-0 -m-4 rounded-full blur-2xl group-hover/render:blur-3xl transition-all duration-300 pointer-events-none"
+                  style="background: linear-gradient(to bottom, rgba(var(--color-primary-rgb, 124, 58, 237), 0.35), transparent);"
+                ></div>
+
+                <!-- Character image -->
+                <div class="relative transition-all duration-300 group-hover/render:scale-110">
+                  <img
+                    id="top-supporter-img"
+                    src="https://starlightskins.lunareclipse.studio/render/lunging/{{ top_payment.username }}/bust?format=webp"
+                    onerror="this.onerror=null; this.src='https://mc-heads.net/avatar/{{ top_payment.username }}/160';"
+                    alt="{{ top_payment.username }}"
+                    class="h-auto w-[140px] sm:w-[180px] md:w-[200px] object-contain drop-shadow-2xl"
+                    style="image-rendering: crisp-edges;"
+                  >
+                </div>
+              </div>
+            </div>
+
+            <!-- User info -->
+            <div class="text-center flex-1 w-full relative z-10">
+              <div class="inline-flex items-center justify-center gap-2 mb-2">
+                <div class="w-8 h-0.5 rounded-full" style="background: linear-gradient(to right, transparent, rgba(var(--color-primary-rgb, 124, 58, 237), 0.5));"></div>
+                <h3
+                  id="top-supporter-name"
+                  class="font-black text-xl sm:text-2xl md:text-3xl transition-all duration-300"
+                  style="background: linear-gradient(to right, #e9d5ff, #ffffff, #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; color: #ffffff !important;"
+                >
+                  {{ top_payment.username }}
+                </h3>
+                <div class="w-8 h-0.5 rounded-full" style="background: linear-gradient(to left, transparent, rgba(var(--color-primary-rgb, 124, 58, 237), 0.5));"></div>
+              </div>
+
+              <div class="flex flex-col items-center gap-2">
+                <div
+                  class="px-4 py-1.5 rounded-full border backdrop-blur-sm"
+                  style="background: rgba(18, 10, 24, 0.7); border-color: rgba(var(--color-primary-rgb, 124, 58, 237), 0.35);"
+                >
+                  <span class="text-xs sm:text-sm font-bold uppercase tracking-wide" style="color: #ffffff !important;">
+                    Son Destekleyen
+                  </span>
+                </div>
+
+                <div class="flex items-center gap-2 text-xs font-medium" style="color: #cbd5e1 !important;">
+                  <div class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" style="background-color: var(--color-primary);"></div>
+                  <span id="top-supporter-amount" style="color: #ffffff !important; font-weight: 700;">{{ top_payment.amount | money }}</span>
+                  <div class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" style="background-color: var(--color-primary);"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Supporters Grid with Hover Floating Tooltips -->
+          <div
+            id="supporters-grid"
+            class="relative grid grid-cols-4 sm:grid-cols-5 md:grid-cols-6 gap-2 sm:gap-3 p-3 sm:p-4 rounded-xl border backdrop-blur-sm"
+            style="background: rgba(14, 9, 20, 0.6); border-color: rgba(var(--color-primary-rgb, 124, 58, 237), 0.20);"
+          >
+            {% for payment in payments_list limit: 12 %}
+              <div class="relative group block">
+                <div
+                  class="relative aspect-square w-full overflow-hidden rounded-xl shadow-md hover:shadow-xl transition-all duration-300 hover:scale-110 hover:-translate-y-1 border-2 border-transparent cursor-pointer"
+                  onmouseover="this.style.borderColor='rgba(var(--color-primary-rgb, 124, 58, 237), 0.6)';"
+                  onmouseout="this.style.borderColor='transparent';"
+                >
+                  <img
+                    src="https://mc-heads.net/avatar/{{ payment.username }}/80"
+                    alt="{{ payment.username }}"
+                    class="w-full h-full object-cover"
+                  >
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                </div>
+
+                <!-- Floating Tooltip on Hover -->
+                <div class="absolute left-1/2 -translate-x-1/2 bottom-full mb-3 z-30 opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-300 group-hover:translate-y-0 translate-y-2">
+                  <div
+                    class="border-2 rounded-xl px-3 py-2 shadow-2xl text-xs font-semibold flex flex-col items-center min-w-[130px] backdrop-blur-md"
+                    style="
+                      background: linear-gradient(135deg, #1a1020, rgba(26, 16, 32, 0.95));
+                      border-color: rgba(var(--color-primary-rgb, 124, 58, 237), 0.5);
+                    "
+                  >
+                    <span class="text-gray-400 mb-1 text-[11px]">
+                      {{ payment.paymentMethod | default: 'Kredi Satın Alma' }}
+                    </span>
+                    <span class="text-lg font-black" style="color: var(--color-primary);">
+                      {{ payment.amount | money }}
+                    </span>
+                    <span class="text-[10px] text-gray-300 font-bold mt-1">
+                      {{ payment.username }}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+
+        {% else %}
+          <!-- Empty State for Supporters -->
+          <div
+            class="p-8 my-2 text-center rounded-2xl border-2 border-dashed flex flex-col items-center justify-center gap-3"
+            style="background: rgba(14, 9, 20, 0.5); border-color: rgba(var(--color-primary-rgb, 124, 58, 237), 0.25);"
+          >
+            <div
+              class="w-14 h-14 rounded-2xl flex items-center justify-center shadow-lg"
+              style="background: rgba(var(--color-primary-rgb, 124, 58, 237), 0.15); color: var(--color-primary);"
+            >
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </div>
+            <div class="text-center">
+              <h3 class="text-base font-bold text-white mb-1">Henüz Kredi Alan Yok</h3>
+              <p class="text-xs text-gray-400 max-w-xs">İlk destekleyen olmak için hemen kredi satın alıp sunucumuza güç katabilirsiniz!</p>
+            </div>
+            <a
+              href="/wallet"
+              class="mt-2 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs text-white shadow-lg transition-all duration-300 hover:scale-105"
+              style="background: linear-gradient(135deg, var(--color-primary), color-mix(in srgb, var(--color-primary) 70%, black));"
+            >
+              <i class="fa-solid fa-wallet"></i>
+              <span>Kredi Satın Al</span>
+            </a>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Discord Widget -->
+    {% assign discord_id = section.settings.discord_guild_id | default: settings.discord.guild_id | default: '1256991995147190272' %}
+    <div
+      class="rounded-2xl overflow-hidden shadow-2xl border-2"
+      style="
+        background: rgba(26, 16, 32, 0.95);
+        border-color: rgba(var(--color-primary-rgb, 124, 58, 237), 0.25);
+      "
+    >
+      <iframe
+        src="https://discord.com/widget?id={{ discord_id }}&theme=dark"
+        width="100%"
+        height="450"
+        allowtransparency="true"
+        frameborder="0"
+        sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"
+      ></iframe>
+    </div>
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Haberler ve yan sütun",
+  "class": "pp-seg",
+  "settings": [
+      {
+          "type": "paragraph",
+          "content": "Boş alanlar genel 'Ana Sayfa' ayarlarını kullanır."
+      },
+      {
+          "type": "text",
+          "id": "spotlight_badge",
+          "label": "Etkinlik rozeti"
+      },
+      {
+          "type": "text",
+          "id": "spotlight_title",
+          "label": "Etkinlik başlığı"
+      },
+      {
+          "type": "textarea",
+          "id": "spotlight_description",
+          "label": "Etkinlik açıklaması"
+      },
+      {
+          "type": "image_picker",
+          "id": "spotlight_image",
+          "label": "Etkinlik görseli"
+      },
+      {
+          "type": "text",
+          "id": "spotlight_button_text",
+          "label": "Etkinlik buton yazısı"
+      },
+      {
+          "type": "url",
+          "id": "spotlight_button_url",
+          "label": "Etkinlik buton linki"
+      },
+      {
+          "type": "text",
+          "id": "supporters_title",
+          "label": "Destekçiler başlığı"
+      },
+      {
+          "type": "text",
+          "id": "supporters_description",
+          "label": "Destekçiler alt başlığı"
+      },
+      {
+          "type": "text",
+          "id": "discord_guild_id",
+          "label": "Discord sunucu kimliği (boşsa genel ayar)"
+      }
+  ],
+  "presets": [{ "name": "Haberler ve yan sütun" }]
+}
+{% endschema %}

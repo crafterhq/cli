@@ -1,0 +1,71 @@
+{% assign slides = settings.home.slider %}
+{% if section.blocks.size > 0 %}{% assign slides = section.blocks %}{% endif %}
+{% if slides != blank and slides.size > 0 %}
+  <section class="nebula-config-slider" aria-label="Ana sayfa duyuruları">
+    {% for item in slides %}
+      {% if item.settings %}{% assign slide = item.settings %}{% else %}{% assign slide = item %}{% endif %}
+      <article {{ item.crafter_attributes }} class="nebula-config-slide" {% if slide.image != blank %}style="--slide-image:url('{{ slide.image }}')"{% endif %}>
+        <div>
+          {% if slide.title != blank %}<h2>{{ slide.title }}</h2>{% endif %}
+          {% if slide.description != blank %}<p>{{ slide.description }}</p>{% endif %}
+          {% if slide.button_text != blank and slide.button_url != blank %}<a href="{{ slide.button_url }}">{{ slide.button_text }} <i class="fa-solid fa-arrow-right"></i></a>{% endif %}
+        </div>
+      </article>
+    {% endfor %}
+  </section>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Ana sayfa slider",
+  "enabled_on": {
+    "templates": [
+      "index"
+    ]
+  },
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slayt",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Görsel"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Başlık"
+        },
+        {
+          "type": "text",
+          "id": "description",
+          "label": "Açıklama"
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Buton yazısı"
+        },
+        {
+          "type": "url",
+          "id": "button_url",
+          "label": "Buton bağlantısı"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 10,
+  "presets": [
+    {
+      "name": "Ana sayfa slider",
+      "blocks": [
+        {
+          "type": "slide"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

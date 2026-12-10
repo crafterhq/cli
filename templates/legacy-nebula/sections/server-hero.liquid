@@ -1,0 +1,43 @@
+  <section class="nb-market-hero nb-market-hero--compact" aria-labelledby="server-title">
+    <div class="nb-market-hero__glow nb-market-hero__glow--one"></div>
+    <div class="nb-market-hero__glow nb-market-hero__glow--two"></div>
+    <div class="nb-market-hero__content">
+      <div class="nb-market-hero__copy">
+        <span class="nb-market-pill"><i class="fa-solid fa-cubes"></i> Sunucu Mağazası</span>
+        <h1 id="server-title">{{ server.name | default: 'Sunucu' }}</h1>
+        <p>{{ section.settings.intro | default: settings.store.server_intro | default: 'Aşağıdaki kategorilerden birini seç; rütbeleri, kasaları ve sunucuya özel ayrıcalıkları keşfet.' | escape }}</p>
+        {% if server.game != blank %}<span class="nb-product-tag">{% render 'game-label', game: server.game %}</span>{% endif %}
+      </div>
+      {% if server.image != blank %}<div class="nb-market-hero__art"><img src="{{ server.image }}" alt="{{ server.name }}"></div>{% endif %}
+    </div>
+  </section>
+
+  <nav class="nb-market-breadcrumb" aria-label="Sayfa yolu">
+    <a href="/store"><i class="fa-solid fa-bag-shopping"></i><span>Mağaza</span></a>
+    <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+    <span>{{ server.name | default: 'Sunucu' }}</span>
+  </nav>
+
+{% schema %}
+{
+  "name": "Sunucu mağazası afişi",
+  "enabled_on": {
+    "templates": [
+      "store/server"
+    ]
+  },
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Tanıtım metni",
+      "info": "Boş bırakılırsa genel tema ayarı kullanılır."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Sunucu mağazası afişi"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,56 @@
+{% unless template == 'auth' or template contains 'auth/' or template == 'errors/maintenance' %}
+{% assign nebula_home = false %}
+{% if request.path == '/' or request.path == blank %}{% assign nebula_home = true %}{% endif %}
+      {% if nebula_home and stats.latest.signups != blank and stats.latest.signups.size > 0 %}
+        <section class="nebula-last-signups" aria-labelledby="nebula-last-signups-title">
+          <div class="nebula-last-signups__heading">
+            <span class="nebula-last-signups__eyebrow"><i class="fa-solid fa-user-plus"></i> Yeni oyuncular</span>
+            <h2 id="nebula-last-signups-title">Aramıza Yeni Katılanlar</h2>
+          </div>
+
+          <div class="nebula-last-signups__viewport">
+            <div class="nebula-last-signups__track">
+              <div class="nebula-last-signups__group">
+                {% for signup in stats.latest.signups %}
+                  {% assign signup_username = signup.username | default: signup.name | default: signup %}
+                  {% if signup_username != blank %}
+                    <a class="nebula-last-signup" href="/profile/{{ signup_username }}">
+                      <img src="https://mc-heads.net/avatar/{{ signup_username }}/64" alt="" width="48" height="48" loading="lazy">
+                      <span>{{ signup_username }}</span>
+                    </a>
+                  {% endif %}
+                {% endfor %}
+              </div>
+
+              <div class="nebula-last-signups__group" aria-hidden="true">
+                {% for signup in stats.latest.signups %}
+                  {% assign signup_username = signup.username | default: signup.name | default: signup %}
+                  {% if signup_username != blank %}
+                    <a class="nebula-last-signup" href="/profile/{{ signup_username }}" tabindex="-1">
+                      <img src="https://mc-heads.net/avatar/{{ signup_username }}/64" alt="" width="48" height="48" loading="lazy">
+                      <span>{{ signup_username }}</span>
+                    </a>
+                  {% endif %}
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+        </section>
+      {% endif %}
+{% endunless %}
+{% schema %}
+{
+  "name": "Yeni katılanlar",
+  "enabled_on": {
+    "groups": [
+      "footer"
+    ]
+  },
+  "limit": 1,
+  "presets": [
+    {
+      "name": "Yeni katılanlar"
+    }
+  ]
+}
+{% endschema %}

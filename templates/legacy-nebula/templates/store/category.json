@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "hero": {
+      "type": "category-hero"
+    },
+    "products": {
+      "type": "category-products"
+    }
+  },
+  "order": [
+    "hero",
+    "products"
+  ]
+}

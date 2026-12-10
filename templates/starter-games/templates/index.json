@@ -27,6 +27,9 @@
       "settings": { "heading": "t:content.games.cosmetics_heading", "text": "t:content.games.cosmetics_text", "limit": 4, "show_description": false, "muted_background": true }
     },
     "stats": { "type": "stats", "settings": { "show_sales": false } },
+    "goals": { "type": "community-goal", "settings": { "heading": "t:content.community.goals_heading", "limit": 3, "hide_empty": true } },
+    "donators": { "type": "top-donators", "settings": { "heading": "t:content.community.donators_heading", "limit": 5, "hide_empty": true } },
+    "payments": { "type": "recent-payments", "settings": { "heading": "t:content.community.payments_heading", "limit": 5, "hide_empty": true } },
     "news": { "type": "latest-posts", "settings": { "heading": "t:content.announcements", "limit": 3 } },
     "discord": { "type": "discord-widget", "settings": { "invite_url": "https://discord.com" } },
     "faq": {
@@ -39,5 +42,5 @@
       "block_order": ["q1", "q2", "q3"]
     }
   },
-  "order": ["hero", "servers", "ranks", "cosmetics", "stats", "news", "discord", "faq"]
+  "order": ["hero", "servers", "ranks", "cosmetics", "stats", "goals", "donators", "payments", "news", "discord", "faq"]
 }

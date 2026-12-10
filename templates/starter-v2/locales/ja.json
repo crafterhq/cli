@@ -28,7 +28,82 @@
     "description": "説明",
     "empty": "まだ商品がありません。",
     "not_found": "商品が見つかりません",
-    "delivery_servers": "配送先サーバー"
+    "delivery_servers": "配送先サーバー",
+    "purchase_limit": {
+      "lifetime": "上限：お客様1人あたり{{ max }}個",
+      "day": "上限：お客様1人あたり1日{{ max }}個",
+      "week": "上限：お客様1人あたり1週間{{ max }}個",
+      "month": "上限：お客様1人あたり1か月{{ max }}個"
+    },
+    "limit_reached": "この商品の購入上限に達しました。",
+    "requires_products": "必要な商品：{{ products }}",
+    "requires_any_product": "次のいずれかが必要：{{ products }}",
+    "add_error": "この商品をカートに追加できませんでした。",
+    "variables": {
+      "heading": "商品オプション",
+      "required": "必須",
+      "choose": "オプションを選択",
+      "choose_options": "オプションを選ぶ",
+      "price_up": "+{{ amount }}",
+      "price_down": "−{{ amount }}",
+      "price_options": "選択したオプション分 {{ amount }}",
+      "price_now": "選択したオプションを含む価格: {{ amount }}",
+      "yes": "はい",
+      "invalid": "強調表示された項目を確認してください。",
+      "errors": {
+        "required": "この項目は必須です。",
+        "unknown": "このオプションはこの商品では利用できません。",
+        "type": "値の形式が正しくありません。",
+        "pattern": "値が必要な形式と一致しません。",
+        "unsafe": "1語で入力してください：文字、数字、_ . - のみ、スペースなし。",
+        "too_short": "値が短すぎます。",
+        "too_long": "値が長すぎます。",
+        "too_small": "値が小さすぎます。",
+        "too_large": "値が大きすぎます。",
+        "option": "表示されている選択肢から選んでください。"
+      }
+    },
+    "tier": {
+      "upgrade_for": "アップグレード価格",
+      "upgrade": "アップグレード",
+      "higher_owned": "上位ティア所有済み",
+      "higher_owned_note": "このグループの上位ティアをすでにお持ちです。",
+      "owned": "所有済み",
+      "ladder_label": "{{ group }} のティア",
+      "credit_note": "{{ tier }} の分が差し引かれます：{{ amount }} 引き。"
+    },
+    "gallery_show": "画像{{ number }}を表示",
+    "facts": {
+      "billing": "お支払い",
+      "billed_month": "毎月",
+      "billed_year": "毎年",
+      "billed_months": "{{ count }}か月ごと",
+      "billed_years": "{{ count }}年ごと",
+      "short_month": "/ 月",
+      "short_year": "/ 年",
+      "short_months": "{{ count }}か月ごと",
+      "short_years": "{{ count }}年ごと",
+      "duration": "期間（日数）",
+      "gift_card": "ギフトカード",
+      "gift_card_custom": "チェックアウト時に{{ min }}～{{ max }}の好きな金額を選べます",
+      "gift_card_fixed": "チェックアウト時にコードを適用してください",
+      "gift": "ギフト",
+      "giftable": "チェックアウト時に他のプレイヤーへ贈れます",
+      "requirement": "必要条件",
+      "verified_minecraft": "認証済みのMinecraftアカウントが必要です",
+      "download": "ダウンロード",
+      "license": "ライセンス",
+      "license_key": "キーは購入後にお届けします",
+      "activations": "有効化{{ count }}回",
+      "downloads": "ダウンロード回数",
+      "download_limit": "最大{{ count }}回までダウンロード可能"
+    },
+    "buy_with_credits": "クレジットで購入",
+    "credits_only": "クレート：報酬はゲーム内アイテムで、現金化できません · 18+",
+    "odds": {
+      "title": "ドロップ率",
+      "note": "報酬はランダムなゲーム内アイテムで、現金化できません。カードまたはストアクレジットで購入できます。"
+    }
   },
   "cart": {
     "title": "カート",
@@ -62,6 +137,12 @@
         "invalid_for_product": "このクーポンはカート内の商品には適用できません。",
         "invalid_type": "このクーポンはこのご注文には使用できません。"
       }
+    },
+    "variable_issue_hint": "この商品を削除し、正しいオプションで再度追加してください。",
+    "upgrade": {
+      "from": "{{ tier }} からのアップグレード",
+      "generic": "アップグレード価格",
+      "credit": "ティアクレジット：−{{ amount }}"
     }
   },
   "store": {
@@ -116,17 +197,58 @@
     "microsoft": "Microsoft でサインイン",
     "microsoft_hint": "Minecraft: Java Edition のアカウントを使います。購入品は認証済みのアカウントに届きます。",
     "microsoft_bedrock_hint": "Bedrock のプレイヤーは Xbox アカウントでサインインできます。",
-    "connected": "連携済み: {{ username }}"
+    "connected": "連携済み: {{ username }}",
+    "challenge": {
+      "two_factor_title": "2段階認証",
+      "two_factor_hint": "認証アプリに表示された6桁のコードを入力してください。",
+      "two_factor_email_hint": "メールアドレスに送信された6桁のコードを入力してください。",
+      "two_factor_discord_hint": "Discordで送信された6桁のコードを入力してください。",
+      "email_title": "メールアドレスの確認",
+      "email_hint": "{{ email }} に送信された6桁のコードを入力してください。",
+      "email_temp_hint": "アカウントに確認済みのメールアドレスがありません。続行するにはストアの担当者に連絡してください。",
+      "code_label": "確認コード",
+      "submit": "確認する",
+      "resend": "コードを再送信",
+      "resent": "コードを再送信しました。",
+      "back": "別のアカウントでログイン",
+      "recovery": "リカバリーコードも使用できます。"
+    }
   },
   "account": {
     "title": "マイアカウント",
     "guest": "プロフィールを表示するにはログインしてください",
     "member_since": "登録日",
     "balance": "残高",
-    "top_up": "残高をチャージ",
+    "top_up": "クレジットを購入",
     "wall": "プロフィールウォール",
     "no_wall": "まだメッセージはありません。",
-    "data_export": "データをダウンロード"
+    "data_export": "データをダウンロード",
+    "orders": "注文",
+    "orders_lead": "このストアでの購入履歴です。",
+    "orders_empty": "まだ注文はありません。",
+    "orders_load_failed": "注文を読み込めませんでした。ページを再読み込みしてください。",
+    "order_not_found": "この注文が見つかりませんでした。",
+    "order_number": "注文 {{ number }}",
+    "older_orders": "以前の注文を表示",
+    "back_to_account": "マイアカウントに戻る",
+    "back_to_orders": "すべての注文",
+    "order_items": "商品",
+    "order_subtotal": "小計",
+    "order_discount": "割引",
+    "order_tax": "税",
+    "order_total": "合計",
+    "order_refunded": "返金済み",
+    "order_receipt": "領収書",
+    "order_invoice": "請求書",
+    "community_privacy": "コミュニティのプライバシー",
+    "subscriptions": "サブスクリプション",
+    "redeem": {
+      "title": "コードを使う",
+      "help": "コードをお持ちですか？入力して特典を受け取りましょう。",
+      "label": "コード",
+      "submit": "使う",
+      "success": "コードを使用しました。アカウントが更新されました。"
+    }
   },
   "blog": {
     "title": "ブログ",
@@ -145,7 +267,18 @@
     "not_found": "トピックが見つかりません。",
     "pinned": "固定",
     "locked": "ロック中",
-    "login_to_reply": "ログインして返信"
+    "login_to_reply": "ログインして返信",
+    "new_topic": "新規トピック",
+    "new_title": "トピックを作成",
+    "category": "カテゴリ",
+    "topic_title": "タイトル",
+    "message": "メッセージ",
+    "post_topic": "トピックを投稿",
+    "reply": "返信",
+    "send_reply": "返信を送信",
+    "pending_notice": "トピックを送信しました。承認をお待ちください。",
+    "locked_notice": "このトピックはロックされています。",
+    "login_to_post": "トピックを作成するにはログインしてください"
   },
   "help": {
     "title": "ヘルプ",
@@ -168,6 +301,16 @@
   },
   "page": {
     "empty": "ページのコンテンツが見つかりません。"
+  },
+  "legal": {
+    "rules": "ルール",
+    "privacy_policy": "プライバシーポリシー",
+    "terms_of_service": "利用規約",
+    "empty": "このページはまだ作成されていません。",
+    "index_title": "ポリシー",
+    "platform_heading": "Crafterの文書",
+    "version": "バージョン {{ version }}",
+    "back_to_index": "すべてのポリシー"
   },
   "errors": {
     "not_found_title": "ページが見つかりません",
@@ -211,7 +354,8 @@
       "blog": "ブログ",
       "forum": "フォーラム",
       "help": "ヘルプ",
-      "contact": "お問い合わせ"
+      "contact": "お問い合わせ",
+      "applications": "応募"
     },
     "footer": {
       "text": "<p>プレイヤーのための速くて安全なストア。</p>",
@@ -224,7 +368,7 @@
     },
     "hero": {
       "heading": "サーバーへようこそ",
-      "subheading": "ランク、クレートなどを<strong>すぐに</strong>お届け。",
+      "subheading": "ランク、コスメなどを<strong>すぐに</strong>お届け。",
       "shop_button": "ストアへ",
       "join_server": "サーバーに参加",
       "how_to_join": "参加方法は？"
@@ -271,6 +415,11 @@
     },
     "order": {
       "account_label": "マイアカウントへ"
+    },
+    "community": {
+      "goals_heading": "コミュニティ目標",
+      "donators_heading": "トップ支援者",
+      "payments_heading": "最近の支払い"
     }
   },
   "formats": {
@@ -299,5 +448,79 @@
       "failed": "配送に失敗しました。担当チームに通知済みです。",
       "refunded": "返金済み"
     }
+  },
+  "sale": {
+    "ends_in": "終了まで {{ time }}",
+    "ends_in_days": "終了まで {{ days }}日 {{ hours }}時間",
+    "ended": "セールは終了しました",
+    "off": "{{ amount }} オフ",
+    "shop_now": "セールを見る"
+  },
+  "community": {
+    "anonymous": "匿名",
+    "goal_reached": "目標達成！",
+    "goal_monthly": "月間目標",
+    "goal_progress": "{{ progress }} / {{ target }}",
+    "goal_percent": "{{ percent }}% 達成",
+    "goal_ends": "終了日",
+    "goals_empty": "現在アクティブな目標はありません。",
+    "donators_empty": "まだトップ支援者はいません。",
+    "payments_empty": "まだ最近の支払いはありません。",
+    "just_now": "たった今",
+    "minutes_ago": "{{ count }}分前",
+    "hours_ago": "{{ count }}時間前",
+    "days_ago": "{{ count }}日前"
+  },
+  "support": {
+    "title": "サポート",
+    "lead": "このストアでのサポートチケット一覧です。",
+    "new": "新しいチケット",
+    "login": "サポートチケットを見るにはログインしてください。",
+    "empty": "まだサポートチケットはありません。",
+    "new_title": "サポートチケットを作成",
+    "no_categories": "このストアではまだサポートチケットを利用できません。",
+    "subject": "件名",
+    "category": "カテゴリー",
+    "message": "メッセージ",
+    "attachments": "添付ファイル",
+    "attachments_hint": "PNG・JPG・WEBP・PDF、1ファイル10 MBまで、最大5ファイル。",
+    "create_submit": "チケットを送信",
+    "reply_title": "返信",
+    "reply_submit": "返信を送信",
+    "close": "チケットを閉じる",
+    "reopen": "チケットを再開",
+    "closed_note": "このチケットは閉じられています。まだサポートが必要な場合は再開してください。",
+    "system": "自動返信",
+    "you": "あなた",
+    "not_found": "このチケットは見つかりませんでした。",
+    "status": {
+      "open": "受付中",
+      "replied": "返信あり",
+      "in_progress": "対応中",
+      "closed": "完了"
+    },
+    "errors": {
+      "file_type": "添付できるのはPNG・JPG・WEBP・PDFファイルのみです。",
+      "file_size": "1ファイルの上限は10 MBです。",
+      "too_many": "添付できるのは最大5ファイルです。",
+      "upload_failed": "ファイルをアップロードできませんでした。もう一度お試しください。"
+    }
+  },
+  "applications": {
+    "title": "応募",
+    "lead": "チームへの参加に応募しましょう。フォームを選んで始めてください。",
+    "apply": "応募する",
+    "empty": "現在受付中の応募はありません。",
+    "mine": "あなたの応募",
+    "team_note": "チームからのメモ",
+    "status": {
+      "pending": "保留中",
+      "approved": "承認済み",
+      "rejected": "却下"
+    },
+    "login": "応募するにはログインしてください",
+    "submit": "応募を送信",
+    "sent": "応募を送信しました。",
+    "not_found": "この応募フォームは見つかりませんでした。"
   }
 }

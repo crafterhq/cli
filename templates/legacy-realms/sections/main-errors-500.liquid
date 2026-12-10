@@ -1,0 +1,64 @@
+<div class="flex-grow flex items-center justify-center p-4 pt-[280px] md:pt-[340px]">
+  <div class="max-w-xl w-full text-center relative">
+
+    <div class="relative select-none mb-6">
+      <div class="text-[160px] md:text-[200px] font-black leading-none tracking-tighter text-white/[0.03] absolute inset-0 flex items-center justify-center pointer-events-none">
+        500
+      </div>
+      <div class="relative z-10 pt-8">
+        <div class="relative inline-flex items-center justify-center">
+          <div class="absolute w-32 h-32 bg-rose-500/15 rounded-full blur-3xl animate-pulse"></div>
+          <div class="relative w-24 h-24 rounded-3xl bg-gradient-to-br from-rose-500/10 to-rose-600/5 border border-rose-500/20 text-rose-400 flex items-center justify-center text-4xl shadow-xl backdrop-blur-sm">
+            <i class="fa-solid fa-server"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="relative z-10 px-4">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/10 border border-rose-500/20 text-rose-400 text-xs font-mono font-bold uppercase tracking-wider mb-4">
+        <span class="w-1.5 h-1.5 rounded-full bg-rose-400 animate-pulse"></span>
+        HATA 500 — SUNUCU HATASI
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl font-black text-white font-heading tracking-wide mb-3">
+        Bir Şeyler Ters Gitti
+      </h1>
+      <p class="text-sm text-gray-400 font-mono leading-relaxed mb-8 max-w-sm mx-auto">
+        Sunucumuzda beklenmedik bir hata meydana geldi. Ekibimiz bilgilendirildi ve sorun en kısa sürede çözülecek.
+      </p>
+
+      <div class="mb-6 p-3.5 rounded-xl bg-rose-500/5 border border-rose-500/15 text-rose-300/60 text-xs font-mono text-left">
+        <span class="text-rose-400 font-bold">ERROR:</span> Internal Server Error (500) — <span id="error-time"></span>
+      </div>
+
+      <div class="flex items-center justify-center gap-3 flex-wrap">
+        <button onclick="window.location.reload()" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-rose-600 to-rose-700 hover:from-rose-500 hover:to-rose-600 text-white font-bold text-xs font-mono shadow-lg transition-all hover:scale-105">
+          <i class="fa-solid fa-rotate-right text-[10px]"></i>
+          Sayfayı Yenile
+        </button>
+        <a href="/" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-gray-300 font-bold text-xs font-mono transition-all">
+          <i class="fa-solid fa-house text-[10px]"></i>
+          Ana Sayfa
+        </a>
+        <a href="/support" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-gray-300 font-bold text-xs font-mono transition-all">
+          <i class="fa-solid fa-life-ring text-[10px]"></i>
+          Hata Bildir
+        </a>
+      </div>
+    </div>
+
+    <div class="absolute inset-0 -z-10 opacity-[0.03] pointer-events-none"
+      style="background-image: linear-gradient(rgba(244,63,94,0.8) 1px, transparent 1px), linear-gradient(90deg, rgba(244,63,94,0.8) 1px, transparent 1px); background-size: 40px 40px; border-radius: 2rem;"></div>
+  </div>
+</div>
+
+<script>
+  document.getElementById('error-time').textContent = new Date().toLocaleString('tr-TR');
+</script>
+
+{% schema %}
+{
+  "name": "errors / 500"
+}
+{% endschema %}

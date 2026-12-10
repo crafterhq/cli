@@ -1,0 +1,50 @@
+  <section class="nb-market-section" aria-labelledby="store-categories-title">
+    <header class="nb-market-section__head">
+      <div>
+        <span class="nb-market-eyebrow">KOLEKSİYONLAR</span>
+        <h2 id="store-categories-title">Kategoriler</h2>
+      </div>
+      {% if servers and servers.size > 0 %}<span class="nb-market-count">{{ servers.size }} kategori listeleniyor</span>{% endif %}
+    </header>
+
+    {% if servers and servers.size > 0 %}
+      <div class="nb-market-grid">
+        {% for server in servers %}
+          <a href="/store/{{ server.slug }}" class="nb-market-card">
+            <div class="nb-market-card__media">
+              {% if server.image != blank %}
+                <img src="{{ server.image }}" alt="{{ server.name }}" loading="lazy">
+              {% else %}
+                <div class="nb-market-card__placeholder"><i class="fa-solid fa-gamepad"></i></div>
+              {% endif %}
+              <div class="nb-market-card__shade"></div>
+              <h3>{{ server.name }}</h3>
+              {% if server.game != blank %}<span class="nb-market-game">{% render 'game-label', game: server.game %}</span>{% endif %}
+            </div>
+            <div class="nb-market-card__action">
+              <span>Mağazayı Görüntüle</span>
+              <span class="nb-market-card__arrow"><i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="nb-market-empty"><span><i class="fa-solid fa-bag-shopping"></i></span><h3>Henüz kategori eklenmemiş</h3><p>Lütfen daha sonra tekrar kontrol edin.</p></div>
+    {% endif %}
+  </section>
+
+{% schema %}
+{
+  "name": "Mağaza kategorileri",
+  "enabled_on": {
+    "templates": [
+      "store"
+    ]
+  },
+  "presets": [
+    {
+      "name": "Mağaza kategorileri"
+    }
+  ]
+}
+{% endschema %}

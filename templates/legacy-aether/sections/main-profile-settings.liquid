@@ -1,0 +1,869 @@
+<style>
+  .pfs .hidden { display: none !important; }
+  .pfs-layout {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 1rem;
+    align-items: start;
+  }
+  @media (max-width: 960px) { .pfs-layout { grid-template-columns: 1fr; } }
+  .pfs-side { display: flex; flex-direction: column; gap: 0.85rem; }
+  .pfs-card { padding: 1.35rem; }
+  .pfs-identity {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.75rem;
+  }
+  .pfs-identity img {
+    width: 112px;
+    height: 112px;
+    border: 3px solid #111;
+    background: #10141c;
+    image-rendering: pixelated;
+    box-shadow: inset 1px 1px 0 rgba(255,255,255,0.1), 0 6px 0 rgba(0,0,0,0.35);
+  }
+  .pfs-role {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0.6rem;
+    border: 2px solid #111;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .pfs-identity h1 {
+    margin: 0;
+    font-family: 'Teko', sans-serif;
+    font-size: 2rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    line-height: 1;
+  }
+  .pfs-identity__meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .pfs-identity__meta i { color: var(--mc-gold); }
+  .pfs-card h3 {
+    margin: 0 0 0.85rem;
+    font-family: 'Teko', sans-serif;
+    font-size: 1.35rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    line-height: 1;
+  }
+  .pfs-menu { display: flex; flex-direction: column; gap: 0.4rem; }
+  .pfs-menu__btn {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    width: 100%;
+    padding: 0.8rem 0.9rem;
+    border: 2px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 800;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+  }
+  .pfs-menu__btn:hover {
+    color: var(--ink);
+    background: rgba(0,0,0,0.22);
+    border-color: rgba(255,255,255,0.08);
+  }
+  .pfs-menu__btn.is-active {
+    color: #141414;
+    border-color: #111;
+    background: linear-gradient(180deg, var(--mc-gold-hi), var(--mc-gold) 42%, var(--mc-gold-lo));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 3px 0 #0d0d0d;
+  }
+  .pfs-menu__btn--danger:hover {
+    color: #fca5a5;
+    border-color: rgba(239,68,68,0.35);
+    background: rgba(239,68,68,0.12);
+  }
+  .pfs-panel { padding: 1.35rem; }
+  .pfs-panel__title {
+    margin: 0 0 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-family: 'Teko', sans-serif;
+    font-size: 1.55rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    line-height: 1;
+  }
+  .pfs-panel__title i { color: var(--mc-gold); }
+  .pfs-alert {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-bottom: 1rem;
+    padding: 0.85rem 1rem;
+    border: 2px solid #111;
+    font-size: 0.88rem;
+    font-weight: 800;
+  }
+  .pfs-alert--success {
+    background: rgba(34,197,94,0.12);
+    color: #86efac;
+    border-color: rgba(34,197,94,0.35);
+  }
+  .pfs-alert--error {
+    background: rgba(239,68,68,0.12);
+    color: #fca5a5;
+    border-color: rgba(239,68,68,0.35);
+  }
+  .pfs-alert svg { flex-shrink: 0; width: 1.25rem; height: 1.25rem; }
+  .pfs-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+    max-width: 32rem;
+  }
+  .pfs-field { display: flex; flex-direction: column; gap: 0.35rem; }
+  .pfs-hint {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .pfs-divider {
+    padding-top: 0.85rem;
+    border-top: 2px solid rgba(255,255,255,0.08);
+  }
+  .pfs-divider h4 {
+    margin: 0 0 0.35rem;
+    font-family: 'Teko', sans-serif;
+    font-size: 1.25rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    line-height: 1;
+  }
+  .pfs-divider > p {
+    margin: 0 0 0.85rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+  .pfs-divider__fields { display: flex; flex-direction: column; gap: 0.85rem; }
+  .pfs-actions { padding-top: 0.5rem; }
+  .pfs-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.2rem 0.55rem;
+    border: 2px solid rgba(255,255,255,0.12);
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .pfs-badge.is-on { color: #86efac; border-color: rgba(34,197,94,0.4); }
+  .pfs-method {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.85rem;
+    margin-bottom: 0.55rem;
+    border: 2px solid rgba(255,255,255,0.08);
+    background: rgba(0,0,0,0.18);
+  }
+  .pfs-method h4 { margin: 0 0 0.2rem; font-size: 0.95rem; }
+  .pfs-method p { margin: 0; color: var(--muted); font-size: 0.75rem; font-weight: 600; }
+  .pfs-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: rgba(0,0,0,0.72);
+  }
+  .pfs-modal.hidden { display: none !important; }
+  .pfs-modal__box { width: min(100%, 28rem); padding: 1.2rem; position: relative; }
+  .pfs-modal__close {
+    position: absolute;
+    top: 0.7rem;
+    right: 0.7rem;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+    font-size: 1.1rem;
+  }
+  .pfs-codes { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; margin: 0.8rem 0; }
+  .pfs-codes div {
+    padding: 0.45rem;
+    text-align: center;
+    font-family: ui-monospace, monospace;
+    font-weight: 800;
+    border: 2px solid rgba(255,255,255,0.1);
+  }
+  @media (max-width: 640px) {
+    .pfs-actions .ax-btn { width: 100%; justify-content: center; }
+  }
+</style>
+
+{% if customer %}
+  <div class="ax-shell ax-section pfs">
+    <div class="ax-panel ax-crumb">
+      <a href="/">Ana Sayfa</a>
+      <span>/</span>
+      <a href="/profile">Profil</a>
+      <span>/</span>
+      <span class="ax-crumb__current">Ayarlar</span>
+    </div>
+
+    <div class="pfs-layout">
+      <aside class="pfs-side">
+        <div class="ax-panel pfs-card pfs-identity">
+          <img
+            src="https://mc-heads.net/avatar/{{ customer.username }}/128"
+            alt="{{ customer.username }}"
+          >
+
+          {% if customer.role %}
+            <div
+              class="pfs-role"
+              style="color: {{ customer.role.color }}; background: color-mix(in srgb, {{ customer.role.color }} 18%, transparent);"
+            >
+              <i class="fa-solid fa-shield-halved"></i>
+              {{ customer.role.name }}
+            </div>
+          {% endif %}
+
+          <h1>{{ customer.username }}</h1>
+
+          <div class="pfs-identity__meta">
+            <i class="fa-regular fa-calendar"></i>
+            Kayıt: {{ customer.createdAt | date: '%d.%m.%Y' }}
+          </div>
+        </div>
+
+        <div class="ax-panel pfs-card">
+          <h3>Menü</h3>
+          <div class="pfs-menu">
+            <a href="/profile" class="pfs-menu__btn">
+              <i class="fa-solid fa-comments"></i>
+              Profil Duvarı
+            </a>
+            <a href="/profile?tab=inventory" class="pfs-menu__btn">
+              <i class="fa-solid fa-boxes-stacked"></i>
+              Envanterim
+            </a>
+            <button type="button" class="pfs-menu__btn is-active" id="sidebar-btn-general" onclick="switchSettingsTab('tab-general')">
+              <i class="fa-solid fa-gear"></i>
+              Genel
+            </button>
+            <button type="button" class="pfs-menu__btn" id="sidebar-btn-discord" onclick="switchSettingsTab('tab-discord')">
+              <i class="fa-brands fa-discord"></i>
+              Discord
+            </button>
+            <button type="button" class="pfs-menu__btn" id="sidebar-btn-2fa" onclick="switchSettingsTab('tab-2fa')">
+              <i class="fa-solid fa-shield-halved"></i>
+              2FA
+            </button>
+            <a href="#" onclick="logoutAccount(); return false;" class="pfs-menu__btn pfs-menu__btn--danger">
+              <i class="fa-solid fa-right-from-bracket"></i>
+              Çıkış Yap
+            </a>
+          </div>
+        </div>
+      </aside>
+
+      <div>
+        <div id="tab-general" class="ax-panel pfs-panel settings-content">
+          <h2 class="pfs-panel__title">
+            <i class="fa-solid fa-gear"></i>
+            Profil Ayarları
+          </h2>
+
+          <div id="settings-success" class="pfs-alert pfs-alert--success hidden">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            Değişiklikleriniz başarıyla kaydedildi!
+          </div>
+
+          <div id="settings-error" class="pfs-alert pfs-alert--error hidden">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span id="settings-error-text">Bir hata oluştu.</span>
+          </div>
+
+          <form id="settings-form" class="pfs-form">
+            <div class="pfs-field">
+              <label class="ax-label">Kullanıcı Adı</label>
+              <input
+                type="text"
+                value="{{ customer.username }}"
+                disabled
+                class="ax-input"
+                style="opacity:0.65;cursor:not-allowed;"
+              >
+              <p class="pfs-hint">Kullanıcı adı değiştirilemez.</p>
+            </div>
+
+            <div class="pfs-field">
+              <label class="ax-label">E-posta Adresi</label>
+              <input
+                type="email"
+                id="input-email"
+                value="{{ customer.email }}"
+                required
+                class="ax-input"
+              >
+            </div>
+
+            <div class="pfs-divider">
+              <h4>Şifre Değiştir</h4>
+              <p>Eğer şifrenizi değiştirmek istemiyorsanız bu alanları boş bırakabilirsiniz.</p>
+
+              <div class="pfs-divider__fields">
+                <div class="pfs-field">
+                  <label class="ax-label">Mevcut Şifre</label>
+                  <input
+                    type="password"
+                    id="input-current-password"
+                    placeholder="••••••••"
+                    class="ax-input"
+                  >
+                </div>
+                <div class="pfs-field">
+                  <label class="ax-label">Yeni Şifre</label>
+                  <input
+                    type="password"
+                    id="input-new-password"
+                    placeholder="••••••••"
+                    class="ax-input"
+                  >
+                </div>
+              </div>
+            </div>
+
+            <div class="pfs-actions">
+              <button
+                type="submit"
+                id="btn-save-settings"
+                class="ax-btn ax-btn--primary"
+              >
+                <i class="fa-solid fa-floppy-disk"></i>
+                Değişiklikleri Kaydet
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div id="tab-discord" class="ax-panel pfs-panel settings-content hidden">
+          <h2 class="pfs-panel__title">
+            <i class="fa-brands fa-discord"></i>
+            Discord
+            <span id="discordStatusBadge" class="pfs-badge">...</span>
+          </h2>
+          <div class="pfs-method">
+            <div style="display:flex;align-items:center;gap:0.75rem;">
+              <img id="discordAvatar" alt="" width="48" height="48" class="hidden" style="border:2px solid #111;">
+              <i id="discordDefaultIcon" class="fa-brands fa-discord" style="font-size:1.6rem;color:#5865F2;"></i>
+              <div>
+                <h4 id="discordUsernameText">Discord bağlı değil</h4>
+                <p id="discordSubText">Tek tıkla giriş için bağla.</p>
+              </div>
+            </div>
+            <div id="discordActionBtnContainer"></div>
+          </div>
+        </div>
+
+        <div id="tab-2fa" class="ax-panel pfs-panel settings-content hidden">
+          <h2 class="pfs-panel__title">
+            <i class="fa-solid fa-shield-halved"></i>
+            İki Aşamalı Doğrulama
+            <span id="twofaOverallBadge" class="pfs-badge">...</span>
+          </h2>
+          <div class="pfs-method">
+            <div>
+              <h4>Authenticator <span id="badgeAuthenticator" class="pfs-badge">Kapalı</span></h4>
+              <p>Google Authenticator veya benzeri uygulama.</p>
+            </div>
+            <div id="actionAuthenticator"></div>
+          </div>
+          <div class="pfs-method">
+            <div>
+              <h4>E-posta <span id="badgeEmail2Fa" class="pfs-badge">Kapalı</span></h4>
+              <p>Girişte e-postana kod gider.</p>
+            </div>
+            <div id="actionEmail2Fa"></div>
+          </div>
+          <div class="pfs-method">
+            <div>
+              <h4>Discord <span id="badgeDiscord2Fa" class="pfs-badge">Kapalı</span></h4>
+              <p id="discord2FaSubText">Girişte Discord DM ile kod gider.</p>
+            </div>
+            <div id="actionDiscord2Fa"></div>
+          </div>
+          <div id="twofaAdvancedSection" class="hidden" style="margin-top:0.8rem;">
+            <div class="pfs-field" style="margin-bottom:0.8rem;">
+              <label for="selectPrimaryMethod">Birincil yöntem</label>
+              <select id="selectPrimaryMethod" class="ax-input" onchange="updatePrimary2FaMethod(this.value)">
+                <option value="authenticator">Authenticator</option>
+                <option value="email">E-posta</option>
+                <option value="discord">Discord</option>
+              </select>
+            </div>
+            <div class="pfs-method">
+              <div>
+                <h4>Kurtarma kodları <span id="recoveryCodesCountBadge" class="pfs-badge">0 kod</span></h4>
+                <p>Telefonunu kaybedersen bunlarla girersin.</p>
+              </div>
+              <button type="button" class="ax-btn ax-btn--ghost ax-btn--sm" onclick="regenerateRecoveryCodes()">Yenile</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modalAuthSetup" class="pfs-modal hidden">
+    <div class="ax-panel pfs-modal__box">
+      <button type="button" class="pfs-modal__close" onclick="closeModal('modalAuthSetup')" aria-label="Kapat">&times;</button>
+      <h3 class="pfs-panel__title">Authenticator</h3>
+      <div id="authQrContainer" style="width:12rem;height:12rem;margin:0 auto 0.6rem;display:grid;place-items:center;background:#fff;"></div>
+      <p style="text-align:center;font-size:0.8rem;">Anahtar: <code id="authSecretCode">...</code> <button type="button" class="ath-link" onclick="copyAuthSecret()" style="background:none;border:0;color:var(--mc-gold);font-weight:800;cursor:pointer;">kopyala</button></p>
+      <form id="formVerifyAuthSetup" class="pfs-form" style="margin-top:0.8rem;">
+        <input id="authSetupCodeInput" class="ax-input" required placeholder="123456" autocomplete="one-time-code">
+        <button type="submit" id="btnSubmitAuthSetup" class="ax-btn ax-btn--primary">Doğrula ve Aktifleştir</button>
+      </form>
+    </div>
+  </div>
+  <div id="modalEmailSetup" class="pfs-modal hidden">
+    <div class="ax-panel pfs-modal__box">
+      <button type="button" class="pfs-modal__close" onclick="closeModal('modalEmailSetup')" aria-label="Kapat">&times;</button>
+      <h3 class="pfs-panel__title">E-posta 2FA</h3>
+      <p style="color:var(--muted);font-size:0.85rem;">E-postana gelen kodu yaz.</p>
+      <form id="formVerifyEmailSetup" class="pfs-form" style="margin-top:0.8rem;">
+        <input id="emailSetupCodeInput" class="ax-input" required placeholder="123456" autocomplete="one-time-code">
+        <button type="submit" id="btnSubmitEmailSetup" class="ax-btn ax-btn--primary">Aktifleştir</button>
+      </form>
+    </div>
+  </div>
+  <div id="modalRecoveryCodes" class="pfs-modal hidden">
+    <div class="ax-panel pfs-modal__box">
+      <button type="button" class="pfs-modal__close" onclick="closeModal('modalRecoveryCodes')" aria-label="Kapat">&times;</button>
+      <h3 class="pfs-panel__title">Kurtarma kodları</h3>
+      <p style="color:var(--muted);font-size:0.85rem;">Bunları bir yere kaydet. Her biri bir kez çalışır.</p>
+      <div id="recoveryCodesGrid" class="pfs-codes"></div>
+      <button type="button" class="ax-btn ax-btn--primary" onclick="copyRecoveryCodes()">Kopyala</button>
+    </div>
+  </div>
+  <div id="modalDisable2Fa" class="pfs-modal hidden">
+    <div class="ax-panel pfs-modal__box">
+      <button type="button" class="pfs-modal__close" onclick="closeModal('modalDisable2Fa')" aria-label="Kapat">&times;</button>
+      <h3 class="pfs-panel__title">2FA kapat</h3>
+      <form id="formDisable2Fa" class="pfs-form">
+        <input id="disable2FaCodeInput" class="ax-input" required placeholder="123456">
+        <button type="submit" id="btnSubmitDisable2Fa" class="ax-btn ax-btn--ghost">2FA'yı Kapat</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    let generatedRecoveryCodesCache = [];
+
+    function switchSettingsTab(tabId) {
+      document.querySelectorAll('.settings-content').forEach((el) => el.classList.add('hidden'));
+      document.querySelectorAll('[id^="sidebar-btn-"]').forEach((btn) => btn.classList.remove('is-active'));
+      document.getElementById(tabId)?.classList.remove('hidden');
+      const suffix = tabId.replace('tab-', '');
+      document.getElementById('sidebar-btn-' + suffix)?.classList.add('is-active');
+    }
+    function openModal(id) { document.getElementById(id)?.classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id)?.classList.add('hidden'); }
+
+    async function loadDiscordStatus() {
+      const badge = document.getElementById('discordStatusBadge');
+      const avatar = document.getElementById('discordAvatar');
+      const defaultIcon = document.getElementById('discordDefaultIcon');
+      const usernameText = document.getElementById('discordUsernameText');
+      const subText = document.getElementById('discordSubText');
+      const actionContainer = document.getElementById('discordActionBtnContainer');
+      try {
+        const res = await fetch('/api/storefront/v2/users/me/discord/status');
+        const json = await res.json();
+        const data = json.data || json;
+        const isLinked = data.isLinked === true || data.discordLinked === true || json.isLinked === true;
+        const dUsername = data.discordUsername || json.discordUsername;
+        if (isLinked) {
+          badge.className = 'pfs-badge is-on';
+          badge.textContent = 'Bağlı';
+          usernameText.textContent = dUsername || 'Bağlı Discord';
+          subText.textContent = 'Hesap eşleşti.';
+          if (data.avatar) {
+            avatar.src = data.avatar;
+            avatar.classList.remove('hidden');
+            defaultIcon.classList.add('hidden');
+          }
+          actionContainer.innerHTML = '<button type="button" class="ax-btn ax-btn--ghost ax-btn--sm" onclick="unlinkDiscord()">Kaldır</button>';
+        } else {
+          badge.className = 'pfs-badge';
+          badge.textContent = 'Bağlı değil';
+          usernameText.textContent = 'Discord bağlı değil';
+          subText.textContent = 'Tek tıkla giriş için bağla.';
+          avatar.classList.add('hidden');
+          defaultIcon.classList.remove('hidden');
+          actionContainer.innerHTML = '<button type="button" class="ax-btn ax-btn--primary ax-btn--sm" onclick="connectDiscord()"><i class="fa-brands fa-discord"></i> Bağla</button>';
+        }
+      } catch (e) {
+        if (badge) badge.textContent = 'Hata';
+      }
+    }
+
+    async function connectDiscord() {
+      try {
+        const redirectUri = window.location.origin + '/profile/settings';
+        const res = await fetch('/api/storefront/v2/auth/discord?action=connect&redirectUri=' + encodeURIComponent(redirectUri));
+        const data = await res.json();
+        const url = data.data?.oauthUrl || data.oauthUrl;
+        if (url) window.location.href = url;
+        else showToast(data.message || 'Discord bağlantısı alınamadı.', 'error');
+      } catch (e) {
+        showToast('Discord servisine ulaşılamadı.', 'error');
+      }
+    }
+
+    async function unlinkDiscord() {
+      if (!confirm('Discord bağlantısı kaldırılsın mı?')) return;
+      try {
+        const res = await fetch('/api/storefront/v2/users/me/discord/unlink', { method: 'POST' });
+        const data = await res.json();
+        if (data.success) {
+          showToast('Discord bağlantısı kalktı.', 'success');
+          await loadDiscordStatus();
+        } else showToast(data.message || 'Kaldırılamadı.', 'error');
+      } catch (e) {
+        showToast('Bağlantı hatası.', 'error');
+      }
+    }
+
+    function setBadge(el, on, text) {
+      if (!el) return;
+      el.className = 'pfs-badge' + (on ? ' is-on' : '');
+      el.textContent = text;
+    }
+
+    async function loadTwoFaStatus() {
+      const overallBadge = document.getElementById('twofaOverallBadge');
+      const badgeAuth = document.getElementById('badgeAuthenticator');
+      const actionAuth = document.getElementById('actionAuthenticator');
+      const badgeEmail = document.getElementById('badgeEmail2Fa');
+      const actionEmail = document.getElementById('actionEmail2Fa');
+      const advancedSec = document.getElementById('twofaAdvancedSection');
+      const selectPrimary = document.getElementById('selectPrimaryMethod');
+      const recBadge = document.getElementById('recoveryCodesCountBadge');
+      const badgeDiscord = document.getElementById('badgeDiscord2Fa');
+      const actionDiscord = document.getElementById('actionDiscord2Fa');
+      const discord2FaSub = document.getElementById('discord2FaSubText');
+      try {
+        const res = await fetch('/api/storefront/v2/users/me/2fa/status');
+        const json = await res.json();
+        const data = json.data || json;
+        const is2FaEnabled = data.enabled === true || data.isEnabled === true || json.enabled === true;
+        let methodsArray = [];
+        if (Array.isArray(data.methods)) methodsArray = data.methods;
+        else if (Array.isArray(json.methods)) methodsArray = json.methods;
+        const hasAuth = methodsArray.includes('authenticator');
+        const hasEmail = methodsArray.includes('email');
+        const hasDiscord2Fa = methodsArray.includes('discord');
+        const primary = data.primaryMethod || json.primaryMethod || 'authenticator';
+        const recCount = data.recoveryCodesCount ?? data.recoveryCodesLeft ?? json.recoveryCodesCount ?? 0;
+        const isDiscordLinked = data.discordLinked === true || data.isDiscordLinked === true || !!data.discordUsername || data.discordId != null;
+        const dUsername = data.discordUsername || json.discordUsername;
+        setBadge(overallBadge, is2FaEnabled, is2FaEnabled ? 'Aktif' : 'Kapalı');
+        advancedSec?.classList.toggle('hidden', !is2FaEnabled);
+        if (selectPrimary && is2FaEnabled) selectPrimary.value = primary;
+        if (recBadge) recBadge.textContent = recCount + ' kod';
+        setBadge(badgeAuth, hasAuth, hasAuth ? 'Aktif' : 'Kapalı');
+        if (actionAuth) {
+          actionAuth.innerHTML = hasAuth
+            ? '<button type="button" class="ax-btn ax-btn--ghost ax-btn--sm" onclick="startAuthenticatorSetup()">Yeniden kur</button>'
+            : '<button type="button" class="ax-btn ax-btn--primary ax-btn--sm" onclick="startAuthenticatorSetup()">Kur</button>';
+        }
+        setBadge(badgeEmail, hasEmail, hasEmail ? 'Aktif' : 'Kapalı');
+        if (actionEmail) {
+          actionEmail.innerHTML = hasEmail
+            ? '<button type="button" class="ax-btn ax-btn--ghost ax-btn--sm" onclick="openDisable2FaModal()">Kapat</button>'
+            : '<button type="button" class="ax-btn ax-btn--primary ax-btn--sm" onclick="startEmail2FaSetup()">Aç</button>';
+        }
+        if (!isDiscordLinked) {
+          setBadge(badgeDiscord, false, 'Kapalı');
+          if (discord2FaSub) discord2FaSub.textContent = 'Önce Discord hesabını bağla.';
+          if (actionDiscord) actionDiscord.innerHTML = '<button type="button" class="ax-btn ax-btn--ghost ax-btn--sm" onclick="switchSettingsTab(\'tab-discord\')">Discord bağla</button>';
+        } else if (hasDiscord2Fa) {
+          setBadge(badgeDiscord, true, 'Aktif');
+          if (discord2FaSub) discord2FaSub.textContent = '@' + (dUsername || 'Discord') + ' hesabına kod gider.';
+          if (actionDiscord) actionDiscord.innerHTML = '<button type="button" class="ax-btn ax-btn--ghost ax-btn--sm" onclick="openDisable2FaModal()">Kapat</button>';
+        } else {
+          setBadge(badgeDiscord, false, 'Açılabilir');
+          if (discord2FaSub) discord2FaSub.textContent = '@' + (dUsername || 'Discord') + ' bağlı. 2FA açılabilir.';
+          if (actionDiscord) actionDiscord.innerHTML = '<button type="button" class="ax-btn ax-btn--primary ax-btn--sm" onclick="startDiscord2FaSetup()">Discord 2FA</button>';
+        }
+      } catch (e) {
+        if (overallBadge) overallBadge.textContent = 'Hata';
+      }
+    }
+
+    async function startAuthenticatorSetup() {
+      openModal('modalAuthSetup');
+      const qrContainer = document.getElementById('authQrContainer');
+      const secretEl = document.getElementById('authSecretCode');
+      qrContainer.textContent = 'Yükleniyor...';
+      try {
+        const res = await fetch('/api/storefront/v2/users/me/2fa/authenticator/setup', { method: 'POST' });
+        const data = await res.json();
+        const payload = data.data || data;
+        const qr = payload.qrCode || data.qrCode;
+        const secret = payload.secret || data.secret;
+        qrContainer.innerHTML = qr ? '<img src="' + qr + '" alt="QR" style="width:100%;height:100%;object-fit:contain;">' : 'QR yok';
+        if (secretEl && secret) secretEl.textContent = secret;
+      } catch (e) {
+        showToast('Authenticator kurulamadı.', 'error');
+      }
+    }
+    function copyAuthSecret() {
+      const code = document.getElementById('authSecretCode')?.textContent;
+      if (code && code !== '...') {
+        navigator.clipboard.writeText(code);
+        showToast('Anahtar kopyalandı.', 'success');
+      }
+    }
+    document.getElementById('formVerifyAuthSetup')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const code = document.getElementById('authSetupCodeInput').value.trim();
+      const btn = document.getElementById('btnSubmitAuthSetup');
+      btn.disabled = true;
+      try {
+        const res = await fetch('/api/storefront/v2/users/me/2fa/authenticator/enable', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code }),
+        });
+        const result = await res.json();
+        const payload = result.data || result;
+        if (result.success || payload.success) {
+          closeModal('modalAuthSetup');
+          showToast('Authenticator açıldı.', 'success');
+          await loadTwoFaStatus();
+          const codes = result.recoveryCodes || payload.recoveryCodes || [];
+          if (codes.length) displayRecoveryCodes(codes);
+        } else showToast(result.message || 'Kod hatalı.', 'error');
+      } catch (err) {
+        showToast('Doğrulama hatası.', 'error');
+      } finally { btn.disabled = false; }
+    });
+
+    async function startEmail2FaSetup() {
+      try {
+        const res = await fetch('/api/storefront/v2/users/me/2fa/email/send-code', { method: 'POST' });
+        const data = await res.json();
+        if (data.success) { showToast('Kod e-postaya gitti.', 'success'); openModal('modalEmailSetup'); }
+        else showToast(data.message || 'Kod gönderilemedi.', 'error');
+      } catch (e) { showToast('Bağlantı hatası.', 'error'); }
+    }
+    document.getElementById('formVerifyEmailSetup')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const code = document.getElementById('emailSetupCodeInput').value.trim();
+      const btn = document.getElementById('btnSubmitEmailSetup');
+      btn.disabled = true;
+      try {
+        const res = await fetch('/api/storefront/v2/users/me/2fa/email/enable', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code }),
+        });
+        const result = await res.json();
+        const payload = result.data || result;
+        if (result.success || payload.success) {
+          closeModal('modalEmailSetup');
+          showToast('E-posta 2FA açıldı.', 'success');
+          await loadTwoFaStatus();
+          const codes = result.recoveryCodes || payload.recoveryCodes || [];
+          if (codes.length) displayRecoveryCodes(codes);
+        } else showToast(result.message || 'Kod hatalı.', 'error');
+      } catch (err) { showToast('Doğrulama hatası.', 'error'); }
+      finally { btn.disabled = false; }
+    });
+
+    async function updatePrimary2FaMethod(method) {
+      try {
+        const res = await fetch('/api/storefront/v2/users/me/2fa/primary-method', {
+          method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ method }),
+        });
+        const data = await res.json();
+        showToast(data.success ? 'Birincil yöntem güncellendi.' : (data.message || 'Güncellenemedi.'), data.success ? 'success' : 'error');
+        if (data.success) await loadTwoFaStatus();
+      } catch (e) { showToast('Bağlantı hatası.', 'error'); }
+    }
+    function displayRecoveryCodes(codes) {
+      generatedRecoveryCodesCache = codes;
+      const grid = document.getElementById('recoveryCodesGrid');
+      if (grid) grid.innerHTML = codes.map((c) => '<div>' + c + '</div>').join('');
+      openModal('modalRecoveryCodes');
+    }
+    function copyRecoveryCodes() {
+      if (!generatedRecoveryCodesCache.length) return;
+      navigator.clipboard.writeText(generatedRecoveryCodesCache.join('\n'));
+      showToast('Kodlar kopyalandı.', 'success');
+    }
+    async function regenerateRecoveryCodes() {
+      if (!confirm('Eski kurtarma kodları iptal olsun mu?')) return;
+      try {
+        const res = await fetch('/api/storefront/v2/users/me/2fa/recovery-codes/regenerate', { method: 'POST' });
+        const result = await res.json();
+        const payload = result.data || result;
+        const codes = result.recoveryCodes || payload.recoveryCodes || [];
+        if ((result.success || payload.success) && codes.length) {
+          displayRecoveryCodes(codes);
+          await loadTwoFaStatus();
+        } else showToast(result.message || 'Kodlar üretilemedi.', 'error');
+      } catch (e) { showToast('Bağlantı hatası.', 'error'); }
+    }
+    function openDisable2FaModal() { openModal('modalDisable2Fa'); }
+    async function startDiscord2FaSetup() {
+      try {
+        const res = await fetch('/api/storefront/v2/users/me/2fa/discord/enable', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ discordId: '' }),
+        });
+        const result = await res.json();
+        const payload = result.data || result;
+        if (result.success || payload.success) {
+          showToast('Discord 2FA açıldı.', 'success');
+          await loadTwoFaStatus();
+          const codes = result.recoveryCodes || payload.recoveryCodes || [];
+          if (codes.length) displayRecoveryCodes(codes);
+        } else showToast(result.message || payload.message || 'Açılamadı.', 'error');
+      } catch (e) { showToast('Bağlantı hatası.', 'error'); }
+    }
+    document.getElementById('formDisable2Fa')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const code = document.getElementById('disable2FaCodeInput').value.trim();
+      const btn = document.getElementById('btnSubmitDisable2Fa');
+      btn.disabled = true;
+      try {
+        const res = await fetch('/api/storefront/v2/users/me/2fa/disable', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code }),
+        });
+        const result = await res.json();
+        if (result.success) {
+          closeModal('modalDisable2Fa');
+          showToast('2FA kapatıldı.', 'success');
+          await loadTwoFaStatus();
+        } else showToast(result.message || 'Kod hatalı.', 'error');
+      } catch (err) { showToast('Bağlantı hatası.', 'error'); }
+      finally { btn.disabled = false; }
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadDiscordStatus();
+      loadTwoFaStatus();
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('discord_status') === 'connected') {
+        showToast('Discord hesabı bağlandı.', 'success');
+        switchSettingsTab('tab-discord');
+        window.history.replaceState({}, '', '/profile/settings');
+      } else if (params.get('discord_error')) {
+        showToast(decodeURIComponent(params.get('discord_error')), 'error');
+        switchSettingsTab('tab-discord');
+      } else if (params.get('tab') === 'discord') switchSettingsTab('tab-discord');
+      else if (params.get('tab') === '2fa') switchSettingsTab('tab-2fa');
+      const form = document.getElementById('settings-form');
+      const btnSave = document.getElementById('btn-save-settings');
+      const inputEmail = document.getElementById('input-email');
+      const inputPassword = document.getElementById('input-new-password');
+      const successBox = document.getElementById('settings-success');
+      const errorBox = document.getElementById('settings-error');
+      const errorText = document.getElementById('settings-error-text');
+      const customerId = '{{ customer.id }}';
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        successBox.classList.add('hidden');
+        errorBox.classList.add('hidden');
+        btnSave.disabled = true;
+        btnSave.innerText = 'Kaydediliyor...';
+
+        const email = inputEmail.value.trim();
+        const currentPassword = document.getElementById('input-current-password')?.value.trim();
+        const password = inputPassword.value.trim();
+
+        try {
+          if (email !== '{{ customer.email }}') {
+            const res = await fetch(`/api/storefront/v2/users/${customerId}`, {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ email })
+            });
+            const data = await res.json();
+            if (!data.success) {
+              throw new Error(data.message || 'E-posta güncellenemedi.');
+            }
+          }
+
+          if (password || currentPassword) {
+            if (!currentPassword || !password) {
+              throw new Error('Şifrenizi değiştirmek için hem mevcut hem de yeni şifrenizi girmelisiniz.');
+            }
+            if (password.length < 8) {
+              throw new Error('Yeni şifre en az 8 karakter olmalıdır.');
+            }
+            
+            const pRes = await fetch(`/api/storefront/v2/users/${customerId}/change-password`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ currentPassword: currentPassword, newPassword: password })
+            });
+            const pData = await pRes.json();
+            if (!pData.success) {
+              throw new Error(pData.message || 'Şifre güncellenemedi.');
+            }
+          }
+
+          successBox.classList.remove('hidden');
+          
+          if (password) {
+            document.getElementById('input-current-password').value = '';
+            inputPassword.value = '';
+          }
+        } catch (err) {
+          errorText.innerText = err.message || 'Bilinmeyen bir hata oluştu.';
+          errorBox.classList.remove('hidden');
+        } finally {
+          btnSave.disabled = false;
+          btnSave.innerText = 'Değişiklikleri Kaydet';
+        }
+      });
+    });
+  </script>
+{% else %}
+  <div class="ax-shell ax-section pfs">
+    <div class="ax-panel ax-empty" style="max-width: 28rem; margin: 2rem auto;">
+      <i class="fa-solid fa-lock"></i>
+      <h3>Giriş Yapmalısınız</h3>
+      <p style="margin-bottom: 1rem;">Ayarlarınızı görüntülemek için hesabınıza giriş yapmanız gerekmektedir.</p>
+      <a href="/auth" class="ax-btn ax-btn--primary">Giriş Yap</a>
+    </div>
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "profile / settings"
+}
+{% endschema %}

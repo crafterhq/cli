@@ -1,0 +1,38 @@
+{%- comment -%}Store page header: breadcrumb and banner. Empty fields use the global Store settings.{%- endcomment -%}
+<div class="container max-w-[1400px] mx-auto px-4 mt-8 space-y-10">
+  <div class="flex items-center gap-2 text-sm font-bold text-gray-500 bg-white py-3 px-6 rounded-2xl w-fit shadow-sm border border-gray-100">
+    <a href="/" class="hover:text-primary transition-colors">Ana sayfa</a>
+    <span>/</span>
+    <span class="text-gray-900">Mağaza</span>
+  </div>
+
+  <section class="relative overflow-hidden rounded-[2rem] bg-gray-950 text-white p-8 md:p-12">
+    <div class="relative z-10 max-w-2xl">
+      <p class="text-xs font-black uppercase tracking-[0.2em] text-white/50 mb-3">{{ section.settings.kicker | default: settings.store.kicker | default: 'Katalog' }}</p>
+      <h1 class="text-4xl md:text-5xl font-black tracking-tight mb-4">
+        {{ section.settings.title | default: settings.store.banner_title | default: 'Mağaza' }}
+      </h1>
+      <p class="text-lg text-white/70 font-medium">
+        {{ section.settings.description | default: settings.store.banner_description | default: 'Oyun içi teslimat, dijital kod ve indirilebilir dosyalar aynı katalogda.' }}
+      </p>
+    </div>
+    {% assign banner_image = section.settings.image | default: settings.store.banner_image %}
+    {% if banner_image %}
+      <img src="{{ banner_image }}" alt="" class="absolute inset-y-0 right-0 hidden md:block w-1/2 h-full object-cover opacity-30">
+    {% endif %}
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Store banner",
+  "settings": [
+    { "type": "paragraph", "content": "Empty fields use the global Store settings." },
+    { "type": "text", "id": "kicker", "label": "Small label" },
+    { "type": "text", "id": "title", "label": "Title" },
+    { "type": "textarea", "id": "description", "label": "Description" },
+    { "type": "image_picker", "id": "image", "label": "Banner image" }
+  ],
+  "presets": [{ "name": "Store banner" }]
+}
+{% endschema %}

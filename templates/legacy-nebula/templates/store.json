@@ -1,0 +1,18 @@
+{
+  "sections": {
+    "hero": {
+      "type": "store-hero"
+    },
+    "collections": {
+      "type": "store-collections"
+    },
+    "catalog": {
+      "type": "store-catalog"
+    }
+  },
+  "order": [
+    "hero",
+    "collections",
+    "catalog"
+  ]
+}

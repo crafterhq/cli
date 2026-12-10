@@ -539,6 +539,10 @@
         }
       }
     },
+    "main-legal": {
+      "name": "Página legal",
+      "settings": {}
+    },
     "main-help": {
       "name": "Central de ajuda",
       "settings": {
@@ -654,6 +658,9 @@
               "label": "Texto"
             }
           }
+        },
+        "facts": {
+          "name": "Detalhes do produto"
         }
       }
     },
@@ -668,6 +675,9 @@
         },
         "show_wall": {
           "label": "Mural do perfil"
+        },
+        "show_redeem": {
+          "label": "Mostrar o formulário de resgate de código"
         }
       }
     },
@@ -861,7 +871,138 @@
     "shared": {
       "muted_background": {
         "label": "Fundo sombreado"
+      },
+      "show_amounts": {
+        "label": "Mostrar valores",
+        "info": "Exibidos apenas quando a loja compartilha valores nas configurações da comunidade."
+      },
+      "hide_empty": {
+        "label": "Ocultar a seção quando não houver nada para mostrar"
+      },
+      "list_limit": {
+        "label": "Número de itens",
+        "info": "A loja define quantos itens compartilha (até 20); menos podem ser exibidos."
       }
+    },
+    "main-account-orders": {
+      "name": "Histórico de pedidos"
+    },
+    "main-account-order": {
+      "name": "Detalhes do pedido"
+    },
+    "sale-countdown": {
+      "name": "Contagem regressiva da promoção",
+      "settings": {
+        "heading": {
+          "label": "Título"
+        },
+        "show_discount": {
+          "label": "Mostrar o desconto"
+        },
+        "store_wide_only": {
+          "label": "Somente promoções da loja inteira",
+          "info": "Promoções de categorias e produtos são ignoradas"
+        },
+        "link": {
+          "label": "Link"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Contagem regressiva da promoção"
+        }
+      }
+    },
+    "community-goal": {
+      "name": "Meta da comunidade",
+      "settings": {
+        "heading": {
+          "label": "Título"
+        },
+        "goal_id": {
+          "label": "ID da meta",
+          "info": "Cole o ID de uma meta em Metas da comunidade no painel da loja. Deixe vazio para mostrar todas as metas ativas."
+        },
+        "limit": {
+          "label": "Máximo de metas"
+        },
+        "show_description": {
+          "label": "Mostrar descrição"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Meta da comunidade"
+        }
+      }
+    },
+    "top-donators": {
+      "name": "Maiores apoiadores",
+      "settings": {
+        "heading": {
+          "label": "Título"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Maiores apoiadores"
+        }
+      }
+    },
+    "recent-payments": {
+      "name": "Pagamentos recentes",
+      "settings": {
+        "heading": {
+          "label": "Título"
+        },
+        "show_items": {
+          "label": "Mostrar itens comprados"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Pagamentos recentes"
+        }
+      }
+    },
+    "apps": {
+      "name": "Aplicativos",
+      "settings": {
+        "narrow": {
+          "label": "Coluna estreita"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Blocos de aplicativos"
+        }
+      }
+    },
+    "main-support": {
+      "name": "Tickets de suporte"
+    },
+    "main-support-new": {
+      "name": "Novo ticket de suporte"
+    },
+    "main-support-ticket": {
+      "name": "Ticket de suporte"
+    },
+    "main-applications": {
+      "name": "Candidaturas",
+      "settings": {
+        "heading": {
+          "label": "Título"
+        },
+        "show_mine": {
+          "label": "Mostrar minhas candidaturas"
+        }
+      }
+    },
+    "main-application": {
+      "name": "Formulário de candidatura"
+    },
+    "main-forum-new": {
+      "name": "Fórum: novo tópico"
     }
   },
   "settings_schema": {

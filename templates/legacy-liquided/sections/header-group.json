@@ -1,0 +1,20 @@
+{
+  "type": "header",
+  "name": "Header group",
+  "sections": {
+    "header": {
+      "type": "header"
+    },
+    "header-banner": {
+      "type": "header-banner"
+    },
+    "header-promo": {
+      "type": "header-promo"
+    }
+  },
+  "order": [
+    "header",
+    "header-banner",
+    "header-promo"
+  ]
+}

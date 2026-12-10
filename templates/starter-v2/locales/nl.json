@@ -28,7 +28,82 @@
     "description": "Beschrijving",
     "empty": "Er zijn hier nog geen producten.",
     "not_found": "Product niet gevonden",
-    "delivery_servers": "Geleverd op"
+    "delivery_servers": "Geleverd op",
+    "purchase_limit": {
+      "lifetime": "Limiet: {{ max }} per klant",
+      "day": "Limiet: {{ max }} per klant per dag",
+      "week": "Limiet: {{ max }} per klant per week",
+      "month": "Limiet: {{ max }} per klant per maand"
+    },
+    "limit_reached": "Je hebt de aankooplimiet voor dit product bereikt.",
+    "requires_products": "Vereist: {{ products }}",
+    "requires_any_product": "Vereist een van: {{ products }}",
+    "add_error": "Dit product kon niet aan de winkelwagen worden toegevoegd.",
+    "variables": {
+      "heading": "Productopties",
+      "required": "verplicht",
+      "choose": "Kies een optie",
+      "choose_options": "Opties kiezen",
+      "price_up": "+{{ amount }}",
+      "price_down": "−{{ amount }}",
+      "price_options": "{{ amount }} voor de gekozen opties",
+      "price_now": "Prijs met de gekozen opties: {{ amount }}",
+      "yes": "Ja",
+      "invalid": "Controleer de gemarkeerde velden.",
+      "errors": {
+        "required": "Dit veld is verplicht.",
+        "unknown": "Deze optie is niet beschikbaar voor het product.",
+        "type": "De waarde heeft een verkeerde indeling.",
+        "pattern": "De waarde komt niet overeen met de vereiste indeling.",
+        "unsafe": "Gebruik één woord: alleen letters, cijfers, _ . - en geen spaties.",
+        "too_short": "De waarde is te kort.",
+        "too_long": "De waarde is te lang.",
+        "too_small": "De waarde is te klein.",
+        "too_large": "De waarde is te groot.",
+        "option": "Kies een van de vermelde opties."
+      }
+    },
+    "tier": {
+      "upgrade_for": "Upgrade voor",
+      "upgrade": "Upgraden",
+      "higher_owned": "Hoger niveau in bezit",
+      "higher_owned_note": "Je hebt al een hoger niveau van deze groep.",
+      "owned": "in bezit",
+      "ladder_label": "{{ group }}-niveaus",
+      "credit_note": "Je {{ tier }} wordt verrekend: {{ amount }} korting."
+    },
+    "gallery_show": "Afbeelding {{ number }} tonen",
+    "facts": {
+      "billing": "Facturering",
+      "billed_month": "Elke maand",
+      "billed_year": "Elk jaar",
+      "billed_months": "Elke {{ count }} maanden",
+      "billed_years": "Elke {{ count }} jaar",
+      "short_month": "/ maand",
+      "short_year": "/ jaar",
+      "short_months": "elke {{ count }} maanden",
+      "short_years": "elke {{ count }} jaar",
+      "duration": "Looptijd (dagen)",
+      "gift_card": "Cadeaubon",
+      "gift_card_custom": "Kies bij het afrekenen een bedrag van {{ min }} tot {{ max }}",
+      "gift_card_fixed": "Pas de code toe bij het afrekenen",
+      "gift": "Cadeau",
+      "giftable": "Je kunt dit bij het afrekenen naar een andere speler sturen",
+      "requirement": "Vereiste",
+      "verified_minecraft": "Een geverifieerd Minecraft-account is vereist",
+      "download": "Download",
+      "license": "Licentie",
+      "license_key": "Sleutel wordt na aankoop geleverd",
+      "activations": "{{ count }} activeringen",
+      "downloads": "Downloads",
+      "download_limit": "Maximaal {{ count }} downloads"
+    },
+    "buy_with_credits": "Kopen met tegoed",
+    "credits_only": "Kist: beloningen zijn items in het spel en kunnen niet worden uitbetaald · 18+",
+    "odds": {
+      "title": "Droppercentages",
+      "note": "Beloningen zijn willekeurige items in het spel en kunnen niet worden uitbetaald. Je kunt betalen met kaart of met winkeltegoed."
+    }
   },
   "cart": {
     "title": "Winkelwagen",
@@ -62,6 +137,12 @@
         "invalid_for_product": "Deze kortingscode geldt niet voor de producten in je winkelwagen.",
         "invalid_type": "Deze kortingscode kan niet voor deze bestelling worden gebruikt."
       }
+    },
+    "variable_issue_hint": "Verwijder dit artikel en voeg het opnieuw toe met geldige opties.",
+    "upgrade": {
+      "from": "Upgrade van {{ tier }}",
+      "generic": "Upgradeprijs",
+      "credit": "Niveaukrediet: −{{ amount }}"
     }
   },
   "store": {
@@ -116,17 +197,58 @@
     "microsoft": "Aanmelden met Microsoft",
     "microsoft_hint": "Gebruik je Minecraft: Java Edition-account. Aankopen worden geleverd op je geverifieerde account.",
     "microsoft_bedrock_hint": "Bedrock-spelers kunnen zich aanmelden met hun Xbox-account.",
-    "connected": "Gekoppeld: {{ username }}"
+    "connected": "Gekoppeld: {{ username }}",
+    "challenge": {
+      "two_factor_title": "Verificatie in twee stappen",
+      "two_factor_hint": "Voer de 6-cijferige code uit je authenticator-app in.",
+      "two_factor_email_hint": "Voer de 6-cijferige code in die naar je e-mailadres is gestuurd.",
+      "two_factor_discord_hint": "Voer de 6-cijferige code in die je via Discord hebt ontvangen.",
+      "email_title": "E-mailverificatie",
+      "email_hint": "Voer de 6-cijferige code in die naar {{ email }} is gestuurd.",
+      "email_temp_hint": "Je account heeft geen geverifieerd e-mailadres. Neem contact op met het winkelteam om verder te gaan.",
+      "code_label": "Verificatiecode",
+      "submit": "Verifiëren",
+      "resend": "Code opnieuw verzenden",
+      "resent": "De code is opnieuw verzonden.",
+      "back": "Inloggen met een ander account",
+      "recovery": "Een herstelcode werkt ook."
+    }
   },
   "account": {
     "title": "Mijn account",
     "guest": "Log in om het profiel te bekijken",
     "member_since": "Lid sinds",
     "balance": "Saldo",
-    "top_up": "Saldo opwaarderen",
+    "top_up": "Tegoed kopen",
     "wall": "Profielprikbord",
     "no_wall": "Nog geen berichten.",
-    "data_export": "Je gegevens downloaden"
+    "data_export": "Je gegevens downloaden",
+    "orders": "Bestellingen",
+    "orders_lead": "Je aankopen in deze winkel.",
+    "orders_empty": "Je hebt nog geen bestellingen geplaatst.",
+    "orders_load_failed": "Je bestellingen konden niet worden geladen. Vernieuw de pagina.",
+    "order_not_found": "We konden deze bestelling niet vinden.",
+    "order_number": "Bestelling {{ number }}",
+    "older_orders": "Oudere bestellingen tonen",
+    "back_to_account": "Terug naar mijn account",
+    "back_to_orders": "Alle bestellingen",
+    "order_items": "Artikelen",
+    "order_subtotal": "Subtotaal",
+    "order_discount": "Korting",
+    "order_tax": "Belasting",
+    "order_total": "Totaal",
+    "order_refunded": "Terugbetaald",
+    "order_receipt": "Bon",
+    "order_invoice": "Factuur",
+    "community_privacy": "Communityprivacy",
+    "subscriptions": "Abonnementen",
+    "redeem": {
+      "title": "Code inwisselen",
+      "help": "Heb je een code? Voer die in om je beloning te ontvangen.",
+      "label": "Code",
+      "submit": "Inwisselen",
+      "success": "Code ingewisseld. Je account is bijgewerkt."
+    }
   },
   "blog": {
     "title": "Blog",
@@ -145,7 +267,18 @@
     "not_found": "Topic niet gevonden.",
     "pinned": "Vastgezet",
     "locked": "Gesloten",
-    "login_to_reply": "Log in om te reageren"
+    "login_to_reply": "Log in om te reageren",
+    "new_topic": "Nieuw onderwerp",
+    "new_title": "Onderwerp starten",
+    "category": "Categorie",
+    "topic_title": "Titel",
+    "message": "Bericht",
+    "post_topic": "Onderwerp plaatsen",
+    "reply": "Reageren",
+    "send_reply": "Reactie versturen",
+    "pending_notice": "Je onderwerp is verstuurd en wacht op goedkeuring.",
+    "locked_notice": "Dit onderwerp is vergrendeld.",
+    "login_to_post": "Log in om een onderwerp te starten"
   },
   "help": {
     "title": "Help",
@@ -168,6 +301,16 @@
   },
   "page": {
     "empty": "Pagina-inhoud niet gevonden."
+  },
+  "legal": {
+    "rules": "Regels",
+    "privacy_policy": "Privacybeleid",
+    "terms_of_service": "Servicevoorwaarden",
+    "empty": "Deze pagina is nog niet geschreven.",
+    "index_title": "Beleid",
+    "platform_heading": "Crafter-documenten",
+    "version": "Versie {{ version }}",
+    "back_to_index": "Al het beleid"
   },
   "errors": {
     "not_found_title": "Pagina niet gevonden",
@@ -211,7 +354,8 @@
       "blog": "Blog",
       "forum": "Forum",
       "help": "Hulp",
-      "contact": "Contact"
+      "contact": "Contact",
+      "applications": "Sollicitaties"
     },
     "footer": {
       "text": "<p>Een snelle en veilige winkel voor spelers.</p>",
@@ -224,7 +368,7 @@
     },
     "hero": {
       "heading": "Welkom op onze server",
-      "subheading": "Rangen, kisten en meer, <strong>direct</strong> geleverd.",
+      "subheading": "Rangen, cosmetica en meer, <strong>direct</strong> geleverd.",
       "shop_button": "Naar de winkel",
       "join_server": "Word lid van de server",
       "how_to_join": "Hoe doe ik mee?"
@@ -271,6 +415,11 @@
     },
     "order": {
       "account_label": "Naar mijn account"
+    },
+    "community": {
+      "goals_heading": "Communitydoelen",
+      "donators_heading": "Topdonateurs",
+      "payments_heading": "Recente betalingen"
     }
   },
   "formats": {
@@ -299,5 +448,79 @@
       "failed": "De levering is mislukt. Ons team is op de hoogte gebracht.",
       "refunded": "Terugbetaald"
     }
+  },
+  "sale": {
+    "ends_in": "Eindigt over {{ time }}",
+    "ends_in_days": "Eindigt over {{ days }} d {{ hours }} u",
+    "ended": "Uitverkoop afgelopen",
+    "off": "{{ amount }} korting",
+    "shop_now": "Bekijk de aanbieding"
+  },
+  "community": {
+    "anonymous": "Anoniem",
+    "goal_reached": "Doel bereikt!",
+    "goal_monthly": "Maanddoel",
+    "goal_progress": "{{ progress }} van {{ target }}",
+    "goal_percent": "{{ percent }}% voltooid",
+    "goal_ends": "Eindigt op",
+    "goals_empty": "Er zijn op dit moment geen actieve doelen.",
+    "donators_empty": "Nog geen topdonateurs.",
+    "payments_empty": "Nog geen recente betalingen.",
+    "just_now": "zojuist",
+    "minutes_ago": "{{ count }} min geleden",
+    "hours_ago": "{{ count }} u geleden",
+    "days_ago": "{{ count }} d geleden"
+  },
+  "support": {
+    "title": "Support",
+    "lead": "Je supporttickets in deze winkel.",
+    "new": "Nieuw ticket",
+    "login": "Log in om je supporttickets te zien.",
+    "empty": "Je hebt nog geen supportticket geopend.",
+    "new_title": "Supportticket openen",
+    "no_categories": "Supporttickets zijn in deze winkel nog niet beschikbaar.",
+    "subject": "Onderwerp",
+    "category": "Categorie",
+    "message": "Bericht",
+    "attachments": "Bijlagen",
+    "attachments_hint": "PNG, JPG, WEBP of PDF, elk tot 10 MB, maximaal 5 bestanden.",
+    "create_submit": "Ticket versturen",
+    "reply_title": "Reageren",
+    "reply_submit": "Reactie versturen",
+    "close": "Ticket sluiten",
+    "reopen": "Ticket heropenen",
+    "closed_note": "Dit ticket is gesloten. Heropen het als je nog hulp nodig hebt.",
+    "system": "Automatisch antwoord",
+    "you": "Jij",
+    "not_found": "Dit ticket is niet gevonden.",
+    "status": {
+      "open": "Open",
+      "replied": "Beantwoord",
+      "in_progress": "In behandeling",
+      "closed": "Gesloten"
+    },
+    "errors": {
+      "file_type": "Alleen PNG-, JPG-, WEBP- en PDF-bestanden kunnen worden bijgevoegd.",
+      "file_size": "Elk bestand mag maximaal 10 MB zijn.",
+      "too_many": "Je kunt maximaal 5 bestanden bijvoegen.",
+      "upload_failed": "Een bestand kon niet worden geüpload. Probeer het opnieuw."
+    }
+  },
+  "applications": {
+    "title": "Sollicitaties",
+    "lead": "Solliciteer om het team te versterken. Kies een formulier om te beginnen.",
+    "apply": "Solliciteren",
+    "empty": "Er staan nu geen sollicitaties open.",
+    "mine": "Je sollicitaties",
+    "team_note": "Notitie van het team",
+    "status": {
+      "pending": "In behandeling",
+      "approved": "Goedgekeurd",
+      "rejected": "Afgewezen"
+    },
+    "login": "Log in om te solliciteren",
+    "submit": "Sollicitatie versturen",
+    "sent": "Je sollicitatie is verstuurd.",
+    "not_found": "Dit sollicitatieformulier is niet gevonden."
   }
 }

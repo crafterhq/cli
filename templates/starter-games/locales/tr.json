@@ -56,12 +56,24 @@
       "connect": "Microsoft hesabını bağla",
       "connect_hint": "Site kullanıcı adın Minecraft adınla aynı olmalı.",
       "unlink": "Bağlantıyı kaldır"
+    },
+    "server_status": {
+      "online": "Çevrimiçi",
+      "offline": "Çevrimdışı",
+      "stale": "Son bilinen durum",
+      "checking": "Durum kontrol ediliyor…",
+      "players": "Oyuncular",
+      "map": "Harita",
+      "version": "Sürüm",
+      "join": "Katıl",
+      "copy_address": "Adresi kopyala",
+      "offline_hint": "Bu sunucu şu anda çevrimdışı."
     }
   },
   "content": {
     "games": {
       "hero_heading": "Senin sunucun, senin topluluğun",
-      "hero_subheading": "Rütbeler, kozmetikler ve kasalar ödeme anında oyunda teslim edilir.",
+      "hero_subheading": "Rütbeler, kozmetikler ve ayrıcalıklar ödeme anında oyunda teslim edilir.",
       "vote_button": "Bize oy ver",
       "servers_heading": "Sunucularımız",
       "ranks_heading": "Rütbeler",
@@ -82,7 +94,8 @@
       "open_chest": "Sandığımı aç",
       "vote": "Oy ver",
       "punishments": "Cezalar",
-      "chest": "Sandık"
+      "chest": "Sandık",
+      "server_status_heading": "Sunucu durumu"
     }
   }
 }

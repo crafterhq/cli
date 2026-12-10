@@ -56,12 +56,24 @@
       "connect": "Microsoft-account koppelen",
       "connect_hint": "Je gebruikersnaam op de site moet overeenkomen met je Minecraft-naam.",
       "unlink": "Ontkoppelen"
+    },
+    "server_status": {
+      "online": "Online",
+      "offline": "Offline",
+      "stale": "Laatst bekende status",
+      "checking": "Status controleren…",
+      "players": "Spelers",
+      "map": "Kaart",
+      "version": "Versie",
+      "join": "Deelnemen",
+      "copy_address": "Adres kopiëren",
+      "offline_hint": "Deze server is op dit moment offline."
     }
   },
   "content": {
     "games": {
       "hero_heading": "Jouw server, jouw community",
-      "hero_subheading": "Ranks, cosmetica en kratten worden direct na betaling in het spel geleverd.",
+      "hero_subheading": "Ranks, cosmetica en voordelen worden direct na betaling in het spel geleverd.",
       "vote_button": "Stem op ons",
       "servers_heading": "Onze servers",
       "ranks_heading": "Ranks",
@@ -82,7 +94,8 @@
       "open_chest": "Mijn kist openen",
       "vote": "Stemmen",
       "punishments": "Straffen",
-      "chest": "Kist"
+      "chest": "Kist",
+      "server_status_heading": "Serverstatus"
     }
   }
 }

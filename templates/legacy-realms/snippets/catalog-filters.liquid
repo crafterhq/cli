@@ -1,0 +1,44 @@
+<form id="store-filter-form" class="realm-card p-5 border-white/15 space-y-5">
+  <div class="flex items-center justify-between pb-3.5 border-b border-white/10">
+    <div class="flex items-center gap-2 text-xs font-mono font-bold text-white uppercase">
+      <i class="fa-solid fa-sliders text-indigo-400"></i>
+      <span>Süzgeç</span>
+    </div>
+    <button type="reset" class="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-500 hover:text-white transition-colors">
+      Temizle
+    </button>
+  </div>
+
+  <label class="relative block">
+    <span class="sr-only">Ürün ara</span>
+    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-[11px] text-gray-500 pointer-events-none"></i>
+    <input
+      id="store-search"
+      name="q"
+      type="search"
+      placeholder="Ürün ara"
+      class="w-full rounded-xl bg-white/5 border border-white/10 pl-9 pr-3.5 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-indigo-500"
+    >
+  </label>
+
+  <div id="store-type-row" class="hidden"></div>
+
+  <div class="grid grid-cols-2 gap-2">
+    <label class="block">
+      <span class="block text-[10px] font-mono font-bold uppercase tracking-wider text-gray-500 mb-1.5">En az</span>
+      <input name="priceMin" type="number" min="0" placeholder="0" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2.5 text-xs font-mono text-white placeholder-gray-600 focus:outline-none focus:border-indigo-500">
+    </label>
+    <label class="block">
+      <span class="block text-[10px] font-mono font-bold uppercase tracking-wider text-gray-500 mb-1.5">En çok</span>
+      <input name="priceMax" type="number" min="0" placeholder="—" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2.5 text-xs font-mono text-white placeholder-gray-600 focus:outline-none focus:border-indigo-500">
+    </label>
+  </div>
+
+  <label class="flex items-center justify-between gap-3 rounded-xl bg-white/[0.03] border border-white/10 px-3 py-2.5 cursor-pointer">
+    <span class="text-xs font-mono font-bold text-gray-300">Yalnızca stokta olanlar</span>
+    <input name="available" type="checkbox" class="peer sr-only">
+    <span class="relative h-5 w-9 shrink-0 rounded-full bg-white/10 transition-colors peer-checked:bg-indigo-600 after:absolute after:left-0.5 after:top-0.5 after:h-4 after:w-4 after:rounded-full after:bg-white after:transition-transform peer-checked:after:translate-x-4"></span>
+  </label>
+
+  <div data-filter-groups class="space-y-4 empty:hidden"></div>
+</form>

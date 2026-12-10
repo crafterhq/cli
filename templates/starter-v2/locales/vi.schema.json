@@ -539,6 +539,10 @@
         }
       }
     },
+    "main-legal": {
+      "name": "Trang pháp lý",
+      "settings": {}
+    },
     "main-help": {
       "name": "Trung tâm trợ giúp",
       "settings": {
@@ -654,6 +658,9 @@
               "label": "Văn bản"
             }
           }
+        },
+        "facts": {
+          "name": "Chi tiết sản phẩm"
         }
       }
     },
@@ -668,6 +675,9 @@
         },
         "show_wall": {
           "label": "Tường hồ sơ"
+        },
+        "show_redeem": {
+          "label": "Hiển thị biểu mẫu đổi mã"
         }
       }
     },
@@ -861,7 +871,138 @@
     "shared": {
       "muted_background": {
         "label": "Nền tô màu"
+      },
+      "show_amounts": {
+        "label": "Hiển thị số tiền",
+        "info": "Chỉ hiển thị khi cửa hàng chia sẻ số tiền trong cài đặt cộng đồng."
+      },
+      "hide_empty": {
+        "label": "Ẩn phần này khi không có gì để hiển thị"
+      },
+      "list_limit": {
+        "label": "Số mục",
+        "info": "Cửa hàng quyết định số mục được chia sẻ (tối đa 20); có thể hiển thị ít hơn."
       }
+    },
+    "main-account-orders": {
+      "name": "Lịch sử đơn hàng"
+    },
+    "main-account-order": {
+      "name": "Chi tiết đơn hàng"
+    },
+    "sale-countdown": {
+      "name": "Đếm ngược giảm giá",
+      "settings": {
+        "heading": {
+          "label": "Tiêu đề"
+        },
+        "show_discount": {
+          "label": "Hiển thị mức giảm"
+        },
+        "store_wide_only": {
+          "label": "Chỉ đợt giảm giá toàn cửa hàng",
+          "info": "Bỏ qua giảm giá theo danh mục và sản phẩm"
+        },
+        "link": {
+          "label": "Liên kết"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Đếm ngược giảm giá"
+        }
+      }
+    },
+    "community-goal": {
+      "name": "Mục tiêu cộng đồng",
+      "settings": {
+        "heading": {
+          "label": "Tiêu đề"
+        },
+        "goal_id": {
+          "label": "ID mục tiêu",
+          "info": "Dán ID mục tiêu từ Mục tiêu cộng đồng trong bảng quản trị cửa hàng. Để trống để hiển thị tất cả mục tiêu đang diễn ra."
+        },
+        "limit": {
+          "label": "Số mục tiêu tối đa"
+        },
+        "show_description": {
+          "label": "Hiển thị mô tả"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Mục tiêu cộng đồng"
+        }
+      }
+    },
+    "top-donators": {
+      "name": "Người ủng hộ hàng đầu",
+      "settings": {
+        "heading": {
+          "label": "Tiêu đề"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Người ủng hộ hàng đầu"
+        }
+      }
+    },
+    "recent-payments": {
+      "name": "Thanh toán gần đây",
+      "settings": {
+        "heading": {
+          "label": "Tiêu đề"
+        },
+        "show_items": {
+          "label": "Hiển thị vật phẩm đã mua"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Thanh toán gần đây"
+        }
+      }
+    },
+    "apps": {
+      "name": "Ứng dụng",
+      "settings": {
+        "narrow": {
+          "label": "Cột hẹp"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Khối ứng dụng"
+        }
+      }
+    },
+    "main-support": {
+      "name": "Yêu cầu hỗ trợ"
+    },
+    "main-support-new": {
+      "name": "Yêu cầu hỗ trợ mới"
+    },
+    "main-support-ticket": {
+      "name": "Yêu cầu hỗ trợ"
+    },
+    "main-applications": {
+      "name": "Đơn ứng tuyển",
+      "settings": {
+        "heading": {
+          "label": "Tiêu đề"
+        },
+        "show_mine": {
+          "label": "Hiển thị đơn của tôi"
+        }
+      }
+    },
+    "main-application": {
+      "name": "Biểu mẫu ứng tuyển"
+    },
+    "main-forum-new": {
+      "name": "Diễn đàn: chủ đề mới"
     }
   },
   "settings_schema": {

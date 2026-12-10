@@ -539,6 +539,10 @@
         }
       }
     },
+    "main-legal": {
+      "name": "Page juridique",
+      "settings": {}
+    },
     "main-help": {
       "name": "Centre d’aide",
       "settings": {
@@ -654,6 +658,9 @@
               "label": "Texte"
             }
           }
+        },
+        "facts": {
+          "name": "Détails du produit"
         }
       }
     },
@@ -668,6 +675,9 @@
         },
         "show_wall": {
           "label": "Mur du profil"
+        },
+        "show_redeem": {
+          "label": "Afficher le formulaire d'utilisation de code"
         }
       }
     },
@@ -861,7 +871,138 @@
     "shared": {
       "muted_background": {
         "label": "Fond teinté"
+      },
+      "show_amounts": {
+        "label": "Afficher les montants",
+        "info": "Affichés uniquement si la boutique partage les montants dans ses paramètres de communauté."
+      },
+      "hide_empty": {
+        "label": "Masquer la section lorsqu'il n'y a rien à afficher"
+      },
+      "list_limit": {
+        "label": "Nombre d'entrées",
+        "info": "La boutique définit combien d'entrées elle partage (jusqu'à 20) ; moins peuvent être affichées."
       }
+    },
+    "main-account-orders": {
+      "name": "Historique des commandes"
+    },
+    "main-account-order": {
+      "name": "Détails de la commande"
+    },
+    "sale-countdown": {
+      "name": "Compte à rebours de la promotion",
+      "settings": {
+        "heading": {
+          "label": "Titre"
+        },
+        "show_discount": {
+          "label": "Afficher la réduction"
+        },
+        "store_wide_only": {
+          "label": "Promotions sur toute la boutique uniquement",
+          "info": "Les promotions de catégories et de produits sont ignorées"
+        },
+        "link": {
+          "label": "Lien"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Compte à rebours de la promotion"
+        }
+      }
+    },
+    "community-goal": {
+      "name": "Objectif de la communauté",
+      "settings": {
+        "heading": {
+          "label": "Titre"
+        },
+        "goal_id": {
+          "label": "ID de l'objectif",
+          "info": "Collez l'ID d'un objectif depuis Objectifs de la communauté dans le panneau de la boutique. Laissez vide pour afficher tous les objectifs actifs."
+        },
+        "limit": {
+          "label": "Nombre maximal d'objectifs"
+        },
+        "show_description": {
+          "label": "Afficher la description"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Objectif de la communauté"
+        }
+      }
+    },
+    "top-donators": {
+      "name": "Meilleurs donateurs",
+      "settings": {
+        "heading": {
+          "label": "Titre"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Meilleurs donateurs"
+        }
+      }
+    },
+    "recent-payments": {
+      "name": "Paiements récents",
+      "settings": {
+        "heading": {
+          "label": "Titre"
+        },
+        "show_items": {
+          "label": "Afficher les articles achetés"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Paiements récents"
+        }
+      }
+    },
+    "apps": {
+      "name": "Applications",
+      "settings": {
+        "narrow": {
+          "label": "Colonne étroite"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Blocs d’applications"
+        }
+      }
+    },
+    "main-support": {
+      "name": "Tickets de support"
+    },
+    "main-support-new": {
+      "name": "Nouveau ticket de support"
+    },
+    "main-support-ticket": {
+      "name": "Ticket de support"
+    },
+    "main-applications": {
+      "name": "Candidatures",
+      "settings": {
+        "heading": {
+          "label": "Titre"
+        },
+        "show_mine": {
+          "label": "Afficher mes candidatures"
+        }
+      }
+    },
+    "main-application": {
+      "name": "Formulaire de candidature"
+    },
+    "main-forum-new": {
+      "name": "Forum : nouveau sujet"
     }
   },
   "settings_schema": {

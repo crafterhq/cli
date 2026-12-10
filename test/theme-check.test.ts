@@ -28,6 +28,19 @@ describe('theme check', () => {
         expect(result.offenses.filter((o) => o.severity !== 'info')).toEqual([]);
     });
 
+    it('accepts "@app" app blocks (#410, #679) and reports a duplicate placeholder', async () => {
+        const root = await starterCopy();
+        // The starter's product, page and apps sections accept app blocks
+        const apps = await fs.readFile(path.join(root, 'sections/apps.liquid'), 'utf8');
+        expect(apps).toContain('{ "type": "@app" }');
+        expect(codes(await runThemeCheck(root))).toEqual([]);
+        await fs.writeFile(
+            path.join(root, 'sections/apps.liquid'),
+            apps.replace('"blocks": [{ "type": "@app" }]', '"blocks": [{ "type": "@app" }, { "type": "@app" }]')
+        );
+        expect(codes(await runThemeCheck(root))).toContain('sections/apps.liquid:schema_block_duplicate');
+    });
+
     it('info note (not a warning) when the order-complete template is missing; none with the template or on v1 (#465)', async () => {
         const root = await starterCopy();
         // The starter ships an order-complete template; remove it to check the missing-template note

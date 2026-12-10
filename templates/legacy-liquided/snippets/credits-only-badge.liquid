@@ -1,0 +1,8 @@
+{%- comment -%}
+  Crate badge (Azure #949, #994): shown on random-reward products (crates; `product.random_reward`), which are sold by
+  card and with store credits. File name kept for compatibility. Small pill that inherits the surrounding text colour, so it fits the theme without design changes.
+  Usage: {% render 'credits-only-badge', product: product %}
+{%- endcomment -%}
+{%- if product.random_reward or product.isRandomReward -%}
+<span class="crafter-credits-only-badge" style="display:inline-block;margin:4px 0;padding:2px 9px;border-radius:999px;border:1px solid currentColor;font-size:11px;font-weight:700;line-height:1.5;letter-spacing:.02em;opacity:.85;white-space:nowrap">Sandık: ödüller oyun içi eşyadır, nakde çevrilmez · 18+</span>
+{%- endif -%}

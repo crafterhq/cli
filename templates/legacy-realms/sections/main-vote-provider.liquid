@@ -1,0 +1,226 @@
+<!-- REALMS THEME: OY VERME PLATFORM DETAY (2-CONTAINER MİMARİSİ) -->
+<div class="max-w-[1360px] mx-auto px-4 sm:px-6 pt-6 pb-24 space-y-8 font-sans">
+  
+  <!-- Breadcrumb -->
+  <div class="flex items-center gap-2 text-xs font-mono font-bold text-gray-400 bg-white/[0.03] py-2 px-4 rounded-full w-fit border border-white/10 backdrop-blur-md">
+    <a href="/" class="hover:text-white transition-colors flex items-center gap-1.5">
+      <i class="fa-solid fa-house text-primary"></i>
+      <span>Ana Sayfa</span>
+    </a>
+    <i class="fa-solid fa-chevron-right text-[9px] text-gray-600"></i>
+    <a href="/vote" class="hover:text-white transition-colors">Oy Ver</a>
+    <i class="fa-solid fa-chevron-right text-[9px] text-gray-600"></i>
+    <span class="text-white capitalize">
+      {% if provider.type == 'serversmc' %}ServersMC{% else %}{{ provider.type }}{% endif %}
+    </span>
+  </div>
+
+  <!-- Header Banner -->
+  <div class="relative w-full rounded-3xl overflow-hidden border border-white/10 p-8 sm:p-10 bg-gradient-to-r from-[#0d1322] via-[#101830] to-[#0a0f1d] shadow-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+    <div class="relative z-10 flex items-center gap-5">
+      <div class="w-16 h-16 rounded-2xl bg-primary/15 border border-primary/30 text-primary flex items-center justify-center text-2xl shrink-0 p-2">
+        {% if provider.logo %}
+          <img src="{{ provider.logo }}" alt="{{ provider.type }}" class="w-full h-full object-contain">
+        {% elsif provider.type == 'serversmc' %}
+          <img src="/images/vote-providers/smc.webp" alt="ServersMC" class="w-full h-full object-contain">
+        {% else %}
+          <i class="fa-solid fa-check-to-slot"></i>
+        {% endif %}
+      </div>
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/25 text-cyan-400 text-xs font-mono font-bold uppercase tracking-wider mb-2">
+          Oy Verme Platformu
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-black text-white font-heading tracking-wide uppercase">
+          {% if provider.type == 'serversmc' %}ServersMC{% else %}{{ provider.type }}{% endif %}
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-300 font-medium leading-relaxed mt-1">
+          Bu platform üzerinden oy vererek sunucumuzun sıralamasını yükseltin ve ödülleri toplayın.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2-CONTAINER GRID (Sol: 8 Kolon / Sağ: 4 Kolon) -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    
+    <!-- SOL TARAF: OY VERME KARTI (8 COLS) -->
+    <div class="lg:col-span-8">
+      <div class="realm-card p-6 sm:p-10 border-white/10 relative overflow-hidden">
+        
+        <div id="vote-status-container"></div>
+
+        <!-- Success Message -->
+        <div
+          id="vote-success"
+          class="hidden mb-6 p-5 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-start gap-4 font-mono text-xs"
+        >
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-lg shrink-0">
+            <i class="fa-solid fa-circle-check"></i>
+          </div>
+          <div>
+            <h4 class="text-sm font-black text-emerald-300 uppercase tracking-wide mb-1">Oy Gönderildi!</h4>
+            <p id="vote-success-text" class="text-emerald-400 font-medium leading-relaxed">
+              Oyunuz başarıyla kaydedildi. Bizi desteklediğiniz için teşekkür ederiz!
+            </p>
+          </div>
+        </div>
+
+        <!-- Error Message -->
+        <div
+          id="vote-error"
+          class="hidden mb-6 p-5 rounded-2xl bg-rose-500/10 border border-rose-500/20 flex items-start gap-4 font-mono text-xs"
+        >
+          <div class="w-10 h-10 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center text-lg shrink-0">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+          </div>
+          <div>
+            <h4 class="text-sm font-black text-rose-300 uppercase tracking-wide mb-1">Gönderim Başarısız</h4>
+            <p id="vote-error-text" class="text-rose-400 font-medium leading-relaxed">Oy gönderilirken bir hata oluştu.</p>
+          </div>
+        </div>
+
+        <div class="space-y-4 pt-2">
+          <button
+            id="btn-submit-vote"
+            class="w-full px-8 py-4.5 bg-primary hover:brightness-110 text-white font-mono font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-lg shadow-primary/20 flex items-center justify-center gap-2.5 cursor-pointer"
+          >
+            <i class="fa-solid fa-check-to-slot text-sm"></i>
+            <span>Oy Ver & Ödülü Al</span>
+          </button>
+
+          <a
+            href="/vote"
+            class="w-full flex items-center justify-center px-8 py-3.5 bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white font-mono font-bold text-xs rounded-xl border border-white/10 transition-all"
+          >
+            &larr; Diğer Platformlara Dön
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SAĞ TARAF: BİLGİLENDİRME (4 COLS - STICKY) -->
+    <aside class="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
+      <div class="realm-card p-6 border-white/15 space-y-3.5">
+        <div class="flex items-center gap-3 pb-3 border-b border-white/10">
+          <div class="w-10 h-10 rounded-xl bg-primary/15 border border-primary/30 text-primary flex items-center justify-center text-base shrink-0">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <h3 class="text-xs font-mono font-black text-white uppercase tracking-wider">Doğrulama Notu</h3>
+        </div>
+
+        <p class="text-xs font-mono text-slate-300 leading-relaxed">
+          Oy verdikten sonra sistem otomatik olarak platform API'si üzerinden oyunuzu doğrular ve hediyenizi sandığınıza ekler.
+        </p>
+        <p class="text-xs font-mono text-slate-400 leading-relaxed">
+          Oy ödüllerinizi <a href="/chest" class="text-primary hover:underline font-bold">/chest</a> sayfasından kontrol edebilirsiniz.
+        </p>
+      </div>
+    </aside>
+
+  </div>
+
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const btnSubmit = document.getElementById('btn-submit-vote');
+    const boxSuccess = document.getElementById('vote-success');
+    const boxError = document.getElementById('vote-error');
+    const textSuccess = document.getElementById('vote-success-text');
+    const textError = document.getElementById('vote-error-text');
+    const statusContainer = document.getElementById('vote-status-container');
+    const providerId = '{{ provider.id | default: provider._id }}';
+
+    let canVote = true;
+
+    {% if customer.nextVoteAt %}
+      const nextVote = new Date('{{ customer.nextVoteAt }}');
+      if (nextVote > new Date()) {
+        canVote = false;
+        
+        statusContainer.innerHTML = `
+          <div class="mb-6 bg-amber-500/10 border border-amber-500/20 rounded-2xl p-4 flex items-center gap-3 font-mono text-xs">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-base shrink-0">
+              <i class="fa-regular fa-clock"></i>
+            </div>
+            <div>
+              <div class="text-amber-400 font-bold uppercase text-[10px]">Bekleme Süresindesiniz</div>
+              <div class="text-slate-300 font-medium mt-0.5">Sonraki oy: ${nextVote.toLocaleString('tr-TR')}</div>
+            </div>
+          </div>
+        `;
+
+        if (btnSubmit) {
+          btnSubmit.disabled = true;
+          btnSubmit.classList.remove('bg-primary', 'hover:brightness-110');
+          btnSubmit.classList.add('bg-white/5', 'text-slate-500', 'cursor-not-allowed', 'border', 'border-white/10');
+          btnSubmit.innerHTML = `
+            <i class="fa-regular fa-clock text-xs"></i>
+            <span>Şu An Oy Veremezsiniz</span>
+          `;
+        }
+      } else {
+        statusContainer.innerHTML = `
+          <div class="mb-6 bg-emerald-500/10 border border-emerald-500/20 rounded-2xl p-4 flex items-center gap-3 font-mono text-xs text-emerald-400">
+            <i class="fa-solid fa-circle-check text-base"></i>
+            <span class="font-bold">Şimdi Oy Verebilirsiniz</span>
+          </div>
+        `;
+      }
+    {% else %}
+      statusContainer.innerHTML = `
+        <div class="mb-6 bg-emerald-500/10 border border-emerald-500/20 rounded-2xl p-4 flex items-center gap-3 font-mono text-xs text-emerald-400">
+          <i class="fa-solid fa-circle-check text-base"></i>
+          <span class="font-bold">Şimdi Oy Verebilirsiniz</span>
+        </div>
+      `;
+    {% endif %}
+
+    btnSubmit?.addEventListener('click', async () => {
+      if (!canVote) return;
+
+      boxError?.classList.add('hidden');
+      boxSuccess?.classList.add('hidden');
+      
+      btnSubmit.disabled = true;
+      btnSubmit.innerHTML = `
+        <i class="fa-solid fa-spinner fa-spin text-xs"></i>
+        <span>İşleniyor...</span>
+      `;
+
+      try {
+        await window.crafter.vote.vote(providerId);
+        boxSuccess?.classList.remove('hidden');
+        if (textSuccess) textSuccess.innerText = 'Oylamanız kaydedildi!';
+        setTimeout(() => { window.location.reload(); }, 2000);
+        if (false) { // legacy path fallback placeholder
+        } else {
+          boxError?.classList.remove('hidden');
+          if (textError) textError.innerText = data.message || data.error || 'Oy gönderilirken bir hata oluştu.';
+          
+          btnSubmit.disabled = false;
+          btnSubmit.innerHTML = `
+            <i class="fa-solid fa-arrow-rotate-right text-xs"></i>
+            <span>Tekrar Dene</span>
+          `;
+        }
+      } catch (err) {
+        boxError?.classList.remove('hidden');
+        if (textError) textError.innerText = 'Sunucuyla bağlantı kurulamadı.';
+        btnSubmit.disabled = false;
+        btnSubmit.innerHTML = `
+          <i class="fa-solid fa-arrow-rotate-right text-xs"></i>
+          <span>Tekrar Dene</span>
+        `;
+      }
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "vote / provider"
+}
+{% endschema %}

@@ -1,0 +1,564 @@
+<!-- REALMS THEME: HEDİYE SİSTEMİ (2-CONTAINER MİMARİSİ) -->
+<div class="max-w-[1360px] mx-auto px-4 sm:px-6 pt-6 pb-24 space-y-8 font-sans">
+  
+  <!-- Breadcrumb -->
+  <div class="flex items-center gap-2 text-xs font-mono font-bold text-gray-400 bg-white/[0.03] py-2 px-4 rounded-full w-fit border border-white/10 backdrop-blur-md">
+    <a href="/" class="hover:text-white transition-colors flex items-center gap-1.5">
+      <i class="fa-solid fa-house text-primary"></i>
+      <span>Ana Sayfa</span>
+    </a>
+    <i class="fa-solid fa-chevron-right text-[9px] text-gray-600"></i>
+    <span class="text-white">Hediye Gönder</span>
+  </div>
+
+  {% if customer %}
+    <!-- Header Banner & Balance -->
+    <div class="relative w-full rounded-3xl overflow-hidden border border-white/10 p-8 sm:p-10 bg-gradient-to-r from-[#0d1322] via-[#101830] to-[#0a0f1d] shadow-2xl flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div class="relative z-10 max-w-xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/25 text-cyan-400 text-xs font-mono font-bold uppercase tracking-wider mb-2">
+          <i class="fa-solid fa-gift text-xs"></i>
+          <span>Oyuncular Arası Transfer</span>
+        </div>
+        <h1 class="text-2xl sm:text-4xl font-black text-white font-heading tracking-wide uppercase">
+          Hediye Gönder
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-300 font-medium leading-relaxed mt-1">
+          Arkadaşlarınıza oyun içi eşya veya kredi bakiyesi hediye edin. Transfer anında gerçekleşir.
+        </p>
+      </div>
+
+      <div class="relative z-10 flex items-center gap-4 px-6 py-4 rounded-2xl realm-card border-white/15">
+        <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center text-xl shrink-0">
+          <i class="fa-solid fa-wallet"></i>
+        </div>
+        <div>
+          <div class="text-[11px] font-mono uppercase text-slate-400 font-bold">Mevcut Bakiye</div>
+          <div class="text-xl font-black text-white font-mono">
+            {{ customer.balance | default: 0 | round: 2 }} {{ store.currency | default: 'TRY' }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bildirim Konteyneri -->
+    <div
+      id="notification-container"
+      class="hidden p-4 rounded-2xl font-mono text-xs font-bold flex items-center gap-3 border transition-all"
+    >
+      <i id="notification-icon" class="fa-solid fa-circle-exclamation text-base shrink-0"></i>
+      <span id="notification-message"></span>
+    </div>
+
+    <form id="gift-form">
+      <!-- 2-CONTAINER GRID (Sol: 8 Kolon / Sağ: 4 Kolon) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- SOL TARAF: HEDİYE TÜRÜ VE DETAYLARI (8 COLS) -->
+        <div class="lg:col-span-8 space-y-6">
+          
+          <!-- Hediye Türü Seçici -->
+          <div class="realm-card p-6 sm:p-8 border-white/10">
+            <h3 class="text-xs font-mono uppercase tracking-wider font-extrabold text-white mb-4 flex items-center gap-2">
+              <i class="fa-solid fa-layer-group text-primary"></i>
+              <span>1. Hediye Türünü Belirleyin</span>
+            </h3>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <button
+                type="button"
+                id="btn-type-balance"
+                class="gift-type-btn relative p-5 rounded-2xl border-2 transition-all duration-300 text-left group overflow-hidden border-primary bg-primary/10 shadow-lg shadow-primary/10 cursor-pointer"
+                data-type="balance"
+              >
+                <div class="relative z-10 flex items-center gap-4">
+                  <div class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center text-xl shrink-0 group-hover:scale-105 transition-transform">
+                    <i class="fa-solid fa-coins"></i>
+                  </div>
+                  <div>
+                    <div class="font-extrabold text-base text-white">Kredi Gönder</div>
+                    <div class="text-xs text-slate-400 font-mono mt-0.5">Bakiyenden istediğin miktarı aktar</div>
+                  </div>
+                </div>
+                <div class="type-check absolute top-4 right-4 text-primary">
+                  <i class="fa-solid fa-circle-check text-lg"></i>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                id="btn-type-item"
+                class="gift-type-btn relative p-5 rounded-2xl border-2 transition-all duration-300 text-left group overflow-hidden border-white/10 hover:border-primary/40 bg-white/[0.02] cursor-pointer"
+                data-type="item"
+              >
+                <div class="relative z-10 flex items-center gap-4">
+                  <div class="w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center text-xl shrink-0 group-hover:scale-105 transition-transform">
+                    <i class="fa-solid fa-box-open"></i>
+                  </div>
+                  <div>
+                    <div class="font-extrabold text-base text-white">Eşya Gönder</div>
+                    <div class="text-xs text-slate-400 font-mono mt-0.5">Sandığındaki eşyalardan hediye et</div>
+                  </div>
+                </div>
+                <div class="type-check absolute top-4 right-4 text-primary hidden">
+                  <i class="fa-solid fa-circle-check text-lg"></i>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Hediye Detayı (Kredi) -->
+          <div
+            id="panel-balance"
+            class="realm-card p-6 sm:p-8 border-white/10 transition-opacity duration-300"
+          >
+            <h3 class="text-xs font-mono uppercase tracking-wider font-extrabold text-white mb-4 flex items-center gap-2">
+              <i class="fa-solid fa-money-bill-wave text-emerald-400"></i>
+              <span>2. Gönderilecek Tutar</span>
+            </h3>
+
+            <div class="relative">
+              <div class="absolute inset-y-0 left-0 pl-5 flex items-center pointer-events-none text-slate-400 font-mono font-bold text-sm">
+                {{ store.currency | default: 'TRY' }}
+              </div>
+              <input
+                type="number"
+                id="amount-input"
+                min="1"
+                step="1"
+                placeholder="0.00"
+                class="w-full pl-20 pr-6 py-4 text-xl font-black bg-white/[0.04] border border-white/10 rounded-2xl focus:outline-none focus:border-primary/60 focus:ring-1 focus:ring-primary/60 transition-all text-white font-mono placeholder-slate-600"
+              >
+            </div>
+
+            <!-- Yetersiz Bakiye Uyarısı -->
+            <div
+              id="insufficient-balance-warning"
+              class="hidden mt-4 p-4 rounded-2xl bg-rose-500/10 border border-rose-500/20 flex items-center justify-between gap-4 font-mono text-xs"
+            >
+              <div class="flex items-center gap-3">
+                <i class="fa-solid fa-circle-exclamation text-rose-400 text-base shrink-0"></i>
+                <div class="font-bold text-rose-300">
+                  Yetersiz bakiye. Bu miktarı göndermek için bakiyeniz yetmiyor.
+                </div>
+              </div>
+              <a
+                href="/store"
+                class="text-xs font-bold text-white bg-rose-500 hover:bg-rose-600 py-2 px-3.5 rounded-xl transition-colors shrink-0"
+              >
+                Kredi Satın Al
+              </a>
+            </div>
+          </div>
+
+          <!-- Hediye Detayı (Eşya) -->
+          <div
+            id="panel-item"
+            class="hidden realm-card p-6 sm:p-8 border-white/10 transition-opacity duration-300"
+          >
+            <h3 class="text-xs font-mono uppercase tracking-wider font-extrabold text-white mb-4 flex items-center gap-2">
+              <i class="fa-solid fa-box-open text-amber-400"></i>
+              <span>2. Sandıktan Bir Eşya Seçin</span>
+            </h3>
+
+            {% assign unused_items_count = 0 %}
+            {% for item in customer.chest %}
+              {% unless item.used %}
+                {% assign unused_items_count = unused_items_count | plus: 1 %}
+              {% endunless %}
+            {% endfor %}
+
+            {% if unused_items_count == 0 %}
+              <div class="py-12 text-center bg-white/[0.02] rounded-2xl border border-white/10">
+                <div class="w-14 h-14 bg-white/5 border border-white/10 rounded-2xl flex items-center justify-center text-slate-400 text-2xl mx-auto mb-3">
+                  <i class="fa-solid fa-inbox"></i>
+                </div>
+                <p class="text-slate-400 font-mono text-xs">Sandığınızda transfer edilebilir eşya bulunmuyor.</p>
+                <a href="/store" class="text-primary text-xs font-mono font-bold hover:underline mt-2 inline-block">Mağazaya Git &rarr;</a>
+              </div>
+            {% else %}
+              <div
+                class="grid grid-cols-2 md:grid-cols-3 gap-4 max-h-[380px] overflow-y-auto pr-2 custom-scrollbar"
+                id="chest-items-grid"
+              >
+                {% for item in customer.chest %}
+                  {% unless item.used %}
+                    <button
+                      type="button"
+                      class="chest-item-btn relative p-4 rounded-2xl border transition-all text-center flex flex-col items-center gap-3 border-white/10 hover:border-primary/50 hover:bg-white/[0.04] bg-white/[0.02] cursor-pointer"
+                      data-item-id="{{ item.id }}"
+                    >
+                      <div class="item-check absolute top-2 right-2 w-5 h-5 bg-primary text-white rounded-full flex items-center justify-center text-[10px] shadow-sm hidden">
+                        <i class="fa-solid fa-check"></i>
+                      </div>
+                      <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-gift"></i>
+                      </div>
+                      <div class="font-extrabold text-xs text-white line-clamp-2">{{ item.product.name }}</div>
+                    </button>
+                  {% endunless %}
+                {% endfor %}
+              </div>
+            {% endif %}
+          </div>
+
+        </div>
+
+        <!-- SAĞ TARAF: ALICI SEÇİMİ VE GÖNDERİM (4 COLS - STICKY) -->
+        <div class="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
+          
+          <div class="realm-card p-6 border-white/15">
+            <h3 class="text-xs font-mono uppercase tracking-wider font-extrabold text-white mb-4 flex items-center gap-2">
+              <i class="fa-solid fa-user-check text-primary"></i>
+              <span>3. Alıcıyı Belirleyin</span>
+            </h3>
+
+            <div class="space-y-3">
+              <div class="relative">
+                <i id="search-icon-idle" class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <i id="search-icon-loading" class="hidden fa-solid fa-spinner fa-spin text-primary text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input
+                  type="text"
+                  id="search-input"
+                  placeholder="Kullanıcı adını girin..."
+                  class="w-full pl-9 pr-4 py-3 bg-white/[0.04] border border-white/10 rounded-xl text-xs font-mono text-white placeholder-slate-500 focus:outline-none focus:border-primary/60 transition-all font-medium"
+                >
+              </div>
+              <button
+                type="button"
+                id="search-btn"
+                class="w-full py-2.5 bg-white/5 hover:bg-white/10 border border-white/10 text-white font-mono font-bold text-xs rounded-xl transition-colors cursor-pointer"
+              >
+                Kullanıcı Ara
+              </button>
+            </div>
+
+            <!-- Seçilen Kullanıcı Kartı -->
+            <div
+              id="selected-user-card"
+              class="hidden mt-4 p-4 rounded-xl border border-primary/40 bg-primary/10 flex items-center gap-3.5 transition-all"
+            >
+              <div class="w-12 h-12 rounded-xl overflow-hidden bg-gray-900 border border-white/15 shrink-0">
+                <img id="selected-user-avatar" src="" alt="" class="w-full h-full object-cover">
+              </div>
+              <div class="flex-1 min-w-0 font-mono">
+                <h4 id="selected-user-username" class="text-sm font-extrabold text-white truncate"></h4>
+                <p id="selected-user-email" class="text-[10px] text-slate-400 truncate"></p>
+              </div>
+              <button
+                type="button"
+                id="clear-user-btn"
+                class="w-8 h-8 rounded-lg bg-white/5 border border-white/10 text-slate-400 hover:text-rose-400 hover:border-rose-500/30 flex items-center justify-center transition-colors cursor-pointer shrink-0"
+              >
+                <i class="fa-solid fa-xmark text-xs"></i>
+              </button>
+            </div>
+
+            <!-- Gönder Butonu -->
+            <div class="mt-6 pt-5 border-t border-white/10">
+              <button
+                type="submit"
+                id="submit-btn"
+                disabled
+                class="w-full bg-primary hover:brightness-110 text-white font-mono text-xs uppercase tracking-wider font-bold py-3.5 px-6 rounded-xl transition-all shadow-lg shadow-primary/20 flex items-center justify-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+              >
+                <i id="submit-icon-idle" class="fa-solid fa-paper-plane text-xs"></i>
+                <i id="submit-icon-loading" class="hidden fa-solid fa-spinner fa-spin text-xs"></i>
+                <span id="submit-text">Hediyeyi Gönder</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Kurallar & Bilgi -->
+          <div class="realm-card p-5 border-white/15 text-xs font-mono text-slate-400 space-y-2 leading-relaxed">
+            <div class="font-bold text-white uppercase text-[11px] flex items-center gap-2 mb-2">
+              <i class="fa-solid fa-shield-halved text-cyan-400"></i>
+              <span>Transfer Kuralları</span>
+            </div>
+            <p>&bull; Gönderilen hediye alıcının hesabına veya sandığına anında aktarılır.</p>
+            <p>&bull; Tamamlanan hediye transferleri geri alınamaz.</p>
+            <p>&bull; Alıcı adını doğru yazdığınızdan lütfen emin olun.</p>
+          </div>
+
+        </div>
+
+      </div>
+    </form>
+
+    <!-- JS Mantığı -->
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        let currentGiftType = 'balance';
+        let currentSelectedUser = null;
+        let currentSelectedChestItemId = null;
+        const currentUserBalance = {{ customer.balance | default: 0 }};
+        const currentUserId = '{{ customer.id }}';
+
+        const typeBtns = document.querySelectorAll('.gift-type-btn');
+        const panelBalance = document.getElementById('panel-balance');
+        const panelItem = document.getElementById('panel-item');
+        const chestItemBtns = document.querySelectorAll('.chest-item-btn');
+        const amountInput = document.getElementById('amount-input');
+        
+        const searchInput = document.getElementById('search-input');
+        const searchBtn = document.getElementById('search-btn');
+        const iconIdle = document.getElementById('search-icon-idle');
+        const iconLoading = document.getElementById('search-icon-loading');
+        
+        const selectedUserCard = document.getElementById('selected-user-card');
+        const clearUserBtn = document.getElementById('clear-user-btn');
+        
+        const submitBtn = document.getElementById('submit-btn');
+        const submitText = document.getElementById('submit-text');
+        const submitIdle = document.getElementById('submit-icon-idle');
+        const submitLoading = document.getElementById('submit-icon-loading');
+
+        const notifContainer = document.getElementById('notification-container');
+        const notifMessage = document.getElementById('notification-message');
+        const notifIcon = document.getElementById('notification-icon');
+
+        function showNotification(msg, isError = true) {
+          notifContainer.className = 'p-4 rounded-2xl font-mono text-xs font-bold flex items-center gap-3 border transition-all mb-4';
+          notifMessage.textContent = msg;
+          
+          if (isError) {
+            notifContainer.classList.add('bg-rose-500/10', 'text-rose-400', 'border-rose-500/20');
+            notifIcon.className = 'fa-solid fa-circle-exclamation text-rose-400 text-base shrink-0';
+          } else {
+            notifContainer.classList.add('bg-emerald-500/10', 'text-emerald-400', 'border-emerald-500/20');
+            notifIcon.className = 'fa-solid fa-circle-check text-emerald-400 text-base shrink-0';
+          }
+        }
+
+        function updateSubmitButtonState() {
+          let isValid = false;
+          const amt = parseFloat(amountInput?.value) || 0;
+          const warningBox = document.getElementById('insufficient-balance-warning');
+          
+          if (currentGiftType === 'balance') {
+            if (amt > 0 && currentUserBalance < amt) {
+              warningBox?.classList.remove('hidden');
+            } else {
+              warningBox?.classList.add('hidden');
+            }
+          } else {
+            warningBox?.classList.add('hidden');
+          }
+
+          if (currentSelectedUser) {
+            if (currentGiftType === 'balance') {
+              if (amt > 0 && currentUserBalance >= amt) {
+                isValid = true;
+              }
+            } else if (currentGiftType === 'item') {
+              if (currentSelectedChestItemId) {
+                isValid = true;
+              }
+            }
+          }
+          if (submitBtn) submitBtn.disabled = !isValid;
+        }
+
+        typeBtns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            const type = btn.getAttribute('data-type');
+            currentGiftType = type;
+            
+            typeBtns.forEach(b => {
+              b.classList.remove('border-primary', 'bg-primary/10', 'shadow-lg', 'shadow-primary/10');
+              b.classList.add('border-white/10', 'hover:border-primary/40', 'bg-white/[0.02]');
+              b.querySelector('.type-check')?.classList.add('hidden');
+            });
+            
+            btn.classList.add('border-primary', 'bg-primary/10', 'shadow-lg', 'shadow-primary/10');
+            btn.classList.remove('border-white/10', 'hover:border-primary/40', 'bg-white/[0.02]');
+            btn.querySelector('.type-check')?.classList.remove('hidden');
+
+            if (type === 'balance') {
+              panelBalance?.classList.remove('hidden');
+              panelItem?.classList.add('hidden');
+            } else {
+              panelBalance?.classList.add('hidden');
+              panelItem?.classList.remove('hidden');
+            }
+
+            updateSubmitButtonState();
+            notifContainer?.classList.add('hidden');
+          });
+        });
+
+        chestItemBtns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            currentSelectedChestItemId = btn.getAttribute('data-item-id');
+            
+            chestItemBtns.forEach(b => {
+              b.classList.remove('border-primary', 'bg-primary/15');
+              b.classList.add('border-white/10', 'hover:border-primary/50', 'bg-white/[0.02]');
+              b.querySelector('.item-check')?.classList.add('hidden');
+            });
+            
+            btn.classList.add('border-primary', 'bg-primary/15');
+            btn.classList.remove('border-white/10', 'hover:border-primary/50', 'bg-white/[0.02]');
+            btn.querySelector('.item-check')?.classList.remove('hidden');
+
+            updateSubmitButtonState();
+          });
+        });
+
+        amountInput?.addEventListener('input', updateSubmitButtonState);
+
+        async function performSearch() {
+          const query = searchInput?.value.trim();
+          if (!query) {
+            showNotification("Lütfen bir kullanıcı adı girin.");
+            return;
+          }
+
+          iconIdle?.classList.add('hidden');
+          iconLoading?.classList.remove('hidden');
+          if (searchBtn) searchBtn.disabled = true;
+          if (searchInput) searchInput.disabled = true;
+          notifContainer?.classList.add('hidden');
+
+          try {
+            const data = await window.crafter.users.getByUsername(query);
+            const foundUser = data?.data ? data.data : (data?.id ? data : null);
+
+            if (!foundUser) {
+              throw new Error("Kullanıcı bulunamadı.");
+            }
+            
+            if (foundUser.id === currentUserId) {
+              showNotification("Kendinize hediye gönderemezsiniz.");
+              currentSelectedUser = null;
+              selectedUserCard?.classList.add('hidden');
+              return;
+            }
+            
+            currentSelectedUser = foundUser;
+            
+            document.getElementById('selected-user-avatar').src = `https://mc-heads.net/avatar/${foundUser.username}/64`;
+            document.getElementById('selected-user-username').textContent = foundUser.username;
+            document.getElementById('selected-user-email').textContent = foundUser.email || 'E-posta gizli';
+            
+            selectedUserCard?.classList.remove('hidden');
+            if (searchInput) searchInput.value = "";
+            
+          } catch(err) {
+            showNotification("Kullanıcı bulunamadı.");
+            currentSelectedUser = null;
+            selectedUserCard?.classList.add('hidden');
+          } finally {
+            iconIdle?.classList.remove('hidden');
+            iconLoading?.classList.add('hidden');
+            if (searchBtn) searchBtn.disabled = false;
+            if (searchInput) searchInput.disabled = false;
+            updateSubmitButtonState();
+          }
+        }
+
+        searchBtn?.addEventListener('click', performSearch);
+        searchInput?.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            performSearch();
+          }
+        });
+
+        clearUserBtn?.addEventListener('click', () => {
+          currentSelectedUser = null;
+          selectedUserCard?.classList.add('hidden');
+          updateSubmitButtonState();
+        });
+
+        document.getElementById('gift-form')?.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          if (!currentSelectedUser) return;
+
+          if (submitBtn) submitBtn.disabled = true;
+          submitIdle?.classList.add('hidden');
+          submitLoading?.classList.remove('hidden');
+          if (submitText) submitText.textContent = "İşleniyor...";
+          notifContainer?.classList.add('hidden');
+
+          try {
+            if (currentGiftType === 'balance') {
+              const amt = parseFloat(amountInput.value);
+              await window.crafter.users.sendBalance({
+                targetUserId: currentSelectedUser.id,
+                amount: amt
+              });
+              showNotification(`${amt.toFixed(2)} {{ store.currency | default: 'TRY' }} başarıyla ${currentSelectedUser.username} adlı kullanıcıya aktarıldı!`, false);
+              setTimeout(() => window.location.reload(), 2000);
+            } else {
+              await window.crafter.chest.giftItem(currentSelectedUser.id, currentSelectedChestItemId);
+              showNotification(`Eşya başarıyla ${currentSelectedUser.username} kullanıcısının sandığına transfer edildi!`, false);
+              setTimeout(() => window.location.reload(), 2000);
+            }
+          } catch(err) {
+            showNotification(err.message || "Hediye gönderilemedi.");
+            resetSubmitBtn();
+          }
+        });
+
+        function resetSubmitBtn() {
+          submitIdle?.classList.remove('hidden');
+          submitLoading?.classList.add('hidden');
+          if (submitText) submitText.textContent = "Hediyeyi Gönder";
+          updateSubmitButtonState();
+        }
+
+        if (window.crafter) {
+          window.crafter.on('balance:sent', () => {
+            if (amountInput) amountInput.value = '';
+            resetSubmitBtn();
+          });
+          window.crafter.on('chest:item_gifted', (data) => {
+            const btn = document.querySelector(`[data-item-id="${data?.itemId}"]`);
+            if (btn) btn.remove();
+            currentSelectedChestItemId = null;
+            resetSubmitBtn();
+          });
+        }
+      });
+    </script>
+  {% else %}
+    <div class="realm-card p-12 text-center flex flex-col items-center max-w-lg mx-auto border-white/10">
+      <div class="w-16 h-16 rounded-2xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-primary text-2xl mx-auto mb-4">
+        <i class="fa-solid fa-lock"></i>
+      </div>
+      <h2 class="text-2xl font-black text-white font-heading uppercase tracking-wide mb-2">Giriş Yapmalısınız</h2>
+      <p class="text-xs text-slate-400 font-medium mb-6">
+        Arkadaşlarınıza hediye gönderebilmek için öncelikle hesabınıza giriş yapmanız gerekmektedir.
+      </p>
+      <a
+        href="/auth/sign-in?return=/gift"
+        class="px-8 py-3 bg-primary hover:brightness-110 text-white font-mono font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-lg shadow-primary/20"
+      >
+        Giriş Yap / Kayıt Ol
+      </a>
+    </div>
+  {% endif %}
+</div>
+
+<style>
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 4px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 4px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.25);
+  }
+</style>
+
+{% schema %}
+{
+  "name": "gift"
+}
+{% endschema %}

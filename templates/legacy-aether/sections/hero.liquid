@@ -1,0 +1,199 @@
+{% assign server_ip = section.settings.server_ip | default: settings.server_ip | default: '' %}
+{% assign default_logo = 'https://avatars.githubusercontent.com/u/3840546?s=280&v=4' %}
+{% assign brand_logo = settings.logo_light | default: settings.logo_dark | default: default_logo %}
+{% if template == 'index' %}
+  {% assign default_banner = 'https://images.unsplash.com/photo-1627856013091-fed6e4e30025?q=80&w=2070&auto=format&fit=crop' %}
+  {% assign hero_banner = section.settings.banner | default: settings.header.banner | default: default_banner %}
+  <section class="ax-hero" aria-label="{{ shop.name }}">
+    <div class="ax-hero__media" style="background-image: url('{{ hero_banner }}');"></div>
+    <div class="ax-hero__glow" aria-hidden="true"></div>
+    <div class="ax-hero__inner">
+      {% assign logo_anim_on = true %}
+      {% if settings.hero_logo_animation == false or settings.hero_logo_animation == 'false' or settings.hero_logo_animation == 0 or settings.hero_logo_animation == '0' %}
+        {% assign logo_anim_on = false %}
+      {% endif %}
+
+      <div
+        class="ax-hero__logo-wrap{% if logo_anim_on %} is-animating ax-logo-anim--triangle{% endif %}"
+        {% if logo_anim_on %}style="animation: logoTriangle 4.2s ease-in-out infinite !important;"{% endif %}
+      >
+        <img
+          class="ax-hero__logo"
+          src="{{ brand_logo }}"
+          alt="{{ shop.name }}"
+          style="width: {{ section.settings.logo_width | default: settings.hero_logo_width | default: 320 }}px;"
+        >
+      </div>
+      <h1 class="ax-hero__brand ax-rise">
+        {{ section.settings.title | default: settings.header.hero_title | default: shop.name }}
+      </h1>
+      <p class="ax-hero__lead ax-rise-2">
+        {{ section.settings.subtitle | default: settings.header.hero_subtitle | default: "Survival, skyblock ve etkinlikler. IP'yi kopyala, direkt gir." }}
+      </p>
+      <div class="ax-hero__cta ax-rise-2">
+        <a class="ax-btn ax-btn--primary ax-btn--lg" href="{{ section.settings.cta_store_url | default: settings.header.cta_store_url | default: '/store' }}">
+          <i class="fa-solid fa-cart-shopping"></i>
+          {{ section.settings.cta_store_text | default: settings.header.cta_store_text | default: 'Mağazaya Git' }}
+        </a>
+        <button class="ax-btn ax-btn--ghost ax-btn--lg" type="button" onclick="copyIp('{{ server_ip }}')">
+          <i class="fa-regular fa-copy"></i>
+          {{ section.settings.cta_ip_text | default: settings.header.cta_ip_text | default: 'IP Kopyala' }}
+        </button>
+        <a
+          class="ax-btn ax-btn--discord ax-btn--lg discord-invite-link"
+          href="{{ settings.discord_url | default: 'https://discord.com/' }}"
+          target="_blank"
+          rel="noopener"
+          aria-label="Discord"
+        >
+          <i class="fa-brands fa-discord"></i>
+          {{ section.settings.cta_discord_text | default: settings.header.cta_discord_text | default: 'Discord' }}
+        </a>
+      </div>
+      <button type="button" class="ax-hero__status ax-rise-3" onclick="copyIp('{{ server_ip }}')">
+        <span class="ax-live-dot" id="server-status-dot" aria-hidden="true"></span>
+        <span id="server-status-label">Durum yükleniyor</span>
+        <span class="ax-hero__status-sep" aria-hidden="true">·</span>
+        <span id="server-player-count">—</span>
+        <span class="ax-hero__status-sep" aria-hidden="true">·</span>
+        <span id="server-version">—</span>
+        <span class="ax-hero__status-sep" aria-hidden="true">·</span>
+        <span>{{ server_ip }}</span>
+        <span id="server-motd" class="ax-hero__motd"></span>
+      </button>
+      {% assign event_date = section.settings.event_date | default: settings.header.event_date | default: '2026-12-31 20:00' %}
+      {% assign event_title = section.settings.event_title | default: settings.header.event_title | default: 'Sezon açılışı' %}
+      {% unless settings.header.show_event == false %}
+        {% if event_date != blank %}
+          <div class="ax-hero__event" id="ax-event" data-at="{{ event_date }}">
+            <span class="ax-hero__event-title">{{ event_title }}</span>
+            <span class="ax-hero__event-clock" id="ax-event-clock">—</span>
+          </div>
+        {% endif %}
+      {% endunless %}
+    </div>
+    {% assign registered_players = stats.totalUsers | default: statistics.totalUsers | default: settings.home.registered_players %}
+    {% if registered_players == blank %}{% assign registered_players = '—' %}{% endif %}
+
+    {% unless settings.header.show_promo == false %}
+      {% assign promo_list = settings.header.promo_texts %}
+  {% assign promo_use_defaults = false %}
+  {% if section.blocks.size == 0 %}
+    {% if promo_list == blank or promo_list.size == 0 %}{% assign promo_use_defaults = true %}{% endif %}
+  {% endif %}
+  {% assign promo_speed = section.settings.promo_speed | default: settings.header.promo_speed | default: 200 %}
+      {% if promo_speed == blank or promo_speed == 0 %}
+        {% assign promo_speed = 200 %}
+      {% endif %}
+      <div class="ax-marquee" aria-label="Duyurular" style="--ax-promo-speed: {{ promo_speed }}s;">
+        <div class="ax-marquee__track">
+          {% assign loop_count = '1,2,3,4,5,6' | split: ',' %}
+          {% for i in loop_count %}
+            {% if promo_use_defaults %}
+              <div class="ax-marquee__item">
+                <span class="ax-live-dot" style="width:7px;height:7px;"></span>
+                Yeni sezon başladı — hemen gir
+              </div>
+              <div class="ax-marquee__item">
+                <span class="ax-live-dot" style="width:7px;height:7px;"></span>
+                Oy ver, ödül sandığa düşer
+              </div>
+              <div class="ax-marquee__item">
+                <span class="ax-live-dot" style="width:7px;height:7px;"></span>
+                Mağazada yeni ürünler var
+              </div>
+              <div class="ax-marquee__item">
+                <span class="ax-live-dot" style="width:7px;height:7px;"></span>
+                Discord'da ses ve duyuru kanalına bak
+              </div>
+            {% else %}
+              {% if section.blocks.size > 0 %}
+              {% for block in section.blocks %}
+                {% render 'ax-promo', text: block.settings.text, bg: block.settings.bg_color, fg: block.settings.text_color, attrs: block.crafter_attributes %}
+              {% endfor %}
+            {% else %}
+              {% for promo in promo_list %}
+                {% render 'ax-promo', text: promo.text, bg: promo.bg_color, fg: promo.text_color, attrs: '' %}
+              {% endfor %}
+            {% endif %}
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    {% endunless %}
+
+    {% unless settings.header.show_stats == false %}
+    <div class="ax-hero__stats" aria-label="Sunucu istatistikleri">
+      <div class="ax-hero__stats-track">
+        {% assign stats_loop = '1,2,3,4' | split: ',' %}
+        {% for loop_i in stats_loop %}
+          <div class="ax-hero__stat">
+            <span class="ax-hero__stat-bg" style="background-image:url('https://mc-heads.net/avatar/Steve/180');" aria-hidden="true"></span>
+            <span class="ax-hero__stat-val" data-hero-stat="registered">{{ registered_players }}</span>
+            <span class="ax-hero__stat-label">Kayıtlı Oyuncu</span>
+          </div>
+          <div class="ax-hero__stat">
+            <span class="ax-hero__stat-bg ax-hero__stat-bg--portal" aria-hidden="true"></span>
+            <span class="ax-hero__stat-val" data-hero-stat="online">{% if statistics.onlinePlayers %}{{ statistics.onlinePlayers }}{% else %}—{% endif %}</span>
+            <span class="ax-hero__stat-label">Şu An Online</span>
+          </div>
+          <div class="ax-hero__stat">
+            <span class="ax-hero__stat-bg" style="background-image:url('https://mc-heads.net/avatar/Alex/180');" aria-hidden="true"></span>
+            <span class="ax-hero__stat-val" data-hero-stat="discord-members">—</span>
+            <span class="ax-hero__stat-label">Discord Üyesi</span>
+          </div>
+          <div class="ax-hero__stat">
+            <span class="ax-hero__stat-bg" style="background-image:url('https://mc-heads.net/avatar/MHF_Herobrine/180');" aria-hidden="true"></span>
+            <span class="ax-hero__stat-val discord-live-count">—</span>
+            <span class="ax-hero__stat-label">Discord Çevrimiçi</span>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endunless %}
+
+    <button type="button" class="ax-hero__scroll" onclick="scrollPastHero()" aria-label="Aşağı kaydır">
+      <span class="ax-hero__scroll-label">{{ section.settings.scroll_label | default: settings.header.scroll_label | default: 'Keşfet' }}</span>
+      <span class="ax-hero__scroll-mouse" aria-hidden="true">
+        <span class="ax-hero__scroll-wheel"></span>
+      </span>
+      <span class="ax-hero__scroll-chevs" aria-hidden="true">
+        <i class="fa-solid fa-chevron-down"></i>
+        <i class="fa-solid fa-chevron-down"></i>
+      </span>
+    </button>
+  </section>
+{% endif %}
+{% schema %}
+{
+  "name": "Ana sayfa vitrini (hero)",
+  "settings": [
+    { "type": "paragraph", "content": "Boş bırakılan alanlar genel tema ayarlarındaki 'Üst Kısım' değerlerini kullanır. Duyuru şeridi metinlerini blok olarak ekle." },
+    { "type": "image_picker", "id": "banner", "label": "Arka plan görseli" },
+    { "type": "number", "id": "logo_width", "label": "Logo genişliği (px)" },
+    { "type": "text", "id": "title", "label": "Başlık" },
+    { "type": "text", "id": "subtitle", "label": "Alt başlık" },
+    { "type": "text", "id": "cta_store_text", "label": "Mağaza butonu yazısı" },
+    { "type": "url", "id": "cta_store_url", "label": "Mağaza butonu linki" },
+    { "type": "text", "id": "cta_ip_text", "label": "IP butonu yazısı" },
+    { "type": "text", "id": "cta_discord_text", "label": "Discord butonu yazısı" },
+    { "type": "text", "id": "scroll_label", "label": "Kaydır yazısı" },
+    { "type": "text", "id": "event_title", "label": "Etkinlik başlığı" },
+    { "type": "text", "id": "event_date", "label": "Etkinlik tarihi (YYYY-AA-GG SS:DD)" },
+    { "type": "number", "id": "promo_speed", "label": "Duyuru şeridi hızı (sn)" },
+    { "type": "text", "id": "server_ip", "label": "Sunucu IP (boşsa genel ayar)" }
+  ],
+  "blocks": [
+    {
+      "type": "promo",
+      "name": "Duyuru",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Metin" },
+        { "type": "color", "id": "bg_color", "label": "Arka plan rengi" },
+        { "type": "color", "id": "text_color", "label": "Yazı rengi" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Ana sayfa vitrini" }]
+}
+{% endschema %}

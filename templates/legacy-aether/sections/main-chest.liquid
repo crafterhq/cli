@@ -1,0 +1,336 @@
+<style>
+  .ch .hidden { display: none !important; }
+  .ch-layout {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 1rem;
+    align-items: start;
+  }
+  @media (max-width: 960px) { .ch-layout { grid-template-columns: 1fr; } }
+  .ch-main, .ch-side { padding: 1.35rem; }
+  .ch-main__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1.15rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid rgba(255,255,255,0.08);
+  }
+  .ch-main__head h2 {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-family: 'Teko', sans-serif;
+    font-size: 1.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    line-height: 1;
+  }
+  .ch-main__head h2 i { color: var(--mc-gold); }
+  .ch-count {
+    padding: 0.25rem 0.65rem;
+    border: 2px solid #111;
+    background: color-mix(in srgb, var(--mc-gold) 16%, transparent);
+    color: var(--mc-gold);
+    font-size: 0.78rem;
+    font-weight: 800;
+  }
+  .ch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+    gap: 0.65rem;
+  }
+  @media (max-width: 560px) {
+    .ch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .ch-item {
+    display: flex;
+    flex-direction: column;
+    border: 2px solid #111;
+    background: rgba(0,0,0,0.22);
+    position: relative;
+    overflow: hidden;
+    transition: filter 0.12s ease, border-color 0.12s ease;
+  }
+  .ch-item:hover { filter: brightness(1.08); border-color: color-mix(in srgb, var(--mc-gold) 55%, #111); }
+  .ch-item.is-used { opacity: 0.55; }
+  .ch-item__badge {
+    position: absolute;
+    top: 0.35rem;
+    left: 0.35rem;
+    z-index: 2;
+    padding: 0.12rem 0.35rem;
+    border: 2px solid #111;
+    background: rgba(239,68,68,0.85);
+    color: #fff;
+    font-size: 0.58rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .ch-item__media {
+    height: 84px;
+    display: grid;
+    place-items: center;
+    padding: 0.55rem;
+    background: rgba(0,0,0,0.28);
+    border-bottom: 2px solid #111;
+  }
+  .ch-item__media img {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+    image-rendering: pixelated;
+  }
+  .ch-item.is-used .ch-item__media img { filter: grayscale(1); }
+  .ch-item__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.55rem 0.6rem 0.65rem;
+    flex: 1;
+  }
+  .ch-item__body h3 {
+    margin: 0;
+    font-size: 0.82rem;
+    font-weight: 800;
+    line-height: 1.2;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .ch-item__body p {
+    margin: 0;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--muted);
+    line-height: 1.25;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .ch-item__actions { margin-top: auto; padding-top: 0.4rem; }
+  .ch-item__actions .ax-btn {
+    width: 100%;
+    min-height: 34px;
+    padding: 0.35rem 0.5rem;
+    font-size: 0.75rem;
+  }
+  .ch-side h2 {
+    margin: 0 0 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'Teko', sans-serif;
+    font-size: 1.4rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    line-height: 1;
+  }
+  .ch-side h2 i { color: var(--mc-gold); }
+  .ch-stat {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.9rem;
+    margin-bottom: 0.65rem;
+    border: 2px solid #111;
+    background: rgba(0,0,0,0.22);
+  }
+  .ch-stat small {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.2rem;
+  }
+  .ch-stat strong {
+    font-family: 'Teko', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .ch-stat__icon {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border: 2px solid #111;
+    background: rgba(0,0,0,0.35);
+    color: var(--mc-gold);
+    flex-shrink: 0;
+  }
+  .ch-stat--ok .ch-stat__icon { color: #86efac; }
+  .ch-stat--mute .ch-stat__icon { color: var(--muted); }
+  .ch-side-sticky { position: sticky; top: 5.5rem; }
+</style>
+
+<div class="ax-shell ax-section ch min-h-[50vh]">
+  <div class="ax-panel ax-crumb">
+    <a href="/store">Mağaza</a>
+    <span>/</span>
+    <span class="ax-crumb__current">{{ settings.pages.chest_title | default: 'Sandığım' }}</span>
+  </div>
+
+  {% if customer %}
+    {% assign total = chestItems.size %}
+    {% assign used = 0 %}
+    {% for item in chestItems %}
+      {% if item.used %}
+        {% assign used = used | plus: 1 %}
+      {% endif %}
+    {% endfor %}
+    {% assign available = total | minus: used %}
+
+    <div class="ax-section__head">
+      <div>
+        <div class="ax-kicker">{{ settings.pages.chest_kicker | default: 'Envanter' }}</div>
+        <h1 class="ax-title">{{ settings.pages.chest_title | default: 'Sandığım' }}</h1>
+        <p style="color: var(--muted); margin-top: 0.35rem;">{{ settings.pages.chest_description | default: 'Aldığın eşyaları buradan kullan.' }}</p>
+      </div>
+    </div>
+
+    <div class="ch-layout">
+      <div class="ax-panel ch-main">
+        <div class="ch-main__head">
+          <h2><i class="fa-solid fa-box-open"></i> Eşyalarım</h2>
+          <span class="ch-count">{{ total }} Eşya</span>
+        </div>
+
+        {% if total == 0 %}
+          <div class="ax-empty">
+            <i class="fa-solid fa-box-open"></i>
+            <h3>Sandığınız boş</h3>
+            <p style="margin-bottom: 1rem;">Henüz hiç eşyanız yok. Mağazadan eşya satın alarak sandığınızı doldurun.</p>
+            <a href="/store" class="ax-btn ax-btn--primary">Mağazaya Git</a>
+          </div>
+        {% else %}
+          <div id="chest-grid" class="ch-grid">
+            {% for item in chestItems %}
+              {% assign chest_img = item.product.image %}
+              {% if item.product.images and item.product.images.size > 0 %}
+                {% assign chest_img = item.product.images[0] %}
+              {% endif %}
+              {% assign chest_desc = item.product.description | lexical_text | strip %}
+
+              <div class="ch-item{% if item.used %} is-used{% endif %}">
+                {% if item.used %}
+                  <div class="ch-item__badge">Kullanılmış</div>
+                {% endif %}
+                <div class="ch-item__media">
+                  {% if chest_img != blank %}
+                    <img src="{{ chest_img }}" alt="{{ item.product.name }}" loading="lazy">
+                  {% else %}
+                    <i class="fa-solid fa-gift" style="font-size:2rem;color:var(--mc-gold);"></i>
+                  {% endif %}
+                </div>
+                <div class="ch-item__body">
+                  <h3>{{ item.product.name | default: 'Bilinmeyen Eşya' }}</h3>
+                  {% if chest_desc != blank %}
+                    <p>{{ chest_desc | truncate: 90 }}</p>
+                  {% endif %}
+                  <div class="ch-item__actions">
+                    {% if item.used %}
+                      <button type="button" class="ax-btn ax-btn--ghost" disabled>Kullanılmış</button>
+                    {% else %}
+                      <button
+                        type="button"
+                        id="use-btn-{{ item.id }}"
+                        class="ax-btn ax-btn--primary ch-use-btn"
+                        onclick="useItem('{{ item.id }}', this)"
+                      >
+                        Kullan
+                      </button>
+                    {% endif %}
+                  </div>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+
+      <aside class="ch-side-sticky">
+        <div class="ax-panel ch-side">
+          <h2><i class="fa-solid fa-chart-simple"></i> İstatistikler</h2>
+          <div class="ch-stat">
+            <div>
+              <small>Toplam Eşya</small>
+              <strong>{{ total }}</strong>
+            </div>
+            <div class="ch-stat__icon"><i class="fa-solid fa-cubes"></i></div>
+          </div>
+          <div class="ch-stat ch-stat--ok">
+            <div>
+              <small>Kullanılabilir</small>
+              <strong>{{ available }}</strong>
+            </div>
+            <div class="ch-stat__icon"><i class="fa-solid fa-check"></i></div>
+          </div>
+          <div class="ch-stat ch-stat--mute">
+            <div>
+              <small>Kullanılmış</small>
+              <strong>{{ used }}</strong>
+            </div>
+            <div class="ch-stat__icon"><i class="fa-solid fa-box-archive"></i></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <script>
+      const customerId = '{{ customer.id | default: customer._id }}';
+      let useTimeouts = {};
+
+      async function useItem(itemId, btn) {
+        if (!btn.classList.contains('confirm-mode')) {
+          const ogText = btn.innerHTML;
+          btn.dataset.ogText = ogText;
+          btn.classList.add('confirm-mode');
+          btn.innerHTML = '<i class="fa-solid fa-bolt"></i> Emin misin?';
+          useTimeouts[itemId] = setTimeout(() => {
+            btn.classList.remove('confirm-mode');
+            btn.innerHTML = btn.dataset.ogText;
+          }, 3000);
+          return;
+        }
+
+        clearTimeout(useTimeouts[itemId]);
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Kullanılıyor...';
+
+        try {
+          const res = await fetch(`/api/storefront/v1/chest/${customerId}/use/${itemId}`, { method: 'POST' });
+          const data = await res.json();
+          if (res.ok || data.success) {
+            window.showToast?.('Eşya başarıyla kullanıldı!', 'success');
+            setTimeout(() => location.reload(), 1500);
+          } else {
+            throw new Error(data.message || 'Kullanım hatası');
+          }
+        } catch (e) {
+          window.showToast?.(e.message, 'error');
+          btn.disabled = false;
+          btn.classList.remove('confirm-mode');
+          btn.innerHTML = btn.dataset.ogText || 'Kullan';
+        }
+      }
+    </script>
+  {% else %}
+    <script>window.location.href = '/auth/sign-in?return=/chest';</script>
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "chest"
+}
+{% endschema %}

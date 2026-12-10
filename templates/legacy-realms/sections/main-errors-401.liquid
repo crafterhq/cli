@@ -1,0 +1,57 @@
+<div class="flex-grow flex items-center justify-center p-4 pt-[280px] md:pt-[340px]">
+  <div class="max-w-xl w-full text-center relative">
+
+    <!-- Ghost 401 number -->
+    <div class="relative select-none mb-6">
+      <div class="text-[160px] md:text-[200px] font-black leading-none tracking-tighter text-white/[0.03] absolute inset-0 flex items-center justify-center pointer-events-none">
+        401
+      </div>
+      <div class="relative z-10 pt-8">
+        <div class="relative inline-flex items-center justify-center">
+          <div class="absolute w-32 h-32 bg-amber-500/15 rounded-full blur-3xl animate-pulse"></div>
+          <div class="relative w-24 h-24 rounded-3xl bg-gradient-to-br from-amber-500/10 to-amber-600/5 border border-amber-500/20 text-amber-400 flex items-center justify-center text-4xl shadow-xl backdrop-blur-sm">
+            <i class="fa-solid fa-user-lock"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="relative z-10 px-4">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-mono font-bold uppercase tracking-wider mb-4">
+        <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+        HATA 401 — YETKİSİZ
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl font-black text-white font-heading tracking-wide mb-3">
+        Giriş Yapmalısınız
+      </h1>
+      <p class="text-sm text-gray-400 font-mono leading-relaxed mb-8 max-w-sm mx-auto">
+        Bu sayfayı görüntüleyebilmek için hesabınıza giriş yapmanız gerekiyor. Lütfen kimliğinizi doğrulayın.
+      </p>
+
+      <div class="flex items-center justify-center gap-3 flex-wrap">
+        <a href="/auth/sign-in" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-white font-bold text-xs font-mono shadow-lg shadow-amber-600/25 transition-all hover:scale-105">
+          <i class="fa-solid fa-arrow-right-to-bracket text-[10px]"></i>
+          Giriş Yap
+        </a>
+        <a href="/" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-gray-300 font-bold text-xs font-mono transition-all">
+          <i class="fa-solid fa-house text-[10px]"></i>
+          Ana Sayfa
+        </a>
+        <a href="/auth/sign-up" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-gray-300 font-bold text-xs font-mono transition-all">
+          <i class="fa-solid fa-user-plus text-[10px]"></i>
+          Kayıt Ol
+        </a>
+      </div>
+    </div>
+
+    <div class="absolute inset-0 -z-10 opacity-[0.03] pointer-events-none"
+      style="background-image: linear-gradient(rgba(245,158,11,0.8) 1px, transparent 1px), linear-gradient(90deg, rgba(245,158,11,0.8) 1px, transparent 1px); background-size: 40px 40px; border-radius: 2rem;"></div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "errors / 401"
+}
+{% endschema %}

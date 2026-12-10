@@ -28,7 +28,82 @@
     "description": "Opis",
     "empty": "Nie ma tu jeszcze produktów.",
     "not_found": "Nie znaleziono produktu",
-    "delivery_servers": "Dostarczane na"
+    "delivery_servers": "Dostarczane na",
+    "purchase_limit": {
+      "lifetime": "Limit: {{ max }} na klienta",
+      "day": "Limit: {{ max }} na klienta dziennie",
+      "week": "Limit: {{ max }} na klienta tygodniowo",
+      "month": "Limit: {{ max }} na klienta miesięcznie"
+    },
+    "limit_reached": "Osiągnięto limit zakupu tego produktu.",
+    "requires_products": "Wymaga: {{ products }}",
+    "requires_any_product": "Wymaga jednego z: {{ products }}",
+    "add_error": "Nie udało się dodać tego produktu do koszyka.",
+    "variables": {
+      "heading": "Opcje produktu",
+      "required": "wymagane",
+      "choose": "Wybierz opcję",
+      "choose_options": "Wybierz opcje",
+      "price_up": "+{{ amount }}",
+      "price_down": "−{{ amount }}",
+      "price_options": "{{ amount }} za wybrane opcje",
+      "price_now": "Cena z wybranymi opcjami: {{ amount }}",
+      "yes": "Tak",
+      "invalid": "Sprawdź zaznaczone pola.",
+      "errors": {
+        "required": "To pole jest wymagane.",
+        "unknown": "Ta opcja nie jest dostępna dla produktu.",
+        "type": "Wartość ma nieprawidłowy format.",
+        "pattern": "Wartość nie pasuje do wymaganego formatu.",
+        "unsafe": "Użyj jednego słowa: tylko litery, cyfry, _ . - i bez spacji.",
+        "too_short": "Wartość jest za krótka.",
+        "too_long": "Wartość jest za długa.",
+        "too_small": "Wartość jest za mała.",
+        "too_large": "Wartość jest za duża.",
+        "option": "Wybierz jedną z dostępnych opcji."
+      }
+    },
+    "tier": {
+      "upgrade_for": "Ulepszenie za",
+      "upgrade": "Ulepsz",
+      "higher_owned": "Masz wyższy poziom",
+      "higher_owned_note": "Masz już wyższy poziom z tej grupy.",
+      "owned": "posiadany",
+      "ladder_label": "Poziomy {{ group }}",
+      "credit_note": "Twój {{ tier }} jest odliczany: {{ amount }} taniej."
+    },
+    "gallery_show": "Pokaż obraz {{ number }}",
+    "facts": {
+      "billing": "Rozliczenia",
+      "billed_month": "Co miesiąc",
+      "billed_year": "Co rok",
+      "billed_months": "Co {{ count }} mies.",
+      "billed_years": "Co {{ count }} lat",
+      "short_month": "/ mies.",
+      "short_year": "/ rok",
+      "short_months": "co {{ count }} mies.",
+      "short_years": "co {{ count }} lat",
+      "duration": "Czas trwania (dni)",
+      "gift_card": "Karta podarunkowa",
+      "gift_card_custom": "Wybierz dowolną kwotę od {{ min }} do {{ max }} przy płatności",
+      "gift_card_fixed": "Zastosuj kod przy płatności",
+      "gift": "Prezent",
+      "giftable": "Przy płatności możesz wysłać to innemu graczowi",
+      "requirement": "Wymaganie",
+      "verified_minecraft": "Wymagane jest zweryfikowane konto Minecraft",
+      "download": "Pobieranie",
+      "license": "Licencja",
+      "license_key": "Klucz dostarczany po zakupie",
+      "activations": "Aktywacje: {{ count }}",
+      "downloads": "Pobrania",
+      "download_limit": "Maksymalnie {{ count }} pobrań"
+    },
+    "buy_with_credits": "Kup za kredyty",
+    "credits_only": "Skrzynia: nagrody to przedmioty w grze, nie można ich wypłacić · 18+",
+    "odds": {
+      "title": "Szanse na drop",
+      "note": "Nagrody to losowe przedmioty w grze i nie można ich wypłacić. Możesz zapłacić kartą lub kredytami sklepu."
+    }
   },
   "cart": {
     "title": "Koszyk",
@@ -62,6 +137,12 @@
         "invalid_for_product": "Ten kupon nie obejmuje produktów w Twoim koszyku.",
         "invalid_type": "Tego kuponu nie można użyć w tym zamówieniu."
       }
+    },
+    "variable_issue_hint": "Usuń ten produkt i dodaj go ponownie z prawidłowymi opcjami.",
+    "upgrade": {
+      "from": "Ulepszenie z {{ tier }}",
+      "generic": "Cena ulepszenia",
+      "credit": "Kredyt za poziom: −{{ amount }}"
     }
   },
   "store": {
@@ -116,17 +197,58 @@
     "microsoft": "Zaloguj się przez Microsoft",
     "microsoft_hint": "Użyj konta Minecraft: Java Edition. Zakupy trafiają na Twoje zweryfikowane konto.",
     "microsoft_bedrock_hint": "Gracze Bedrock mogą zalogować się kontem Xbox.",
-    "connected": "Połączono: {{ username }}"
+    "connected": "Połączono: {{ username }}",
+    "challenge": {
+      "two_factor_title": "Weryfikacja dwuetapowa",
+      "two_factor_hint": "Wpisz 6-cyfrowy kod z aplikacji uwierzytelniającej.",
+      "two_factor_email_hint": "Wpisz 6-cyfrowy kod wysłany na Twój adres e-mail.",
+      "two_factor_discord_hint": "Wpisz 6-cyfrowy kod wysłany przez Discord.",
+      "email_title": "Weryfikacja adresu e-mail",
+      "email_hint": "Wpisz 6-cyfrowy kod wysłany na adres {{ email }}.",
+      "email_temp_hint": "Twoje konto nie ma zweryfikowanego adresu e-mail. Skontaktuj się z obsługą sklepu, aby kontynuować.",
+      "code_label": "Kod weryfikacyjny",
+      "submit": "Zweryfikuj",
+      "resend": "Wyślij kod ponownie",
+      "resent": "Kod został wysłany ponownie.",
+      "back": "Zaloguj się na inne konto",
+      "recovery": "Kod odzyskiwania też działa."
+    }
   },
   "account": {
     "title": "Moje konto",
     "guest": "Zaloguj się, aby zobaczyć profil",
     "member_since": "Członek od",
     "balance": "Saldo",
-    "top_up": "Doładuj saldo",
+    "top_up": "Kup kredyty",
     "wall": "Tablica profilu",
     "no_wall": "Brak wiadomości.",
-    "data_export": "Pobierz swoje dane"
+    "data_export": "Pobierz swoje dane",
+    "orders": "Zamówienia",
+    "orders_lead": "Twoje zakupy w tym sklepie.",
+    "orders_empty": "Nie złożono jeszcze żadnych zamówień.",
+    "orders_load_failed": "Nie udało się wczytać zamówień. Odśwież stronę.",
+    "order_not_found": "Nie znaleziono tego zamówienia.",
+    "order_number": "Zamówienie {{ number }}",
+    "older_orders": "Pokaż starsze zamówienia",
+    "back_to_account": "Wróć do mojego konta",
+    "back_to_orders": "Wszystkie zamówienia",
+    "order_items": "Produkty",
+    "order_subtotal": "Suma częściowa",
+    "order_discount": "Rabat",
+    "order_tax": "Podatek",
+    "order_total": "Razem",
+    "order_refunded": "Zwrócono",
+    "order_receipt": "Potwierdzenie",
+    "order_invoice": "Faktura",
+    "community_privacy": "Prywatność w społeczności",
+    "subscriptions": "Subskrypcje",
+    "redeem": {
+      "title": "Zrealizuj kod",
+      "help": "Masz kod? Wpisz go, aby odebrać nagrodę.",
+      "label": "Kod",
+      "submit": "Zrealizuj",
+      "success": "Kod zrealizowany. Twoje konto zostało zaktualizowane."
+    }
   },
   "blog": {
     "title": "Blog",
@@ -145,7 +267,18 @@
     "not_found": "Nie znaleziono tematu.",
     "pinned": "Przypięty",
     "locked": "Zamknięty",
-    "login_to_reply": "Zaloguj się, aby odpowiedzieć"
+    "login_to_reply": "Zaloguj się, aby odpowiedzieć",
+    "new_topic": "Nowy temat",
+    "new_title": "Utwórz temat",
+    "category": "Kategoria",
+    "topic_title": "Tytuł",
+    "message": "Wiadomość",
+    "post_topic": "Opublikuj temat",
+    "reply": "Odpowiedz",
+    "send_reply": "Wyślij odpowiedź",
+    "pending_notice": "Twój temat został wysłany i czeka na zatwierdzenie.",
+    "locked_notice": "Ten temat jest zablokowany.",
+    "login_to_post": "Zaloguj się, aby utworzyć temat"
   },
   "help": {
     "title": "Pomoc",
@@ -168,6 +301,16 @@
   },
   "page": {
     "empty": "Nie znaleziono treści strony."
+  },
+  "legal": {
+    "rules": "Regulamin serwera",
+    "privacy_policy": "Polityka prywatności",
+    "terms_of_service": "Warunki korzystania z usługi",
+    "empty": "Ta strona nie została jeszcze utworzona.",
+    "index_title": "Zasady",
+    "platform_heading": "Dokumenty Crafter",
+    "version": "Wersja {{ version }}",
+    "back_to_index": "Wszystkie zasady"
   },
   "errors": {
     "not_found_title": "Nie znaleziono strony",
@@ -211,7 +354,8 @@
       "blog": "Blog",
       "forum": "Forum",
       "help": "Pomoc",
-      "contact": "Kontakt"
+      "contact": "Kontakt",
+      "applications": "Podania"
     },
     "footer": {
       "text": "<p>Szybki i bezpieczny sklep dla graczy.</p>",
@@ -224,7 +368,7 @@
     },
     "hero": {
       "heading": "Witaj na naszym serwerze",
-      "subheading": "Rangi, skrzynki i więcej, dostarczane <strong>natychmiast</strong>.",
+      "subheading": "Rangi, kosmetyki i więcej, dostarczane <strong>natychmiast</strong>.",
       "shop_button": "Przejdź do sklepu",
       "join_server": "Dołącz do serwera",
       "how_to_join": "Jak dołączyć?"
@@ -271,6 +415,11 @@
     },
     "order": {
       "account_label": "Przejdź do konta"
+    },
+    "community": {
+      "goals_heading": "Cele społeczności",
+      "donators_heading": "Najlepsi darczyńcy",
+      "payments_heading": "Ostatnie płatności"
     }
   },
   "formats": {
@@ -299,5 +448,79 @@
       "failed": "Dostawa nie powiodła się. Nasz zespół został powiadomiony.",
       "refunded": "Zwrócono"
     }
+  },
+  "sale": {
+    "ends_in": "Kończy się za {{ time }}",
+    "ends_in_days": "Kończy się za {{ days }} d {{ hours }} godz.",
+    "ended": "Promocja zakończona",
+    "off": "{{ amount }} taniej",
+    "shop_now": "Zobacz promocję"
+  },
+  "community": {
+    "anonymous": "Anonim",
+    "goal_reached": "Cel osiągnięty!",
+    "goal_monthly": "Cel miesięczny",
+    "goal_progress": "{{ progress }} z {{ target }}",
+    "goal_percent": "Ukończono {{ percent }}%",
+    "goal_ends": "Koniec",
+    "goals_empty": "Obecnie nie ma aktywnych celów.",
+    "donators_empty": "Brak najlepszych darczyńców.",
+    "payments_empty": "Brak ostatnich płatności.",
+    "just_now": "przed chwilą",
+    "minutes_ago": "{{ count }} min temu",
+    "hours_ago": "{{ count }} godz. temu",
+    "days_ago": "{{ count }} dn. temu"
+  },
+  "support": {
+    "title": "Pomoc",
+    "lead": "Twoje zgłoszenia do pomocy w tym sklepie.",
+    "new": "Nowe zgłoszenie",
+    "login": "Zaloguj się, aby zobaczyć swoje zgłoszenia.",
+    "empty": "Nie masz jeszcze żadnego zgłoszenia.",
+    "new_title": "Utwórz zgłoszenie",
+    "no_categories": "Zgłoszenia nie są jeszcze dostępne w tym sklepie.",
+    "subject": "Temat",
+    "category": "Kategoria",
+    "message": "Wiadomość",
+    "attachments": "Załączniki",
+    "attachments_hint": "PNG, JPG, WEBP lub PDF, każdy do 10 MB, maksymalnie 5 plików.",
+    "create_submit": "Wyślij zgłoszenie",
+    "reply_title": "Odpowiedz",
+    "reply_submit": "Wyślij odpowiedź",
+    "close": "Zamknij zgłoszenie",
+    "reopen": "Otwórz ponownie",
+    "closed_note": "To zgłoszenie jest zamknięte. Otwórz je ponownie, jeśli nadal potrzebujesz pomocy.",
+    "system": "Odpowiedź automatyczna",
+    "you": "Ty",
+    "not_found": "Nie znaleziono tego zgłoszenia.",
+    "status": {
+      "open": "Otwarte",
+      "replied": "Z odpowiedzią",
+      "in_progress": "W toku",
+      "closed": "Zamknięte"
+    },
+    "errors": {
+      "file_type": "Można dołączać tylko pliki PNG, JPG, WEBP i PDF.",
+      "file_size": "Każdy plik może mieć maksymalnie 10 MB.",
+      "too_many": "Możesz dołączyć maksymalnie 5 plików.",
+      "upload_failed": "Nie udało się przesłać pliku. Spróbuj ponownie."
+    }
+  },
+  "applications": {
+    "title": "Podania",
+    "lead": "Złóż podanie, aby dołączyć do zespołu. Wybierz formularz, aby zacząć.",
+    "apply": "Złóż podanie",
+    "empty": "Obecnie nie ma otwartych podań.",
+    "mine": "Twoje podania",
+    "team_note": "Notatka zespołu",
+    "status": {
+      "pending": "Oczekuje",
+      "approved": "Zaakceptowane",
+      "rejected": "Odrzucone"
+    },
+    "login": "Zaloguj się, aby złożyć podanie",
+    "submit": "Wyślij podanie",
+    "sent": "Twoje podanie zostało wysłane.",
+    "not_found": "Nie znaleziono tego formularza podania."
   }
 }

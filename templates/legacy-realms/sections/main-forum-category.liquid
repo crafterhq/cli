@@ -1,0 +1,221 @@
+<!-- REALMS THEME: FORUM KATEGORİ DETAY (2-CONTAINER MİMARİSİ) -->
+<div class="max-w-[1360px] mx-auto px-4 sm:px-6 pt-6 pb-24 space-y-8 font-sans">
+  
+  <!-- Breadcrumb -->
+  <div class="flex items-center gap-2 text-xs font-mono font-bold text-gray-400 bg-white/[0.03] py-2 px-4 rounded-full w-fit border border-white/10 backdrop-blur-md">
+    <a href="/" class="hover:text-white transition-colors flex items-center gap-1.5">
+      <i class="fa-solid fa-house text-primary"></i>
+      <span>Ana Sayfa</span>
+    </a>
+    <i class="fa-solid fa-chevron-right text-[9px] text-gray-600"></i>
+    <a href="/forum" class="hover:text-white transition-colors">Forum</a>
+    <i class="fa-solid fa-chevron-right text-[9px] text-gray-600"></i>
+    <span class="text-white">{{ forumCategory.name | default: 'Kategori' }}</span>
+  </div>
+
+  <!-- Kategori Header Afişi -->
+  <div class="relative w-full rounded-3xl overflow-hidden border border-white/10 p-8 sm:p-10 bg-gradient-to-r from-[#0d1322] via-[#101830] to-[#0a0f1d] shadow-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+    <div class="relative z-10 flex items-center gap-5">
+      <div class="w-16 h-16 rounded-2xl bg-primary/15 border border-primary/30 text-primary flex items-center justify-center text-2xl shrink-0 shadow-lg">
+        {% if forumCategory.icon %}
+          <i class="{{ forumCategory.icon }}"></i>
+        {% else %}
+          <i class="fa-solid fa-comments"></i>
+        {% endif %}
+      </div>
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/25 text-cyan-400 text-xs font-mono font-bold uppercase tracking-wider mb-2">
+          Forum Kategorisi
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-black text-white font-heading tracking-wide uppercase">
+          {{ forumCategory.name }}
+        </h1>
+        {% if forumCategory.description %}
+          <p class="text-xs sm:text-sm text-slate-300 font-medium leading-relaxed mt-1">
+            {{ forumCategory.description }}
+          </p>
+        {% endif %}
+      </div>
+    </div>
+
+    {% if customer %}
+      <a
+        href="/forum/new?category={{ forumCategory.slug | default: forumCategory.id }}"
+        class="relative z-10 self-start sm:self-auto px-6 py-3 rounded-2xl bg-gradient-to-r from-primary to-indigo-600 hover:brightness-110 text-white font-bold text-xs font-mono uppercase tracking-wider shadow-lg shadow-primary/30 border border-primary/40 flex items-center gap-2 transition-all cursor-pointer shrink-0"
+      >
+        <i class="fa-solid fa-plus text-xs"></i>
+        <span>Yeni Konu Aç</span>
+      </a>
+    {% endif %}
+  </div>
+
+  <!-- 2-CONTAINER GRID (Sol: 8 Kolon / Sağ: 4 Kolon) -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    
+    <!-- SOL TARAF: KONU LİSTESİ (8 COLS) -->
+    <div class="lg:col-span-8 space-y-6">
+      <div class="flex items-center justify-between pb-2 border-b border-white/10">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-primary"></span>
+          <h2 class="text-lg sm:text-xl font-black text-white font-heading uppercase tracking-wide">
+            Tartışmalar & Konular
+          </h2>
+        </div>
+        <span class="text-xs font-mono text-slate-400">
+          {{ forumTopics.size | default: 0 }} Konu
+        </span>
+      </div>
+
+      {% if forumTopics and forumTopics.size > 0 %}
+        <div class="space-y-3">
+          {% for topic in forumTopics %}
+            <a
+              href="/forum/{{ forumCategory.slug | default: forumCategory.id }}/{{ topic.slug | default: topic.id }}"
+              class="realm-card p-4 sm:p-5 flex items-center gap-4 group hover:border-primary/40 block transition-all"
+            >
+              <img
+                src="https://mc-heads.net/avatar/{{ topic.authorName }}/44"
+                class="w-11 h-11 rounded-xl bg-gray-900 border border-white/10 shrink-0"
+                alt="{{ topic.authorName }}"
+              >
+
+              <div class="flex-grow min-w-0">
+                <div class="flex items-center gap-2 mb-1 flex-wrap">
+                  {% if topic.isPinned %}
+                    <span class="px-2 py-0.5 rounded-md bg-amber-500/20 border border-amber-500/30 text-amber-300 text-[10px] font-mono font-bold uppercase">
+                      Sabit
+                    </span>
+                  {% endif %}
+                  {% if topic.isLocked %}
+                    <span class="px-2 py-0.5 rounded-md bg-rose-500/20 border border-rose-500/30 text-rose-300 text-[10px] font-mono font-bold uppercase">
+                      Kilitli
+                    </span>
+                  {% endif %}
+                  <h3 class="text-sm font-extrabold text-white group-hover:text-primary transition-colors truncate">
+                    {{ topic.title }}
+                  </h3>
+                </div>
+
+                <div class="flex items-center gap-3 text-[11px] font-mono text-slate-400">
+                  <span class="text-slate-300 font-bold">{{ topic.authorName }}</span>
+                  <span>&bull;</span>
+                  <span>{{ topic.createdAt | date: '%d.%m.%Y' }}</span>
+                </div>
+              </div>
+
+              <!-- Stats Counters -->
+              <div class="hidden sm:flex items-center gap-4 text-xs font-mono text-slate-400 shrink-0">
+                <span class="flex items-center gap-1.5" title="Görüntüleme">
+                  <i class="fa-regular fa-eye text-slate-500"></i>
+                  {{ topic.viewCount | default: 0 }}
+                </span>
+                <span class="flex items-center gap-1.5 text-primary" title="Yanıtlar">
+                  <i class="fa-regular fa-comment text-primary"></i>
+                  {{ topic.replyCount | default: 0 }}
+                </span>
+                {% if topic.likeCount %}
+                  <span class="flex items-center gap-1.5 text-rose-400" title="Beğeni">
+                    <i class="fa-solid fa-heart text-rose-400"></i>
+                    {{ topic.likeCount }}
+                  </span>
+                {% endif %}
+              </div>
+            </a>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="realm-card p-12 text-center flex flex-col items-center">
+          <div class="w-16 h-16 rounded-2xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-slate-400 text-2xl mx-auto mb-4">
+            <i class="fa-solid fa-comments"></i>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-1">Bu Kategori Henüz Sessiz</h3>
+          <p class="text-xs text-slate-400 max-w-sm mb-6">Bu kategoride henüz konu açılmamış. İlk tartışmayı başlatan sen olmak ister misin?</p>
+          {% if customer %}
+            <a
+              href="/forum/new?category={{ forumCategory.slug | default: forumCategory.id }}"
+              class="px-6 py-2.5 rounded-xl bg-primary hover:brightness-110 text-white font-mono text-xs font-bold uppercase tracking-wider transition-all shadow-lg shadow-primary/20"
+            >
+              İlk Konuyu Aç
+            </a>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+
+    <!-- SAĞ TARAF: FORUM SIDEBAR (4 COLS - STICKY) -->
+    <aside class="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
+      
+      <!-- HIZLI AKSİYON / GİRİŞ KARTI -->
+      <div class="realm-card p-5 border-white/15 bg-gradient-to-b from-[#111728] to-[#0e121b]">
+        {% if customer %}
+          <div class="flex items-center gap-3 pb-3 mb-3 border-b border-white/10">
+            <img
+              src="https://mc-heads.net/avatar/{{ customer.username }}/44"
+              class="w-10 h-10 rounded-xl border border-primary/40 bg-gray-900"
+              alt=""
+            >
+            <div>
+              <div class="font-bold text-white text-sm">{{ customer.username }}</div>
+              <div class="text-[11px] font-mono text-emerald-400">Topluluk Üyesi</div>
+            </div>
+          </div>
+          <a
+            href="/forum/new?category={{ forumCategory.slug | default: forumCategory.id }}"
+            class="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-primary hover:brightness-110 text-white font-bold text-xs font-mono uppercase tracking-wider shadow-lg shadow-primary/20 transition-all cursor-pointer"
+          >
+            <i class="fa-solid fa-pen-to-square"></i>
+            <span>Bu Kategoride Konu Aç</span>
+          </a>
+        {% else %}
+          <div class="text-center pb-3 mb-3 border-b border-white/10">
+            <div class="w-10 h-10 rounded-xl bg-primary/15 border border-primary/30 text-primary flex items-center justify-center text-lg mx-auto mb-2">
+              <i class="fa-solid fa-comments"></i>
+            </div>
+            <div class="text-sm font-bold text-white">Tartışmalara Katıl</div>
+            <p class="text-[11px] text-slate-400 mt-1">Konu açmak ve cevap yazmak için hesabına giriş yap.</p>
+          </div>
+          <a
+            href="/auth/sign-in"
+            class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-bold text-xs font-mono transition-all"
+          >
+            Giriş Yap
+          </a>
+        {% endif %}
+      </div>
+
+      <!-- KATEGORİ BİLGİSİ -->
+      <div class="realm-card p-5 border-white/15 text-xs font-mono text-slate-400 space-y-2.5 leading-relaxed">
+        <div class="font-bold text-white uppercase text-[11px] flex items-center gap-2 mb-2">
+          <i class="fa-solid fa-circle-info text-cyan-400"></i>
+          <span>Kategori Hakkında</span>
+        </div>
+        <p>
+          Bu kategori <strong class="text-white">{{ forumCategory.name }}</strong> ile ilgili paylaşımları kapsar.
+        </p>
+        <p>
+          Yeni bir konu açmadan önce benzer konuları inceleyerek mükerrer içerik oluşturmaktan kaçının.
+        </p>
+      </div>
+
+      <!-- FORUM KURALLARI KARTI -->
+      <div class="realm-card p-5 border-white/15 text-xs font-mono text-slate-400 space-y-2 leading-relaxed">
+        <div class="font-bold text-white uppercase text-[11px] flex items-center gap-2 mb-2">
+          <i class="fa-solid fa-scale-balanced text-amber-400"></i>
+          <span>Topluluk Kuralları</span>
+        </div>
+        <p>&bull; Saygılı ve yapıcı bir dil kullanınız.</p>
+        <p>&bull; Reklam, hile veya zararlı içerik paylaşımı yasaktır.</p>
+        <p>&bull; Konu başlığının içeriği net özetlemesine dikkat edin.</p>
+      </div>
+
+    </aside>
+
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "forum / category"
+}
+{% endschema %}

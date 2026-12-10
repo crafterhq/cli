@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 - Sayfa Bulunamadı | {{ website.name }}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Teko:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brand: {{ settings.colors.primary | default: '#f0c43a' }};
+      --mc-gold: var(--brand);
+      --mc-gold-hi: color-mix(in srgb, var(--brand) 65%, #fff);
+      --mc-gold-lo: color-mix(in srgb, var(--brand) 68%, #000);
+      --ax-bg: {{ settings.colors.background | default: '#0b0e14' }};
+      --ax-surface: {{ settings.colors.surface | default: '#141925' }};
+      --ax-ink: {{ settings.colors.text_primary | default: '#f4f1ea' }};
+      --ax-muted: {{ settings.colors.text_secondary | default: '#9aa6bc' }};
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 1.5rem;
+      font-family: Manrope, system-ui, sans-serif;
+      color: var(--ax-ink);
+      background:
+        radial-gradient(ellipse 70% 40% at 50% -10%, color-mix(in srgb, var(--brand) 22%, transparent), transparent 55%),
+        var(--ax-bg);
+    }
+    .card {
+      width: min(100%, 480px);
+      padding: 2rem;
+      text-align: center;
+      border: 3px solid #111;
+      background: linear-gradient(180deg, rgba(255,255,255,0.05), transparent 36%), var(--ax-surface);
+      box-shadow: inset 2px 2px 0 rgba(255,255,255,0.18), inset -2px -2px 0 rgba(0,0,0,0.4), 0 8px 0 rgba(0,0,0,0.35);
+    }
+    .code {
+      font-family: Teko, sans-serif;
+      font-size: 5.5rem;
+      line-height: 1;
+      color: color-mix(in srgb, var(--mc-gold) 55%, #fff);
+      text-transform: uppercase;
+    }
+    h1 {
+      font-family: Teko, sans-serif;
+      font-size: 2.2rem;
+      text-transform: uppercase;
+      margin: 0.25rem 0 0.75rem;
+    }
+    p { color: var(--ax-muted); font-weight: 600; line-height: 1.55; margin-bottom: 1.5rem; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 44px;
+      padding: 0.55rem 1.2rem;
+      border: 2px solid #111;
+      color: #141414;
+      font-weight: 800;
+      text-decoration: none;
+      background: linear-gradient(180deg, var(--mc-gold-hi), var(--mc-gold) 42%, var(--mc-gold-lo));
+      box-shadow: inset 0 2px 0 rgba(255,255,255,0.4), 0 4px 0 #0d0d0d;
+    }
+    .btn:hover { filter: brightness(1.12); }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="code">404</div>
+    <h1>Sayfa Bulunamadı</h1>
+    <p>Aradığınız sayfa silinmiş, adı değiştirilmiş veya geçici olarak kullanılamıyor olabilir.</p>
+    <a class="btn" href="/">Ana Sayfaya Dön</a>
+  </div>
+</body>
+</html>
+
+{% schema %}
+{
+  "name": "errors / 404"
+}
+{% endschema %}

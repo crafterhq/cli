@@ -1,0 +1,239 @@
+<!-- REALMS CITADEL: HABERLER VE DUYURULAR -->
+<div class="max-w-[1340px] mx-auto px-4 sm:px-6 pt-6 pb-24 space-y-8">
+  
+  <!-- Breadcrumb -->
+  <div class="flex items-center gap-2 text-xs font-mono font-bold text-gray-400 bg-white/[0.03] py-2 px-4 rounded-full w-fit border border-white/10 backdrop-blur-md">
+    <a href="/" class="hover:text-white transition-colors flex items-center gap-1.5">
+      <i class="fa-solid fa-house text-indigo-400"></i>
+      <span>Ana Sayfa</span>
+    </a>
+    <i class="fa-solid fa-chevron-right text-[9px] text-gray-600"></i>
+    <span class="text-white">Realm Günlükleri</span>
+  </div>
+
+  <!-- Header -->
+  <div>
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-mono font-bold uppercase tracking-wider mb-2">
+      <i class="fa-solid fa-scroll text-[10px]"></i>
+      Sunucu Günlükleri & Bülten
+    </div>
+    <h1 class="text-3xl sm:text-4xl font-black text-white font-heading tracking-wide">
+      Haberler & Yama Notları
+    </h1>
+    <p class="text-xs sm:text-sm text-gray-400 mt-1">
+      Sunucumuzdaki en yeni etkinlikler, yama notları ve topluluk duyuruları.
+    </p>
+  </div>
+
+  <!-- Main Layout -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    
+    <!-- SOL: FİLTRELEME VE ARAMA (4 Cols) -->
+    <aside class="lg:col-span-4 space-y-6">
+      <div class="citadel-card p-5">
+        <h3 class="font-heading font-extrabold text-white text-base uppercase tracking-wider mb-4 flex items-center gap-2">
+          <i class="fa-solid fa-sliders text-indigo-400 text-xs"></i>
+          Filtreler
+        </h3>
+
+        <!-- Arama Inputu -->
+        <div class="mb-5">
+          <label class="text-[11px] font-mono font-bold text-gray-400 uppercase tracking-wider mb-2 block">
+            Arama
+          </label>
+          <div class="relative">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-500 text-xs"></i>
+            <input
+              type="text"
+              id="searchInput"
+              value="{{ request.searchParams.search | escape }}"
+              placeholder="Yazı ara..."
+              class="w-full bg-white/5 border border-white/10 rounded-xl pl-9 pr-3.5 py-2.5 text-xs font-mono text-white placeholder-gray-500 focus:outline-none focus:border-indigo-500 transition-colors"
+            >
+          </div>
+        </div>
+
+        <div class="border-t border-white/5 my-4"></div>
+
+        <!-- Gönderi Tipi Filtreleri -->
+        <div>
+          <label class="text-[11px] font-mono font-bold text-gray-400 uppercase tracking-wider mb-2.5 block">
+            Kategori
+          </label>
+          <div class="space-y-1.5 flex flex-col font-mono text-xs" id="typeFilters">
+            <button
+              data-type="all"
+              class="filter-btn w-full text-left px-3.5 py-2 rounded-xl font-bold transition-all bg-indigo-600 text-white flex items-center justify-between"
+            >
+              <span>Tümü</span>
+              <i class="fa-solid fa-border-all text-[10px]"></i>
+            </button>
+            <button
+              data-type="news"
+              class="filter-btn w-full text-left px-3.5 py-2 rounded-xl font-bold transition-all text-gray-400 hover:text-white hover:bg-white/5 flex items-center justify-between"
+            >
+              <span>Haberler</span>
+              <i class="fa-solid fa-newspaper text-blue-400 text-[10px]"></i>
+            </button>
+            <button
+              data-type="announcement"
+              class="filter-btn w-full text-left px-3.5 py-2 rounded-xl font-bold transition-all text-gray-400 hover:text-white hover:bg-white/5 flex items-center justify-between"
+            >
+              <span>Duyurular</span>
+              <i class="fa-solid fa-bullhorn text-purple-400 text-[10px]"></i>
+            </button>
+            <button
+              data-type="blog"
+              class="filter-btn w-full text-left px-3.5 py-2 rounded-xl font-bold transition-all text-gray-400 hover:text-white hover:bg-white/5 flex items-center justify-between"
+            >
+              <span>Blog</span>
+              <i class="fa-solid fa-pen-nib text-emerald-400 text-[10px]"></i>
+            </button>
+            <button
+              data-type="update"
+              class="filter-btn w-full text-left px-3.5 py-2 rounded-xl font-bold transition-all text-gray-400 hover:text-white hover:bg-white/5 flex items-center justify-between"
+            >
+              <span>Güncellemeler</span>
+              <i class="fa-solid fa-wrench text-amber-400 text-[10px]"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- SAĞ: GÖNDERİ LİSTESİ (8 Cols) -->
+    <main class="lg:col-span-8 space-y-4">
+      <div id="postsList" class="space-y-4">
+        {% if posts.size > 0 %}
+          {% for post in posts %}
+            <article
+              data-type="{{ post.type }}"
+              class="post-item citadel-card p-5 group hover:border-cyan-500/40 transition-all"
+            >
+              <div class="flex flex-col sm:flex-row gap-5 items-start">
+                <!-- Thumbnail -->
+                <a
+                  href="/posts/{{ post.slug }}"
+                  class="w-full sm:w-52 h-36 rounded-2xl overflow-hidden bg-black/50 shrink-0 relative block"
+                >
+                  <img
+                    src="{% if post.featuredImage != blank %}{{ post.featuredImage }}{% else %}data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 9'%3E%3Crect width='16' height='9' fill='%23e5e7eb'/%3E%3C/svg%3E{% endif %}"
+                    class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                    alt="{{ post.title }}"
+                  >
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                  <div class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-md bg-black/80 backdrop-blur-md text-[10px] font-mono font-extrabold text-cyan-300 uppercase">
+                    {{ post.type | default: 'Duyuru' }}
+                  </div>
+                </a>
+
+                <!-- Details -->
+                <div class="flex flex-col flex-grow min-w-0">
+                  <div class="flex items-center gap-2 text-[11px] font-mono text-gray-400 mb-1.5">
+                    <span>{{ post.createdAt | date: '%d.%m.%Y' }}</span>
+                    <span>&bull;</span>
+                    <span class="text-cyan-400 font-bold">{{ post.author.username | default: post.authorName | default: 'Realm Ekibi' }}</span>
+                  </div>
+
+                  <a href="/posts/{{ post.slug }}">
+                    <h2 class="text-lg font-extrabold text-white group-hover:text-cyan-300 transition-colors line-clamp-1 mb-2">
+                      {{ post.title }}
+                    </h2>
+                  </a>
+
+                  <p class="text-xs text-gray-400 line-clamp-2 leading-relaxed mb-4">
+                    {% if post.metaDescription != blank %}
+                      {{ post.metaDescription }}
+                    {% else %}
+                      {{ post.content | lexical_text | truncate: 140 | default: 'İçeriği okumak için tıklayın...' }}
+                    {% endif %}
+                  </p>
+
+                  <div class="flex items-center justify-between text-xs text-gray-500 font-mono mt-auto pt-3 border-t border-white/5">
+                    <div class="flex items-center gap-3">
+                      <span><i class="fa-regular fa-eye"></i> {{ post.viewCount | default: 0 }}</span>
+                      <span><i class="fa-regular fa-heart"></i> {{ post.likeCount | default: 0 }}</span>
+                    </div>
+
+                    <a
+                      href="/posts/{{ post.slug }}"
+                      class="text-cyan-400 font-bold group-hover:translate-x-1 transition-transform flex items-center gap-1 font-sans"
+                    >
+                      <span>İncele</span>
+                      <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </article>
+          {% endfor %}
+        {% else %}
+          <div class="citadel-card py-16 text-center">
+            <i class="fa-solid fa-scroll text-4xl text-gray-600 mb-3 block"></i>
+            <h3 class="text-base font-bold text-white mb-1">Hiç Gönderi Bulunmuyor</h3>
+            <p class="text-xs text-gray-400 font-mono">Daha sonra tekrar kontrol ediniz.</p>
+          </div>
+        {% endif %}
+      </div>
+    </main>
+
+  </div>
+
+</div>
+
+<!-- PRESERVED FILTER SCRIPT -->
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const searchInput = document.getElementById('searchInput');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const posts = document.querySelectorAll('.post-item');
+
+    let currentType = 'all';
+    let searchQuery = (searchInput ? searchInput.value : '').toLowerCase();
+
+    function filterPosts() {
+      let visibleCount = 0;
+      posts.forEach(post => {
+        const type = post.getAttribute('data-type');
+        const title = (post.querySelector('h2') ? post.querySelector('h2').innerText : '').toLowerCase();
+        const desc = (post.querySelector('p') ? post.querySelector('p').innerText : '').toLowerCase();
+
+        const matchesType = (currentType === 'all' || type === currentType);
+        const matchesSearch = (!searchQuery || title.includes(searchQuery) || desc.includes(searchQuery));
+
+        if (matchesType && matchesSearch) {
+          post.style.display = 'block';
+          visibleCount++;
+        } else {
+          post.style.display = 'none';
+        }
+      });
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value.toLowerCase().trim();
+        filterPosts();
+      });
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => {
+          b.classList.remove('bg-indigo-600', 'text-white');
+          b.classList.add('text-gray-400');
+        });
+        btn.classList.add('bg-indigo-600', 'text-white');
+        btn.classList.remove('text-gray-400');
+        currentType = btn.getAttribute('data-type');
+        filterPosts();
+      });
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "posts"
+}
+{% endschema %}

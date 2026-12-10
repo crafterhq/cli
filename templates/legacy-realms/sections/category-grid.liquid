@@ -1,0 +1,277 @@
+  <!-- 2-CONTAINER GRID (Sol: 8 Kolon / Sağ: 4 Kolon) -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    
+    <!-- SOL TARAF: ÜRÜN LİSTESİ / KARŞILAŞTIRMA (8 COLS) -->
+    <div class="lg:col-span-8 space-y-8">
+      
+      {% if products.size > 0 %}
+        <!-- 1. FORMAT: KARŞILAŞTIRMA TABLOSU (VIP & RÜTBE PAKETLERİ) -->
+        {% if category.type == 'listed_products' %}
+          {% if category.addons and category.addons.size > 0 %}
+            <div class="overflow-x-auto w-full pb-4">
+              <div style="min-width: 760px;">
+                <!-- Başlık Kartları Grid -->
+                <div class="grid gap-3 mb-4" style="grid-template-columns: 220px repeat({{ products.size }}, 1fr)">
+                  <div class="flex items-end pb-3 text-xs font-mono font-bold text-gray-400 uppercase tracking-wider">
+                    Özellikler & Ayrıcalıklar
+                  </div>
+
+                  {% for product in products %}
+                    <div class="realm-card p-4 text-center flex flex-col items-center">
+                      <a
+                        href="/store/{{ server.slug }}/{{ category.slug }}/{{ product.slug }}"
+                        class="w-16 h-16 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center p-2 mb-2 hover:border-indigo-500/50 transition-colors"
+                      >
+                        {% if product.images and product.images.size > 0 %}
+                          <img src="{{ product.images[0] }}" alt="{{ product.name }}" class="w-full h-full object-contain">
+                        {% elsif product.image %}
+                          <img src="{{ product.image }}" alt="{{ product.name }}" class="w-full h-full object-contain">
+                        {% else %}
+                          <i class="fa-solid fa-cube text-2xl text-gray-600"></i>
+                        {% endif %}
+                      </a>
+
+                      <a href="/store/{{ server.slug }}/{{ category.slug }}/{{ product.slug }}">
+                        <h3 class="font-extrabold text-sm text-white hover:text-indigo-400 transition-colors line-clamp-1 mb-1">
+                          {{ product.name }}
+                        </h3>
+                      </a>
+                          {% render 'credits-only-badge', product: product %}
+
+                      <div class="mt-auto pt-2 mb-2">
+                        <span class="text-base font-black text-amber-400 font-mono">{{ product.price | money }}</span>
+                      </div>
+
+                      <button
+                        data-product="{{ product | json | escape }}"
+                        onclick="window.addToCart(JSON.parse(this.dataset.product))"
+                        class="w-full py-1.5 px-3 rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-500 hover:to-indigo-600 text-white font-bold text-xs font-mono shadow transition-all cursor-pointer"
+                      >
+                        Sepete Ekle
+                      </button>
+                    </div>
+                  {% endfor %}
+                </div>
+
+                <!-- Özellikler Satırları -->
+                <div class="realm-card overflow-hidden border-white/10">
+                  {% for addon in category.addons %}
+                    <div class="bg-white/[0.04] px-4 py-2 text-xs font-mono font-bold text-indigo-300 uppercase tracking-wider border-b border-white/5">
+                      {{ addon.name }}
+                    </div>
+                    {% for feature in addon.features %}
+                      <div class="grid border-b border-white/5 last:border-b-0 hover:bg-white/[0.02]" style="grid-template-columns: 220px repeat({{ products.size }}, 1fr)">
+                        <div class="px-4 py-2.5 text-xs text-gray-300 font-medium flex items-center justify-between gap-2 border-r border-white/5 relative group/feat">
+                          <span class="truncate font-semibold">{{ feature.name | default: feature.title }}</span>
+                          {% assign f_info = feature.info | default: feature.description %}
+                          {% if f_info != blank %}
+                            <div class="relative group/tooltip shrink-0">
+                              <span class="w-4 h-4 rounded-full bg-white/5 hover:bg-indigo-500/20 text-gray-400 hover:text-indigo-300 flex items-center justify-center text-[10px] cursor-help transition-colors border border-white/10 hover:border-indigo-500/40">
+                                <i class="fa-solid fa-info text-[8px]"></i>
+                              </span>
+                              <!-- Tooltip Box on Hover -->
+                              <div class="absolute left-6 -top-2 w-64 p-3 rounded-2xl bg-[#090d16] border border-indigo-500/40 text-xs text-gray-200 shadow-2xl opacity-0 invisible group-hover/tooltip:opacity-100 group-hover/tooltip:visible transition-all duration-200 z-[99] pointer-events-none font-sans">
+                                <div class="font-bold text-indigo-300 mb-1 flex items-center gap-1.5 text-[11px] font-heading uppercase">
+                                  <i class="fa-solid fa-circle-info text-[10px]"></i>
+                                  {{ feature.name | default: feature.title }}
+                                </div>
+                                <div class="text-[11px] text-gray-300 leading-relaxed font-normal">
+                                  {{ f_info }}
+                                </div>
+                              </div>
+                            </div>
+                          {% endif %}
+                        </div>
+                        {% for product in products %}
+                          {% assign found_addon = null %}
+                          {% assign found_feature = null %}
+                          {% for pa in product.selectedAddons %}
+                            {% if pa.addonId == addon.id %}{% assign found_addon = pa %}{% endif %}
+                          {% endfor %}
+                          {% if found_addon %}
+                            {% for pf in found_addon.features %}
+                              {% if pf.featureId == feature.id %}{% assign found_feature = pf %}{% endif %}
+                            {% endfor %}
+                          {% endif %}
+
+                          <div class="px-3 py-2 flex items-center justify-center border-r border-white/5 last:border-r-0">
+                            {% if found_feature and found_feature.included %}
+                              {% if found_feature.customValue and found_feature.customValue != '' %}
+                                <span class="text-[11px] font-mono font-bold text-cyan-300 px-2 py-0.5 rounded bg-cyan-500/10 border border-cyan-500/20">
+                                  {{ found_feature.customValue }}
+                                </span>
+                              {% else %}
+                                <i class="fa-solid fa-check text-emerald-400 text-xs"></i>
+                              {% endif %}
+                            {% else %}
+                              <i class="fa-solid fa-xmark text-gray-600 text-xs"></i>
+                            {% endif %}
+                          </div>
+                        {% endfor %}
+                      </div>
+                    {% endfor %}
+                  {% endfor %}
+                </div>
+              </div>
+            </div>
+          {% endif %}
+
+        <!-- 2. FORMAT: STANDART GRID KARTLARI -->
+        {% else %}
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
+            {% for product in products %}
+              <div class="realm-card p-4 sm:p-5 group flex flex-col h-full hover:border-indigo-500/50">
+                <!-- Top Badges -->
+                <div class="flex items-center justify-between gap-2 mb-2 z-10">
+                  {% if product.discountValue and product.discountValue > 0 %}
+                    <span class="px-2 py-0.5 rounded-md bg-rose-500 text-white text-[10px] font-mono font-bold">
+                      -%{{ product.discountValue }}
+                    </span>
+                  {% else %}
+                    <span class="px-2 py-0.5 rounded-md bg-white/5 text-gray-400 text-[10px] font-mono font-bold">
+                      PAKET
+                    </span>
+                  {% endif %}
+
+                  {% if product.stock <= 0 %}
+                    <span class="text-[10px] font-mono text-emerald-400 font-bold flex items-center gap-1">
+                      <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Sınırsız
+                    </span>
+                  {% elsif product.stock <= 10 %}
+                    <span class="text-[10px] font-mono text-amber-400 font-bold flex items-center gap-1">
+                      <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span> Son {{ product.stock }}
+                    </span>
+                  {% endif %}
+                </div>
+
+                <!-- Product Visual -->
+                <a
+                  href="/store/{{ server.slug }}/{{ category.slug }}/{{ product.slug }}"
+                  class="w-full aspect-square rounded-2xl bg-white/[0.02] border border-white/5 flex items-center justify-center p-5 mb-4 overflow-hidden group-hover:border-indigo-500/30 transition-colors block"
+                >
+                  {% if product.images and product.images.size > 0 %}
+                    <img src="{{ product.images[0] }}" alt="{{ product.name }}" class="max-w-[85%] max-h-[85%] object-contain group-hover:scale-110 transition-transform duration-500 filter drop-shadow-xl">
+                  {% elsif product.image != blank %}
+                    <img src="{{ product.image }}" alt="{{ product.name }}" class="max-w-[85%] max-h-[85%] object-contain group-hover:scale-110 transition-transform duration-500 filter drop-shadow-xl">
+                  {% else %}
+                    <i class="fa-solid fa-cube text-5xl text-gray-600"></i>
+                  {% endif %}
+                </a>
+
+                <!-- Product Info -->
+                <div class="flex flex-col flex-grow">
+                  <a href="/store/{{ server.slug }}/{{ category.slug }}/{{ product.slug }}">
+                    <h3 class="text-base font-extrabold text-white group-hover:text-indigo-300 transition-colors line-clamp-1 mb-1">
+                      {{ product.name }}
+                    </h3>
+                  </a>
+                      {% render 'credits-only-badge', product: product %}
+                  <p class="text-[11px] text-gray-400 line-clamp-2 mb-4 leading-relaxed font-mono">
+                    {{ product.description | lexical_text | truncate: 80 | default: 'Detaylı bilgi için tıklayın.' }}
+                  </p>
+
+                  <div class="mt-auto pt-3 border-t border-white/5 flex items-center justify-between">
+                    <div class="flex flex-col">
+                      {% if product.discountValue and product.discountValue > 0 %}
+                        <span class="text-[10px] text-gray-500 line-through font-mono">{{ product.price | money }}</span>
+                        <span class="text-base font-black text-amber-400 font-mono leading-none">
+                          {% if product.discountType == 'percentage' %}
+                            {{ product.price | times: product.discountValue | divided_by: 100 | minus: product.price | abs | money }}
+                          {% else %}
+                            {{ product.price | minus: product.discountValue | money }}
+                          {% endif %}
+                        </span>
+                      {% else %}
+                        <span class="text-base font-black text-amber-400 font-mono leading-none">{{ product.price | money }}</span>
+                      {% endif %}
+                    </div>
+
+                    <button
+                      data-product="{{ product | json | escape }}"
+                      onclick="window.addToCart(JSON.parse(this.dataset.product))"
+                      class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-500 hover:to-indigo-600 text-white font-bold text-xs font-mono shadow-md flex items-center gap-1.5 transition-all hover:scale-105 active:scale-95 cursor-pointer"
+                    >
+                      <i class="fa-solid fa-basket-shopping text-[10px]"></i>
+                      <span>Ekle</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+
+      {% else %}
+        <div class="realm-card py-16 text-center text-xs font-mono text-gray-500">
+          <i class="fa-solid fa-box-open text-4xl text-gray-600 mb-3 block"></i>
+          Bu kategoride henüz ürün bulunmuyor.
+        </div>
+      {% endif %}
+
+    </div>
+
+    <!-- SAĞ TARAF: KATEGORİ SIDEBAR (4 COLS - STICKY) -->
+    <aside class="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
+      
+      <!-- DİĞER KATEGORİLER -->
+      {% if server.categories and server.categories.size > 0 %}
+        <div class="realm-card p-5 border-white/15">
+          <h3 class="text-xs font-mono font-bold text-gray-400 uppercase tracking-wider mb-3 flex items-center gap-2">
+            <i class="fa-solid fa-list-ul text-indigo-400"></i>
+            <span>{{ server.name }} Kategorileri</span>
+          </h3>
+
+          <div class="space-y-1.5 font-mono text-xs">
+            {% for cat in server.categories %}
+              {% assign is_current = false %}
+              {% if cat.slug == category.slug %}{% assign is_current = true %}{% endif %}
+              <a
+                href="/store/{{ server.slug }}/{{ cat.slug }}"
+                class="flex items-center justify-between p-2.5 rounded-xl font-bold transition-all {% if is_current %}bg-indigo-600/20 text-indigo-300 border border-indigo-500/40{% else %}text-gray-300 hover:text-white hover:bg-white/5 border border-transparent{% endif %}"
+              >
+                <span>{{ cat.name }}</span>
+                <i class="fa-solid fa-chevron-right text-[9px] {% if is_current %}text-indigo-400{% else %}text-gray-600{% endif %}"></i>
+              </a>
+            {% endfor %}
+          </div>
+        </div>
+      {% endif %}
+
+      <!-- HIZLI SEPET VE BAKİYE (DİNAMİK) -->
+      <div class="sidebar-cart-widget realm-card p-5 border-white/15 bg-gradient-to-b from-[#111728] to-[#0e121b]">
+        <div class="flex items-center justify-between pb-3 mb-3 border-b border-white/10">
+          <span class="text-xs font-mono font-bold text-white uppercase flex items-center gap-2">
+            <i class="fa-solid fa-basket-shopping text-indigo-400"></i>
+            Sepet Özeti
+          </span>
+          <span class="header-cart-badge px-2 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-mono font-bold">0</span>
+        </div>
+        <a
+          href="/cart"
+          class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-700 text-white font-bold text-xs font-mono shadow transition-all"
+        >
+          <span>Sepeti Görüntüle</span>
+          <i class="fa-solid fa-arrow-right text-[10px]"></i>
+        </a>
+      </div>
+
+    </aside>
+
+  </div>
+
+{% schema %}
+{
+  "name": "Kategori ürünleri ve yan panel",
+  "enabled_on": {
+    "templates": [
+      "store/category"
+    ]
+  },
+  "limit": 1,
+  "presets": [
+    {
+      "name": "Kategori ürünleri ve yan panel"
+    }
+  ]
+}
+{% endschema %}

@@ -8,6 +8,9 @@
         },
         "show_game": {
           "label": "Afișează jocul"
+        },
+        "show_live_status": {
+          "label": "Afișează starea în timp real"
         }
       }
     },
@@ -71,6 +74,67 @@
       "settings": {
         "show_uuid": {
           "label": "Afișează UUID cu buton de copiere"
+        }
+      }
+    },
+    "server-status": {
+      "name": "Starea serverului",
+      "settings": {
+        "heading": {
+          "label": "Titlu"
+        },
+        "server": {
+          "label": "Server",
+          "info": "Lasă gol pentru a afișa toate serverele sau adaugă blocuri de server pentru a alege mai multe."
+        },
+        "layout": {
+          "label": "Aspect",
+          "options": {
+            "card": "Carduri",
+            "list": "Listă",
+            "banner": "Banner compact"
+          }
+        },
+        "show_players": {
+          "label": "Afișează jucătorii online"
+        },
+        "show_max_players": {
+          "label": "Afișează numărul maxim de jucători"
+        },
+        "show_map": {
+          "label": "Afișează harta"
+        },
+        "show_version": {
+          "label": "Afișează versiunea"
+        },
+        "show_join": {
+          "label": "Afișează butonul Intră"
+        },
+        "show_copy": {
+          "label": "Afișează butonul Copiază adresa"
+        },
+        "accent": {
+          "label": "Culoare de accent",
+          "options": {
+            "primary": "Primară",
+            "accent": "Accent",
+            "success": "Succes"
+          }
+        }
+      },
+      "blocks": {
+        "server": {
+          "name": "Server",
+          "settings": {
+            "server": {
+              "label": "Server"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Starea serverului"
         }
       }
     }

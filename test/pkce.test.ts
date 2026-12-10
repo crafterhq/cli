@@ -68,7 +68,7 @@ describe('PKCE and state', () => {
         expect(url.searchParams.get('client_id')).toBe('crafter-cli');
         expect(url.searchParams.get('code_challenge_method')).toBe('S256');
         expect(url.searchParams.get('redirect_uri')).toBe('http://127.0.0.1:53123/callback');
-        expect(url.searchParams.get('scope')).toBe('themes:read themes:write');
+        expect(url.searchParams.get('scope')).toBe('themes:read themes:write marketplace:read marketplace:submit marketplace:write');
         expect(url.searchParams.get('store')).toBe('w1');
     });
 
@@ -77,7 +77,8 @@ describe('PKCE and state', () => {
     });
 
     it('rejects an unknown scope and returns the default when empty', () => {
-        expect(parseScopes(undefined)).toEqual(['themes:read', 'themes:write']);
+        expect(parseScopes(undefined)).toEqual(['themes:read', 'themes:write', 'marketplace:read', 'marketplace:submit', 'marketplace:write']);
+        expect(parseScopes(['marketplace:write'])).toEqual(['marketplace:write']);
         expect(parseScopes(['themes:read themes:publish'])).toEqual(['themes:read', 'themes:publish']);
         expect(() => parseScopes(['admin'])).toThrow();
     });

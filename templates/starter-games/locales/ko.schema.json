@@ -8,6 +8,9 @@
         },
         "show_game": {
           "label": "게임 표시"
+        },
+        "show_live_status": {
+          "label": "실시간 상태 표시"
         }
       }
     },
@@ -71,6 +74,67 @@
       "settings": {
         "show_uuid": {
           "label": "복사 버튼과 함께 UUID 표시"
+        }
+      }
+    },
+    "server-status": {
+      "name": "서버 상태",
+      "settings": {
+        "heading": {
+          "label": "제목"
+        },
+        "server": {
+          "label": "서버",
+          "info": "비워 두면 모든 서버를 표시합니다. 여러 서버를 고르려면 서버 블록을 추가하세요."
+        },
+        "layout": {
+          "label": "레이아웃",
+          "options": {
+            "card": "카드",
+            "list": "목록",
+            "banner": "컴팩트 배너"
+          }
+        },
+        "show_players": {
+          "label": "접속 중인 플레이어 표시"
+        },
+        "show_max_players": {
+          "label": "최대 플레이어 수 표시"
+        },
+        "show_map": {
+          "label": "맵 표시"
+        },
+        "show_version": {
+          "label": "버전 표시"
+        },
+        "show_join": {
+          "label": "참가 버튼 표시"
+        },
+        "show_copy": {
+          "label": "주소 복사 버튼 표시"
+        },
+        "accent": {
+          "label": "강조 색상",
+          "options": {
+            "primary": "기본",
+            "accent": "강조",
+            "success": "성공"
+          }
+        }
+      },
+      "blocks": {
+        "server": {
+          "name": "서버",
+          "settings": {
+            "server": {
+              "label": "서버"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "서버 상태"
         }
       }
     }

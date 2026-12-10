@@ -1,0 +1,10 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-punishments-ban"
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

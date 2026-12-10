@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "breadcrumb": {
+      "type": "cart-breadcrumb"
+    },
+    "items": {
+      "type": "cart-items"
+    }
+  },
+  "order": [
+    "breadcrumb",
+    "items"
+  ]
+}

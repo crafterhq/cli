@@ -8,6 +8,9 @@
         },
         "show_game": {
           "label": "Mostra il gioco"
+        },
+        "show_live_status": {
+          "label": "Mostra stato in tempo reale"
         }
       }
     },
@@ -71,6 +74,67 @@
       "settings": {
         "show_uuid": {
           "label": "Mostra UUID con pulsante copia"
+        }
+      }
+    },
+    "server-status": {
+      "name": "Stato del server",
+      "settings": {
+        "heading": {
+          "label": "Titolo"
+        },
+        "server": {
+          "label": "Server",
+          "info": "Lascia vuoto per mostrare tutti i server, oppure aggiungi blocchi server per sceglierne più di uno."
+        },
+        "layout": {
+          "label": "Layout",
+          "options": {
+            "card": "Schede",
+            "list": "Elenco",
+            "banner": "Banner compatto"
+          }
+        },
+        "show_players": {
+          "label": "Mostra giocatori online"
+        },
+        "show_max_players": {
+          "label": "Mostra numero massimo di giocatori"
+        },
+        "show_map": {
+          "label": "Mostra mappa"
+        },
+        "show_version": {
+          "label": "Mostra versione"
+        },
+        "show_join": {
+          "label": "Mostra pulsante Entra"
+        },
+        "show_copy": {
+          "label": "Mostra pulsante Copia indirizzo"
+        },
+        "accent": {
+          "label": "Colore di accento",
+          "options": {
+            "primary": "Primario",
+            "accent": "Accento",
+            "success": "Successo"
+          }
+        }
+      },
+      "blocks": {
+        "server": {
+          "name": "Server",
+          "settings": {
+            "server": {
+              "label": "Server"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Stato del server"
         }
       }
     }

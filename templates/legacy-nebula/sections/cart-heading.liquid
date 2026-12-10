@@ -1,0 +1,34 @@
+  <div class="nb-legacy-hero nb-legacy-hero--compact">
+    <h1 class="text-3xl md:text-4xl font-black text-gray-900 tracking-tight">{{ section.settings.title | default: 'Sepetim' }}</h1>
+    <p class="text-gray-500 mt-2">{{ section.settings.description | default: 'Seçtiğin ürünleri kontrol et, kuponunu uygula ve siparişini güvenle tamamla.' }}</p>
+  </div>
+
+{% schema %}
+{
+  "name": "Sepet başlığı",
+  "enabled_on": {
+    "templates": [
+      "cart"
+    ]
+  },
+  "limit": 1,
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Başlık",
+      "info": "Boşsa \"Sepetim\" kullanılır."
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Açıklama"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Sepet başlığı"
+    }
+  ]
+}
+{% endschema %}

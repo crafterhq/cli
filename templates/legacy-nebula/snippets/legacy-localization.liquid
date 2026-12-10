@@ -1,0 +1,70 @@
+{%- comment -%}
+  Language and currency selector in the Nebula navbar style (same button and panel look as the theme's own dropdowns).
+  Each option is a submit button of one form (POST /localization), so it works without JavaScript.
+  The selectors only render when the store has more than one language / more than one customer currency.
+{%- endcomment -%}
+{%- liquid
+  assign show_languages = false
+  if localization.available_languages.size > 1
+    assign show_languages = true
+  endif
+  assign show_currencies = false
+  if localization.available_currencies.size > 1
+    assign show_currencies = true
+  endif
+  assign current_language = localization.language
+  for language in localization.available_languages
+    if language.current
+      assign current_language = language
+    endif
+  endfor
+  assign current_currency = localization.currency
+  for currency in localization.available_currencies
+    if currency.current
+      assign current_currency = currency
+    endif
+  endfor
+-%}
+{%- if show_languages or show_currencies -%}
+  <form method="post" action="{{ localization.form_action }}" data-localization class="flex items-center gap-2">
+    <input type="hidden" name="return_to" value="{{ localization.return_to }}">
+    {%- if show_languages -%}
+      <div class="relative group">
+        <button type="button" class="relative px-3 py-2 transition-colors flex items-center gap-1.5 bg-white/10 hover:bg-white/20 rounded-full text-xs font-semibold"  aria-haspopup="true">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18zm0 0c2.5-2.4 3.9-5.5 3.9-9S14.5 5.4 12 3m0 18c-2.5-2.4-3.9-5.5-3.9-9S9.5 5.4 12 3M3.6 9h16.8M3.6 15h16.8"/></svg>
+          <span class="uppercase hidden sm:inline">{{ current_language.iso_code | split: '-' | first }}</span>
+          <svg class="w-3 h-3 opacity-60 hidden sm:block" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div class="absolute right-0 top-full pt-2 w-48 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200 z-[100]">
+          <div class="bg-white text-gray-900 rounded-2xl border border-gray-200 shadow-xl p-1.5 max-h-80 overflow-y-auto" >
+            {%- for language in localization.available_languages -%}
+              <button type="submit" name="language" value="{{ language.iso_code }}" lang="{{ language.iso_code }}" class="w-full flex items-center justify-between gap-2 px-3 py-2 text-xs text-left transition-all rounded-xl font-semibold {% if language.current %}bg-primary/10 text-primary{% else %}text-gray-700 hover:bg-gray-100{% endif %}">
+                <span>{{ language.name | default: language.iso_code }}</span>
+                {%- if language.current -%}<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>{%- endif -%}
+              </button>
+            {%- endfor -%}
+          </div>
+        </div>
+      </div>
+    {%- endif -%}
+    {%- if show_currencies -%}
+      <div class="relative group">
+        <button type="button" class="relative px-3 py-2 transition-colors flex items-center gap-1.5 bg-white/10 hover:bg-white/20 rounded-full text-xs font-semibold"  aria-haspopup="true">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-3.9 0-7-1.1-7-2.5S8.1 3 12 3s7 1.1 7 2.5S15.9 8 12 8zM5 5.5v4C5 10.9 8.1 12 12 12s7-1.1 7-2.5v-4M5 9.5v4c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-4M5 13.5v4C5 18.9 8.1 20 12 20s7-1.1 7-2.5v-4"/></svg>
+          <span class="hidden sm:inline">{{ current_currency.iso_code }}</span>
+          <svg class="w-3 h-3 opacity-60 hidden sm:block" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div class="absolute right-0 top-full pt-2 w-48 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200 z-[100]">
+          <div class="bg-white text-gray-900 rounded-2xl border border-gray-200 shadow-xl p-1.5 max-h-80 overflow-y-auto" >
+            {%- for currency in localization.available_currencies -%}
+              <button type="submit" name="currency" value="{{ currency.iso_code }}" class="w-full flex items-center justify-between gap-2 px-3 py-2 text-xs text-left transition-all rounded-xl font-semibold {% if currency.current %}bg-primary/10 text-primary{% else %}text-gray-700 hover:bg-gray-100{% endif %}">
+                <span>{{ currency.iso_code }}{% if currency.symbol != blank and currency.symbol != currency.iso_code %} <span class="opacity-60">{{ currency.symbol }}</span>{% endif %}</span>
+                {%- if currency.current -%}<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>{%- endif -%}
+              </button>
+            {%- endfor -%}
+          </div>
+        </div>
+      </div>
+    {%- endif -%}
+  </form>
+{%- endif -%}

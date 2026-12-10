@@ -1,0 +1,285 @@
+<style>
+  .apd .hidden { display: none !important; }
+  .apd-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 1rem;
+    align-items: start;
+  }
+  @media (max-width: 900px) { .apd-layout { grid-template-columns: 1fr; } }
+  .apd-side, .apd-main { padding: 1.35rem; }
+  .apd-side h3 {
+    margin: 0 0 1rem;
+    font-family: 'Teko', sans-serif;
+    font-size: 1.35rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    line-height: 1;
+  }
+  .apd-meta { display: flex; flex-direction: column; gap: 0.75rem; }
+  .apd-meta__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-size: 0.84rem;
+    font-weight: 700;
+  }
+  .apd-meta__row span:first-child { color: var(--muted); }
+  .apd-pill {
+    display: inline-flex;
+    padding: 0.2rem 0.55rem;
+    border: 2px solid #111;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .apd-pill--ok { background: rgba(34,197,94,0.16); color: #86efac; }
+  .apd-pill--mute { background: rgba(255,255,255,0.06); color: var(--muted); }
+  .apd-main h2 {
+    margin: 0 0 0.4rem;
+    font-family: 'Teko', sans-serif;
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    line-height: 1;
+  }
+  .apd-main > p {
+    margin: 0 0 1.25rem;
+    color: var(--muted);
+    font-weight: 600;
+    line-height: 1.45;
+  }
+  .apd-field { margin-bottom: 1rem; }
+  .apd-field label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .apd-field label em { color: #fca5a5; font-style: normal; }
+  .apd-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.75rem 0.9rem;
+    border: 2px solid #111;
+    background: rgba(0,0,0,0.28);
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+  .apd-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+    padding-top: 1.1rem;
+    border-top: 2px solid rgba(255,255,255,0.08);
+  }
+  .apd-success {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 2rem;
+    text-align: center;
+    background: color-mix(in srgb, var(--bg-card) 96%, #000);
+  }
+  .apd-success.is-open { display: flex !important; }
+  .apd-success i { font-size: 2.4rem; color: #86efac; }
+  .apd-success h3 {
+    margin: 0;
+    font-family: 'Teko', sans-serif;
+    font-size: 1.8rem;
+    text-transform: uppercase;
+  }
+  .apd-success p { margin: 0 0 0.75rem; color: var(--muted); font-weight: 600; max-width: 28rem; }
+  .apd-main-wrap { position: relative; }
+</style>
+
+<div class="ax-shell ax-section apd min-h-[60vh]">
+  <div class="ax-panel ax-crumb">
+    <a href="/">Ana Sayfa</a>
+    <span>/</span>
+    <a href="/applications">Başvurular</a>
+    <span>/</span>
+    <span class="ax-crumb__current">{{ formDetail.title }}</span>
+  </div>
+
+  <div class="apd-layout">
+    <aside class="ax-panel apd-side">
+      <h3>Form Bilgileri</h3>
+      <div class="apd-meta">
+        <div class="apd-meta__row">
+          <span>Durum</span>
+          {% if formDetail.isActive %}
+            <span class="apd-pill apd-pill--ok">Aktif</span>
+          {% else %}
+            <span class="apd-pill apd-pill--mute">Pasif</span>
+          {% endif %}
+        </div>
+        <div class="apd-meta__row">
+          <span>Soru Sayısı</span>
+          <strong>{{ formDetail.inputs.size }}</strong>
+        </div>
+        <div class="apd-meta__row">
+          <span>Tarih</span>
+          <strong>{{ formDetail.createdAt | date: '%d.%m.%Y' }}</strong>
+        </div>
+      </div>
+    </aside>
+
+    <main class="ax-panel apd-main apd-main-wrap">
+      <h2>{{ formDetail.title }}</h2>
+      <p>{{ formDetail.description }}</p>
+
+      {% if formDetail.isActive %}
+        <div id="apply-success" class="apd-success">
+          <i class="fa-solid fa-circle-check"></i>
+          <h3>Başvurunuz Gönderildi!</h3>
+          <p>
+            Form başarıyla iletildi. Yetkililerimiz başvurunuzu inceledikten sonra gerekli durumlarda sizinle
+            iletişime geçecektir.
+          </p>
+          <a href="/applications" class="ax-btn ax-btn--primary">Başvurularıma Dön</a>
+        </div>
+
+        <div id="apply-error" class="ax-alert ax-alert--err hidden" style="margin-bottom: 1rem;">
+          <strong style="display:block;margin-bottom:0.25rem;">Gönderim Başarısız</strong>
+          <span id="apply-error-text">Lütfen tüm alanları doldurduğunuzdan emin olun.</span>
+        </div>
+
+        <form id="application-form">
+          {% for input in formDetail.inputs %}
+            <div class="apd-field">
+              <label>
+                {{ input.name }}
+                <em>*</em>
+              </label>
+
+              {% if input.type == 'textarea' %}
+                <textarea
+                  name="{{ input.name }}"
+                  class="ax-textarea"
+                  required
+                  rows="4"
+                  placeholder="{{ input.name }} giriniz..."
+                ></textarea>
+              {% elsif input.type == 'checkbox' %}
+                <label class="apd-check">
+                  <input type="checkbox" name="{{ input.name }}">
+                  <span>Kabul ediyorum</span>
+                </label>
+              {% else %}
+                <input
+                  type="{% if input.type == 'datetime' %}datetime-local{% elsif input.type == 'phone' %}tel{% else %}{{ input.type }}{% endif %}"
+                  name="{{ input.name }}"
+                  class="ax-input"
+                  required
+                  placeholder="{{ input.name }} giriniz..."
+                >
+              {% endif %}
+            </div>
+          {% endfor %}
+
+          <div class="apd-actions">
+            <a href="/applications" class="ax-btn ax-btn--ghost">İptal Et</a>
+            <button type="submit" id="btn-submit" class="ax-btn ax-btn--primary">
+              <i class="fa-solid fa-paper-plane"></i>
+              Başvuruyu Gönder
+            </button>
+          </div>
+        </form>
+      {% else %}
+        <div class="ax-alert ax-alert--err">
+          <strong style="display:block;margin-bottom:0.35rem;">Form Kapalı</strong>
+          Bu form şu anda aktif değildir ve yeni başvuru kabul etmemektedir.
+          <div style="margin-top:0.75rem;">
+            <a href="/applications" class="ax-link">Başvurular sayfasına dön</a>
+          </div>
+        </div>
+      {% endif %}
+    </main>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('application-form');
+    if (!form) return;
+
+    const btnSubmit = document.getElementById('btn-submit');
+    const boxSuccess = document.getElementById('apply-success');
+    const boxError = document.getElementById('apply-error');
+    const textError = document.getElementById('apply-error-text');
+    const formId = '{{ formDetail.id | default: formDetail._id }}';
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      boxError.classList.add('hidden');
+
+      const formData = new FormData(form);
+      const values = [];
+
+      {% for input in formDetail.inputs %}
+        (function() {
+          const inputName = `{{ input.name }}`;
+          const inputType = `{{ input.type }}`;
+          let val = formData.get(inputName);
+
+          if (inputType === 'checkbox') {
+            const cb = form.querySelector(`input[name="${inputName.replace(/"/g, '\\"')}"]`);
+            val = (cb && cb.checked) ? 'true' : 'false';
+          }
+
+          if (val !== null && val !== undefined) {
+            values.push({ inputId: inputName, value: val.toString() });
+          }
+        })();
+      {% endfor %}
+
+      btnSubmit.disabled = true;
+      btnSubmit.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Gönderiliyor...';
+
+      try {
+        const res = await fetch(`/api/storefront/staff-forms/${formId}/apply`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ values })
+        });
+
+        const data = await res.json();
+
+        if (res.ok && !data.error) {
+          boxSuccess.classList.add('is-open');
+        } else {
+          boxError.classList.remove('hidden');
+          textError.innerText = data.message || data.error || 'Başvuru gönderilirken bir hata oluştu.';
+        }
+      } catch (err) {
+        boxError.classList.remove('hidden');
+        textError.innerText = 'Sunucuyla bağlantı kurulamadı.';
+      } finally {
+        btnSubmit.disabled = false;
+        btnSubmit.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Başvuruyu Gönder';
+      }
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "applications / detail"
+}
+{% endschema %}

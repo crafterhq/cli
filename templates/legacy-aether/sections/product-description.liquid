@@ -1,0 +1,30 @@
+<div class="ax-panel ax-product-detail__desc">
+  <div class="ax-section__head">
+    <div>
+      <div class="ax-kicker">{{ section.settings.kicker | default: 'Detay' }}</div>
+      <h2 class="ax-title">{{ section.settings.title | default: 'Ürün Açıklaması' }}</h2>
+    </div>
+  </div>
+  <div class="ax-prose">
+    {{ product.description | lexical_html | default: '<p>Bu ürün için henüz detaylı bir açıklama girilmemiş.</p>' }}
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Ürün açıklaması",
+  "class": "ax-shell ax-seg",
+  "settings": [
+      {
+          "type": "text",
+          "id": "kicker",
+          "label": "Üst etiket"
+      },
+      {
+          "type": "text",
+          "id": "title",
+          "label": "Başlık"
+      }
+  ],
+  "presets": [{ "name": "Ürün açıklaması" }]
+}
+{% endschema %}

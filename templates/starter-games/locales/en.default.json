@@ -56,12 +56,24 @@
       "connect": "Connect Microsoft account",
       "connect_hint": "Your site username must match your Minecraft name.",
       "unlink": "Disconnect"
+    },
+    "server_status": {
+      "online": "Online",
+      "offline": "Offline",
+      "stale": "Last known status",
+      "checking": "Checking status…",
+      "players": "Players",
+      "map": "Map",
+      "version": "Version",
+      "join": "Join",
+      "copy_address": "Copy address",
+      "offline_hint": "This server is offline right now."
     }
   },
   "content": {
     "games": {
       "hero_heading": "Your server, your community",
-      "hero_subheading": "Ranks, cosmetics and crates delivered in-game the moment you pay.",
+      "hero_subheading": "Ranks, cosmetics and perks delivered in-game the moment you pay.",
       "vote_button": "Vote for us",
       "servers_heading": "Our servers",
       "ranks_heading": "Ranks",
@@ -82,7 +94,8 @@
       "open_chest": "Open my chest",
       "vote": "Vote",
       "punishments": "Punishments",
-      "chest": "Chest"
+      "chest": "Chest",
+      "server_status_heading": "Server status"
     }
   }
 }

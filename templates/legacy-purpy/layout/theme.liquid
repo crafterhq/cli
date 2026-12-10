@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ 'legacy-pages.css' | asset_url }}">
+    <style>#crafter-section-header,#crafter-section-footer{display:contents}</style>
+    <script>
+/* Legacy cart bridge (#863): the 1.x theme scripts read and write the cart as an array. This keeps that shape but stores it through the
+ * Crafter SDK (Crafter.cart), so the theme never touches the cart storage itself. read() is synchronous (a mirror hydrated from
+ * Crafter.cart.get() before DOMContentLoaded); write()/clear() update the mirror at once and send the changes to the SDK in order. */
+(function () {
+  var mirror = [], coupon = null, hydrated = false, waiting = [], chain = Promise.resolve();
+  function sdk() { var c = window.Crafter; return c && c.cart && c.cart.get ? c : null; }
+  function copy(items) { return (items || []).map(function (i) { var o = {}; for (var k in i) o[k] = i[k]; return o; }); }
+  function refresh() {
+    var c = sdk(); if (!c) return;
+    c.cart.get().then(function (st) {
+      mirror = copy(st.items); coupon = st.coupon || null; var first = !hydrated; hydrated = true;
+      if (first) { var f = waiting.splice(0); f.forEach(function (fn) { try { fn(); } catch (e) { console.error(e); } }); }
+      document.dispatchEvent(new CustomEvent('legacycart:changed'));
+    });
+  }
+  function id(l) { return String(l.id != null ? l.id : l._id); }
+  function send(fn) { chain = chain.then(function () { var c = sdk(); return c ? fn(c.cart) : null; }).catch(function (e) { console.error(e); }); }
+  window.LegacyCart = {
+    read: function () { return copy(mirror); },
+    onReady: function (fn) { if (hydrated) fn(); else waiting.push(fn); },
+    write: function (next) {
+      next = (next || []).map(function (l) { var o = {}; for (var k in l) o[k] = l[k]; o.id = id(l); o.quantity = Math.max(1, parseInt(l.quantity, 10) || 1); return o; });
+      var cur = {}; mirror.forEach(function (l) { cur[id(l)] = l; }); var keep = {};
+      next.forEach(function (l) {
+        keep[l.id] = true; var old = cur[l.id];
+        if (!old) send(function (cart) { return cart.add(l, l.quantity); });
+        else if (old.quantity !== l.quantity) send(function (cart) { return cart.update(l.id, l.quantity); });
+      });
+      Object.keys(cur).forEach(function (k) { if (!keep[k]) send(function (cart) { return cart.remove(k); }); });
+      mirror = next;
+      chain = chain.then(refresh);
+    },
+    getCoupon: function () { return coupon; },
+    setCoupon: function (code) { coupon = code || null; send(function (cart) { return cart.setCoupon(code || null); }); },
+    clear: function () { mirror = []; send(function (cart) { return cart.clear(); }); }
+  };
+  document.addEventListener('legacycart:changed', function () { if (window.updateGlobalCartBadge) window.updateGlobalCartBadge(); if (window.renderSidebarCartWidgets) window.renderSidebarCartWidgets(); });
+  document.addEventListener('crafter:ready', refresh);
+  document.addEventListener('crafter:cart:updated', refresh);
+  if (sdk()) refresh();
+})();
+    </script>
+    {{ content_for_header }}
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      :root {
+        --color-primary: {{ settings.colors.primary | default: '#7c3aed' }};
+        --color-secondary: {{ settings.colors.secondary | default: '#9333ea' }};
+        --color-bg: {{ settings.colors.background | default: '#0e0914' }};
+        --color-surface: {{ settings.colors.surface | default: '#1a1020' }};
+        --color-border: {{ settings.colors.border | default: 'rgba(124, 58, 237, 0.25)' }};
+        --color-text-primary: {{ settings.colors.text_primary | default: '#ffffff' }};
+        --color-text-secondary: {{ settings.colors.text_secondary | default: '#cbd5e1' }};
+        --color-primary-rgb: 124, 58, 237;
+        /* Aliases */
+        --text-primary: var(--color-text-primary);
+        --text-secondary: var(--color-text-secondary);
+        --text-muted: #7a6e8a;
+        --bg-base: var(--color-bg);
+        --bg-card: var(--color-surface);
+        --bg-card-hover: #1f1428;
+        --bg-card-elevated: #241830;
+        --border: var(--color-border);
+        --accent: var(--color-primary);
+      }
+    </style>
+    <script>
+      (function() {
+        function hexToRgb(hex) {
+          if (!hex) return '124, 58, 237';
+          hex = hex.replace('#', '').trim();
+          if (hex.length === 3) {
+            hex = hex.split('').map(c => c + c).join('');
+          }
+          if (hex.length === 6) {
+            const r = parseInt(hex.substring(0, 2), 16);
+            const g = parseInt(hex.substring(2, 4), 16);
+            const b = parseInt(hex.substring(4, 6), 16);
+            return !isNaN(r) && !isNaN(g) && !isNaN(b) ? `${r}, ${g}, ${b}` : '124, 58, 237';
+          }
+          return '124, 58, 237';
+        }
+        const primaryHex = "{{ settings.colors.primary | default: '#7c3aed' }}";
+        document.documentElement.style.setProperty('--color-primary-rgb', hexToRgb(primaryHex));
+      })();
+    </script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: 'rgb(var(--color-primary-rgb) / <alpha-value>)',
+              secondary: 'var(--color-secondary)',
+              card: 'var(--color-surface)',
+              base: 'var(--color-bg)',
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              display: ['Rajdhani', 'sans-serif'],
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Theme CSS -->
+    <link rel="stylesheet" href="{{ 'assets/style.css' | asset_url }}">
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- NProgress for smooth page transitions -->
+    <link rel="stylesheet" href="https://unpkg.com/nprogress@0.2.0/nprogress.css">
+    <script src="https://unpkg.com/nprogress@0.2.0/nprogress.js"></script>
+    <style>
+      #nprogress .bar {
+        background: var(--color-primary) !important;
+        height: 3px !important;
+      }
+      #nprogress .peg {
+        box-shadow: 0 0 10px var(--color-primary), 0 0 5px var(--color-primary) !important;
+      }
+      #nprogress .spinner {
+        display: none !important;
+      }
+
+      /* MPA View Transitions */
+      @view-transition {
+        navigation: auto;
+      }
+      @keyframes fade-in {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes fade-out {
+        from {
+          opacity: 1;
+          transform: translateY(0);
+        }
+        to {
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+      }
+      ::view-transition-old(root) {
+        animation: 200ms ease-out both fade-out;
+      }
+      ::view-transition-new(root) {
+        animation: 200ms ease-out both fade-in;
+      }
+
+      /* Marquee Animation */
+      @keyframes marquee {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+
+      /* Levitate Animation */
+      @keyframes levitate {
+        0% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-24px);
+        }
+        100% {
+          transform: translateY(0);
+        }
+      }
+      .animate-levitate {
+        animation: levitate 4s ease-in-out infinite;
+      }
+    </style>
+
+    {% if settings.integrations.google_analytics_id != blank %}
+      <!-- Global site tag (gtag.js) - Google Analytics -->
+      <script
+        async
+        src="https://www.googletagmanager.com/gtag/js?id={{ settings.integrations.google_analytics_id }}"
+      ></script>
+      <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() {
+          dataLayer.push(arguments);
+        }
+        gtag('js', new Date());
+        gtag('config', '{{ settings.integrations.google_analytics_id }}');
+      </script>
+    {% endif %}
+  </head>
+
+  <body
+    class="flex flex-col min-h-screen antialiased selection:bg-primary selection:text-white"
+    style="background-color: var(--color-bg); color: var(--color-text-primary);"
+  >
+    
+    {% sections 'header-group' %}
+
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] flex flex-col gap-2"></div>
+
+    <script>
+      function toggleMobileMenu() {
+        const overlay = document.getElementById('mobile-menu-overlay');
+        const sidebar = document.getElementById('mobile-menu-sidebar');
+        const isClosed = sidebar.classList.contains('-translate-x-full');
+
+        if (isClosed) {
+          // Open menu
+          overlay.classList.remove('opacity-0', 'pointer-events-none');
+          overlay.classList.add('opacity-100');
+          sidebar.classList.remove('-translate-x-full');
+          document.body.style.overflow = 'hidden';
+        } else {
+          // Close menu
+          overlay.classList.remove('opacity-100');
+          overlay.classList.add('opacity-0', 'pointer-events-none');
+          sidebar.classList.add('-translate-x-full');
+          document.body.style.overflow = '';
+        }
+      }
+
+      // Toast Notification Logic
+      window.showToast = function(message, type = 'info') {
+        let container = document.getElementById('toast-container');
+        if (!container) {
+          container = document.createElement('div');
+          container.id = 'toast-container';
+          container.className = 'fixed bottom-6 left-1/2 -translate-x-1/2 z-[999999] flex flex-col items-center gap-2 pointer-events-none';
+          document.body.appendChild(container);
+        }
+
+        const toast = document.createElement('div');
+        let bgStyle = 'bg-gray-900 border-gray-700 text-white shadow-2xl';
+        let icon = `<svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
+
+        if (type === 'success') {
+          bgStyle = 'bg-emerald-600 border-emerald-500 text-white shadow-emerald-900/50 shadow-xl';
+          icon = `<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>`;
+        } else if (type === 'error') {
+          bgStyle = 'bg-red-600 border-red-500 text-white shadow-red-900/50 shadow-xl';
+          icon = `<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
+        } else if (type === 'warning') {
+          bgStyle = 'bg-amber-600 border-amber-500 text-white shadow-amber-900/50 shadow-xl';
+          icon = `<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>`;
+        }
+
+        toast.className = `pointer-events-auto px-6 py-3.5 rounded-2xl shadow-2xl text-sm font-bold border transform transition-all duration-300 translate-y-6 opacity-0 flex items-center gap-3 max-w-md ${bgStyle}`;
+        toast.innerHTML = icon + `<span>${message}</span>`;
+        container.appendChild(toast);
+
+        requestAnimationFrame(() => {
+          toast.classList.remove('translate-y-6', 'opacity-0');
+          toast.classList.add('translate-y-0', 'opacity-100');
+        });
+
+        setTimeout(() => {
+          toast.classList.remove('translate-y-0', 'opacity-100');
+          toast.classList.add('translate-y-6', 'opacity-0');
+          setTimeout(() => toast.remove(), 300);
+        }, 4000);
+      };
+
+      function copyIp(ip) {
+        navigator.clipboard.writeText(ip);
+        window.showToast('Sunucu adresi başarıyla kopyalandı!', 'success');
+      }
+
+      // Global Callback & URL Params Handler
+      document.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const accessToken = urlParams.get('accessToken');
+        const refreshToken = urlParams.get('refreshToken');
+        const discordStatus = urlParams.get('discord_status');
+        const discordError = urlParams.get('discord_error');
+        const discordUsername = urlParams.get('discord_username');
+        const generalError = urlParams.get('error');
+
+        const isAuthPage = window.location.pathname.includes('/auth');
+
+        if (accessToken) {
+          try {
+            localStorage.setItem('accessToken', accessToken);
+            if (refreshToken) localStorage.setItem('refreshToken', refreshToken);
+          } catch(e) {}
+          if (!isAuthPage) {
+            window.showToast('Giriş başarılı! Hoş geldiniz.', 'success');
+            urlParams.delete('accessToken');
+            urlParams.delete('refreshToken');
+            const cleanUrl = window.location.pathname + (urlParams.toString() ? '?' + urlParams.toString() : '');
+            window.history.replaceState({}, document.title, cleanUrl);
+          }
+        }
+
+        if (discordStatus === 'connected' && !isAuthPage) {
+          const uName = discordUsername ? decodeURIComponent(discordUsername) : '';
+          window.showToast(uName ? `"${uName}" Discord hesabınız başarıyla bağlandı!` : 'Discord hesabınız başarıyla bağlandı!', 'success');
+          urlParams.delete('discord_status');
+          urlParams.delete('discord_username');
+          const cleanUrl = window.location.pathname + (urlParams.toString() ? '?' + urlParams.toString() : '');
+          window.history.replaceState({}, document.title, cleanUrl);
+        }
+
+        if (discordError && !isAuthPage) {
+          if (discordError === 'NOT_LINKED') {
+            const uName = discordUsername ? decodeURIComponent(discordUsername) : 'Discord';
+            window.showToast(`"${uName}" Discord hesabı herhangi bir oyuncu hesabıyla eşleştirilmemiş. Lütfen önce giriş yapıp profilinizden Discord'u bağlayın.`, 'error');
+          } else if (discordError === 'ALREADY_LINKED_TO_ANOTHER_ACCOUNT') {
+            window.showToast('Bu Discord hesabı zaten başka bir oyuncu hesabına bağlı!', 'error');
+          } else if (discordError === 'USER_BANNED') {
+            window.showToast('Hesabınız yasaklanmıştır.', 'error');
+          } else {
+            window.showToast(decodeURIComponent(discordError), 'error');
+          }
+          urlParams.delete('discord_error');
+          urlParams.delete('discord_username');
+          const cleanUrl = window.location.pathname + (urlParams.toString() ? '?' + urlParams.toString() : '');
+          window.history.replaceState({}, document.title, cleanUrl);
+        } else if (generalError && !isAuthPage) {
+          window.showToast(decodeURIComponent(generalError), 'error');
+          urlParams.delete('error');
+          const cleanUrl = window.location.pathname + (urlParams.toString() ? '?' + urlParams.toString() : '');
+          window.history.replaceState({}, document.title, cleanUrl);
+        }
+      });
+    </script>
+
+    <!-- MAIN CONTENT -->
+    <main
+      id="MainContent"
+      class="flex-grow w-full relative z-10 {% if template == 'auth' or template contains 'auth/' %}h-screen flex{% elsif template == 'errors/maintenance' %}flex items-center justify-center min-h-screen{% endif %}"
+    >
+      {{ content_for_layout }}
+    </main>
+
+    
+    {% sections 'footer-group' %}
+
+
+    <!-- Global Scripts -->
+    <script>
+      // NProgress Page Load Handling
+      NProgress.configure({ showSpinner: false });
+      NProgress.done();
+      
+      async function logoutAccount() {
+        try {
+          await fetch('/api/storefront/v2/auth/logout', { method: 'POST' });
+          window.location.reload();
+        } catch (err) {
+          window.location.reload();
+        }
+      }
+      
+      document.addEventListener('click', e => {
+        const a = e.target.closest('a');
+        if (a && a.href && !a.href.startsWith('#') && !a.target && a.host === window.location.host) {
+          if (a.href !== window.location.href) NProgress.start();
+        }
+      });
+
+      // Discord Widget Data Fetcher
+      {% if settings.discord.guild_id != blank %}
+      fetch('https://discord.com/api/guilds/{{ settings.discord.guild_id | default: '1256991995147190272' }}/widget.json')
+        .then(res => res.json())
+        .then(data => {
+          if (data.presence_count !== undefined) {
+            document.querySelectorAll('.discord-live-count').forEach(el => {
+              const format = el.getAttribute('data-format') || '{count}';
+              el.textContent = format.replace('{count}', data.presence_count);
+            });
+          }
+          if (data.instant_invite) {
+            document.querySelectorAll('.discord-invite-link').forEach(el => {
+              el.href = data.instant_invite;
+            });
+          }
+        })
+        .catch(err => console.error('Discord API Hatası:', err));
+      {% endif %}
+
+      // MCAPI.TR Minecraft Server Status Fetcher
+      const layoutServerIp = '{{ settings.server_ip | default: '' }}';
+      if (layoutServerIp) {
+        const countEl = document.getElementById('server-player-count');
+        
+        async function fetchServerStatus() {
+          try {
+            const res = await fetch(`https://mcapi.tr/api/v1/status/${layoutServerIp}`);
+            if (!res.ok) throw new Error('MCAPI.TR error');
+            const data = await res.json();
+            if (data.online && data.players) {
+              return data.players.online;
+            }
+          } catch (e) {
+            console.warn('MCAPI.TR failed, trying fallback...', e);
+            try {
+              const res2 = await fetch(`https://api.mcsrvstat.us/3/${layoutServerIp}`);
+              if (!res2.ok) throw new Error('Fallback API error');
+              const data2 = await res2.json();
+              if (data2.online && data2.players) {
+                return data2.players.online;
+              }
+            } catch (e2) {
+              console.error('All APIs failed', e2);
+            }
+          }
+          return null;
+        }
+
+        fetchServerStatus().then(online => {
+          document.querySelectorAll('.server-player-count').forEach(el => {
+            if (online !== null) {
+              el.textContent = `${online} Oyuncu Çevrimiçi`;
+            } else {
+              el.textContent = 'Bakımda veya Kapalı';
+            }
+          });
+        });
+      }
+    </script>
+    <script>
+      function updateGlobalCartBadge() {
+        try {
+          const cart = LegacyCart.read();
+          const count = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+          document.querySelectorAll('.header-cart-badge').forEach((el) => {
+            el.innerText = count;
+            if (count > 0) el.classList.remove('hidden');
+            else el.classList.add('hidden');
+          });
+        } catch (e) {}
+      }
+
+      // Global Add to Cart function
+      window.addToCart = function (product, quantity = 1) {
+        try {
+          let item = typeof product === 'object' && product !== null ? { ...product } : { id: product };
+          const productId = item.id || item._id;
+          if (!productId) return;
+
+          let cart = LegacyCart.read();
+          const idx = cart.findIndex((i) => (i.id || i._id) === productId);
+          if (idx !== -1) {
+            cart[idx].quantity = (cart[idx].quantity || 1) + quantity;
+            // Update other properties if present
+            if (item.name) cart[idx].name = item.name;
+            if (item.price !== undefined) cart[idx].price = item.price;
+            if (item.image) cart[idx].image = item.image;
+          } else {
+            item.quantity = quantity;
+            item.id = productId; // ensure standard id field
+            cart.push(item);
+          }
+          LegacyCart.write(cart);
+          updateGlobalCartBadge();
+          window.showToast?.('Ürün sepete eklendi!', 'success');
+        } catch (e) {
+          console.error(e);
+        }
+      };
+
+      window.CrafterCart = {
+        add: function (productOrId, quantity = 1) {
+          window.addToCart(productOrId, quantity);
+        }
+      };
+
+      document.addEventListener('DOMContentLoaded', updateGlobalCartBadge);
+      // Listen for local storage changes across tabs
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'cart') updateGlobalCartBadge();
+      });
+    </script>
+    <!-- Drawer Management Scripts -->
+    <script>
+      // User Drawer (Right Side)
+      function openUserMenu() {
+        const drawer = document.getElementById('user-drawer');
+        const backdrop = document.getElementById('user-drawer-backdrop');
+        if (!drawer || !backdrop) return;
+        backdrop.classList.remove('opacity-0', 'pointer-events-none');
+        backdrop.classList.add('opacity-100');
+        drawer.classList.remove('translate-x-full');
+        drawer.classList.add('translate-x-0');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeUserMenu() {
+        const drawer = document.getElementById('user-drawer');
+        const backdrop = document.getElementById('user-drawer-backdrop');
+        if (!drawer || !backdrop) return;
+        backdrop.classList.remove('opacity-100');
+        backdrop.classList.add('opacity-0', 'pointer-events-none');
+        drawer.classList.remove('translate-x-0');
+        drawer.classList.add('translate-x-full');
+        document.body.style.overflow = '';
+      }
+
+      function toggleUserMenu() {
+        const drawer = document.getElementById('user-drawer');
+        if (drawer && drawer.classList.contains('translate-x-0')) {
+          closeUserMenu();
+        } else {
+          openUserMenu();
+        }
+      }
+
+      // Mobile Navigation Drawer (Left Side)
+      function toggleMobileMenu() {
+        const sidebar = document.getElementById('mobile-menu-sidebar');
+        const overlay = document.getElementById('mobile-menu-overlay');
+        if (!sidebar || !overlay) return;
+
+        const isOpen = sidebar.classList.contains('translate-x-0');
+        if (isOpen) {
+          sidebar.classList.remove('translate-x-0');
+          sidebar.classList.add('-translate-x-full');
+          overlay.classList.remove('opacity-100');
+          overlay.classList.add('opacity-0', 'pointer-events-none');
+          document.body.style.overflow = '';
+        } else {
+          sidebar.classList.remove('-translate-x-full');
+          sidebar.classList.add('translate-x-0');
+          overlay.classList.remove('opacity-0', 'pointer-events-none');
+          overlay.classList.add('opacity-100');
+          document.body.style.overflow = 'hidden';
+        }
+      }
+
+      // Close on Escape key
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+          closeUserMenu();
+          const sidebar = document.getElementById('mobile-menu-sidebar');
+          if (sidebar && sidebar.classList.contains('translate-x-0')) {
+            toggleMobileMenu();
+          }
+        }
+      });
+    </script>
+
+    {% if settings.integrations.tawk_to_id != blank %}
+      <!-- Start of Tawk.to Script -->
+      <script type="text/javascript">
+        var Tawk_API = Tawk_API || {},
+          Tawk_LoadStart = new Date();
+        (function () {
+          var s1 = document.createElement('script'),
+            s0 = document.getElementsByTagName('script')[0];
+          s1.async = true;
+          s1.src = 'https://embed.tawk.to/{{ settings.integrations.tawk_to_id }}';
+          s1.charset = 'UTF-8';
+          s1.setAttribute('crossorigin', '*');
+          s0.parentNode.insertBefore(s1, s0);
+        })();
+      </script>
+      <!-- End of Tawk.to Script -->
+    {% endif %}
+  </body>
+</html>

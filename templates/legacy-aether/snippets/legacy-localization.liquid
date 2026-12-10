@@ -1,0 +1,64 @@
+{%- comment -%}
+  Language and currency selector in the Aether navbar style (same button and panel look as the theme's own dropdowns).
+  Each option is a submit button of one form (POST /localization), so it works without JavaScript.
+  The selectors only render when the store has more than one language / more than one customer currency.
+{%- endcomment -%}
+{%- liquid
+  assign show_languages = false
+  if localization.available_languages.size > 1
+    assign show_languages = true
+  endif
+  assign show_currencies = false
+  if localization.available_currencies.size > 1
+    assign show_currencies = true
+  endif
+  assign current_language = localization.language
+  for language in localization.available_languages
+    if language.current
+      assign current_language = language
+    endif
+  endfor
+  assign current_currency = localization.currency
+  for currency in localization.available_currencies
+    if currency.current
+      assign current_currency = currency
+    endif
+  endfor
+-%}
+{%- if show_languages or show_currencies -%}
+  <form method="post" action="{{ localization.form_action }}" data-localization style="display:flex;align-items:center;gap:8px;margin:0">
+    <input type="hidden" name="return_to" value="{{ localization.return_to }}">
+    {%- if show_languages -%}
+      <div class="ax-user" style="display:block">
+        <button type="button" class="ax-user__btn" aria-haspopup="true">
+          <i class="fa-solid fa-globe"></i>
+          <span class="hidden sm:inline" style="text-transform:uppercase">{{ current_language.iso_code | split: '-' | first }}</span>
+          <i class="fa-solid fa-caret-down" style="font-size: 0.7rem; opacity: 0.7;"></i>
+        </button>
+        <div class="ax-user__menu" role="menu">
+          {%- for language in localization.available_languages -%}
+            <button type="submit" name="language" value="{{ language.iso_code }}" lang="{{ language.iso_code }}" role="menuitem"{% if language.current %} aria-current="true" style="color:var(--brand, inherit)"{% endif %}>
+              {%- if language.current -%}<i class="fa-solid fa-check"></i>{%- else -%}<i class="fa-solid fa-language"></i>{%- endif %} {{ language.name | default: language.iso_code }}
+            </button>
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
+    {%- if show_currencies -%}
+      <div class="ax-user" style="display:block">
+        <button type="button" class="ax-user__btn" aria-haspopup="true">
+          <i class="fa-solid fa-coins"></i>
+          <span class="hidden sm:inline">{{ current_currency.iso_code }}</span>
+          <i class="fa-solid fa-caret-down" style="font-size: 0.7rem; opacity: 0.7;"></i>
+        </button>
+        <div class="ax-user__menu" role="menu" style="max-height:320px;overflow-y:auto">
+          {%- for currency in localization.available_currencies -%}
+            <button type="submit" name="currency" value="{{ currency.iso_code }}" role="menuitem"{% if currency.current %} aria-current="true" style="color:var(--brand, inherit)"{% endif %}>
+              {%- if currency.current -%}<i class="fa-solid fa-check"></i>{%- else -%}<i class="fa-solid fa-coins"></i>{%- endif %} {{ currency.iso_code }}{% if currency.symbol != blank and currency.symbol != currency.iso_code %} ({{ currency.symbol }}){% endif %}
+            </button>
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
+  </form>
+{%- endif -%}

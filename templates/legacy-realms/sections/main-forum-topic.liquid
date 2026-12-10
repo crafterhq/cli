@@ -1,0 +1,606 @@
+<!-- REALMS THEME: FORUM KONU DETAY (2-CONTAINER MİMARİSİ) -->
+<div class="max-w-[1360px] mx-auto px-4 sm:px-6 pt-6 pb-24 space-y-8 font-sans">
+  
+  <!-- Breadcrumb -->
+  <div class="flex items-center gap-2 text-xs font-mono font-bold text-gray-400 bg-white/[0.03] py-2 px-4 rounded-full w-fit border border-white/10 backdrop-blur-md">
+    <a href="/" class="hover:text-white transition-colors flex items-center gap-1.5">
+      <i class="fa-solid fa-house text-primary"></i>
+      <span>Ana Sayfa</span>
+    </a>
+    <i class="fa-solid fa-chevron-right text-[9px] text-gray-600"></i>
+    <a href="/forum" class="hover:text-white transition-colors">Forum</a>
+    {% if forumTopic.categoryId %}
+      <i class="fa-solid fa-chevron-right text-[9px] text-gray-600"></i>
+      <a href="/forum/{{ forumTopic.categoryId }}" class="hover:text-white transition-colors">Kategori</a>
+    {% endif %}
+    <i class="fa-solid fa-chevron-right text-[9px] text-gray-600"></i>
+    <span class="text-white truncate max-w-[200px]">{{ forumTopic.title }}</span>
+  </div>
+
+  <!-- 2-CONTAINER GRID (Sol: 8 Kolon / Sağ: 4 Kolon) -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    
+    <!-- SOL TARAF: KONU BAŞLIĞI, MESAJLAR VE CEVAP FORMU (8 COLS) -->
+    <main class="lg:col-span-8 space-y-6">
+      
+      <!-- Topic Header Card -->
+      <div class="realm-card p-6 sm:p-8 border-white/10 relative overflow-hidden">
+        <div class="flex flex-wrap items-center gap-2.5 mb-4">
+          {% if forumTopic.isPinned %}
+            <span class="px-2.5 py-1 bg-amber-500/20 text-amber-300 text-[10px] font-mono font-bold rounded-lg uppercase tracking-wider border border-amber-500/30 flex items-center gap-1.5">
+              <i class="fa-solid fa-thumbtack text-xs"></i>
+              <span>Sabit</span>
+            </span>
+          {% endif %}
+          {% if forumTopic.isLocked %}
+            <span class="px-2.5 py-1 bg-rose-500/20 text-rose-300 text-[10px] font-mono font-bold rounded-lg uppercase tracking-wider border border-rose-500/30 flex items-center gap-1.5">
+              <i class="fa-solid fa-lock text-xs"></i>
+              <span>Kilitli</span>
+            </span>
+          {% endif %}
+          <div class="flex items-center gap-2 text-xs font-mono text-slate-400">
+            <i class="fa-regular fa-clock text-slate-500"></i>
+            <span>{{ forumTopic.createdAt | date: '%d.%m.%Y %H:%M' }}</span>
+          </div>
+        </div>
+
+        <h1 class="text-2xl sm:text-3xl font-black text-white font-heading tracking-wide leading-tight">
+          {{ forumTopic.title }}
+        </h1>
+      </div>
+
+      <!-- OP (Original Poster) Message Card -->
+      <div class="realm-card border-white/10 overflow-hidden flex flex-col md:flex-row">
+        <!-- Author Profile Column -->
+        <div class="w-full md:w-56 bg-white/[0.02] border-b md:border-b-0 md:border-r border-white/10 p-6 flex flex-col items-center text-center shrink-0">
+          <div class="relative w-20 h-20 mb-4">
+            <div class="absolute inset-0 bg-primary/20 rounded-2xl blur-lg"></div>
+            <img
+              src="https://mc-heads.net/avatar/{{ forumTopic.authorName }}/100"
+              class="relative w-full h-full object-cover rounded-2xl border-2 border-white/15 shadow-md"
+              alt="{{ forumTopic.authorName }}"
+            >
+          </div>
+          <div class="font-extrabold text-white text-base mb-1">{{ forumTopic.authorName }}</div>
+          <div class="px-2.5 py-0.5 bg-primary/15 border border-primary/30 text-primary text-[10px] font-mono font-bold rounded-md uppercase tracking-wider mb-3">
+            Konu Sahibi
+          </div>
+        </div>
+        
+        <!-- Post Content Column -->
+        <div class="flex-1 flex flex-col min-w-0 p-6 sm:p-8">
+          <div class="prose prose-invert prose-indigo max-w-none text-slate-200 text-sm sm:text-base break-words lexical-content flex-1 leading-relaxed">
+            {{ forumTopic.content | lexical_html }}
+          </div>
+          
+          <div class="mt-6 pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
+            <div class="text-xs font-mono font-bold text-slate-500">
+              #1
+            </div>
+            {% if customer %}
+              <button class="like-btn flex items-center gap-2 text-xs font-mono font-bold text-slate-400 hover:text-rose-400 transition-colors bg-white/[0.04] hover:bg-rose-500/10 border border-white/5 hover:border-rose-500/20 px-3.5 py-1.5 rounded-xl cursor-pointer"
+                data-type="topic" data-id="{{ forumTopic.id }}">
+                <i class="fa-solid fa-heart text-xs"></i>
+                <span class="like-count">{{ forumTopic.likeCount | default: 0 }}</span>
+              </button>
+            {% else %}
+              <span class="flex items-center gap-2 text-xs font-mono font-bold text-slate-500 px-3.5 py-1.5">
+                <i class="fa-solid fa-heart text-xs"></i>
+                <span>{{ forumTopic.likeCount | default: 0 }}</span>
+              </span>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+
+      <!-- Replies Thread -->
+      {% if forumTopic.messages and forumTopic.messages.size > 0 %}
+        <div class="space-y-4 pt-2">
+          <div class="flex items-center gap-2 text-xs font-mono font-bold text-slate-400 uppercase tracking-wider pb-2 border-b border-white/10">
+            <i class="fa-solid fa-reply-all text-primary"></i>
+            <span>Gelen Yanıtlar ({{ forumTopic.messages.size }})</span>
+          </div>
+
+          {% for message in forumTopic.messages %}
+            <div class="realm-card border-white/10 overflow-hidden flex flex-col md:flex-row">
+              <!-- Author Profile Column -->
+              <div class="w-full md:w-56 bg-white/[0.02] border-b md:border-b-0 md:border-r border-white/10 p-6 flex flex-col items-center text-center shrink-0">
+                <img
+                  src="https://mc-heads.net/avatar/{{ message.authorName }}/80"
+                  class="w-16 h-16 object-cover rounded-2xl border-2 border-white/10 shadow-sm mb-3"
+                  alt="{{ message.authorName }}"
+                >
+                <div class="font-extrabold text-white text-sm mb-1">{{ message.authorName }}</div>
+                <div class="text-[10px] font-mono text-slate-400 mb-2">Üye</div>
+                <div class="text-[10px] font-mono text-slate-500 w-full pt-3 border-t border-white/5">
+                  {{ message.createdAt | date: "%d.%m.%Y %H:%M" }}
+                </div>
+              </div>
+              
+              <!-- Post Content Column -->
+              <div class="flex-1 flex flex-col min-w-0 p-6 sm:p-8">
+                <div class="prose prose-invert prose-indigo max-w-none text-slate-200 text-sm break-words lexical-content flex-1 leading-relaxed">
+                  {{ message.content | lexical_html }}
+                </div>
+                
+                <div class="mt-5 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
+                  <div class="text-xs font-mono font-bold text-slate-500">
+                    #{{ forloop.index | plus: 1 }}
+                  </div>
+                  {% if customer %}
+                    <button class="like-btn flex items-center gap-1.5 text-xs font-mono font-bold text-slate-400 hover:text-rose-400 transition-colors"
+                      data-type="message" data-id="{{ message.id }}">
+                      <i class="fa-regular fa-heart text-xs"></i>
+                      <span class="like-count">{{ message.likeCount | default: 0 }}</span>
+                    </button>
+                  {% else %}
+                    <span class="flex items-center gap-1.5 text-xs font-mono font-bold text-slate-500">
+                      <i class="fa-regular fa-heart text-xs"></i>
+                      <span>{{ message.likeCount | default: 0 }}</span>
+                    </span>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <!-- Reply Form Section -->
+      {% if forumTopic.isLocked %}
+        <div class="realm-card p-8 text-center bg-rose-500/5 border-rose-500/20">
+          <div class="w-14 h-14 bg-rose-500/10 border border-rose-500/25 text-rose-400 rounded-2xl flex items-center justify-center text-xl mx-auto mb-3">
+            <i class="fa-solid fa-lock"></i>
+          </div>
+          <h3 class="text-lg font-black text-rose-300 font-heading uppercase tracking-wide mb-1">Bu Konu Kilitlenmiş</h3>
+          <p class="text-xs text-slate-400 font-medium">Bu konuya yeni yanıt gönderilemez. İlgili tartışma sonlandırılmıştır.</p>
+        </div>
+      {% elsif customer %}
+        <div class="realm-card p-6 sm:p-8 border-primary/30">
+          <h3 class="text-lg font-black text-white font-heading uppercase tracking-wide mb-5 flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-primary/15 text-primary flex items-center justify-center border border-primary/30">
+              <i class="fa-solid fa-reply"></i>
+            </div>
+            <span>Cevap Yaz</span>
+          </h3>
+          <form id="replyForm" class="space-y-5">
+            <div class="bg-white/[0.02] border border-white/10 rounded-2xl overflow-hidden focus-within:border-primary/50 transition-all flex flex-col">
+              <!-- Toolbar -->
+              <div class="flex flex-wrap items-center gap-1 p-2.5 bg-white/[0.04] border-b border-white/10">
+                <button type="button" id="bold-btn" class="p-2 text-slate-400 hover:bg-white/10 hover:text-white rounded-lg transition-colors cursor-pointer" title="Kalın">
+                  <i class="fa-solid fa-bold text-xs"></i>
+                </button>
+                <button type="button" id="italic-btn" class="p-2 text-slate-400 hover:bg-white/10 hover:text-white rounded-lg transition-colors cursor-pointer" title="İtalik">
+                  <i class="fa-solid fa-italic text-xs"></i>
+                </button>
+                <button type="button" id="underline-btn" class="p-2 text-slate-400 hover:bg-white/10 hover:text-white rounded-lg transition-colors cursor-pointer" title="Altı Çizili">
+                  <i class="fa-solid fa-underline text-xs"></i>
+                </button>
+                <button type="button" id="strike-btn" class="p-2 text-slate-400 hover:bg-white/10 hover:text-white rounded-lg transition-colors cursor-pointer" title="Üstü Çizili">
+                  <i class="fa-solid fa-strikethrough text-xs"></i>
+                </button>
+                <div class="w-px h-5 bg-white/10 mx-1"></div>
+                <button type="button" id="left-btn" class="p-2 text-slate-400 hover:bg-white/10 hover:text-white rounded-lg transition-colors cursor-pointer" title="Sola Hizala">
+                  <i class="fa-solid fa-align-left text-xs"></i>
+                </button>
+                <button type="button" id="center-btn" class="p-2 text-slate-400 hover:bg-white/10 hover:text-white rounded-lg transition-colors cursor-pointer" title="Ortala">
+                  <i class="fa-solid fa-align-center text-xs"></i>
+                </button>
+                <button type="button" id="right-btn" class="p-2 text-slate-400 hover:bg-white/10 hover:text-white rounded-lg transition-colors cursor-pointer" title="Sağa Hizala">
+                  <i class="fa-solid fa-align-right text-xs"></i>
+                </button>
+              </div>
+              <div
+                id="lexical-editor"
+                class="min-h-[160px] p-5 outline-none text-sm text-slate-100 font-sans cursor-text placeholder-slate-500"
+                contenteditable="true"
+              ></div>
+            </div>
+            <div class="flex justify-end">
+              <button
+                type="submit"
+                class="px-8 py-3 bg-primary hover:brightness-110 text-white font-mono font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-lg shadow-primary/20 flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <i class="fa-solid fa-paper-plane text-xs"></i>
+                <span>Cevabı Gönder</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      {% else %}
+        <div class="realm-card p-8 text-center flex flex-col items-center">
+          <div class="w-16 h-16 rounded-2xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-primary text-2xl mx-auto mb-3">
+            <i class="fa-solid fa-comments"></i>
+          </div>
+          <h3 class="text-xl font-black text-white font-heading uppercase tracking-wide mb-1">Sohbete Katıl!</h3>
+          <p class="text-xs text-slate-400 mb-6 max-w-sm">Tartışmaya görüşlerinizi eklemek ve diğer oyuncularla etkileşime geçmek için hemen giriş yapın.</p>
+          <a
+            href="/auth/sign-in"
+            class="px-8 py-3 bg-primary hover:brightness-110 text-white font-mono font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-lg shadow-primary/20"
+          >
+            Hemen Giriş Yap
+          </a>
+        </div>
+      {% endif %}
+
+    </main>
+
+    <!-- SAĞ TARAF: FORUM SIDEBAR (4 COLS - STICKY) -->
+    <aside class="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
+      
+      <!-- KONU İSTATİSTİKLERİ KARTI -->
+      <div class="realm-card p-6 border-white/15">
+        <h3 class="font-heading font-black text-white uppercase tracking-wider text-xs flex items-center gap-2 pb-4 mb-4 border-b border-white/10">
+          <i class="fa-solid fa-chart-pie text-primary"></i>
+          <span>Konu İstatistikleri</span>
+        </h3>
+        
+        <div class="space-y-3 font-mono">
+          <div class="flex items-center justify-between p-3.5 bg-white/[0.02] rounded-xl border border-white/5">
+            <div class="text-xs text-slate-400 flex items-center gap-2">
+              <i class="fa-regular fa-eye text-slate-500"></i>
+              <span>Okunma</span>
+            </div>
+            <div class="font-black text-white text-sm">{{ forumTopic.viewCount | default: 0 }}</div>
+          </div>
+          <div class="flex items-center justify-between p-3.5 bg-white/[0.02] rounded-xl border border-white/5">
+            <div class="text-xs text-slate-400 flex items-center gap-2">
+              <i class="fa-regular fa-comment text-primary"></i>
+              <span>Yanıt</span>
+            </div>
+            <div class="font-black text-primary text-sm">{{ forumTopic.replyCount | default: 0 }}</div>
+          </div>
+          <div class="flex items-center justify-between p-3.5 bg-white/[0.02] rounded-xl border border-white/5">
+            <div class="text-xs text-slate-400 flex items-center gap-2">
+              <i class="fa-solid fa-heart text-rose-400"></i>
+              <span>Beğeni</span>
+            </div>
+            <div class="font-black text-rose-400 text-sm">{{ forumTopic.likeCount | default: 0 }}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- YAZAR HAKKINDA -->
+      <div class="realm-card p-6 border-white/15">
+        <h3 class="font-heading font-black text-white uppercase tracking-wider text-xs flex items-center gap-2 pb-4 mb-4 border-b border-white/10">
+          <i class="fa-solid fa-user text-cyan-400"></i>
+          <span>Konu Sahibi</span>
+        </h3>
+
+        <div class="flex items-center gap-3">
+          <img
+            src="https://mc-heads.net/avatar/{{ forumTopic.authorName }}/48"
+            class="w-12 h-12 rounded-xl bg-gray-900 border border-white/15 shadow-sm"
+            alt="{{ forumTopic.authorName }}"
+          >
+          <div>
+            <div class="font-extrabold text-white text-sm">{{ forumTopic.authorName }}</div>
+            <a href="/profile/{{ forumTopic.authorName }}" class="text-[11px] font-mono text-primary hover:underline">
+              Profili Görüntüle &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- FORUM KURALLARI -->
+      <div class="realm-card p-5 border-white/15 text-xs font-mono text-slate-400 space-y-2 leading-relaxed">
+        <div class="font-bold text-white uppercase text-[11px] flex items-center gap-2 mb-2">
+          <i class="fa-solid fa-scale-balanced text-amber-400"></i>
+          <span>Topluluk Kuralları</span>
+        </div>
+        <p>&bull; Konuyla alakasız mesajlar atmayınız.</p>
+        <p>&bull; Spam ve flood yapmak yasaktır.</p>
+        <p>&bull; Rahatsız edici ifadelerden kaçınınız.</p>
+      </div>
+
+    </aside>
+
+  </div>
+
+</div>
+
+<style>
+  .editor-text-bold {
+    font-weight: bold;
+  }
+  .editor-text-italic {
+    font-style: italic;
+  }
+  .editor-text-underline {
+    text-decoration: underline;
+  }
+  .editor-text-strikethrough {
+    text-decoration: line-through;
+  }
+  .editor-text-underlineStrikethrough {
+    text-decoration: underline line-through;
+  }
+  /* ── Lexical Content Rich-Text Overrides (Fixing Dark Text in Dark Mode) ── */
+  .lexical-content {
+    color: #cbd5e1 !important;
+    word-break: break-word;
+    overflow-wrap: break-word;
+  }
+  .lexical-content p,
+  .lexical-content span:not([class*="text-"]):not([style*="color"]) {
+    color: #cbd5e1 !important;
+    line-height: 1.75;
+  }
+  /* Explicit override for Crafter CMS lexical serializer hardcoded text-gray-700 / text-gray-900 */
+  .lexical-content .text-gray-700,
+  .lexical-content .text-gray-800,
+  .lexical-content .text-gray-900,
+  .lexical-content [class*="text-gray-700"],
+  .lexical-content [class*="text-gray-800"],
+  .lexical-content [class*="text-gray-900"],
+  .lexical-content [class*="text-slate-700"],
+  .lexical-content [class*="text-slate-800"],
+  .lexical-content [class*="text-slate-900"] {
+    color: #cbd5e1 !important;
+  }
+  /* Headings & Bold in White for high contrast */
+  .lexical-content h1,
+  .lexical-content h2,
+  .lexical-content h3,
+  .lexical-content h4,
+  .lexical-content h5,
+  .lexical-content h6,
+  .lexical-content strong,
+  .lexical-content b,
+  .lexical-content strong.text-gray-900,
+  .lexical-content h1.text-gray-900,
+  .lexical-content h2.text-gray-900,
+  .lexical-content h3.text-gray-900,
+  .lexical-content h4.text-gray-900 {
+    color: #ffffff !important;
+    font-weight: 700 !important;
+  }
+  .lexical-content h1 { font-size: 1.75rem; margin-top: 1.5rem; margin-bottom: 0.75rem; font-family: 'Rajdhani', sans-serif; }
+  .lexical-content h2 { font-size: 1.5rem; margin-top: 1.25rem; margin-bottom: 0.65rem; font-family: 'Rajdhani', sans-serif; }
+  .lexical-content h3 { font-size: 1.25rem; margin-top: 1rem; margin-bottom: 0.5rem; }
+  .lexical-content h4 { font-size: 1.1rem; margin-top: 0.85rem; margin-bottom: 0.5rem; }
+  
+  .lexical-content p {
+    margin-bottom: 1rem;
+    line-height: 1.75;
+  }
+  .lexical-content p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Override dark pasted text (Word/Discord/external HTML) */
+  .lexical-content span[style*="color: rgb(0, 0, 0)"],
+  .lexical-content span[style*="color: rgb(17, 24, 39)"],
+  .lexical-content span[style*="color: rgb(31, 41, 55)"],
+  .lexical-content span[style*="color: rgb(55, 65, 81)"],
+  .lexical-content span[style*="color: rgb(75, 85, 99)"],
+  .lexical-content span[style*="color:#000"],
+  .lexical-content span[style*="color: #000"],
+  .lexical-content span[style*="color:black"],
+  .lexical-content span[style*="color: black"],
+  .lexical-content [style*="color: #111827"],
+  .lexical-content [style*="color: #1f2937"],
+  .lexical-content [style*="color: #374151"] {
+    color: #cbd5e1 !important;
+  }
+
+  /* Links */
+  .lexical-content a {
+    color: #818cf8 !important;
+    text-decoration: underline !important;
+    transition: color 0.15s ease;
+  }
+  .lexical-content a:hover {
+    color: #a5b4fc !important;
+  }
+
+  /* Blockquote Dark Theme Glassmorphism */
+  .lexical-content blockquote,
+  .lexical-content blockquote.text-gray-600 {
+    color: #94a3b8 !important;
+    background: rgba(255, 255, 255, 0.03) !important;
+    border-left: 4px solid var(--color-primary, #6366f1) !important;
+    border-radius: 0 16px 16px 0 !important;
+    padding: 0.85rem 1.25rem !important;
+    margin: 1.25rem 0 !important;
+    font-style: italic;
+  }
+  .lexical-content blockquote p,
+  .lexical-content blockquote span {
+    color: #94a3b8 !important;
+  }
+
+  /* Inline Code & Code Blocks */
+  .lexical-content code,
+  .lexical-content code.bg-gray-100 {
+    color: #f472b6 !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    padding: 0.15rem 0.4rem !important;
+    border-radius: 0.375rem !important;
+    font-family: 'JetBrains Mono', monospace !important;
+    font-size: 0.875em !important;
+  }
+  .lexical-content pre,
+  .lexical-content pre.bg-gray-900 {
+    background: rgba(7, 10, 18, 0.95) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 1rem !important;
+    padding: 1.25rem !important;
+    margin: 1.25rem 0 !important;
+    overflow-x: auto !important;
+  }
+  .lexical-content pre code {
+    color: #e2e8f0 !important;
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+  }
+
+  /* Lists */
+  .lexical-content ul {
+    list-style-type: disc !important;
+    padding-left: 1.5rem !important;
+    margin: 0.75rem 0 !important;
+  }
+  .lexical-content ol {
+    list-style-type: decimal !important;
+    padding-left: 1.5rem !important;
+    margin: 0.75rem 0 !important;
+  }
+  .lexical-content li {
+    color: #cbd5e1 !important;
+    margin-bottom: 0.35rem !important;
+  }
+
+  /* Images */
+  .lexical-content img {
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 1rem !important;
+    margin: 1.5rem 0 !important;
+  }
+
+  /* Editor Text Styling */
+  #lexical-editor {
+    color: #f1f5f9 !important;
+  }
+  #lexical-editor p {
+    color: #cbd5e1 !important;
+    margin-bottom: 0.75rem !important;
+    line-height: 1.7 !important;
+  }
+  #lexical-editor p:last-child {
+    margin-bottom: 0 !important;
+  }
+</style>
+
+<script type="module">
+  import { createEditor, FORMAT_TEXT_COMMAND, FORMAT_ELEMENT_COMMAND } from 'https://esm.sh/lexical@0.14.5';
+  import { registerRichText } from 'https://esm.sh/@lexical/rich-text@0.14.5';
+
+  window.lexicalContentJSON = null;
+
+  const myTheme = {
+    text: {
+      bold: 'editor-text-bold',
+      italic: 'editor-text-italic',
+      underline: 'editor-text-underline',
+      strikethrough: 'editor-text-strikethrough',
+      underlineStrikethrough: 'editor-text-underlineStrikethrough',
+    },
+  };
+
+  const config = {
+    namespace: 'ForumReply',
+    theme: myTheme,
+    onError: (error) => {
+      console.error('Lexical Hatası:', error);
+    },
+  };
+
+  const editor = createEditor(config);
+  const editorElement = document.getElementById('lexical-editor');
+
+  if (editorElement) {
+    editor.setRootElement(editorElement);
+    registerRichText(editor);
+
+    document.getElementById('bold-btn')?.addEventListener('mousedown', (e) => {
+      e.preventDefault();
+      editor.dispatchCommand(FORMAT_TEXT_COMMAND, 'bold');
+    });
+    document.getElementById('italic-btn')?.addEventListener('mousedown', (e) => {
+      e.preventDefault();
+      editor.dispatchCommand(FORMAT_TEXT_COMMAND, 'italic');
+    });
+    document.getElementById('underline-btn')?.addEventListener('mousedown', (e) => {
+      e.preventDefault();
+      editor.dispatchCommand(FORMAT_TEXT_COMMAND, 'underline');
+    });
+    document.getElementById('strike-btn')?.addEventListener('mousedown', (e) => {
+      e.preventDefault();
+      editor.dispatchCommand(FORMAT_TEXT_COMMAND, 'strikethrough');
+    });
+
+    document.getElementById('left-btn')?.addEventListener('mousedown', (e) => {
+      e.preventDefault();
+      editor.dispatchCommand(FORMAT_ELEMENT_COMMAND, 'left');
+    });
+    document.getElementById('center-btn')?.addEventListener('mousedown', (e) => {
+      e.preventDefault();
+      editor.dispatchCommand(FORMAT_ELEMENT_COMMAND, 'center');
+    });
+    document.getElementById('right-btn')?.addEventListener('mousedown', (e) => {
+      e.preventDefault();
+      editor.dispatchCommand(FORMAT_ELEMENT_COMMAND, 'right');
+    });
+
+    editor.registerUpdateListener(({ editorState }) => {
+      editorState.read(() => {
+        window.lexicalContentJSON = editorState.toJSON();
+      });
+    });
+
+    document.getElementById('replyForm')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      if (!window.lexicalContentJSON || !window.lexicalContentJSON.root.children.length) {
+        window.showToast?.('Lütfen bir mesaj girin.', 'error');
+        return;
+      }
+
+      const btn = e.target.querySelector('button[type="submit"]');
+      const originalText = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '<span class="animate-pulse flex items-center justify-center gap-2"><svg class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Gönderiliyor...</span>';
+
+      const topicId = '{{ forumTopic.id }}';
+
+      try {
+        await window.crafter.forum.addMessage(topicId, window.lexicalContentJSON);
+        window.showToast?.('Cevabınız gönderildi!', 'success');
+        window.location.reload();
+      } catch (err) {
+        window.showToast?.(err.message || 'Bağlantı hatası.', 'error');
+        btn.disabled = false;
+        btn.innerHTML = originalText;
+      }
+    });
+  }
+
+  // ── Like Button Handler ──────────────────────────────────────────────────
+  document.querySelectorAll('.like-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const type = btn.getAttribute('data-type');
+      const id = btn.getAttribute('data-id');
+      const countEl = btn.querySelector('.like-count');
+
+      btn.disabled = true;
+      try {
+        if (type === 'topic') {
+          await window.crafter.forum.likeTopic(id);
+        } else {
+          await window.crafter.forum.likeMessage(id);
+        }
+        // Optimistic count update
+        if (countEl) {
+          const current = parseInt(countEl.textContent) || 0;
+          countEl.textContent = current + 1;
+        }
+        btn.classList.remove('text-slate-400');
+        btn.classList.add('text-rose-400');
+        btn.querySelector('i')?.classList.replace('fa-regular', 'fa-solid');
+      } catch (err) {
+        window.showToast?.(err.message || 'Beğeni gönderilemedi.', 'error');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "forum / topic"
+}
+{% endschema %}

@@ -1,0 +1,104 @@
+<div class="ax-panel ax-product-detail">
+  <div class="ax-product-detail__gallery">
+    <div class="ax-thumb ax-product-detail__main">
+      {% if product.discountValue and product.discountValue > 0 %}
+        <span class="ax-chip ax-chip--date ax-product-detail__discount">
+          -{{ product.discountValue }}{% if product.discountType == 'percentage' %}%{% else %}₺{% endif %} İndirim
+        </span>
+      {% endif %}
+      {% if product.images and product.images.size > 0 %}
+        <img id="mainProductImage" src="{{ product.images[0] }}" alt="{{ product.name }}">
+      {% elsif product.image != blank %}
+        <img id="mainProductImage" src="{{ product.image }}" alt="{{ product.name }}">
+      {% else %}
+        <i class="fa-solid fa-cube"></i>
+      {% endif %}
+    </div>
+    {% if product.images and product.images.size > 1 %}
+      <div class="ax-product-detail__thumbs">
+        {% for img in product.images %}
+          <button
+            type="button"
+            onclick="document.getElementById('mainProductImage').src = '{{ img }}'"
+            class="ax-panel ax-product-detail__thumb"
+          >
+            <img src="{{ img }}" alt="">
+          </button>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="ax-product-detail__info">
+    <a href="/store/{{ server.slug }}/{{ category.slug }}" class="ax-kicker">
+      {{ category.name | default: 'Kategori' }}
+    </a>
+    <h1 class="ax-title ax-product-detail__title">{{ product.name }}</h1>
+    {% render 'credits-only-badge', product: product %}
+
+    <div class="ax-product-detail__tags">
+      {% if product.stock <= 0 %}
+        <span class="ax-chip ax-chip--views">Stok Sınırsız</span>
+      {% elsif product.stock <= 10 %}
+        <span class="ax-chip ax-chip--date">Son {{ product.stock }} Adet!</span>
+      {% else %}
+        <span class="ax-chip ax-chip--type">Stok: {{ product.stock }}</span>
+      {% endif %}
+      {% if product.tags and product.tags.size > 0 %}
+        {% for tag in product.tags %}
+          <span class="ax-chip ax-chip--type">#{{ tag }}</span>
+        {% endfor %}
+      {% endif %}
+    </div>
+
+    <div class="ax-panel ax-product-detail__buy">
+      <div class="ax-label">Ödenecek Tutar</div>
+      <div class="ax-product-detail__price-row">
+        {% if product.discountValue and product.discountValue > 0 %}
+          <div class="ax-product-detail__old">{{ product.price }} ₺</div>
+          <div class="ax-price ax-price--lg">
+            {% if product.discountType == 'percentage' %}
+              {{ product.price | times: product.discountValue | divided_by: 100 | minus: product.price | abs }} ₺
+            {% else %}
+              {{ product.price | minus: product.discountValue }} ₺
+            {% endif %}
+          </div>
+        {% else %}
+          <div class="ax-price ax-price--lg">{{ product.price }} ₺</div>
+        {% endif %}
+      </div>
+{%- if product.odds.size > 0 -%}
+<div class="crafter-odds" style="margin:12px 0;font-size:13px">
+<strong>Düşme oranları</strong>
+<ul style="margin:6px 0 0;padding:0;list-style:none">
+  {%- for odd in product.odds -%}
+  <li style="display:flex;justify-content:space-between;gap:12px"><span>{{ odd.name | escape }}</span><span>%{{ odd.probability }}</span></li>
+  {%- endfor -%}
+</ul>
+<p style="margin:6px 0 0;opacity:.75">Ödüller rastgele verilir. Bu ürün yalnızca mağaza kredisiyle satın alınır.</p>
+</div>
+{%- endif -%}
+      <button
+        type="button"
+        data-product="{{ product | json | escape }}"
+        onclick="window.addToCart(JSON.parse(this.dataset.product))"
+        class="ax-btn ax-btn--primary"
+      >
+        <i class="fa-solid fa-cart-shopping"></i>
+        Sepete Ekle
+      </button>
+      <div class="ax-product-detail__perks">
+        <span><i class="fa-solid fa-bolt"></i> Anında Teslimat</span>
+        <span><i class="fa-solid fa-shield"></i> Güvenli Ödeme</span>
+      </div>
+    </div>
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Ürün detayı",
+  "class": "ax-shell ax-seg",
+  "settings": [],
+  "presets": [{ "name": "Ürün detayı" }]
+}
+{% endschema %}

@@ -56,12 +56,24 @@
       "connect": "关联 Microsoft 账号",
       "connect_hint": "网站用户名必须与你的 Minecraft 名称一致。",
       "unlink": "解除关联"
+    },
+    "server_status": {
+      "online": "在线",
+      "offline": "离线",
+      "stale": "上次已知状态",
+      "checking": "正在检查状态…",
+      "players": "玩家",
+      "map": "地图",
+      "version": "版本",
+      "join": "加入",
+      "copy_address": "复制地址",
+      "offline_hint": "此服务器当前处于离线状态。"
     }
   },
   "content": {
     "games": {
       "hero_heading": "你的服务器，你的社区",
-      "hero_subheading": "等级、装扮和箱子在付款后立即发放到游戏中。",
+      "hero_subheading": "等级、装扮和特权在付款后立即发放到游戏中。",
       "vote_button": "为我们投票",
       "servers_heading": "我们的服务器",
       "ranks_heading": "等级",
@@ -82,7 +94,8 @@
       "open_chest": "打开我的箱子",
       "vote": "投票",
       "punishments": "处罚",
-      "chest": "箱子"
+      "chest": "箱子",
+      "server_status_heading": "服务器状态"
     }
   }
 }

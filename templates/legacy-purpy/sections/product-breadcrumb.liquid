@@ -1,0 +1,38 @@
+<!-- Breadcrumb -->
+<div
+  class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-2xl border backdrop-blur-md w-fit shadow-lg"
+  style="
+    background: linear-gradient(135deg, rgba(26, 16, 32, 0.85), rgba(18, 10, 24, 0.85));
+    border-color: rgba(var(--color-primary-rgb, 124, 58, 237), 0.25);
+  "
+>
+  <a href="/store" class="hover:text-primary transition-colors flex items-center gap-1.5" style="color: #cbd5e1;">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+    </svg>
+    <span>Mağaza</span>
+  </a>
+  {% if server %}
+    <span class="text-gray-500">/</span>
+    <a href="/store/{{ server.slug }}" class="hover:text-primary transition-colors" style="color: #cbd5e1;">
+      {{ server.name }}
+    </a>
+  {% endif %}
+  {% if category %}
+    <span class="text-gray-500">/</span>
+    <a href="/store/{{ server.slug }}/{{ category.slug }}" class="hover:text-primary transition-colors" style="color: #cbd5e1;">
+      {{ category.name }}
+    </a>
+  {% endif %}
+  <span class="text-gray-500">/</span>
+  <span class="font-bold" style="color: var(--color-primary);">{{ product.name }}</span>
+</div>
+
+{% schema %}
+{
+  "name": "Ekmek kırıntısı (ürün)",
+  "class": "pp-seg pp-seg-p",
+  "settings": [],
+  "presets": [{ "name": "Ekmek kırıntısı (ürün)" }]
+}
+{% endschema %}

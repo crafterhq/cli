@@ -6,10 +6,11 @@
         "title": { "type": "title" },
         "price": { "type": "price" },
         "buy": { "type": "buy_buttons" },
+        "facts": { "type": "facts" },
         "description": { "type": "description" },
         "delivery": { "type": "text", "settings": { "text": "t:content.digital.product_delivery_text" } }
       },
-      "block_order": ["title", "price", "buy", "description", "delivery"]
+      "block_order": ["title", "price", "buy", "facts", "description", "delivery"]
     },
     "features": {
       "type": "multicolumn",

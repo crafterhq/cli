@@ -1,6 +1,6 @@
 ---
 tagline: Software and license store with pricing plans, instant keys and a license page.
-games: []
+games: [digital]
 categories: [digital-products, license-saas, minimal]
 features:
   - Pricing plans linked to your store products, shown in the customer's currency
@@ -9,6 +9,7 @@ features:
   - Release notes and docs, support and account links
   - Cart, secure hosted checkout and order result page
   - 20 languages, customer currencies, light and dark mode
+  - Product details (billing period, license, download) and redeem codes on the account page
 ---
 
 ## Overview
