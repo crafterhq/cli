@@ -1,0 +1,284 @@
+<style>
+  .sn-layout { display: grid; grid-template-columns: 280px 1fr; gap: 1rem; align-items: start; }
+  @media (max-width: 900px) { .sn-layout { grid-template-columns: 1fr; } }
+  .sn-card { padding: 1.15rem; }
+  .sn-user { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.85rem; }
+  .sn-user img { width: 48px; height: 48px; border: 2px solid #111; background: #10141c; image-rendering: pixelated; }
+  .sn-user strong { display: block; font-weight: 800; }
+  .sn-user small { color: var(--muted); font-size: 0.75rem; font-weight: 700; }
+  .sn-info {
+    margin-top: 0.85rem; padding: 0.9rem; border: 2px solid #111;
+    background: color-mix(in srgb, var(--mc-gold) 10%, transparent); font-size: 0.82rem; font-weight: 600; color: var(--muted); line-height: 1.45;
+  }
+  .sn-info strong { color: var(--mc-gold); }
+  .sn-main { overflow: hidden; }
+  .sn-main__head {
+    padding: 1.25rem 1.35rem; border-bottom: 2px solid rgba(255,255,255,0.08); background: rgba(0,0,0,0.18);
+  }
+  .sn-main__head h1 {
+    margin: 0; display: flex; align-items: center; gap: 0.55rem;
+    font-family: 'Teko', sans-serif; font-size: 1.7rem; text-transform: uppercase; letter-spacing: 0.03em; line-height: 1;
+  }
+  .sn-main__head h1 i { color: var(--mc-gold); }
+  .sn-main__head p { margin: 0.4rem 0 0; color: var(--muted); font-size: 0.86rem; font-weight: 600; }
+  .sn-form { padding: 1.35rem; display: flex; flex-direction: column; gap: 1rem; }
+  .sn-editor {
+    border: 2px solid #111; background: rgba(0,0,0,0.28);
+    box-shadow: inset 1px 1px 0 rgba(0,0,0,0.35);
+  }
+  .sn-editor__bar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem;
+    padding: 0.45rem; border-bottom: 2px solid #111; background: rgba(0,0,0,0.22);
+  }
+  .sn-editor__bar button {
+    min-width: 34px;
+    min-height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.45rem;
+    border: 2px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .sn-editor__bar button:hover { color: var(--ink); background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.08); }
+  .sn-editor__sep {
+    width: 2px;
+    height: 22px;
+    margin: 0 0.25rem;
+    background: rgba(255,255,255,0.12);
+  }
+  #lexical-editor { min-height: 150px; padding: 1rem; outline: none; color: var(--ink); font-size: 0.9rem; font-weight: 600; }
+</style>
+
+<div class="ax-shell ax-section">
+  <div class="ax-panel ax-crumb">
+    <a href="/">Ana Sayfa</a>
+    <span>/</span>
+    <a href="/support">Destek Merkezi</a>
+    <span>/</span>
+    <span class="ax-crumb__current">Yeni Talep</span>
+  </div>
+
+  {% if customer %}
+    <div class="sn-layout">
+      <aside>
+        <div class="ax-panel sn-card">
+          <div class="sn-user">
+            <img src="https://mc-heads.net/avatar/{{ customer.username }}/48" alt="">
+            <div>
+              <strong>{{ customer.username }}</strong>
+              <small>Oyuncu</small>
+            </div>
+          </div>
+          <a href="/profile" class="ax-btn ax-btn--ghost" style="width:100%;">Profile Git</a>
+          <div class="sn-info">
+            Destek taleplerinize ortalama <strong>12-24 saat</strong> içerisinde dönüş yapılmaktadır.
+          </div>
+        </div>
+      </aside>
+
+      <main>
+        <div class="ax-panel sn-main">
+      <div class="sn-main__head">
+        <h1><i class="fa-solid fa-pen-to-square"></i> Yeni Talep Oluştur</h1>
+        <p>Ne olduğunu kısaca yaz, ticket aç. Dönüş gelince buradan bakarsın.</p>
+      </div>
+
+      <form id="createTicketForm" class="sn-form">
+        <div>
+          <label class="ax-label">Konu (Başlık)</label>
+          <input
+            type="text"
+            name="title"
+            required
+            placeholder="Sorununuzu kısaca özetleyin..."
+            class="ax-input"
+          >
+        </div>
+
+        <div>
+          <label class="ax-label">Kategori</label>
+          <select name="categoryId" required class="ax-select">
+              <option value="" disabled selected>Lütfen bir kategori seçin</option>
+              {% for cat in ticketCategories %}
+                <option value="{{ cat.id | default: cat._id }}">{{ cat.name }}</option>
+              {% endfor %}
+            </select>
+        </div>
+
+        <div>
+          <label class="ax-label">Detaylı Açıklama</label>
+          <div class="sn-editor">
+            <div class="sn-editor__bar">
+              <button type="button" id="bold-btn" title="Kalın"><i class="fa-solid fa-bold"></i></button>
+              <button type="button" id="italic-btn" title="İtalik"><i class="fa-solid fa-italic"></i></button>
+              <button type="button" id="underline-btn" title="Altı Çizili"><i class="fa-solid fa-underline"></i></button>
+              <button type="button" id="strike-btn" title="Üstü Çizili"><i class="fa-solid fa-strikethrough"></i></button>
+              <span class="sn-editor__sep" aria-hidden="true"></span>
+              <button type="button" id="left-btn" title="Sola Hizala"><i class="fa-solid fa-align-left"></i></button>
+              <button type="button" id="center-btn" title="Ortala"><i class="fa-solid fa-align-center"></i></button>
+              <button type="button" id="right-btn" title="Sağa Hizala"><i class="fa-solid fa-align-right"></i></button>
+            </div>
+            <div id="lexical-editor" contenteditable="true"></div>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;padding-top:0.25rem;">
+          <button type="submit" class="ax-btn ax-btn--primary">
+            <i class="fa-solid fa-paper-plane"></i>
+            Talebi Gönder
+          </button>
+        </div>
+      </form>
+      </div>
+      </main>
+    </div>
+
+    <style>
+      .editor-text-bold {
+        font-weight: bold;
+      }
+      .editor-text-italic {
+        font-style: italic;
+      }
+      .editor-text-underline {
+        text-decoration: underline;
+      }
+      .editor-text-strikethrough {
+        text-decoration: line-through;
+      }
+      .editor-text-underlineStrikethrough {
+        text-decoration: underline line-through;
+      }
+    </style>
+
+    <script type="module">
+      import { createEditor, FORMAT_TEXT_COMMAND, FORMAT_ELEMENT_COMMAND } from 'https://esm.sh/lexical@0.14.5';
+      import { registerRichText } from 'https://esm.sh/@lexical/rich-text@0.14.5';
+
+      window.lexicalContentJSON = null;
+
+      const myTheme = {
+        text: {
+          bold: 'editor-text-bold',
+          italic: 'editor-text-italic',
+          underline: 'editor-text-underline',
+          strikethrough: 'editor-text-strikethrough',
+          underlineStrikethrough: 'editor-text-underlineStrikethrough',
+        },
+      };
+
+      const config = {
+        namespace: 'SupportNewTicket',
+        theme: myTheme,
+        onError: (error) => {
+          console.error('Lexical Hatası:', error);
+        },
+      };
+
+      const editor = createEditor(config);
+      const editorElement = document.getElementById('lexical-editor');
+
+      editor.setRootElement(editorElement);
+
+      // Kayıt
+      registerRichText(editor);
+
+      // Toolbars
+      document.getElementById('bold-btn').addEventListener('mousedown', (e) => {
+        e.preventDefault();
+        editor.dispatchCommand(FORMAT_TEXT_COMMAND, 'bold');
+      });
+      document.getElementById('italic-btn').addEventListener('mousedown', (e) => {
+        e.preventDefault();
+        editor.dispatchCommand(FORMAT_TEXT_COMMAND, 'italic');
+      });
+      document.getElementById('underline-btn').addEventListener('mousedown', (e) => {
+        e.preventDefault();
+        editor.dispatchCommand(FORMAT_TEXT_COMMAND, 'underline');
+      });
+      document.getElementById('strike-btn').addEventListener('mousedown', (e) => {
+        e.preventDefault();
+        editor.dispatchCommand(FORMAT_TEXT_COMMAND, 'strikethrough');
+      });
+
+      document.getElementById('left-btn').addEventListener('mousedown', (e) => {
+        e.preventDefault();
+        editor.dispatchCommand(FORMAT_ELEMENT_COMMAND, 'left');
+      });
+      document.getElementById('center-btn').addEventListener('mousedown', (e) => {
+        e.preventDefault();
+        editor.dispatchCommand(FORMAT_ELEMENT_COMMAND, 'center');
+      });
+      document.getElementById('right-btn').addEventListener('mousedown', (e) => {
+        e.preventDefault();
+        editor.dispatchCommand(FORMAT_ELEMENT_COMMAND, 'right');
+      });
+
+      editor.registerUpdateListener(({ editorState }) => {
+        editorState.read(() => {
+          window.lexicalContentJSON = editorState.toJSON();
+        });
+      });
+
+      document.getElementById('createTicketForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        if (!window.lexicalContentJSON || !window.lexicalContentJSON.root.children.length) {
+          window.showToast?.('Lütfen bir açıklama girin.', 'error');
+          return;
+        }
+
+        const btn = e.target.querySelector('button[type="submit"]');
+        const originalText = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = '<span class="animate-pulse">Gönderiliyor...</span>';
+
+        const formData = new FormData(e.target);
+
+        const data = {
+          title: formData.get('title'),
+          categoryId: formData.get('categoryId'),
+          message: window.lexicalContentJSON,
+        };
+
+        try {
+          const res = await fetch('/api/storefront/v2/tickets', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data),
+          });
+          const result = await res.json();
+
+          if (result.success || res.ok) {
+            window.showToast?.('Destek talebiniz başarıyla oluşturuldu!', 'success');
+            window.location.href = '/support';
+          } else {
+            window.showToast?.(result.message || 'Bir hata oluştu.', 'error');
+            btn.disabled = false;
+            btn.innerHTML = originalText;
+          }
+        } catch (err) {
+          window.showToast?.('Bağlantı hatası.', 'error');
+          btn.disabled = false;
+          btn.innerHTML = originalText;
+        }
+      });
+    </script>
+  {% else %}
+    <div class="ax-panel ax-empty" style="max-width: 28rem; margin: 2rem auto;">
+      <i class="fa-solid fa-lock"></i>
+      <h3>Giriş Yapmalısın</h3>
+      <p style="margin-bottom: 1rem;">Yeni bir destek talebi oluşturmak için hesabına giriş yapman gerekiyor.</p>
+      <a href="/auth/sign-in" class="ax-btn ax-btn--primary">Giriş Yap</a>
+    </div>
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "support / new"
+}
+{% endschema %}

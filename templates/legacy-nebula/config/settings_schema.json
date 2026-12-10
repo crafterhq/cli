@@ -1,0 +1,819 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Nebula",
+    "theme_version": "3.0.3",
+    "theme_author": "Crafter"
+  },
+  {
+    "name": "Genel Ayarlar",
+    "settings": [
+      {
+        "type": "text",
+        "id": "brand_name",
+        "label": "Site / Marka Adı",
+        "placeholder": "AMETHYSTMC",
+        "info": "Navbar, footer ve ortak marka alanlarında gösterilecek ad. Boş bırakılırsa mağaza adı kullanılır."
+      },
+      {
+        "type": "text",
+        "id": "brand_tagline",
+        "label": "Marka Alt Sloganı",
+        "placeholder": "EĞLENCELİ SUNUCU ORTAMI",
+        "info": "Footer logosunun altında gösterilen kısa açıklama.",
+        "default": "EĞLENCELİ SUNUCU ORTAMI"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo_light",
+        "label": "Site Logosu (Karanlık Zeminler İçin)",
+        "info": "Hero alanı ve şeffaf menü gibi koyu renkli zeminlerde kullanılacak açık renkli logo."
+      },
+      {
+        "type": "image_picker",
+        "id": "logo_dark",
+        "label": "Site Logosu (Aydınlık Zeminler İçin)",
+        "info": "Beyaz menü ve footer gibi açık renkli zeminlerde kullanılacak koyu renkli logo."
+      },
+      {
+        "type": "number",
+        "id": "logo_width",
+        "label": "Menü Logo Genişliği (px)"
+      },
+      {
+        "type": "number",
+        "id": "hero_logo_width",
+        "label": "Hero Afiş Logo Genişliği (px)",
+        "default": 240
+      },
+      {
+        "type": "checkbox",
+        "id": "hero_logo_shake",
+        "label": "Hero Logosu Sallanma Efekti"
+      },
+      {
+        "type": "text",
+        "id": "server_ip",
+        "label": "Sunucu IP Adresi",
+        "placeholder": "play.sunucu.com.tr",
+        "info": "Tıklanınca kopyalanacak olan ana sunucu adresi.",
+        "default": ""
+      }
+    ]
+  },
+  {
+    "name": "Renkler & Tema",
+    "settings": [
+      {
+        "type": "color",
+        "id": "colors.primary",
+        "label": "Ana Tema Rengi (Primary)",
+        "default": "#f3b73f"
+      },
+      {
+        "type": "color",
+        "id": "colors.background",
+        "label": "Site Arkaplan Rengi",
+        "default": "#0f1014"
+      },
+      {
+        "type": "color",
+        "id": "colors.surface",
+        "label": "Kart Zemin Rengi (Beyazlar)",
+        "default": "#191b22"
+      },
+      {
+        "type": "color",
+        "id": "colors.border",
+        "label": "Çizgi & Sınır Rengi",
+        "default": "#2b2e38"
+      },
+      {
+        "type": "color",
+        "id": "colors.text_primary",
+        "label": "Ana Metin Rengi (Koyu Griler)",
+        "default": "#f7f7fa"
+      },
+      {
+        "type": "color",
+        "id": "colors.text_secondary",
+        "label": "İkincil Metin Rengi (Açık Griler)",
+        "default": "#969baa"
+      }
+    ]
+  },
+  {
+    "name": "Üst Kısım (Header)",
+    "settings": [
+      {
+        "id": "nav_links",
+        "type": "array",
+        "label": "Üst Menü Linkleri",
+        "item_schema": [
+          {
+            "id": "title",
+            "type": "text",
+            "label": "Link Başlığı",
+            "default": "Anasayfa"
+          },
+          {
+            "id": "url",
+            "type": "url",
+            "label": "URL Adresi",
+            "default": "/"
+          },
+          {
+            "id": "new_tab",
+            "type": "checkbox",
+            "label": "Yeni sekmede açılsın mı?"
+          },
+          {
+            "id": "children",
+            "type": "array",
+            "label": "Alt menü",
+            "item_schema": [
+              {
+                "id": "title",
+                "type": "text",
+                "label": "Link Başlığı"
+              },
+              {
+                "id": "url",
+                "type": "url",
+                "label": "URL Adresi"
+              },
+              {
+                "id": "new_tab",
+                "type": "checkbox",
+                "label": "Yeni sekmede açılsın mı?"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "image_picker",
+        "id": "header.banner",
+        "label": "Header Arkaplan Görseli",
+        "info": "Sayfanın en üstünde yer alan büyük banner görseli."
+      },
+      {
+        "id": "header.promo_texts",
+        "type": "array",
+        "label": "Kayan Promosyon Duyuruları",
+        "item_schema": [
+          {
+            "id": "text",
+            "type": "text",
+            "label": "Duyuru Metni",
+            "default": "🎉 YENİ SEZON BAŞLADI!"
+          },
+          {
+            "id": "bg_color",
+            "type": "color",
+            "label": "Arkaplan Rengi (Örn: #ffffff)"
+          },
+          {
+            "id": "text_color",
+            "type": "color",
+            "label": "Yazı Rengi (Örn: #000000)"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Ana Sayfa (İçerik)",
+    "settings": [
+      {
+        "type": "text",
+        "id": "home.hero_title",
+        "label": "Hero Başlığı",
+        "info": "Boş bırakılırsa site adı gösterilir."
+      },
+      {
+        "type": "textarea",
+        "id": "home.hero_description",
+        "label": "Hero Açıklaması",
+        "default": "Topluluğa katıl, eşsiz oyun modlarını keşfet ve kendi hikâyeni yazmaya başla."
+      },
+      {
+        "type": "text",
+        "id": "home.play_button_text",
+        "label": "Oyuna Katıl Butonu",
+        "default": "HEMEN OYNA"
+      },
+      {
+        "type": "text",
+        "id": "home.discord_button_text",
+        "label": "Discord Butonu",
+        "default": "DISCORD"
+      },
+      {
+        "type": "text",
+        "id": "home.registered_users_label",
+        "label": "Kayıtlı Kullanıcı Etiketi",
+        "default": "Kayıtlı Kullanıcı"
+      },
+      {
+        "type": "checkbox",
+        "id": "home.show_theme_toggle",
+        "label": "Karanlık / Aydınlık Mod Düğmesini Göster"
+      },
+      {
+        "type": "text",
+        "id": "home.featured_title",
+        "label": "Öne Çıkan Ürünler Başlığı",
+        "default": "Öne Çıkan Ürünler"
+      },
+      {
+        "type": "text",
+        "id": "home.featured_subtitle",
+        "label": "Öne Çıkan Ürünler Alt Başlığı",
+        "default": "Sunucuda fark yaratacak avantajlar"
+      },
+      {
+        "type": "text",
+        "id": "home.featured_link_text",
+        "label": "Mağaza Linki Yazısı",
+        "default": "Mağazayı görüntüle"
+      },
+      {
+        "type": "text",
+        "id": "home.news_title",
+        "label": "Haberler Bölümü Başlığı",
+        "default": "Haberler & Duyurular"
+      },
+      {
+        "type": "text",
+        "id": "home.news_subtitle",
+        "label": "Haberler Bölümü Alt Başlığı",
+        "default": "Sunucudan en son gelişmeler"
+      },
+      {
+        "type": "text",
+        "id": "home.news_link_text",
+        "label": "Tüm Haberler Linki Yazısı",
+        "default": "Tümünü gör"
+      },
+      {
+        "type": "text",
+        "id": "home.discord_title",
+        "label": "Discord Kartı Başlığı",
+        "default": "Discord Sunucusu"
+      },
+      {
+        "type": "textarea",
+        "id": "home.discord_description",
+        "label": "Discord Kartı Açıklaması",
+        "default": "Duyuruları kaçırma, diğer oyuncularla tanış ve ekibini kur."
+      },
+      {
+        "type": "text",
+        "id": "home.discord_join_text",
+        "label": "Discord Katıl Butonu",
+        "default": "Sunucuya katıl"
+      },
+      {
+        "type": "text",
+        "id": "home.supporters_title",
+        "label": "Destekçiler Başlığı",
+        "default": "Son Destekçiler"
+      },
+      {
+        "type": "text",
+        "id": "home.supporters_subtitle",
+        "label": "Destekçiler Alt Başlığı",
+        "default": "Topluluğa güç verenler"
+      },
+      {
+        "type": "checkbox",
+        "id": "home.show_supporters",
+        "label": "Son Destekçileri Göster"
+      },
+      {
+        "type": "text",
+        "id": "home.purchases_title",
+        "label": "Satın Alımlar Başlığı",
+        "default": "Son Satın Alımlar"
+      },
+      {
+        "type": "text",
+        "id": "home.purchases_subtitle",
+        "label": "Satın Alımlar Alt Başlığı",
+        "default": "Mağaza hareketleri"
+      },
+      {
+        "type": "checkbox",
+        "id": "home.show_purchases",
+        "label": "Son Satın Alımları Göster"
+      },
+      {
+        "type": "text",
+        "id": "home.quick_access_title",
+        "label": "Hızlı Erişim Başlığı",
+        "default": "HIZLI ERİŞİM"
+      },
+      {
+        "id": "home.slider",
+        "type": "array",
+        "label": "Ana Sayfa Slider",
+        "item_schema": [
+          {
+            "id": "image",
+            "type": "image_picker",
+            "label": "Slider Görseli"
+          },
+          {
+            "id": "title",
+            "type": "text",
+            "label": "Başlık"
+          },
+          {
+            "id": "description",
+            "type": "text",
+            "label": "Açıklama Metni"
+          },
+          {
+            "id": "button_text",
+            "type": "text",
+            "label": "Buton Yazısı",
+            "default": "İncele"
+          },
+          {
+            "id": "button_url",
+            "type": "url",
+            "label": "Buton Linki",
+            "default": "/"
+          }
+        ]
+      },
+      {
+        "type": "category_picker",
+        "id": "home.featured_category",
+        "label": "Öne Çıkan Ürünler Kategorisi",
+        "info": "Ana sayfada listelenecek vitrin ürünlerinin bulunduğu kategori."
+      },
+      {
+        "type": "text",
+        "id": "discord.guild_id",
+        "label": "Discord Sunucu ID (Widget İçin)",
+        "info": "Ana sayfa sağ sütunda çıkacak Discord Widget'ı için gerekli Sunucu ID.",
+        "placeholder": "Örn: 123456789012345678"
+      }
+    ]
+  },
+  {
+    "name": "Nasıl Oynanır Sayfası",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "play.cover",
+        "label": "Hero Arkaplan Görseli",
+        "info": "Boş bırakılırsa klasik Nebula sunset görseli kullanılır."
+      },
+      {
+        "type": "text",
+        "id": "play.hero_title",
+        "label": "Hero Başlığı",
+        "default": "Sunucuya nasıl"
+      },
+      {
+        "type": "text",
+        "id": "play.hero_highlight",
+        "label": "Hero Vurgulu Başlığı",
+        "default": "katılacağını öğren."
+      },
+      {
+        "type": "textarea",
+        "id": "play.hero_description",
+        "label": "Hero Açıklaması",
+        "default": "Minecraft Java Edition'ı aç, sunucuyu listene ekle ve maceraya katıl. Aşağıdaki ekran gerçek oyun akışını adım adım simüle eder."
+      },
+      {
+        "type": "text",
+        "id": "play.guide_kicker",
+        "label": "Rehber Üst Etiketi",
+        "default": "ETKİLEŞİMLİ REHBER"
+      },
+      {
+        "type": "text",
+        "id": "play.guide_title",
+        "label": "Rehber Başlığı",
+        "default": "Dört adımda oyundasın"
+      },
+      {
+        "type": "textarea",
+        "id": "play.guide_description",
+        "label": "Rehber Açıklaması",
+        "default": "Adımlara tıkla veya simülasyondaki düğmeleri kullan. Her ekran Minecraft'ın gerçek menü akışını takip eder."
+      },
+      {
+        "type": "text",
+        "id": "play.requirements_kicker",
+        "label": "Gereksinimler Üst Etiketi",
+        "default": "BAĞLANMADAN ÖNCE"
+      },
+      {
+        "type": "text",
+        "id": "play.requirements_title",
+        "label": "Gereksinimler Başlığı",
+        "default": "İhtiyacın olan her şey"
+      },
+      {
+        "type": "text",
+        "id": "play.server_name",
+        "label": "Simülasyondaki Sunucu Adı",
+        "info": "Boş bırakılırsa site adı kullanılır."
+      },
+      {
+        "type": "checkbox",
+        "id": "play.show_live_status",
+        "label": "Canlı Sunucu Bilgilerini Göster"
+      }
+    ]
+  },
+  {
+    "name": "Sayfa Başlıkları & Açıklamalar",
+    "settings": [
+      {
+        "type": "text",
+        "id": "forum.title",
+        "label": "Forum Başlığı",
+        "default": "Forum"
+      },
+      {
+        "type": "textarea",
+        "id": "forum.description",
+        "label": "Forum Açıklaması",
+        "default": "Topluluğumuzla etkileşime geçin, sorular sorun ve tartışmalara katılın."
+      },
+      {
+        "type": "text",
+        "id": "forum.new_topic_text",
+        "label": "Yeni Konu Butonu",
+        "default": "Yeni Konu"
+      },
+      {
+        "type": "text",
+        "id": "posts.title",
+        "label": "Haberler Başlığı",
+        "default": "Haberler ve Duyurular"
+      },
+      {
+        "type": "textarea",
+        "id": "posts.description",
+        "label": "Haberler Açıklaması",
+        "default": "En son haberler, güncellemeler ve topluluk duyurularını takip edin."
+      },
+      {
+        "type": "text",
+        "id": "posts.search_placeholder",
+        "label": "Haber Arama Alanı",
+        "default": "Haber ara..."
+      },
+      {
+        "type": "text",
+        "id": "help.title",
+        "label": "Yardım Merkezi Başlığı",
+        "default": "Yardım Merkezi"
+      },
+      {
+        "type": "textarea",
+        "id": "help.description",
+        "label": "Yardım Merkezi Açıklaması",
+        "default": "Sorunun mu var? SSS'ye göz at veya kategorilerden birini seç. Aradığını bulamazsan sağ taraftan destek talebi oluşturabilirsin."
+      },
+      {
+        "type": "text",
+        "id": "help.search_placeholder",
+        "label": "Yardım Arama Alanı",
+        "default": "Sorunu ara..."
+      },
+      {
+        "type": "text",
+        "id": "support.title",
+        "label": "Destek Başlığı",
+        "default": "Destek Taleplerim"
+      },
+      {
+        "type": "textarea",
+        "id": "support.description",
+        "label": "Destek Açıklaması",
+        "default": "Yardıma ihtiyacın olan konularda uzman ekibimizle iletişime geç."
+      },
+      {
+        "type": "text",
+        "id": "support.new_ticket_text",
+        "label": "Yeni Talep Butonu",
+        "default": "Yeni Talep Oluştur"
+      },
+      {
+        "type": "text",
+        "id": "vote.title",
+        "label": "Oy Sayfası Başlığı",
+        "default": "Sunucuya Oy Ver"
+      },
+      {
+        "type": "textarea",
+        "id": "vote.description",
+        "label": "Oy Sayfası Açıklaması",
+        "default": "Sunucumuza oy vererek hem bize destek olabilir, hem de birbirinden değerli ödüller kazanabilirsiniz!"
+      },
+      {
+        "type": "text",
+        "id": "punishments.title",
+        "label": "Cezalar Başlığı",
+        "default": "Cezalar"
+      },
+      {
+        "type": "textarea",
+        "id": "punishments.description",
+        "label": "Cezalar Açıklaması",
+        "default": "Sunucu kurallarını ihlal eden oyuncuların aldığı cezaları buradan görüntüleyebilir ve sorgulayabilirsiniz."
+      },
+      {
+        "type": "text",
+        "id": "applications.title",
+        "label": "Başvurular Başlığı",
+        "default": "Başvuru Merkezi"
+      },
+      {
+        "type": "textarea",
+        "id": "applications.description",
+        "label": "Başvurular Açıklaması",
+        "default": "Mevcut pozisyonlar için başvuru yapabilir veya mevcut başvurularınızı takip edebilirsiniz."
+      },
+      {
+        "type": "text",
+        "id": "gift.title",
+        "label": "Hediye Sayfası Başlığı",
+        "default": "Hediye Gönder"
+      },
+      {
+        "type": "textarea",
+        "id": "gift.description",
+        "label": "Hediye Sayfası Açıklaması",
+        "default": "Arkadaşlarına kredi veya eşya hediye et. Seçtiğin kullanıcıya anında transfer edilir."
+      },
+      {
+        "type": "text",
+        "id": "redeem.title",
+        "label": "Kupon Sayfası Başlığı",
+        "default": "Kupon Bozdur"
+      },
+      {
+        "type": "textarea",
+        "id": "redeem.description",
+        "label": "Kupon Sayfası Açıklaması",
+        "default": "Sunucumuz tarafından size verilmiş olan hediye kuponunuzu buradan bozdurabilirsiniz."
+      }
+    ]
+  },
+  {
+    "name": "Alt Kısım (Footer)",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "footer.logo",
+        "label": "Footer Logosu",
+        "info": "Footer alanında gösterilecek özel logo. Boş bırakılırsa aydınlık zemin logosu kullanılır."
+      },
+      {
+        "type": "number",
+        "id": "footer.logo_width",
+        "label": "Footer Logo Genişliği (px)",
+        "default": 192
+      },
+      {
+        "type": "textarea",
+        "id": "footer.about",
+        "label": "Hakkımızda Metni",
+        "default": "Topluluğa katıl, oyun modlarını keşfet ve kendi hikâyeni yazmaya başla."
+      },
+      {
+        "type": "text",
+        "id": "footer.contact_email",
+        "label": "İletişim E-Posta Adresi"
+      },
+      {
+        "type": "text",
+        "id": "footer.contact_phone",
+        "label": "İletişim Telefon Numarası"
+      },
+      {
+        "type": "text",
+        "id": "footer.contact_address",
+        "label": "İletişim Açık Adresi"
+      },
+      {
+        "id": "footer.quick_links",
+        "type": "array",
+        "label": "Hızlı Bağlantılar Menüsü",
+        "item_schema": [
+          {
+            "id": "title",
+            "type": "text",
+            "label": "Link Başlığı"
+          },
+          {
+            "id": "url",
+            "type": "url",
+            "label": "URL"
+          }
+        ]
+      },
+      {
+        "id": "footer.support_links",
+        "type": "array",
+        "label": "Destek Linkleri Menüsü",
+        "item_schema": [
+          {
+            "id": "title",
+            "type": "text",
+            "label": "Link Başlığı"
+          },
+          {
+            "id": "url",
+            "type": "url",
+            "label": "URL"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "id": "footer.copyright",
+        "label": "Copyright (Telif Hakkı) Metni",
+        "default": "© 2026 Tüm hakları saklıdır."
+      }
+    ]
+  },
+  {
+    "name": "Sosyal Medya Linkleri",
+    "settings": [
+      {
+        "type": "text",
+        "id": "discord_url",
+        "label": "Discord Linki"
+      },
+      {
+        "type": "text",
+        "id": "instagram_url",
+        "label": "Instagram Linki"
+      },
+      {
+        "type": "text",
+        "id": "tiktok_url",
+        "label": "TikTok Linki"
+      },
+      {
+        "type": "text",
+        "id": "youtube_url",
+        "label": "YouTube Linki"
+      },
+      {
+        "type": "text",
+        "id": "forum_url",
+        "label": "Forum Linki"
+      }
+    ]
+  },
+  {
+    "name": "Mağaza Ayarları",
+    "settings": [
+      {
+        "type": "text",
+        "id": "store.kicker",
+        "label": "Mağaza Üst Etiketi",
+        "default": "Marketplace"
+      },
+      {
+        "type": "image_picker",
+        "id": "store.banner_image",
+        "label": "Mağaza Banner Görseli"
+      },
+      {
+        "type": "text",
+        "id": "store.banner_title",
+        "label": "Mağaza Banner Başlığı",
+        "default": "Mağaza"
+      },
+      {
+        "type": "text",
+        "id": "store.banner_description",
+        "label": "Mağaza Banner Açıklaması",
+        "default": "Sunucu deneyimini bir üst seviyeye taşıyacak özel ürünler, rütbeler ve kasalar."
+      },
+      {
+        "type": "textarea",
+        "id": "store.server_intro",
+        "label": "Sunucu Sayfası Açıklaması",
+        "default": "Aşağıdaki kategorilerden birini seç; rütbeleri, kasaları ve sunucuya özel ayrıcalıkları keşfet."
+      },
+      {
+        "type": "text",
+        "id": "store.type_in_game",
+        "label": "Oyun İçi Ürün Etiketi",
+        "default": "Oyun içi ürün"
+      },
+      {
+        "type": "text",
+        "id": "store.type_digital",
+        "label": "Dijital Kod Etiketi",
+        "default": "Dijital kod"
+      },
+      {
+        "type": "text",
+        "id": "store.type_downloadable",
+        "label": "İndirilebilir Dosya Etiketi",
+        "default": "İndirilebilir dosya"
+      }
+    ]
+  },
+  {
+    "name": "Giriş / Kayıt (Auth)",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "auth.background",
+        "label": "Sağ Taraf Arkaplan Görseli"
+      },
+      {
+        "type": "text",
+        "id": "auth.right_title",
+        "label": "Sağ Taraf Başlık",
+        "default": "Yeni Dünyan\\nSeni Bekliyor"
+      },
+      {
+        "type": "textarea",
+        "id": "auth.right_description",
+        "label": "Sağ Taraf Açıklama",
+        "default": "Hemen aramıza katıl, arkadaşlarınla birlikte devasa haritalarda hayatta kal, mini oyunlarda yeteneklerini göster ve efsanevi ödüller kazan!"
+      },
+      {
+        "type": "text",
+        "id": "auth.login_title",
+        "label": "Giriş Yap Başlığı",
+        "default": "Tekrar Hoş Geldin!"
+      },
+      {
+        "type": "text",
+        "id": "auth.login_description",
+        "label": "Giriş Yap Açıklaması",
+        "default": "Hesabına giriş yap ve maceraya kaldığın yerden devam et."
+      },
+      {
+        "type": "text",
+        "id": "auth.register_title",
+        "label": "Kayıt Ol Başlığı",
+        "default": "Maceraya Katıl!"
+      },
+      {
+        "type": "text",
+        "id": "auth.register_description",
+        "label": "Kayıt Ol Açıklaması",
+        "default": "Hemen ücretsiz bir hesap oluştur ve binlerce oyuncu arasına katıl."
+      }
+    ]
+  },
+  {
+    "name": "Bakım Modu",
+    "settings": [
+      {
+        "type": "text",
+        "id": "maintenance.title",
+        "label": "Bakım Başlığı",
+        "default": "Bakım Çalışması"
+      },
+      {
+        "type": "textarea",
+        "id": "maintenance.description",
+        "label": "Bakım Açıklaması",
+        "default": "Şu anda sistemlerimizde planlı bir bakım çalışması yürütülmektedir. Çok yakında geri döneceğiz. Anlayışınız için teşekkür ederiz."
+      },
+      {
+        "type": "text",
+        "id": "maintenance.footer_text",
+        "label": "Bakım Alt Bilgisi (İsteğe Bağlı)",
+        "default": "Yetkiniz varsa giriş yapıp görüntüleyebilirsiniz"
+      }
+    ]
+  },
+  {
+    "name": "Entegrasyonlar",
+    "settings": [
+      {
+        "type": "text",
+        "id": "integrations.google_analytics_id",
+        "label": "Google Analytics Measurement ID",
+        "placeholder": "G-XXXXXXXXXX"
+      },
+      {
+        "type": "text",
+        "id": "integrations.tawk_to_id",
+        "label": "Tawk.to Property/Widget ID",
+        "placeholder": "602d59ce918aa261273fddd4/1euoidjte"
+      }
+    ]
+  }
+]

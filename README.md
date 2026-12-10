@@ -44,7 +44,7 @@ crafter theme check
 
 # 5. Push it to your store, or submit it to the marketplace
 crafter theme push --theme development
-crafter publish --version 1.0.0 --message "First release" --watch
+crafter publish --version 1.0.0 --message "First release" --watch   # uploads the folder, then submits it
 ```
 
 If you have more than one store, pick the default one with `crafter switch --store <id|name|domain>`.
@@ -75,7 +75,7 @@ They also include a marketplace store page (`listing/en.md`, `listing/tr.md`, `l
 
 | Command | Description |
 | --- | --- |
-| `crafter login [--store <id>] [--scope ...]` | Sign in with your browser. Default scopes are `themes:read themes:write`; add `themes:publish` to make themes live or write to the live theme. |
+| `crafter login [--store <id>] [--scope ...]` | Sign in with your browser. Default scopes are `themes:read themes:write marketplace:read marketplace:submit marketplace:write`, so a fresh login can push to stores and upload and submit marketplace themes; add `themes:publish` to make themes live or write to the live theme. When a command needs a scope your token lacks, it prints the exact `crafter login --scope ...` line. |
 | `crafter logout` | Revoke the session on the server and remove it from this computer. |
 | `crafter whoami` | Show the user, scopes and allowed stores. |
 | `crafter switch --store <id\|name\|domain>` | Choose the default store. |
@@ -89,9 +89,13 @@ all sessions or resetting 2FA ends the CLI session; run `crafter login` again.
 | Command | Description |
 | --- | --- |
 | `crafter theme init [dir] [--template games\|digital\|neutral] [--name <name>]` | Create a theme from a starter. |
-| `crafter theme check [dir] [--fail-level error\|warning]` | Check the theme without uploading it. Exits with 1 on errors; use `--json` in CI. |
+| `crafter theme check [dir] [--fail-level error\|warning] [--marketplace]` | Check the theme without uploading it. Exits with 1 on errors; use `--json` in CI. Marketplace readiness (CHANGELOG.md mentions the manifest version, `listing/en.md`, screenshots, `marketplaceThemeId`) is reported as warnings; `--marketplace` makes them errors. |
+| `crafter theme open --marketplace [--theme <id>]` | Open a signed preview link of your marketplace theme's working copy. |
+| `crafter theme pull --marketplace [--theme <id>]` | Download the marketplace working copy. |
+| `crafter theme dev --marketplace [--theme <id>]` | Keep your marketplace theme's working copy in step with the folder while you code (see Marketplace). |
 | `crafter theme dev [--store] [--port 9292] [--open]` | Live preview of your private development theme with your store's real data. Only changed files are uploaded; CSS changes apply without a reload and changed sections re-render on their own. |
 | `crafter theme push --theme <id\|name\|live\|development>` | Upload local files (changed files only). `--create <name>` creates a new theme. `--only`, `--ignore`, `--nodelete`, `--allow-live`. |
+| `crafter theme push --marketplace [--theme <marketplaceThemeId>]` | Upload the whole folder to your marketplace theme's working copy (see Marketplace). |
 | `crafter theme pull --theme <...>` | Download theme files, for example editor changes: `crafter theme pull --theme development --only "templates/*.json"`. |
 | `crafter theme list` | List the store's themes and your development theme. |
 | `crafter theme open --theme <...>` | Open the live theme on the store, or another theme in the editor. |
@@ -124,7 +128,32 @@ Submit a version of your marketplace theme for review and follow the decision. T
 
 `crafter publish` (marketplace submission) is not `crafter theme publish` (make a theme live on your own store).
 
-The store page comes from the theme package: `listing/en.md` (required; front matter `tagline`, `games`,
+**Upload and keep developing.** A marketplace theme has an unapproved working copy that stores never see; versions are
+snapshots of it that the reviewers approve. The whole workflow:
+
+```bash
+crafter login                                  # once; the default scopes already cover the marketplace
+crafter theme check --marketplace              # CHANGELOG.md, listing/en.md, screenshots, marketplaceThemeId
+crafter theme push --marketplace               # zip the folder into the working copy (id from crafter-manifest.json)
+crafter theme dev --marketplace                # keep coding: changed files are sent as you save
+crafter publish --version 1.1.0 --message "New header" --watch   # uploads again, submits, follows the review
+```
+
+- `theme push --marketplace` zips the folder with the usual rules (`.crafterignore`, no dotfiles, `node_modules` or
+  `.zip`), always includes `listing/`, `CHANGELOG.md` and `crafter-manifest.json`, and replaces the working copy
+  (`POST /marketplace/themes/:id/sync`, at most 50 MB). The id comes from `--theme <id>` or `marketplaceThemeId`.
+- `theme dev --marketplace` uploads the ZIP once, then sends each changed file (`PUT`/`DELETE
+  /marketplace/themes/:id/file`); a big burst of changes is re-sent as one ZIP. It does not start a preview proxy.
+- `crafter publish` uploads the folder first (skip with `--no-upload`), then submits the version. It stops before
+  uploading when `CHANGELOG.md` or `listing/en.md` is missing.
+- Preview: `theme push --marketplace` and `publish` print the 2-hour signed preview link of the working copy (sample
+  data) that the server returns; `theme dev --marketplace` prints it at start and renews it a few minutes before it
+  expires; `crafter theme open --marketplace [--dataset <name>]` requests a fresh link and opens it. If the preview host
+  is not configured the server answers 503 and no link is shown.
+- Pull: `crafter theme pull --marketplace [--only ...]` downloads the working copy (5 files at a time); files whose
+  content already matches are skipped, and a local `crafter-manifest.json` is kept unless you pass `--force`.
+
+The store page comes from the theme package: `listing/en.md` (required; front matter `tagline`, `games` (game ids, `digital` for digital product stores, or `*` for every store),
 `categories`, `features`; sections Overview, Features, Compatibility, Support and optional FAQ), optional
 `listing/<locale>.md`, 1-8 screenshots in `listing/screenshots/` (the first one is the cover) and `CHANGELOG.md`.
 Versions must be semver and greater than the previous version. See

@@ -1,0 +1,16 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "last-signups": {
+      "type": "last-signups"
+    },
+    "footer": {
+      "type": "footer"
+    }
+  },
+  "order": [
+    "last-signups",
+    "footer"
+  ]
+}

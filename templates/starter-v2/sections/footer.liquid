@@ -10,10 +10,10 @@
             {%- when 'links' -%}
               {%- if b.heading != blank -%}<h2>{{ b.heading }}</h2>{%- endif -%}
               <ul>
-                {%- if b.label_1 != blank -%}<li><a href="{{ b.url_1 | default: '/' }}">{{ b.label_1 }}</a></li>{%- endif -%}
-                {%- if b.label_2 != blank -%}<li><a href="{{ b.url_2 | default: '/' }}">{{ b.label_2 }}</a></li>{%- endif -%}
-                {%- if b.label_3 != blank -%}<li><a href="{{ b.url_3 | default: '/' }}">{{ b.label_3 }}</a></li>{%- endif -%}
-                {%- if b.label_4 != blank -%}<li><a href="{{ b.url_4 | default: '/' }}">{{ b.label_4 }}</a></li>{%- endif -%}
+                {%- if b.label_1 != blank -%}<li data-crafter-feature="{% render 'feature-key', url: b.url_1 %}"><a href="{{ b.url_1 | default: '/' }}">{{ b.label_1 }}</a></li>{%- endif -%}
+                {%- if b.label_2 != blank -%}<li data-crafter-feature="{% render 'feature-key', url: b.url_2 %}"><a href="{{ b.url_2 | default: '/' }}">{{ b.label_2 }}</a></li>{%- endif -%}
+                {%- if b.label_3 != blank -%}<li data-crafter-feature="{% render 'feature-key', url: b.url_3 %}"><a href="{{ b.url_3 | default: '/' }}">{{ b.label_3 }}</a></li>{%- endif -%}
+                {%- if b.label_4 != blank -%}<li data-crafter-feature="{% render 'feature-key', url: b.url_4 %}"><a href="{{ b.url_4 | default: '/' }}">{{ b.label_4 }}</a></li>{%- endif -%}
               </ul>
             {%- when 'page_link' -%}
               {%- if b.heading != blank -%}<h2>{{ b.heading }}</h2>{%- endif -%}
@@ -37,6 +37,15 @@
     {%- endif -%}
     <div class="footer__bottom">
       <span>&copy; {{ 'now' | date: '%Y' }} {{ s.copyright | default: website.name }}</span>
+      {%- comment -%} Store policies (#842): links appear on their own once a policy is published; nothing to set up. {%- endcomment -%}
+      {%- if policies.any or policies.platform.size > 0 -%}
+        <nav class="footer__legal" aria-label="{{ 'legal.index_title' | t }}">
+          <a href="{{ policies.url }}">{{ 'legal.index_title' | t }}</a>
+          {%- for item in policies.items limit: 4 -%}
+            <a href="{{ item.url }}">{{ item.title }}</a>
+          {%- endfor -%}
+        </nav>
+      {%- endif -%}
       {%- comment -%} Language (#427) and currency (#426) selectors: snippets/localization-form.liquid (works without JS) {%- endcomment -%}
       {%- if s.show_language_selector or s.show_currency_selector -%}
         <div class="footer__localization">

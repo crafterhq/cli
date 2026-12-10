@@ -1,0 +1,204 @@
+<style>
+  .pn .hidden { display: none !important; }
+  .pn-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+  .pn-search { position: relative; width: min(100%, 20rem); }
+  .pn-search > i {
+    position: absolute; left: 0.85rem; top: 50%; transform: translateY(-50%);
+    color: var(--muted); pointer-events: none; z-index: 1;
+  }
+  .pn-search input { width: 100%; padding-left: 2.5rem !important; min-height: 46px; }
+  .pn-panel { padding: 1.25rem; }
+  .pn-list { display: flex; flex-direction: column; gap: 0.65rem; }
+  .pn-row {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.85rem;
+    padding: 1rem; border: 2px solid #111; background: rgba(0,0,0,0.22);
+  }
+  .pn-row__left { display: flex; gap: 0.85rem; min-width: 0; }
+  .pn-row__left img {
+    width: 56px; height: 56px; border: 2px solid #111; background: #10141c;
+    flex-shrink: 0; image-rendering: pixelated;
+  }
+  .pn-row__left h4 { margin: 0; font-size: 1.05rem; font-weight: 800; display: inline; }
+  .pn-row__left p { margin: 0.35rem 0; font-size: 0.86rem; font-weight: 600; color: var(--muted); }
+  .pn-meta {
+    display: flex; flex-wrap: wrap; gap: 0.85rem;
+    font-size: 0.75rem; font-weight: 700; color: var(--muted);
+  }
+  .pn-meta span { display: inline-flex; align-items: center; gap: 0.35rem; }
+  .pn-badge {
+    display: inline-flex; margin-left: 0.5rem; padding: 0.15rem 0.45rem;
+    border: 2px solid #111; font-size: 0.65rem; font-weight: 800;
+    letter-spacing: 0.04em; text-transform: uppercase;
+    background: rgba(239,68,68,0.18); color: #fca5a5; vertical-align: middle;
+  }
+  .pn-empty {
+    padding: 2.5rem 1rem; text-align: center; color: var(--muted); font-weight: 700;
+    border: 2px dashed rgba(255,255,255,0.1); background: rgba(0,0,0,0.15);
+  }
+  .pn-pager {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 0.75rem; margin-top: 1.1rem; padding-top: 1rem;
+    border-top: 2px solid rgba(255,255,255,0.08);
+  }
+  .pn-pager__info { font-size: 0.82rem; font-weight: 700; color: var(--muted); }
+  .pn-pager__btns { display: flex; gap: 0.4rem; }
+</style>
+
+<div class="ax-shell ax-section pn min-h-[50vh]">
+  <div class="ax-panel ax-crumb">
+    <a href="/">Ana Sayfa</a>
+    <span>/</span>
+    <a href="/punishments">Cezalar</a>
+    <span>/</span>
+    <span class="ax-crumb__current">Yasaklamalar</span>
+  </div>
+
+  <div class="pn-head">
+    <div>
+      <div class="ax-kicker">Moderasyon</div>
+      <h1 class="ax-title">Yasaklamalar</h1>
+      <p style="color: var(--muted); margin-top: 0.35rem;">Sunucudan uzaklaştırılan oyuncuların kayıtlarını görüntüleyin.</p>
+    </div>
+    <div class="pn-search">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" id="search-input" class="ax-input" placeholder="Oyuncu adı ara...">
+    </div>
+  </div>
+
+  <div class="ax-panel pn-panel">
+    <div id="punishments-list" class="pn-list">
+      <div class="pn-empty"><i class="fa-solid fa-spinner fa-spin" style="color:var(--mc-gold)"></i><div style="margin-top:0.5rem">Kayıtlar yükleniyor...</div></div>
+    </div>
+    <div id="pagination-controls" class="pn-pager hidden">
+      <div class="pn-pager__info" id="page-info"></div>
+      <div class="pn-pager__btns">
+        <button type="button" id="prev-page" class="ax-btn ax-btn--ghost ax-btn--sm" disabled>←</button>
+        <button type="button" id="next-page" class="ax-btn ax-btn--ghost ax-btn--sm" disabled>→</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>window.SERVER_PUNISHMENTS_DATA = {{ punishments | json | raw }};</script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const listContainer = document.getElementById('punishments-list');
+    const searchInput = document.getElementById('search-input');
+    const paginationControls = document.getElementById('pagination-controls');
+    const prevBtn = document.getElementById('prev-page');
+    const nextBtn = document.getElementById('next-page');
+    const pageInfo = document.getElementById('page-info');
+    let allData = [];
+    let filteredData = [];
+    let currentPage = 1;
+    const itemsPerPage = 10;
+
+    function formatTimeAgo(dateStr) {
+      const date = new Date(dateStr);
+      const now = new Date();
+      const seconds = Math.floor((now - date) / 1000);
+      let interval = seconds / 31536000;
+      if (interval > 1) return Math.floor(interval) + ' yıl önce';
+      interval = seconds / 2592000;
+      if (interval > 1) return Math.floor(interval) + ' ay önce';
+      interval = seconds / 86400;
+      if (interval > 1) return Math.floor(interval) + ' gün önce';
+      interval = seconds / 3600;
+      if (interval > 1) return Math.floor(interval) + ' saat önce';
+      interval = seconds / 60;
+      if (interval > 1) return Math.floor(interval) + ' dakika önce';
+      return Math.floor(seconds) + ' saniye önce';
+    }
+
+    function formatDuration(start, end) {
+      if (end === '-1' || !end) return 'Kalıcı';
+      const diffMs = new Date(end) - new Date(start);
+      if (diffMs <= 0) return 'Süresi Doldu';
+      const days = Math.floor(diffMs / 86400000);
+      const hours = Math.floor((diffMs % 86400000) / 3600000);
+      const minutes = Math.floor((diffMs % 3600000) / 60000);
+      if (days > 0) return days + ' gün';
+      if (hours > 0) return hours + ' saat';
+      return minutes + ' dakika';
+    }
+
+    function renderList() {
+      const startIndex = (currentPage - 1) * itemsPerPage;
+      const paginatedItems = filteredData.slice(startIndex, startIndex + itemsPerPage);
+
+      if (!filteredData.length) {
+        listContainer.innerHTML = `<div class="pn-empty">Henüz bu kategoride bir ceza bulunmuyor.</div>`;
+        paginationControls.classList.add('hidden');
+        return;
+      }
+
+      listContainer.innerHTML = '';
+      paginatedItems.forEach((p) => {
+        const name = p.name || 'Bilinmiyor';
+        listContainer.insertAdjacentHTML('beforeend', `
+          <div class="pn-row">
+            <div class="pn-row__left">
+              <img src="https://mc-heads.net/avatar/${encodeURIComponent(name)}/56" alt="${name}" onerror="this.src='https://mc-heads.net/avatar/MHF_Steve/56'">
+              <div>
+                <div>
+                  <h4>${name}</h4>
+                  <span class="pn-badge">${String(p.punishmentType || '').replace('_', ' ')}</span>
+                </div>
+                <p>${p.reason || 'Sebep belirtilmedi'}</p>
+                <div class="pn-meta">
+                  <span><i class="fa-solid fa-user-shield"></i> ${p.operator || 'Konsol'}</span>
+                  <span><i class="fa-regular fa-clock"></i> ${formatTimeAgo(p.start)}</span>
+                  <span><i class="fa-solid fa-hourglass-half"></i> ${formatDuration(p.start, p.end)}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `);
+      });
+
+      paginationControls.classList.remove('hidden');
+      const totalPages = Math.ceil(filteredData.length / itemsPerPage);
+      pageInfo.textContent = `${filteredData.length} kayıttan ${startIndex + 1} - ${Math.min(startIndex + itemsPerPage, filteredData.length)} gösteriliyor`;
+      prevBtn.disabled = currentPage === 1;
+      nextBtn.disabled = currentPage >= totalPages;
+    }
+
+    try {
+      const data = window.SERVER_PUNISHMENTS_DATA || {};
+      if (data.statusCode === 400) {
+        listContainer.innerHTML = `<div class="pn-empty">Cezalar modülü şu anda aktif değil.</div>`;
+        return;
+      }
+      const punishments = data.punishments || data.data?.punishments || data.data || [];
+      allData = punishments.filter((p) => p.punishmentType === 'BAN' || p.punishmentType === 'TEMP_BAN');
+      filteredData = [...allData];
+      renderList();
+    } catch (err) {
+      listContainer.innerHTML = `<div class="ax-alert ax-alert--err">Kayıtlar yüklenirken bir hata oluştu.</div>`;
+    }
+
+    searchInput.addEventListener('input', (e) => {
+      const q = e.target.value.toLowerCase();
+      filteredData = allData.filter((p) => String(p.name || '').toLowerCase().includes(q));
+      currentPage = 1;
+      renderList();
+    });
+    prevBtn.addEventListener('click', () => { if (currentPage > 1) { currentPage--; renderList(); } });
+    nextBtn.addEventListener('click', () => {
+      if (currentPage < Math.ceil(filteredData.length / itemsPerPage)) { currentPage++; renderList(); }
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "punishments / ban"
+}
+{% endschema %}

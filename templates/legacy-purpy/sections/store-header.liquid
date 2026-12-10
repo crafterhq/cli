@@ -1,0 +1,21 @@
+<!-- Header -->
+<div class="mb-6 sm:mb-8">
+  <div class="flex items-center gap-3 mb-2">
+    <div class="w-2 h-8 rounded-full" style="background: linear-gradient(to bottom, var(--color-primary), #9333ea);"></div>
+    <h1 class="text-2xl sm:text-3xl font-black uppercase tracking-wide text-white" style="color: #ffffff !important;">
+      {{ settings.store.title | default: 'Oyunlar' }}
+    </h1>
+  </div>
+  <p class="text-sm font-medium text-gray-400">
+    {{ settings.store.description | default: 'Sunucumuza destek olmak ve harika avantajlar elde etmek için oynamak istediğiniz oyunu seçin.' }}
+  </p>
+</div>
+
+{% schema %}
+{
+  "name": "Mağaza başlığı",
+  "class": "pp-seg pp-seg-s",
+  "settings": [],
+  "presets": [{ "name": "Mağaza başlığı" }]
+}
+{% endschema %}

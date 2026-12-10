@@ -1,0 +1,34 @@
+{% unless template == 'auth' or template contains 'auth/' or template == 'errors/maintenance' %}
+<!-- PROMO BAR -->
+{% assign pp_promos = settings.header.promo_texts %}
+{% if section.blocks.size > 0 or pp_promos != blank and pp_promos.size > 0 %}
+  <div class="promo-bar-dark w-full relative z-20 overflow-hidden flex text-sm font-bold py-3">
+    <div class="flex whitespace-nowrap animate-[marquee_40s_linear_infinite] hover:[animation-play-state:paused] items-center">
+      {% assign loop_count = '1,2,3,4,5,6,7,8' | split: ',' %}
+      {% for i in loop_count %}
+        {% if section.blocks.size > 0 %}
+        {% for block in section.blocks %}{% render 'pp-promo', promo: block.settings, attrs: block.crafter_attributes %}{% endfor %}
+      {% else %}
+        {% for promo in pp_promos %}{% render 'pp-promo', promo: promo, attrs: '' %}{% endfor %}
+      {% endif %}
+
+      {% endfor %}
+    </div>
+  </div>
+{% endif %}
+{% endunless %}
+{% schema %}
+{
+  "name": "Duyuru şeridi",
+  "settings": [
+    { "type": "paragraph", "content": "Duyuruları blok olarak ekle. Blok yoksa genel ayardaki duyurular gösterilir; ikisi de boşsa şerit görünmez." }
+  ],
+  "blocks": [
+    { "type": "promo", "name": "Duyuru", "settings": [
+      { "type": "text", "id": "text", "label": "Metin" },
+      { "type": "color", "id": "bg_color", "label": "Arka plan rengi" },
+      { "type": "color", "id": "text_color", "label": "Yazı rengi" } ] }
+  ],
+  "presets": [{ "name": "Duyuru şeridi" }]
+}
+{% endschema %}

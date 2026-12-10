@@ -1,0 +1,1263 @@
+{% if websiteData.security.cf_turnstile.site_key %}
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+{% endif %}
+
+{% assign auth_banner = settings.auth.background | default: settings.header.banner | default: 'https://images.unsplash.com/photo-1627856013091-fed6e4e30025?q=80&w=2070&auto=format&fit=crop' %}
+{% assign auth_logo = settings.logo_light | default: settings.logo_dark | default: settings.logo %}
+{% assign is_signup = false %}
+{% if request.path contains 'sign-up' %}{% assign is_signup = true %}{% endif %}
+
+<style>
+  #MainContent.ath-main,
+  body.ax-auth #MainContent {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 100vh;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .ath {
+    width: 100%;
+    min-width: 100%;
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: minmax(360px, 480px) minmax(0, 1fr);
+    background:
+      radial-gradient(ellipse 55% 40% at 15% 0%, color-mix(in srgb, var(--mc-gold) 12%, transparent), transparent 60%),
+      radial-gradient(ellipse 40% 35% at 80% 100%, rgba(88,101,242,0.08), transparent 55%),
+      var(--color-bg, #0b0e14);
+    color: var(--ink, #f2f4f8);
+  }
+  .ath .hidden { display: none !important; }
+
+  .ath-form {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+    z-index: 1;
+    width: 100%;
+  }
+  .ath-back {
+    position: absolute;
+    top: 1.35rem;
+    left: 1.35rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.75rem;
+    border: 2px solid #111;
+    background: rgba(0,0,0,0.35);
+    color: rgba(255,255,255,0.78);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-decoration: none;
+    box-shadow: inset 1px 1px 0 rgba(255,255,255,0.08), 0 3px 0 #0a0a0a;
+    transition: color 0.12s ease, border-color 0.12s ease, filter 0.12s ease;
+  }
+  .ath-back:hover { color: #fff; border-color: var(--mc-gold); filter: brightness(1.08); }
+  .ath-back i { color: var(--mc-gold); }
+
+  .ath-inner {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+
+  .ath-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin: 0 0 1.35rem;
+    text-decoration: none;
+    color: inherit;
+  }
+  .ath-brand img {
+    height: 52px;
+    width: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 18px rgba(0,0,0,0.45));
+  }
+  .ath-brand__name {
+    font-family: 'Teko', sans-serif;
+    font-size: 1.85rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    line-height: 1;
+    color: #fff;
+  }
+
+  .ath-card {
+    position: relative;
+    padding: 1.45rem 1.35rem 1.55rem;
+    border: 3px solid #111;
+    background:
+      linear-gradient(180deg, rgba(255,255,255,0.05), transparent 40%),
+      linear-gradient(180deg, #1a2030, #121722);
+    box-shadow:
+      inset 2px 2px 0 rgba(255,255,255,0.08),
+      inset -2px -2px 0 rgba(0,0,0,0.35),
+      0 10px 0 rgba(0,0,0,0.35);
+  }
+  .ath-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--mc-gold) 20%, var(--mc-gold-hi) 50%, var(--mc-gold) 80%, transparent);
+    opacity: 0.85;
+  }
+
+  .ath-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.45rem;
+    margin-bottom: 1.25rem;
+    padding: 0.35rem;
+    background: rgba(0,0,0,0.35);
+    border: 2px solid #111;
+  }
+  .ath-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-height: 40px;
+    border: 2px solid transparent;
+    background: transparent;
+    color: rgba(255,255,255,0.55);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: color 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+  }
+  .ath-tab.is-active {
+    color: #141414;
+    border-color: #111;
+    background: linear-gradient(180deg, var(--mc-gold-hi), var(--mc-gold) 45%, var(--mc-gold-lo));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), inset 0 -1px 0 rgba(0,0,0,0.18);
+  }
+  .ath-tab:not(.is-active):hover { color: #fff; }
+
+  .ath-head { margin-bottom: 1.15rem; }
+  .ath-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 0.35rem;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--mc-gold);
+  }
+  .ath-title {
+    margin: 0 0 0.35rem;
+    font-family: 'Teko', sans-serif;
+    font-size: clamp(2rem, 4vw, 2.55rem);
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    line-height: 0.95;
+    color: #fff;
+  }
+  .ath-lead {
+    margin: 0;
+    color: rgba(255,255,255,0.62);
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  .ath-preview {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin-bottom: 1.1rem;
+    padding: 0.7rem 0.85rem;
+    border: 2px solid #111;
+    background: rgba(0,0,0,0.28);
+    box-shadow: inset 1px 1px 0 rgba(255,255,255,0.06);
+  }
+  .ath-preview__avatar {
+    width: 48px;
+    height: 48px;
+    image-rendering: pixelated;
+    border: 2px solid #111;
+    background: #0a0c12;
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--mc-gold) 25%, transparent), 0 4px 0 #0a0a0a;
+  }
+  .ath-preview__meta { min-width: 0; }
+  .ath-preview__meta small {
+    display: block;
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+  }
+  .ath-preview__meta strong {
+    display: block;
+    margin-top: 0.15rem;
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ath-stack { display: grid; gap: 0.9rem; }
+  .ath-field label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.55);
+  }
+  .ath-field__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.4rem;
+  }
+  .ath-field__row label { margin: 0; }
+  .ath-link {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--mc-gold);
+    text-decoration: none;
+  }
+  .ath-link:hover { color: var(--mc-gold-hi); text-decoration: underline; }
+
+  .ath-control {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .ath-control > i {
+    position: absolute;
+    left: 0.85rem;
+    color: var(--mc-gold);
+    font-size: 0.9rem;
+    pointer-events: none;
+    opacity: 0.9;
+  }
+  .ath-control input {
+    width: 100%;
+    min-height: 46px;
+    padding: 0.7rem 0.9rem 0.7rem 2.45rem;
+    border: 2px solid #111;
+    border-radius: 0;
+    background: rgba(0,0,0,0.38);
+    color: #fff;
+    font: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    box-shadow: inset 1px 1px 0 rgba(0,0,0,0.35);
+    outline: none;
+    transition: border-color 0.12s ease, box-shadow 0.12s ease;
+  }
+  .ath-control input::placeholder { color: rgba(255,255,255,0.32); }
+  .ath-control input:focus {
+    border-color: var(--mc-gold);
+    box-shadow:
+      inset 1px 1px 0 rgba(0,0,0,0.35),
+      0 0 0 2px color-mix(in srgb, var(--mc-gold) 28%, transparent);
+  }
+  .ath-eye {
+    position: absolute;
+    right: 0.55rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: 0;
+    background: transparent;
+    color: rgba(255,255,255,0.45);
+    cursor: pointer;
+  }
+  .ath-eye:hover { color: var(--mc-gold); }
+  .ath-control--pass input { padding-right: 2.6rem; }
+
+  .ath-submit {
+    width: 100%;
+    margin-top: 0.25rem;
+    min-height: 48px;
+    justify-content: center;
+  }
+  .ath-submit:disabled { opacity: 0.7; cursor: wait; }
+
+  .ath-switch {
+    margin: 1.15rem 0 0;
+    text-align: center;
+    color: rgba(255,255,255,0.55);
+    font-size: 0.86rem;
+    font-weight: 600;
+  }
+  .ath-switch button {
+    background: none;
+    border: 0;
+    color: var(--mc-gold);
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+    padding: 0;
+  }
+  .ath-switch button:hover { color: var(--mc-gold-hi); text-decoration: underline; }
+
+  .ath-discord {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    min-height: 44px;
+    margin-top: 0.75rem;
+    border: 2px solid #111;
+    background: linear-gradient(180deg, #7289da, #5865F2 45%, #4054d0);
+    color: #fff !important;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    box-shadow:
+      inset 0 2px 0 rgba(255,255,255,0.25),
+      inset 0 -2px 0 rgba(0,0,0,0.25),
+      0 4px 0 #0d0d0d;
+  }
+  .ath-discord:hover { filter: brightness(1.06); }
+  .ath-providers { display: block; }
+  .ath-alert {
+    display: flex;
+    gap: 0.65rem;
+    margin-bottom: 0.9rem;
+    padding: 0.8rem 0.9rem;
+    border: 2px solid rgba(239,68,68,0.4);
+    background: rgba(239,68,68,0.12);
+    color: #fecaca;
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+  .ath-alert strong { display: block; color: #fff; margin-bottom: 0.15rem; }
+  .ath-alert--ok { border-color: rgba(34,197,94,0.4); background: rgba(34,197,94,0.12); color: #bbf7d0; }
+  .ath-note {
+    margin: 0 0 0.9rem;
+    padding: 0.7rem 0.8rem;
+    border: 2px solid color-mix(in srgb, var(--mc-gold) 28%, transparent);
+    background: color-mix(in srgb, var(--mc-gold) 8%, transparent);
+    color: #fde68a;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+  .ath-methods { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.85rem; }
+  .ath-method {
+    border: 2px solid rgba(255,255,255,0.12);
+    background: rgba(0,0,0,0.25);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 0.35rem 0.65rem;
+    cursor: pointer;
+  }
+  .ath-method.is-on {
+    border-color: #111;
+    color: #141414;
+    background: linear-gradient(180deg, var(--mc-gold-hi), var(--mc-gold) 45%, var(--mc-gold-lo));
+  }
+  .ath-otp {
+    text-align: center;
+    letter-spacing: 0.35em;
+    font-family: ui-monospace, monospace;
+    font-size: 1.35rem;
+    font-weight: 800;
+  }
+  .ath-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 0.9rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    font-size: 0.78rem;
+    font-weight: 800;
+  }
+  .ath-row button {
+    background: none;
+    border: 0;
+    color: var(--mc-gold);
+    font: inherit;
+    cursor: pointer;
+    padding: 0;
+  }
+
+  .ath-art {
+    position: relative;
+    overflow: hidden;
+    border-left: 3px solid #111;
+    min-height: 100vh;
+    width: 100%;
+    min-width: 0;
+  }
+  .ath-art__media {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    transform: scale(1.04);
+  }
+  .ath-art__media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(105deg, rgba(8,10,16,0.15) 0%, rgba(8,10,16,0.55) 45%, rgba(8,10,16,0.92) 100%),
+      linear-gradient(180deg, rgba(8,10,16,0.2) 0%, rgba(8,10,16,0.85) 100%),
+      radial-gradient(ellipse at 60% 40%, color-mix(in srgb, var(--mc-gold) 14%, transparent), transparent 55%);
+  }
+  .ath-art__copy {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: clamp(1.75rem, 4vw, 3.25rem);
+    color: #fff;
+  }
+  .ath-art__copy h2 {
+    margin: 0 0 0.75rem;
+    font-family: 'Teko', sans-serif;
+    font-size: clamp(2.2rem, 4.5vw, 3.2rem);
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    line-height: 0.95;
+    white-space: pre-line;
+    text-shadow: 0 4px 24px rgba(0,0,0,0.55);
+  }
+  .ath-art__copy p {
+    margin: 0 0 1.35rem;
+    max-width: 28rem;
+    color: rgba(255,255,255,0.72);
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.55;
+    white-space: pre-line;
+  }
+  .ath-online {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.65rem 0.95rem;
+    border: 2px solid #111;
+    background: rgba(10,12,18,0.72);
+    box-shadow: inset 1px 1px 0 rgba(255,255,255,0.08), 0 4px 0 #0a0a0a;
+    backdrop-filter: blur(6px);
+    width: fit-content;
+  }
+  .ath-online__dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 999px;
+    background: var(--mc-gold);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--mc-gold) 55%, transparent);
+    animation: athPulse 1.8s ease-out infinite;
+  }
+  @keyframes athPulse {
+    0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--mc-gold) 50%, transparent); }
+    70% { box-shadow: 0 0 0 10px color-mix(in srgb, var(--mc-gold) 0%, transparent); }
+    100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--mc-gold) 0%, transparent); }
+  }
+  .ath-online small {
+    display: block;
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+  }
+  .ath-online strong {
+    font-family: 'Teko', sans-serif;
+    font-size: 1.55rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--mc-gold);
+  }
+  .ath-online span {
+    margin-left: 0.25rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: rgba(255,255,255,0.65);
+  }
+
+  @media (max-width: 960px) {
+    .ath { grid-template-columns: 1fr; }
+    .ath-art { display: none; }
+    .ath-form { padding-top: 4.5rem; min-height: 100vh; align-items: stretch; }
+    .ath-inner { max-width: 440px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ath-online__dot { animation: none; }
+  }
+</style>
+
+<div class="ath">
+  <div class="ath-form">
+    <a class="ath-back" href="/">
+      <i class="fa-solid fa-arrow-left"></i>
+      Ana Sayfa
+    </a>
+
+    <div class="ath-inner">
+      <a class="ath-brand" href="/">
+        {% if auth_logo != blank %}
+          <img src="{{ auth_logo }}" alt="{{ shop.name }}">
+        {% else %}
+          <span class="ath-brand__name">{{ shop.name }}</span>
+        {% endif %}
+      </a>
+
+      <div class="ath-card">
+        <div id="auth-alert-banner" class="ath-alert hidden">
+          <div>
+            <strong id="auth-alert-title"></strong>
+            <span id="auth-alert-desc"></span>
+          </div>
+        </div>
+        <div class="ath-tabs" role="tablist">
+          <button type="button" class="ath-tab{% unless is_signup %} is-active{% endunless %}" id="ath-tab-login" onclick="toggleAuth('login')" role="tab" aria-selected="{% unless is_signup %}true{% else %}false{% endunless %}">
+            <i class="fa-solid fa-right-to-bracket"></i> Giriş
+          </button>
+          <button type="button" class="ath-tab{% if is_signup %} is-active{% endif %}" id="ath-tab-register" onclick="toggleAuth('register')" role="tab" aria-selected="{% if is_signup %}true{% else %}false{% endif %}">
+            <i class="fa-solid fa-user-plus"></i> Kayıt
+          </button>
+        </div>
+
+        <div id="login-container" class="auth-step{% if is_signup %} hidden{% endif %}">
+          <div class="ath-head">
+            <div class="ath-kicker"><i class="fa-solid fa-key"></i> Hesap</div>
+            <h1 class="ath-title">{{ settings.auth.login_title | default: 'Giriş Yap' }}</h1>
+            <p class="ath-lead">{{ settings.auth.login_description | default: 'Oyundaki kullanıcı adın ve şifrenle gir.' }}</p>
+          </div>
+
+          <div class="ath-preview" aria-hidden="true">
+            <img class="ath-preview__avatar" id="ath-skin-login" src="https://mc-heads.net/avatar/MHF_Steve/96" alt="">
+            <div class="ath-preview__meta">
+              <small>Oyuncu</small>
+              <strong id="ath-name-login">Steve</strong>
+            </div>
+          </div>
+
+          <form id="loginForm" class="ath-stack"{% if auth.allowClassic == false %} hidden style="display:none"{% endif %}>
+            <div class="ath-field">
+              <label for="login-username">Kullanıcı Adı</label>
+              <div class="ath-control">
+                <i class="fa-solid fa-user"></i>
+                <input id="login-username" type="text" name="username" required placeholder="Steve" autocomplete="username" data-ath-skin="login">
+              </div>
+            </div>
+            <div class="ath-field">
+              <div class="ath-field__row">
+                <label for="login-password">Şifre</label>
+                <a class="ath-link" href="/auth/password/forgot">Şifremi Unuttum?</a>
+              </div>
+              <div class="ath-control ath-control--pass">
+                <i class="fa-solid fa-lock"></i>
+                <input id="login-password" type="password" name="password" required placeholder="••••••••" autocomplete="current-password">
+                <button type="button" class="ath-eye" data-ath-toggle="login-password" aria-label="Şifreyi göster">
+                  <i class="fa-regular fa-eye"></i>
+                </button>
+              </div>
+            </div>
+
+            {% if websiteData.security.cf_turnstile.site_key %}
+              <div class="cf-turnstile" data-sitekey="{{ websiteData.security.cf_turnstile.site_key }}"></div>
+            {% endif %}
+
+            <button type="submit" id="loginSubmitBtn" class="ax-btn ax-btn--primary ath-submit">
+              <span>Giriş Yap</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </form>
+
+          {% render 'auth-providers' %}
+
+          <p class="ath-switch">
+            Henüz hesabın yok mu?
+            <button type="button" onclick="toggleAuth('register')">Kayıt Ol</button>
+          </p>
+        </div>
+
+        <div id="register-container" class="auth-step{% unless is_signup %} hidden{% endunless %}">
+          <div class="ath-head">
+            <div class="ath-kicker"><i class="fa-solid fa-scroll"></i> Yeni Hesap</div>
+            <h1 class="ath-title">{{ settings.auth.register_title | default: 'Kayıt Ol' }}</h1>
+            <p class="ath-lead">{{ settings.auth.register_description | default: 'Minecraft isminle hesap aç. Ücretsiz.' }}</p>
+          </div>
+
+          <div class="ath-preview" aria-hidden="true">
+            <img class="ath-preview__avatar" id="ath-skin-register" src="https://mc-heads.net/avatar/MHF_Steve/96" alt="">
+            <div class="ath-preview__meta">
+              <small>Oyuncu</small>
+              <strong id="ath-name-register">Steve</strong>
+            </div>
+          </div>
+
+          <form id="registerForm" class="ath-stack"{% if auth.allowClassic == false %} hidden style="display:none"{% endif %}>
+            <div class="ath-field">
+              <label for="register-username">Kullanıcı Adı (Oyundaki Adın)</label>
+              <div class="ath-control">
+                <i class="fa-solid fa-user"></i>
+                <input id="register-username" type="text" name="username" required placeholder="Steve" autocomplete="username" data-ath-skin="register">
+              </div>
+            </div>
+            <div class="ath-field">
+              <label for="register-email">E-posta Adresi</label>
+              <div class="ath-control">
+                <i class="fa-solid fa-envelope"></i>
+                <input id="register-email" type="email" name="email" required placeholder="steve@minecraft.net" autocomplete="email">
+              </div>
+            </div>
+            <div class="ath-field">
+              <label for="registerPassword">Şifre</label>
+              <div class="ath-control ath-control--pass">
+                <i class="fa-solid fa-lock"></i>
+                <input id="registerPassword" type="password" name="password" required placeholder="••••••••" autocomplete="new-password">
+                <button type="button" class="ath-eye" data-ath-toggle="registerPassword" aria-label="Şifreyi göster">
+                  <i class="fa-regular fa-eye"></i>
+                </button>
+              </div>
+            </div>
+            <div class="ath-field">
+              <label for="registerConfirmPassword">Şifre (Tekrar)</label>
+              <div class="ath-control ath-control--pass">
+                <i class="fa-solid fa-shield-halved"></i>
+                <input id="registerConfirmPassword" type="password" name="confirm_password" required placeholder="••••••••" autocomplete="new-password">
+                <button type="button" class="ath-eye" data-ath-toggle="registerConfirmPassword" aria-label="Şifreyi göster">
+                  <i class="fa-regular fa-eye"></i>
+                </button>
+              </div>
+            </div>
+
+            {% if websiteData.security.cf_turnstile.site_key %}
+              <div class="cf-turnstile" data-sitekey="{{ websiteData.security.cf_turnstile.site_key }}"></div>
+            {% endif %}
+
+            <button type="submit" id="registerSubmitBtn" class="ax-btn ax-btn--primary ath-submit">
+              <span>Hesap Oluştur</span>
+              <i class="fa-solid fa-user-plus"></i>
+            </button>
+          </form>
+
+          {% render 'auth-providers' %}
+
+          <p class="ath-switch">
+            Zaten bir hesabın var mı?
+            <button type="button" onclick="toggleAuth('login')">Giriş Yap</button>
+          </p>
+        </div>
+
+        <div id="email-otp-container" class="auth-step hidden">
+          <div class="ath-head">
+            <div class="ath-kicker"><i class="fa-solid fa-envelope"></i> Doğrulama</div>
+            <h1 class="ath-title">E-posta Kodu</h1>
+            <p class="ath-lead">6 haneli kod <strong id="otpMaskedEmail">e-posta adresine</strong> gitti.</p>
+          </div>
+          <p class="ath-note">Gelen kutusunda yoksa spam klasörüne bak.</p>
+          <form id="emailOtpForm" class="ath-stack">
+            <div class="ath-field">
+              <label for="otpCodeInput">6 Haneli Kod</label>
+              <div class="ath-control">
+                <input id="otpCodeInput" class="ath-otp" type="text" name="otpCode" required maxlength="8" placeholder="123456" autocomplete="one-time-code">
+              </div>
+            </div>
+            <button type="submit" id="otpSubmitBtn" class="ax-btn ax-btn--primary ath-submit">
+              <span>Doğrula ve Gir</span>
+            </button>
+          </form>
+          <div class="ath-row">
+            <button type="button" id="resendOtpBtn" onclick="resendEmailOtp()">Kodu tekrar gönder</button>
+            <button type="button" onclick="switchAuthStep('login-container')">Girişe dön</button>
+          </div>
+        </div>
+
+        <div id="temp-email-container" class="auth-step hidden">
+          <div class="ath-head">
+            <div class="ath-kicker"><i class="fa-solid fa-at"></i> E-posta</div>
+            <h1 class="ath-title">E-posta Tanımla</h1>
+            <p class="ath-lead">Hesap oyundan açılmış. Siteye girmek için gerçek bir e-posta yaz.</p>
+          </div>
+          <form id="tempEmailForm" class="ath-stack">
+            <div class="ath-field">
+              <label for="tempEmailInput">E-posta</label>
+              <div class="ath-control">
+                <i class="fa-solid fa-envelope"></i>
+                <input id="tempEmailInput" type="email" required placeholder="ornek@gmail.com">
+              </div>
+            </div>
+            <button type="submit" id="tempEmailSubmitBtn" class="ax-btn ax-btn--primary ath-submit">
+              <span>Kaydet ve Kod İste</span>
+            </button>
+          </form>
+          <div class="ath-row">
+            <span></span>
+            <button type="button" onclick="switchAuthStep('login-container')">Girişe dön</button>
+          </div>
+        </div>
+
+        <div id="twofa-container" class="auth-step hidden">
+          <div class="ath-head">
+            <div class="ath-kicker"><i class="fa-solid fa-shield-halved"></i> 2FA</div>
+            <h1 class="ath-title">İki Aşamalı Doğrulama</h1>
+            <p class="ath-lead" id="twofaDescription">Güvenlik kodunu gir.</p>
+          </div>
+          <div id="twofaMethodsContainer" class="ath-methods"></div>
+          <form id="twofaForm" class="ath-stack">
+            <div class="ath-field">
+              <div class="ath-field__row">
+                <label id="twofaInputLabel" for="twofaCodeInput">6 Haneli 2FA Kodu</label>
+                <button type="button" id="twofaEmailSendBtn" class="ath-link hidden" onclick="sendTwoFaEmailCode()">Kodu gönder</button>
+              </div>
+              <div class="ath-control">
+                <input id="twofaCodeInput" class="ath-otp" type="text" required placeholder="123456" autocomplete="one-time-code">
+              </div>
+            </div>
+            <button type="submit" id="twofaSubmitBtn" class="ax-btn ax-btn--primary ath-submit">
+              <span>Doğrula ve Gir</span>
+            </button>
+          </form>
+          <div class="ath-row">
+            <span></span>
+            <button type="button" onclick="switchAuthStep('login-container')">Girişe dön</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="ath-art" aria-hidden="true">
+    <div class="ath-art__media" style="background-image: url('{{ auth_banner }}');"></div>
+    <div class="ath-art__copy">
+      <h2>{{ settings.auth.right_title | default: "Sunucuya\nHoş Geldin" }}</h2>
+      <p>{{ settings.auth.right_description | default: 'Hesabını aç, IP\'yi gir, oyuna bağlan. Basit.' }}</p>
+      <div class="ath-online">
+        <span class="ath-online__dot"></span>
+        <div>
+          <small>Şu An Çevrimiçi</small>
+          <div>
+            <strong id="auth-online-count">...</strong>
+            <span>Oyuncu</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<script>
+  const serverIp = '{{ settings.server_ip | default: "play.crafter.com.tr" }}';
+
+  async function fetchAuthServerStatus() {
+    try {
+      const res = await fetch('https://mcapi.tr/api/v1/status/' + serverIp);
+      if (!res.ok) throw new Error('Primary API error');
+      const data = await res.json();
+      if (data.online && data.players) return data.players.online;
+    } catch (e) {
+      try {
+        const res2 = await fetch('https://api.mcsrvstat.us/3/' + serverIp);
+        if (!res2.ok) throw new Error('Fallback API error');
+        const data2 = await res2.json();
+        if (data2.online && data2.players) return data2.players.online;
+      } catch (e2) {}
+    }
+    return null;
+  }
+
+  fetchAuthServerStatus().then((online) => {
+    const el = document.getElementById('auth-online-count');
+    if (el) el.innerText = online !== null ? online : '?';
+  });
+
+  const currentAuthTokens = {
+    tempToken: '',
+    emailToken: '',
+    twoFaMethods: [],
+    currentTwoFaMethod: 'authenticator',
+    maskedEmail: '',
+    discordUsername: '',
+  };
+
+  function setAuthTabs(type) {
+    const loginTab = document.getElementById('ath-tab-login');
+    const registerTab = document.getElementById('ath-tab-register');
+    const loginActive = type !== 'register';
+    loginTab?.classList.toggle('is-active', loginActive);
+    registerTab?.classList.toggle('is-active', !loginActive);
+    loginTab?.setAttribute('aria-selected', loginActive ? 'true' : 'false');
+    registerTab?.setAttribute('aria-selected', loginActive ? 'false' : 'true');
+  }
+
+  function switchAuthStep(stepId) {
+    document.querySelectorAll('.auth-step').forEach((el) => el.classList.add('hidden'));
+    document.getElementById(stepId)?.classList.remove('hidden');
+    const tabs = document.querySelector('.ath-tabs');
+    const onForm = stepId === 'login-container' || stepId === 'register-container';
+    tabs?.classList.toggle('hidden', !onForm);
+    if (onForm) setAuthTabs(stepId === 'register-container' ? 'register' : 'login');
+  }
+
+  function toggleAuth(type) {
+    const newPath = type === 'register' ? '/auth/sign-up' : '/auth/sign-in';
+    window.history.pushState({}, '', newPath);
+    switchAuthStep(type === 'register' ? 'register-container' : 'login-container');
+  }
+
+  function showAlert(title, description, type) {
+    const banner = document.getElementById('auth-alert-banner');
+    const titleEl = document.getElementById('auth-alert-title');
+    const descEl = document.getElementById('auth-alert-desc');
+    if (!banner) return;
+    banner.classList.toggle('ath-alert--ok', type === 'success');
+    if (titleEl) titleEl.textContent = title || '';
+    if (descEl) descEl.textContent = description || '';
+    banner.classList.remove('hidden');
+    if (window.showToast) window.showToast(description || title, type === 'success' ? 'success' : 'error');
+  }
+
+  function handleSuccessfulLogin(result) {
+    const payload = result.data || result;
+    try {
+      const access = payload.accessToken || result.accessToken;
+      const refresh = payload.refreshToken || result.refreshToken;
+      if (access) localStorage.setItem('accessToken', access);
+      if (refresh) localStorage.setItem('refreshToken', refresh);
+    } catch (e) {}
+    const returnUrl = new URLSearchParams(window.location.search).get('return') || '/';
+    window.location.href = returnUrl;
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const params = new URLSearchParams(window.location.search);
+    const accessToken = params.get('accessToken');
+    const refreshToken = params.get('refreshToken');
+    const discordError = params.get('discord_error');
+    const discordUsername = params.get('discord_username');
+    const generalError = params.get('error');
+    if (accessToken) {
+      handleSuccessfulLogin({ accessToken, refreshToken, message: 'Discord ile giriş tamam.' });
+      return;
+    }
+    if (discordError === 'NOT_LINKED') {
+      const uName = discordUsername ? decodeURIComponent(discordUsername) : 'Discord';
+      showAlert('Discord bağlı değil', uName + ' hesabı bir oyuncuyla eşleşmiyor. Önce normal giriş yap, profilden Discord bağla.', 'error');
+    } else if (discordError) {
+      showAlert('Discord hatası', decodeURIComponent(discordError), 'error');
+    } else if (generalError) {
+      showAlert('Giriş hatası', decodeURIComponent(generalError), 'error');
+    }
+  });
+
+  async function handleDiscordAuth(action) {
+    try {
+      const redirectUri = window.location.origin + '/';
+      const res = await fetch('/api/storefront/v2/auth/discord?action=' + (action || 'login') + '&redirectUri=' + encodeURIComponent(redirectUri));
+      const data = await res.json();
+      const url = data.data?.oauthUrl || data.oauthUrl;
+      if (url) window.location.href = url;
+      else showToast(data.message || 'Discord bağlantısı alınamadı.', 'error');
+    } catch (e) {
+      showToast('Discord servisine ulaşılamadı.', 'error');
+    }
+  }
+
+  (function bindSkinPreview() {
+    let timer = null;
+    document.querySelectorAll('[data-ath-skin]').forEach((input) => {
+      const key = input.getAttribute('data-ath-skin');
+      const img = document.getElementById('ath-skin-' + key);
+      const name = document.getElementById('ath-name-' + key);
+      const update = () => {
+        const raw = (input.value || '').trim();
+        const safe = raw.replace(/[^A-Za-z0-9_]/g, '').slice(0, 16) || 'MHF_Steve';
+        if (name) name.textContent = raw || 'Steve';
+        if (img) img.src = 'https://mc-heads.net/avatar/' + encodeURIComponent(safe) + '/96';
+      };
+      input.addEventListener('input', () => {
+        clearTimeout(timer);
+        timer = setTimeout(update, 250);
+      });
+    });
+  })();
+
+  document.querySelectorAll('[data-ath-toggle]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-ath-toggle');
+      const input = document.getElementById(id);
+      if (!input) return;
+      const show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      const icon = btn.querySelector('i');
+      if (icon) icon.className = show ? 'fa-regular fa-eye-slash' : 'fa-regular fa-eye';
+    });
+  });
+
+  document.getElementById('loginForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const formData = new FormData(e.target);
+    const data = Object.fromEntries(formData.entries());
+    if (data['cf-turnstile-response']) {
+      data.turnstileToken = data['cf-turnstile-response'];
+      delete data['cf-turnstile-response'];
+    }
+    const btn = e.target.querySelector('button[type="submit"]');
+    const originalText = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = '<span>Giriş yapılıyor...</span>';
+    try {
+      const res = await fetch('/api/storefront/v2/auth/signin', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+      const result = await res.json();
+      if (result.accessToken || result.data?.accessToken) {
+        handleSuccessfulLogin(result);
+        return;
+      }
+      if (result.requires2FA || result.data?.requires2FA) {
+        const payload = result.data || result;
+        currentAuthTokens.tempToken = payload.tempToken;
+        currentAuthTokens.twoFaMethods = payload.twoFactorMethods || payload.methods || ['authenticator'];
+        currentAuthTokens.currentTwoFaMethod = payload.primaryMethod || currentAuthTokens.twoFaMethods[0] || 'authenticator';
+        currentAuthTokens.maskedEmail = payload.maskedEmail || '';
+        currentAuthTokens.discordUsername = payload.discordUsername || '';
+        if (currentAuthTokens.currentTwoFaMethod === 'discord' && currentAuthTokens.tempToken) {
+          fetch('/api/storefront/v2/auth/2fa/send-discord-code', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ tempToken: currentAuthTokens.tempToken }),
+          }).catch(() => {});
+        }
+        renderTwoFaMethodPicker();
+        switchAuthStep('twofa-container');
+        document.getElementById('twofaCodeInput')?.focus();
+        showToast(payload.message || '2FA kodunu gir.', 'warn');
+        return;
+      }
+      const needsMail = result.requiresEmailVerification || result.data?.requiresEmailVerification;
+      const isTemp = result.isTempEmail || result.data?.isTempEmail;
+      if (needsMail && !isTemp) {
+        const payload = result.data || result;
+        currentAuthTokens.emailToken = payload.emailToken;
+        currentAuthTokens.maskedEmail = payload.maskedEmail || '';
+        const mask = document.getElementById('otpMaskedEmail');
+        if (mask) mask.textContent = payload.maskedEmail || 'e-posta adresine';
+        switchAuthStep('email-otp-container');
+        document.getElementById('otpCodeInput')?.focus();
+        showToast(payload.message || 'E-posta kodunu gir.', 'warn');
+        return;
+      }
+      if (needsMail && isTemp) {
+        const payload = result.data || result;
+        currentAuthTokens.tempToken = payload.tempToken;
+        switchAuthStep('temp-email-container');
+        document.getElementById('tempEmailInput')?.focus();
+        showToast(payload.message || 'Gerçek bir e-posta yaz.', 'warn');
+        return;
+      }
+      if (result.success) {
+        handleSuccessfulLogin(result);
+        return;
+      }
+      showToast(result.message || 'Giriş başarısız!', 'error');
+    } catch (err) {
+      showToast('Bağlantı hatası!', 'error');
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = originalText;
+    }
+  });
+
+  document.getElementById('registerForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const formData = new FormData(e.target);
+    const data = Object.fromEntries(formData.entries());
+    if (data['cf-turnstile-response']) {
+      data.turnstileToken = data['cf-turnstile-response'];
+      delete data['cf-turnstile-response'];
+    }
+    if (data.password !== data.confirm_password) {
+      showToast('Şifreler eşleşmiyor!', 'error');
+      return;
+    }
+    const btn = e.target.querySelector('button[type="submit"]');
+    const originalText = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = '<span>Hesap oluşturuluyor...</span>';
+    try {
+      const res = await fetch('/api/storefront/v2/auth/signup', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+      const result = await res.json();
+      if (result.accessToken || result.data?.accessToken) {
+        handleSuccessfulLogin(result);
+      } else if (result.success) {
+        showToast('Kayıt tamam. Şimdi giriş yap.', 'success');
+        toggleAuth('login');
+        const loginUser = document.querySelector('#loginForm input[name="username"]');
+        if (loginUser) {
+          loginUser.value = data.username;
+          loginUser.dispatchEvent(new Event('input'));
+        }
+      } else {
+        showToast(result.message || 'Kayıt başarısız!', 'error');
+      }
+    } catch (err) {
+      showToast('Bağlantı hatası!', 'error');
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = originalText;
+    }
+  });
+
+  document.getElementById('emailOtpForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const code = document.getElementById('otpCodeInput').value.trim();
+    if (!code || !currentAuthTokens.emailToken) {
+      showToast('Geçerli bir kod gir.', 'error');
+      return;
+    }
+    const btn = document.getElementById('otpSubmitBtn');
+    const originalText = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = '<span>Doğrulanıyor...</span>';
+    try {
+      const res = await fetch('/api/storefront/v2/auth/verify-email', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ emailToken: currentAuthTokens.emailToken, code }),
+      });
+      const result = await res.json();
+      if (result.accessToken || result.data?.accessToken) handleSuccessfulLogin(result.data || result);
+      else showToast(result.message || result.data?.message || 'Kod hatalı.', 'error');
+    } catch (err) {
+      showToast('Doğrulama hatası.', 'error');
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = originalText;
+    }
+  });
+
+  async function resendEmailOtp() {
+    if (!currentAuthTokens.emailToken) return;
+    const btn = document.getElementById('resendOtpBtn');
+    btn.disabled = true;
+    const oldText = btn.innerHTML;
+    btn.textContent = 'Gönderiliyor...';
+    try {
+      const res = await fetch('/api/storefront/v2/auth/resend-email', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ emailToken: currentAuthTokens.emailToken }),
+      });
+      const result = await res.json();
+      if (!result.success) {
+        showToast(result.message || 'Kod gönderilemedi.', 'error');
+        btn.disabled = false;
+        btn.innerHTML = oldText;
+        return;
+      }
+      showToast(result.message || 'Yeni kod gönderildi.', 'success');
+      let left = 60;
+      const timer = setInterval(() => {
+        btn.textContent = 'Tekrar (' + left + 's)';
+        left -= 1;
+        if (left < 0) {
+          clearInterval(timer);
+          btn.disabled = false;
+          btn.innerHTML = oldText;
+        }
+      }, 1000);
+    } catch (e) {
+      showToast('Bağlantı hatası.', 'error');
+      btn.disabled = false;
+      btn.innerHTML = oldText;
+    }
+  }
+
+  document.getElementById('tempEmailForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = document.getElementById('tempEmailInput').value.trim();
+    if (!email || !currentAuthTokens.tempToken) return;
+    const btn = document.getElementById('tempEmailSubmitBtn');
+    const originalText = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = '<span>Kaydediliyor...</span>';
+    try {
+      const res = await fetch('/api/storefront/v2/auth/update-temp-email', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ tempToken: currentAuthTokens.tempToken, email }),
+      });
+      const result = await res.json();
+      if (result.success && result.emailToken) {
+        currentAuthTokens.emailToken = result.emailToken;
+        const mask = document.getElementById('otpMaskedEmail');
+        if (mask) mask.textContent = email;
+        switchAuthStep('email-otp-container');
+        showToast(result.message || 'Kod yeni adrese gitti.', 'success');
+      } else {
+        showToast(result.message || 'E-posta güncellenemedi.', 'error');
+      }
+    } catch (err) {
+      showToast('Bağlantı hatası.', 'error');
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = originalText;
+    }
+  });
+
+  function methodLabel(method) {
+    if (method === 'email') return 'E-posta';
+    if (method === 'discord') return 'Discord';
+    if (method === 'recovery_code') return 'Kurtarma kodu';
+    return 'Authenticator';
+  }
+
+  function renderTwoFaMethodPicker() {
+    const container = document.getElementById('twofaMethodsContainer');
+    const sendBtn = document.getElementById('twofaEmailSendBtn');
+    const inputLabel = document.getElementById('twofaInputLabel');
+    const desc = document.getElementById('twofaDescription');
+    if (!container) return;
+    container.innerHTML = '';
+    const methods = currentAuthTokens.twoFaMethods.slice();
+    if (!methods.includes('recovery_code')) methods.push('recovery_code');
+    methods.forEach((method) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ath-method' + (currentAuthTokens.currentTwoFaMethod === method ? ' is-on' : '');
+      btn.textContent = methodLabel(method);
+      btn.onclick = () => {
+        currentAuthTokens.currentTwoFaMethod = method;
+        renderTwoFaMethodPicker();
+      };
+      container.appendChild(btn);
+    });
+    const method = currentAuthTokens.currentTwoFaMethod;
+    if (sendBtn) sendBtn.classList.toggle('hidden', method !== 'email' && method !== 'discord');
+    if (method === 'discord') {
+      if (sendBtn) {
+        sendBtn.textContent = "Discord'dan tekrar gönder";
+        sendBtn.onclick = sendTwoFaDiscordCode;
+      }
+      if (inputLabel) inputLabel.textContent = 'Discord kodu';
+      if (desc) desc.textContent = 'Kod Discord DM kutusuna gitti' + (currentAuthTokens.discordUsername ? ' (@' + currentAuthTokens.discordUsername + ').' : '.');
+    } else if (method === 'email') {
+      if (sendBtn) {
+        sendBtn.textContent = 'Kodu e-postaya gönder';
+        sendBtn.onclick = sendTwoFaEmailCode;
+      }
+      if (inputLabel) inputLabel.textContent = 'E-posta kodu';
+      if (desc) desc.textContent = 'E-postana gelen 6 haneli kodu gir.';
+    } else if (method === 'recovery_code') {
+      if (inputLabel) inputLabel.textContent = 'Kurtarma kodu';
+      if (desc) desc.textContent = 'Tek kullanımlık kurtarma kodunu gir.';
+    } else {
+      if (inputLabel) inputLabel.textContent = 'Authenticator kodu';
+      if (desc) desc.textContent = 'Authenticator uygulamasındaki kodu gir.';
+    }
+  }
+
+  async function sendTwoFaDiscordCode() {
+    if (!currentAuthTokens.tempToken) return;
+    const btn = document.getElementById('twofaEmailSendBtn');
+    btn.disabled = true;
+    try {
+      const res = await fetch('/api/storefront/v2/auth/2fa/send-discord-code', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ tempToken: currentAuthTokens.tempToken }),
+      });
+      const data = await res.json();
+      showToast(data.message || (data.success ? 'Kod Discord DM\'e gitti.' : 'Kod gönderilemedi.'), data.success ? 'success' : 'error');
+    } catch (e) {
+      showToast('Bağlantı hatası.', 'error');
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  async function sendTwoFaEmailCode() {
+    if (!currentAuthTokens.tempToken) return;
+    const btn = document.getElementById('twofaEmailSendBtn');
+    btn.disabled = true;
+    try {
+      const res = await fetch('/api/storefront/v2/auth/2fa/send-email-code', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ tempToken: currentAuthTokens.tempToken }),
+      });
+      const data = await res.json();
+      showToast(data.message || (data.success ? 'Kod e-postaya gitti.' : 'Kod gönderilemedi.'), data.success ? 'success' : 'error');
+    } catch (e) {
+      showToast('Bağlantı hatası.', 'error');
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  document.getElementById('twofaForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const code = document.getElementById('twofaCodeInput').value.trim();
+    if (!code || !currentAuthTokens.tempToken) return;
+    const btn = document.getElementById('twofaSubmitBtn');
+    const originalText = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = '<span>Doğrulanıyor...</span>';
+    try {
+      const res = await fetch('/api/storefront/v2/auth/2fa/verify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          tempToken: currentAuthTokens.tempToken,
+          method: currentAuthTokens.currentTwoFaMethod,
+          code,
+        }),
+      });
+      const result = await res.json();
+      if (result.accessToken || result.data?.accessToken) handleSuccessfulLogin(result.data || result);
+      else showToast(result.message || result.data?.message || 'Kod hatalı.', 'error');
+    } catch (err) {
+      showToast('2FA hatası.', 'error');
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = originalText;
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "auth"
+}
+{% endschema %}

@@ -539,6 +539,10 @@
         }
       }
     },
+    "main-legal": {
+      "name": "Legal page",
+      "settings": {}
+    },
     "main-help": {
       "name": "Help center",
       "settings": {
@@ -654,6 +658,9 @@
               "label": "Text"
             }
           }
+        },
+        "facts": {
+          "name": "Product details"
         }
       }
     },
@@ -668,6 +675,9 @@
         },
         "show_wall": {
           "label": "Profile wall"
+        },
+        "show_redeem": {
+          "label": "Show redeem code form"
         }
       }
     },
@@ -861,7 +871,138 @@
     "shared": {
       "muted_background": {
         "label": "Shaded background"
+      },
+      "show_amounts": {
+        "label": "Show amounts",
+        "info": "Shown only when the store shares amounts in its community settings."
+      },
+      "hide_empty": {
+        "label": "Hide the section when there is nothing to show"
+      },
+      "list_limit": {
+        "label": "Number of entries",
+        "info": "The store sets how many entries it shares (up to 20); fewer may be shown."
       }
+    },
+    "main-account-orders": {
+      "name": "Order history"
+    },
+    "main-account-order": {
+      "name": "Order details"
+    },
+    "sale-countdown": {
+      "name": "Sale countdown",
+      "settings": {
+        "heading": {
+          "label": "Heading"
+        },
+        "show_discount": {
+          "label": "Show the discount"
+        },
+        "store_wide_only": {
+          "label": "Whole store sales only",
+          "info": "Category and product sales are skipped"
+        },
+        "link": {
+          "label": "Link"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Sale countdown"
+        }
+      }
+    },
+    "community-goal": {
+      "name": "Community goal",
+      "settings": {
+        "heading": {
+          "label": "Heading"
+        },
+        "goal_id": {
+          "label": "Goal ID",
+          "info": "Paste a goal ID from Community goals in the store panel. Leave empty to show all active goals."
+        },
+        "limit": {
+          "label": "Maximum goals"
+        },
+        "show_description": {
+          "label": "Show description"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Community goal"
+        }
+      }
+    },
+    "top-donators": {
+      "name": "Top donators",
+      "settings": {
+        "heading": {
+          "label": "Heading"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Top donators"
+        }
+      }
+    },
+    "recent-payments": {
+      "name": "Recent payments",
+      "settings": {
+        "heading": {
+          "label": "Heading"
+        },
+        "show_items": {
+          "label": "Show purchased items"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Recent payments"
+        }
+      }
+    },
+    "apps": {
+      "name": "Apps",
+      "settings": {
+        "narrow": {
+          "label": "Narrow column"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "App blocks"
+        }
+      }
+    },
+    "main-support": {
+      "name": "Support tickets"
+    },
+    "main-support-new": {
+      "name": "New support ticket"
+    },
+    "main-support-ticket": {
+      "name": "Support ticket"
+    },
+    "main-applications": {
+      "name": "Applications",
+      "settings": {
+        "heading": {
+          "label": "Heading"
+        },
+        "show_mine": {
+          "label": "Show my applications"
+        }
+      }
+    },
+    "main-application": {
+      "name": "Application form"
+    },
+    "main-forum-new": {
+      "name": "Forum: new topic"
     }
   },
   "settings_schema": {

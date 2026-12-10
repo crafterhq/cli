@@ -1,0 +1,10 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-help-category"
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

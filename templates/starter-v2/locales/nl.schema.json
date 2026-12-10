@@ -539,6 +539,10 @@
         }
       }
     },
+    "main-legal": {
+      "name": "Juridische pagina",
+      "settings": {}
+    },
     "main-help": {
       "name": "Helpcentrum",
       "settings": {
@@ -654,6 +658,9 @@
               "label": "Tekst"
             }
           }
+        },
+        "facts": {
+          "name": "Productdetails"
         }
       }
     },
@@ -668,6 +675,9 @@
         },
         "show_wall": {
           "label": "Profielprikbord"
+        },
+        "show_redeem": {
+          "label": "Formulier voor het inwisselen van codes tonen"
         }
       }
     },
@@ -861,7 +871,138 @@
     "shared": {
       "muted_background": {
         "label": "Gekleurde achtergrond"
+      },
+      "show_amounts": {
+        "label": "Bedragen tonen",
+        "info": "Alleen zichtbaar als de winkel bedragen deelt in de communityinstellingen."
+      },
+      "hide_empty": {
+        "label": "Sectie verbergen als er niets te tonen is"
+      },
+      "list_limit": {
+        "label": "Aantal items",
+        "info": "De winkel bepaalt hoeveel items hij deelt (maximaal 20); er kunnen er minder worden getoond."
       }
+    },
+    "main-account-orders": {
+      "name": "Bestelgeschiedenis"
+    },
+    "main-account-order": {
+      "name": "Bestelgegevens"
+    },
+    "sale-countdown": {
+      "name": "Aftelklok aanbieding",
+      "settings": {
+        "heading": {
+          "label": "Kop"
+        },
+        "show_discount": {
+          "label": "Korting tonen"
+        },
+        "store_wide_only": {
+          "label": "Alleen winkelbrede aanbiedingen",
+          "info": "Aanbiedingen op categorieën en producten worden overgeslagen"
+        },
+        "link": {
+          "label": "Link"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Aftelklok aanbieding"
+        }
+      }
+    },
+    "community-goal": {
+      "name": "Communitydoel",
+      "settings": {
+        "heading": {
+          "label": "Kop"
+        },
+        "goal_id": {
+          "label": "Doel-ID",
+          "info": "Plak een doel-ID uit Communitydoelen in het winkelpaneel. Laat leeg om alle actieve doelen te tonen."
+        },
+        "limit": {
+          "label": "Maximaal aantal doelen"
+        },
+        "show_description": {
+          "label": "Beschrijving tonen"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Communitydoel"
+        }
+      }
+    },
+    "top-donators": {
+      "name": "Topdonateurs",
+      "settings": {
+        "heading": {
+          "label": "Kop"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Topdonateurs"
+        }
+      }
+    },
+    "recent-payments": {
+      "name": "Recente betalingen",
+      "settings": {
+        "heading": {
+          "label": "Kop"
+        },
+        "show_items": {
+          "label": "Gekochte items tonen"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Recente betalingen"
+        }
+      }
+    },
+    "apps": {
+      "name": "Apps",
+      "settings": {
+        "narrow": {
+          "label": "Smalle kolom"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "App-blokken"
+        }
+      }
+    },
+    "main-support": {
+      "name": "Supporttickets"
+    },
+    "main-support-new": {
+      "name": "Nieuw supportticket"
+    },
+    "main-support-ticket": {
+      "name": "Supportticket"
+    },
+    "main-applications": {
+      "name": "Sollicitaties",
+      "settings": {
+        "heading": {
+          "label": "Kop"
+        },
+        "show_mine": {
+          "label": "Mijn sollicitaties tonen"
+        }
+      }
+    },
+    "main-application": {
+      "name": "Sollicitatieformulier"
+    },
+    "main-forum-new": {
+      "name": "Forum: nieuw onderwerp"
     }
   },
   "settings_schema": {

@@ -1,0 +1,127 @@
+<div class="relative w-full mt-12 sm:mt-16">
+  <div
+    class="relative w-full rounded-3xl overflow-hidden border-2 shadow-2xl p-6 sm:p-10 md:p-12 flex flex-col lg:flex-row items-center justify-between gap-8 backdrop-blur-2xl"
+    style="
+      background: linear-gradient(135deg, rgba(28, 16, 40, 0.95) 0%, rgba(14, 9, 20, 0.98) 100%);
+      border-color: rgba(var(--color-primary-rgb, 124, 58, 237), 0.35);
+      box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.8), 0 0 35px rgba(var(--color-primary-rgb, 124, 58, 237), 0.15);
+    "
+  >
+    <!-- Background Ambient Image & Gradient Lighting -->
+    <div class="absolute inset-0 z-0 pointer-events-none overflow-hidden opacity-25">
+      <img
+        src="{% if section.settings.image or settings.spotlight.image %}{{ section.settings.image | default: settings.spotlight.image }}{% else %}data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 9'%3E%3Crect width='16' height='9' fill='%23e5e7eb'/%3E%3C/svg%3E{% endif %}"
+        alt="Spotlight Banner"
+        class="w-full h-full object-cover scale-105 blur-[1px]"
+      >
+      <div class="absolute inset-0 bg-gradient-to-r from-[#140a1c] via-[#140a1c]/85 to-transparent"></div>
+    </div>
+    <div class="absolute -top-24 -right-24 w-80 h-80 rounded-full blur-3xl opacity-25 pointer-events-none" style="background: var(--color-primary);"></div>
+
+    <!-- Sol İçerik: Yazı & Başlıklar -->
+    <div class="relative z-10 max-w-2xl space-y-4 text-left">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-black uppercase tracking-wider border shadow-md"
+           style="background: rgba(var(--color-primary-rgb, 124, 58, 237), 0.20); border-color: rgba(var(--color-primary-rgb, 124, 58, 237), 0.45); color: var(--color-primary);">
+        <span class="w-2 h-2 rounded-full bg-primary animate-ping"></span>
+        <span>{{ section.settings.badge | default: settings.spotlight.badge | default: '🔥 ÖNE ÇIKAN DUYURU & ETKİNLİK' }}</span>
+      </div>
+
+      <h2 class="text-2xl sm:text-3xl md:text-4xl font-black text-white leading-tight tracking-tight" style="color: #ffffff !important; text-shadow: 0 4px 20px rgba(0,0,0,0.5);">
+        {{ section.settings.title | default: settings.spotlight.title | default: 'Büyük Sezon Güncellemesi & Özel Turnuvalar Başladı!' }}
+      </h2>
+
+      <p class="text-xs sm:text-sm md:text-base font-medium leading-relaxed" style="color: #cbd5e1 !important;">
+        {{ section.settings.description | default: settings.spotlight.description | default: 'Yeni zindanlar, eşsiz kozmetikler, bakiye ödüllü turnuvalar ve VIP çekilişleri seni bekliyor. Hemen sunucumuza katıl, yerini al ve efsaneler arasına katıl!' }}
+      </p>
+
+      <div class="flex flex-wrap items-center gap-4 pt-3">
+        <a
+          href="{{ section.settings.button_url | default: settings.spotlight.button_url | default: '/store' }}"
+          class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-2xl font-black text-xs sm:text-sm uppercase tracking-wider text-white shadow-2xl transition-all duration-300 hover:scale-105 border border-white/25 cursor-pointer"
+          style="
+            background: linear-gradient(135deg, var(--color-primary), #9333ea);
+            box-shadow: 0 10px 25px rgba(var(--color-primary-rgb, 124, 58, 237), 0.4);
+          "
+        >
+          <span>{{ section.settings.button_text | default: settings.spotlight.button_text | default: 'Hemen Keşfet' }}</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </a>
+
+        <!-- IP Kopyalama Butonu -->
+        <button
+          onclick="copyIp('{{ section.settings.server_ip | default: settings.server_ip | default: '' }}')"
+          class="inline-flex items-center justify-center gap-3 px-5 py-3.5 rounded-2xl font-bold text-xs sm:text-sm tracking-wide text-white transition-all duration-300 hover:scale-105 border-2 hover:border-emerald-500/60 cursor-pointer shadow-lg group"
+          style="
+            background: linear-gradient(135deg, rgba(20, 32, 26, 0.90), rgba(12, 18, 16, 0.90));
+            border-color: rgba(16, 185, 129, 0.35);
+          "
+        >
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span class="font-black text-emerald-300 font-mono tracking-wider">{{ section.settings.server_ip | default: settings.server_ip | default: '' }}</span>
+          <span class="text-xs font-semibold text-gray-300 border-l border-white/10 pl-2 group-hover:text-white">Kopyala</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Sağ İçerik: Görsel / Özellik Rozetleri -->
+    <div class="relative z-10 flex-shrink-0 w-full lg:w-auto flex justify-center">
+      <div class="relative p-6 rounded-3xl border-2 backdrop-blur-xl flex flex-col items-center justify-center text-center max-w-[280px] sm:max-w-[320px] shadow-2xl"
+           style="background: rgba(20, 12, 28, 0.85); border-color: rgba(var(--color-primary-rgb, 124, 58, 237), 0.30);">
+        <div class="w-16 h-16 rounded-2xl flex items-center justify-center mb-3 shadow-lg border animate-bounce"
+             style="background: rgba(var(--color-primary-rgb, 124, 58, 237), 0.25); border-color: rgba(var(--color-primary-rgb, 124, 58, 237), 0.5); color: var(--color-primary);">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg>
+        </div>
+        <h3 class="font-black text-base text-white mb-1" style="color: #ffffff !important;">Özel Sezon Fırsatı</h3>
+        <p class="text-xs font-semibold text-purple-300 mb-4">Tüm Mağaza Alışverişlerinde %25 Bonus Kredi Fırsatı!</p>
+        <a href="/store" class="w-full py-3 rounded-2xl font-black text-xs uppercase tracking-wider text-white text-center shadow-lg transition-all hover:scale-105 hover:brightness-110 border border-white/20"
+           style="background: linear-gradient(135deg, var(--color-primary), #9333ea);">
+          Fırsatları Gör →
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Öne çıkan duyuru",
+  "class": "pp-seg",
+  "settings": [
+      {
+          "type": "text",
+          "id": "badge",
+          "label": "Rozet"
+      },
+      {
+          "type": "text",
+          "id": "title",
+          "label": "Başlık"
+      },
+      {
+          "type": "textarea",
+          "id": "description",
+          "label": "Açıklama"
+      },
+      {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Arka plan görseli"
+      },
+      {
+          "type": "text",
+          "id": "button_text",
+          "label": "Buton yazısı"
+      },
+      {
+          "type": "url",
+          "id": "button_url",
+          "label": "Buton linki"
+      },
+      {
+          "type": "text",
+          "id": "server_ip",
+          "label": "Sunucu IP (boşsa genel ayar)"
+      }
+  ],
+  "presets": [{ "name": "Öne çıkan duyuru" }]
+}
+{% endschema %}

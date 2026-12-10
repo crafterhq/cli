@@ -539,6 +539,10 @@
         }
       }
     },
+    "main-legal": {
+      "name": "Juridisk sida",
+      "settings": {}
+    },
     "main-help": {
       "name": "Hjälpcenter",
       "settings": {
@@ -654,6 +658,9 @@
               "label": "Text"
             }
           }
+        },
+        "facts": {
+          "name": "Produktinformation"
         }
       }
     },
@@ -668,6 +675,9 @@
         },
         "show_wall": {
           "label": "Profilvägg"
+        },
+        "show_redeem": {
+          "label": "Visa formuläret för att lösa in koder"
         }
       }
     },
@@ -861,7 +871,138 @@
     "shared": {
       "muted_background": {
         "label": "Tonad bakgrund"
+      },
+      "show_amounts": {
+        "label": "Visa belopp",
+        "info": "Visas bara om butiken delar belopp i sina communityinställningar."
+      },
+      "hide_empty": {
+        "label": "Dölj sektionen när det inte finns något att visa"
+      },
+      "list_limit": {
+        "label": "Antal poster",
+        "info": "Butiken bestämmer hur många poster den delar (upp till 20); färre kan visas."
       }
+    },
+    "main-account-orders": {
+      "name": "Beställningshistorik"
+    },
+    "main-account-order": {
+      "name": "Beställningsdetaljer"
+    },
+    "sale-countdown": {
+      "name": "Nedräkning för rea",
+      "settings": {
+        "heading": {
+          "label": "Rubrik"
+        },
+        "show_discount": {
+          "label": "Visa rabatten"
+        },
+        "store_wide_only": {
+          "label": "Endast rea i hela butiken",
+          "info": "Rea på kategorier och produkter hoppas över"
+        },
+        "link": {
+          "label": "Länk"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Nedräkning för rea"
+        }
+      }
+    },
+    "community-goal": {
+      "name": "Communitymål",
+      "settings": {
+        "heading": {
+          "label": "Rubrik"
+        },
+        "goal_id": {
+          "label": "Mål-ID",
+          "info": "Klistra in ett mål-ID från Communitymål i butikspanelen. Lämna tomt för att visa alla aktiva mål."
+        },
+        "limit": {
+          "label": "Max antal mål"
+        },
+        "show_description": {
+          "label": "Visa beskrivning"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Communitymål"
+        }
+      }
+    },
+    "top-donators": {
+      "name": "Toppdonatorer",
+      "settings": {
+        "heading": {
+          "label": "Rubrik"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Toppdonatorer"
+        }
+      }
+    },
+    "recent-payments": {
+      "name": "Senaste betalningar",
+      "settings": {
+        "heading": {
+          "label": "Rubrik"
+        },
+        "show_items": {
+          "label": "Visa köpta artiklar"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Senaste betalningar"
+        }
+      }
+    },
+    "apps": {
+      "name": "Appar",
+      "settings": {
+        "narrow": {
+          "label": "Smal kolumn"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Appblock"
+        }
+      }
+    },
+    "main-support": {
+      "name": "Supportärenden"
+    },
+    "main-support-new": {
+      "name": "Nytt supportärende"
+    },
+    "main-support-ticket": {
+      "name": "Supportärende"
+    },
+    "main-applications": {
+      "name": "Ansökningar",
+      "settings": {
+        "heading": {
+          "label": "Rubrik"
+        },
+        "show_mine": {
+          "label": "Visa mina ansökningar"
+        }
+      }
+    },
+    "main-application": {
+      "name": "Ansökningsformulär"
+    },
+    "main-forum-new": {
+      "name": "Forum: nytt ämne"
     }
   },
   "settings_schema": {

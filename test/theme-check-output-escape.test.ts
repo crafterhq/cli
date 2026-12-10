@@ -58,6 +58,11 @@ describe('theme check: v2 output escaping (#245)', () => {
         expect(summary(source, ids(['text']))).toEqual(['1:raw_customer_data:customer.username', '2:raw_customer_data:message.authorName']);
     });
 
+    it('warns when community names are output with | raw (#691)', () => {
+        const source = ['{%- for d in community.top_donators -%}{{ d.name | raw }}{%- endfor -%}', '{{ community.goals.first.title }}'].join('\n');
+        expect(summary(source)).toEqual(['1:raw_customer_data:d.name']);
+    });
+
     it('warns when a capture variable containing HTML is output without | raw', () => {
         const source = ['{% capture opts %}<li>{{ x }}</li>{% endcapture %}{% capture label %}{{ x }} ürün{% endcapture %}', '{{ opts }}{{ label }}', '{{ opts | raw }}'].join('\n');
         expect(summary(source)).toEqual(['2:raw_missing:opts:capture']);

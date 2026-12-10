@@ -1,6 +1,6 @@
 ---
 tagline: Yazılım ve lisans mağazası: fiyat paketleri, anında lisans anahtarı ve lisanslar sayfası.
-games: []
+games: [digital]
 categories: [digital-products, license-saas, minimal]
 features:
   - Mağaza ürünlerine bağlı fiyat paketleri, fiyatlar müşterinin para biriminde
@@ -9,6 +9,7 @@ features:
   - Sürüm notları ile belge, destek ve hesap bağlantıları
   - Sepet, güvenli ödeme sayfası ve sipariş sonucu sayfası
   - 20 dil, müşteri para birimleri, açık ve koyu mod
+  - Ürün ayrıntıları (faturalama dönemi, lisans, indirme) ve hesap sayfasında kod kullanma
 ---
 
 ## Genel bakış

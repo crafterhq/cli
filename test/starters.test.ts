@@ -67,7 +67,7 @@ describe('starter themes (#510)', () => {
         const { root } = await scaffold(STARTER_TEMPLATES.digital);
         const info = (await fs.readJson(path.join(root, 'config/settings_schema.json')))[0];
         expect(info.theme_name).toBe('Crafter Digital Products Starter');
-        expect(info.theme_version).toBe('1.0.0');
+        expect(info.theme_version).toBe('1.2.2');
 
         const named = await scaffold(STARTER_TEMPLATES.games, 'My Network');
         expect((await fs.readJson(path.join(named.root, 'config/settings_schema.json')))[0].theme_name).toBe('My Network');

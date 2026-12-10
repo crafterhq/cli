@@ -1,0 +1,44 @@
+  <!-- Kategori Başlık Afişi -->
+  <div class="realm-card p-6 sm:p-8 flex flex-col md:flex-row items-center gap-6 sm:gap-8 border-white/15 bg-gradient-to-r from-[#0d1322] via-[#101730] to-[#0a0f1d] shadow-xl">
+    {% if category.image != blank %}
+      <div class="shrink-0 relative">
+        <img
+          src="{{ category.image }}"
+          alt="{{ category.name }}"
+          class="w-20 h-20 sm:w-28 sm:h-28 object-contain rounded-2xl p-2.5 bg-white/5 border border-white/10 shadow-lg"
+        >
+      </div>
+    {% endif %}
+
+    <div class="flex-grow text-center md:text-left">
+      <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 font-mono text-[11px] font-bold uppercase tracking-wider mb-2">
+        <i class="fa-solid fa-layer-group text-[10px]"></i>
+        Paket Kategorisi
+      </span>
+      <h1 class="text-2xl sm:text-4xl font-black text-white font-heading tracking-wide uppercase mb-2">
+        {{ category.name | default: 'Eşyalar' }}
+      </h1>
+      {% if category.description != blank %}
+        <p class="text-xs sm:text-sm text-gray-400 font-medium max-w-2xl leading-relaxed">
+          {{ category.description }}
+        </p>
+      {% endif %}
+    </div>
+  </div>
+
+{% schema %}
+{
+  "name": "Kategori afişi",
+  "enabled_on": {
+    "templates": [
+      "store/category"
+    ]
+  },
+  "limit": 1,
+  "presets": [
+    {
+      "name": "Kategori afişi"
+    }
+  ]
+}
+{% endschema %}

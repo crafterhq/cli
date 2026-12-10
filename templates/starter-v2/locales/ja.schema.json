@@ -539,6 +539,10 @@
         }
       }
     },
+    "main-legal": {
+      "name": "法的ページ",
+      "settings": {}
+    },
     "main-help": {
       "name": "ヘルプセンター",
       "settings": {
@@ -654,6 +658,9 @@
               "label": "テキスト"
             }
           }
+        },
+        "facts": {
+          "name": "商品の詳細"
         }
       }
     },
@@ -668,6 +675,9 @@
         },
         "show_wall": {
           "label": "プロフィールウォール"
+        },
+        "show_redeem": {
+          "label": "コード使用フォームを表示"
         }
       }
     },
@@ -861,7 +871,138 @@
     "shared": {
       "muted_background": {
         "label": "色付きの背景"
+      },
+      "show_amounts": {
+        "label": "金額を表示",
+        "info": "ストアがコミュニティ設定で金額を公開している場合のみ表示されます。"
+      },
+      "hide_empty": {
+        "label": "表示する内容がない場合はセクションを非表示"
+      },
+      "list_limit": {
+        "label": "表示件数",
+        "info": "共有する件数はストアが設定します（最大20件）。表示件数が少なくなる場合があります。"
       }
+    },
+    "main-account-orders": {
+      "name": "注文履歴"
+    },
+    "main-account-order": {
+      "name": "注文の詳細"
+    },
+    "sale-countdown": {
+      "name": "セールのカウントダウン",
+      "settings": {
+        "heading": {
+          "label": "見出し"
+        },
+        "show_discount": {
+          "label": "割引を表示"
+        },
+        "store_wide_only": {
+          "label": "ストア全体のセールのみ",
+          "info": "カテゴリと商品のセールは表示しません"
+        },
+        "link": {
+          "label": "リンク"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "セールのカウントダウン"
+        }
+      }
+    },
+    "community-goal": {
+      "name": "コミュニティ目標",
+      "settings": {
+        "heading": {
+          "label": "見出し"
+        },
+        "goal_id": {
+          "label": "目標ID",
+          "info": "ストア管理画面の「コミュニティ目標」から目標IDを貼り付けます。空欄にするとすべての有効な目標を表示します。"
+        },
+        "limit": {
+          "label": "最大目標数"
+        },
+        "show_description": {
+          "label": "説明を表示"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "コミュニティ目標"
+        }
+      }
+    },
+    "top-donators": {
+      "name": "トップ支援者",
+      "settings": {
+        "heading": {
+          "label": "見出し"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "トップ支援者"
+        }
+      }
+    },
+    "recent-payments": {
+      "name": "最近の支払い",
+      "settings": {
+        "heading": {
+          "label": "見出し"
+        },
+        "show_items": {
+          "label": "購入アイテムを表示"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "最近の支払い"
+        }
+      }
+    },
+    "apps": {
+      "name": "アプリ",
+      "settings": {
+        "narrow": {
+          "label": "狭い列"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "アプリブロック"
+        }
+      }
+    },
+    "main-support": {
+      "name": "サポートチケット"
+    },
+    "main-support-new": {
+      "name": "新しいサポートチケット"
+    },
+    "main-support-ticket": {
+      "name": "サポートチケット"
+    },
+    "main-applications": {
+      "name": "応募",
+      "settings": {
+        "heading": {
+          "label": "見出し"
+        },
+        "show_mine": {
+          "label": "自分の応募を表示"
+        }
+      }
+    },
+    "main-application": {
+      "name": "応募フォーム"
+    },
+    "main-forum-new": {
+      "name": "フォーラム：新規トピック"
     }
   },
   "settings_schema": {

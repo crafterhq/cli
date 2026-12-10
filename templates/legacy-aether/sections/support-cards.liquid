@@ -1,0 +1,38 @@
+<div class="ax-section__head" style="margin-top:2.75rem;">
+  <div>
+    <div class="ax-kicker">{{ section.settings.kicker | default: 'Destek' }}</div>
+    <h2 class="ax-title">{{ section.settings.title | default: 'Neye ihtiyacın var?' }}</h2>
+  </div>
+</div>
+<div class="ax-support">
+  {%- for block in section.blocks %}
+  <a class="ax-support-card" style="--tile:{{ block.settings.color | default: '#3d4658' }};" href="{{ block.settings.url | default: '/' }}" {{ block.crafter_attributes }}>
+    <span>{{ block.settings.label }}</span>
+    <i class="fa-solid fa-chevron-right"></i>
+  </a>
+  {%- endfor %}
+</div>
+
+{% schema %}
+{
+  "name": "Destek kartları",
+  "class": "ax-shell ax-seg",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Üst etiket" },
+    { "type": "text", "id": "title", "label": "Başlık" }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Kart",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Yazı" },
+        { "type": "url", "id": "url", "label": "Link" },
+        { "type": "color", "id": "color", "label": "Kart rengi" }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [{ "name": "Destek kartları" }]
+}
+{% endschema %}

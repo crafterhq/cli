@@ -1,0 +1,56 @@
+<div class="flex-grow flex items-center justify-center p-4 pt-[280px] md:pt-[340px]">
+  <div class="max-w-xl w-full text-center relative">
+
+    <div class="relative select-none mb-6">
+      <div class="text-[160px] md:text-[200px] font-black leading-none tracking-tighter text-white/[0.03] absolute inset-0 flex items-center justify-center pointer-events-none">
+        403
+      </div>
+      <div class="relative z-10 pt-8">
+        <div class="relative inline-flex items-center justify-center">
+          <div class="absolute w-32 h-32 bg-red-500/15 rounded-full blur-3xl animate-pulse"></div>
+          <div class="relative w-24 h-24 rounded-3xl bg-gradient-to-br from-red-500/10 to-red-600/5 border border-red-500/20 text-red-400 flex items-center justify-center text-4xl shadow-xl backdrop-blur-sm">
+            <i class="fa-solid fa-shield-xmark"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="relative z-10 px-4">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/20 text-red-400 text-xs font-mono font-bold uppercase tracking-wider mb-4">
+        <span class="w-1.5 h-1.5 rounded-full bg-red-400 animate-pulse"></span>
+        HATA 403 — YASAK
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl font-black text-white font-heading tracking-wide mb-3">
+        Erişim Reddedildi
+      </h1>
+      <p class="text-sm text-gray-400 font-mono leading-relaxed mb-8 max-w-sm mx-auto">
+        Bu alana erişim izniniz bulunmuyor. Yönetici veya yetkili bir kullanıcıyla iletişime geçebilirsiniz.
+      </p>
+
+      <div class="flex items-center justify-center gap-3 flex-wrap">
+        <a href="/" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-500 hover:to-indigo-600 text-white font-bold text-xs font-mono shadow-lg transition-all hover:scale-105">
+          <i class="fa-solid fa-house text-[10px]"></i>
+          Ana Sayfaya Dön
+        </a>
+        <button onclick="history.back()" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-gray-300 font-bold text-xs font-mono transition-all">
+          <i class="fa-solid fa-arrow-left text-[10px]"></i>
+          Geri Git
+        </button>
+        <a href="/support" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-gray-300 font-bold text-xs font-mono transition-all">
+          <i class="fa-solid fa-life-ring text-[10px]"></i>
+          Destek Al
+        </a>
+      </div>
+    </div>
+
+    <div class="absolute inset-0 -z-10 opacity-[0.03] pointer-events-none"
+      style="background-image: linear-gradient(rgba(239,68,68,0.8) 1px, transparent 1px), linear-gradient(90deg, rgba(239,68,68,0.8) 1px, transparent 1px); background-size: 40px 40px; border-radius: 2rem;"></div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "errors / 403"
+}
+{% endschema %}

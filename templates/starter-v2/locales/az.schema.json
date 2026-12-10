@@ -1,0 +1,1143 @@
+{
+  "sections": {
+    "announcement-bar": {
+      "name": "Elan zolağı",
+      "settings": {
+        "text": {
+          "label": "Elan mətni"
+        },
+        "link": {
+          "label": "Link"
+        },
+        "background": {
+          "label": "Fon rəngi",
+          "info": "Boş olduqda temanın əsas rəngi istifadə olunur"
+        },
+        "foreground": {
+          "label": "Mətn rəngi"
+        },
+        "dismissible": {
+          "label": "Bağlana bilər"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Elan zolağı"
+        }
+      }
+    },
+    "cookie-banner": {
+      "name": "Kuki bildirişi",
+      "settings": {
+        "policy_link": {
+          "label": "Siyasət linki"
+        }
+      }
+    },
+    "custom-html": {
+      "name": "Fərdi HTML",
+      "settings": {
+        "paragraph_0": {
+          "content": "Bura daxil edilən HTML olduğu kimi çap olunur. Etibar etmədiyin kodu yapışdırma."
+        },
+        "html": {
+          "label": "HTML"
+        },
+        "max_width": {
+          "label": "Maksimum en (px)"
+        },
+        "padding": {
+          "label": "Şaquli boşluq"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Fərdi HTML"
+        }
+      }
+    },
+    "faq": {
+      "name": "FAQ",
+      "settings": {
+        "heading": {
+          "label": "Başlıq"
+        },
+        "intro": {
+          "label": "Giriş"
+        },
+        "open_first": {
+          "label": "İlk sualı açıq göstər"
+        }
+      },
+      "blocks": {
+        "question": {
+          "name": "Sual",
+          "settings": {
+            "question": {
+              "label": "Sual"
+            },
+            "answer": {
+              "label": "Cavab"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "FAQ"
+        }
+      }
+    },
+    "featured-products": {
+      "name": "Seçilmiş məhsullar",
+      "settings": {
+        "heading": {
+          "label": "Başlıq"
+        },
+        "category": {
+          "label": "Kateqoriya"
+        },
+        "highlight_product": {
+          "label": "Önə çıxarılan məhsul"
+        },
+        "limit": {
+          "label": "Məhsul sayı"
+        },
+        "columns": {
+          "label": "Sütun sayı"
+        },
+        "show_sold_out": {
+          "label": "Tükənmiş məhsulları göstər"
+        },
+        "view_all_link": {
+          "label": "\"Hamısına bax\" linki"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Seçilmiş məhsullar"
+        }
+      }
+    },
+    "footer": {
+      "name": "Alt hissə",
+      "settings": {
+        "header_0": {
+          "content": "Müəllif hüququ"
+        },
+        "copyright": {
+          "label": "Müəllif hüququ mətni",
+          "info": "Standart olaraq mağaza adı götürülür"
+        },
+        "paragraph_2": {
+          "content": "\"Built with Crafter\" nişanı planına görə platforma tərəfindən əlavə olunur."
+        },
+        "show_language_selector": {
+          "label": "Dil seçicisini göstər",
+          "info": "Birdən çox dil aktiv olduqda göstərilir (Ayarlar → Dillər)."
+        },
+        "show_currency_selector": {
+          "label": "Valyuta seçicisini göstər",
+          "info": "Müştəri valyutaları aktiv olduqda göstərilir (Ayarlar → Ödənişlər)."
+        },
+        "selector_style": {
+          "label": "Seçici üslubu",
+          "info": "Açılan siyahı alt hissəni yığcam saxlayır; sıra bütün seçimləri göstərir.",
+          "options": {
+            "dropdown": "Açılan siyahı",
+            "inline": "Sıra siyahısı"
+          }
+        }
+      },
+      "blocks": {
+        "links": {
+          "name": "Link siyahısı",
+          "settings": {
+            "heading": {
+              "label": "Başlıq"
+            },
+            "label_1": {
+              "label": "Link 1 etiketi"
+            },
+            "url_1": {
+              "label": "Link 1"
+            },
+            "label_2": {
+              "label": "Link 2 etiketi"
+            },
+            "url_2": {
+              "label": "Link 2"
+            },
+            "label_3": {
+              "label": "Link 3 etiketi"
+            },
+            "url_3": {
+              "label": "Link 3"
+            },
+            "label_4": {
+              "label": "Link 4 etiketi"
+            },
+            "url_4": {
+              "label": "Link 4"
+            }
+          }
+        },
+        "page_link": {
+          "name": "Səhifə linki",
+          "settings": {
+            "heading": {
+              "label": "Başlıq"
+            },
+            "page": {
+              "label": "Səhifə"
+            },
+            "label": {
+              "label": "Link etiketi"
+            }
+          }
+        },
+        "text": {
+          "name": "Mətn",
+          "settings": {
+            "heading": {
+              "label": "Başlıq"
+            },
+            "text": {
+              "label": "Mətn"
+            }
+          }
+        },
+        "social": {
+          "name": "Sosial linklər",
+          "settings": {
+            "heading": {
+              "label": "Başlıq"
+            },
+            "website": {
+              "label": "Sayt"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Alt hissə"
+        }
+      }
+    },
+    "header": {
+      "name": "Başlıq zolağı",
+      "settings": {
+        "logo": {
+          "label": "Loqo",
+          "info": "Yoxdursa, mağaza loqosu, o da yoxdursa mağaza adı istifadə olunur"
+        },
+        "logo_width": {
+          "label": "Loqo eni"
+        },
+        "menu_alignment": {
+          "label": "Menyu düzülüşü",
+          "options": {
+            "left": "Sol",
+            "center": "Mərkəz",
+            "right": "Sağ"
+          }
+        },
+        "sticky": {
+          "label": "Sabit başlıq zolağı"
+        },
+        "show_localization": {
+          "label": "Dil və valyuta seçicilərini göstər",
+          "info": "Yalnız birdən çox dil və ya valyuta aktiv olduqda göstərilir."
+        },
+        "show_search": {
+          "label": "Axtarış düyməsi"
+        },
+        "show_theme_toggle": {
+          "label": "Açıq/tünd keçid"
+        },
+        "show_account": {
+          "label": "Hesab düyməsi"
+        },
+        "show_cart": {
+          "label": "Səbət düyməsi"
+        }
+      },
+      "blocks": {
+        "link": {
+          "name": "Menyu linki",
+          "settings": {
+            "label": {
+              "label": "Etiket"
+            },
+            "url": {
+              "label": "Link"
+            }
+          }
+        },
+        "cta": {
+          "name": "Fəaliyyətə çağırış",
+          "settings": {
+            "label": {
+              "label": "Etiket"
+            },
+            "url": {
+              "label": "Link"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Başlıq zolağı"
+        }
+      }
+    },
+    "hero": {
+      "name": "Hero",
+      "settings": {
+        "heading": {
+          "label": "Başlıq"
+        },
+        "heading_font": {
+          "label": "Başlıq şrifti",
+          "info": "Boş olduqda temanın başlıq şrifti istifadə olunur"
+        },
+        "subheading": {
+          "label": "Alt başlıq"
+        },
+        "image": {
+          "label": "Fon şəkli"
+        },
+        "overlay": {
+          "label": "Şəkil üzərində qatı"
+        },
+        "text_color": {
+          "label": "Mətn rəngi"
+        },
+        "alignment": {
+          "label": "Düzülüş",
+          "options": {
+            "left": "Sol",
+            "center": "Mərkəz"
+          }
+        },
+        "height": {
+          "label": "Hündürlük",
+          "options": {
+            "small": "Kiçik",
+            "medium": "Orta",
+            "large": "Böyük"
+          }
+        }
+      },
+      "blocks": {
+        "button": {
+          "name": "Düymə",
+          "settings": {
+            "label": {
+              "label": "Etiket"
+            },
+            "link": {
+              "label": "Link"
+            },
+            "style": {
+              "label": "Üslub",
+              "options": {
+                "primary": "Dolu",
+                "secondary": "Konturlu"
+              }
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Hero"
+        }
+      }
+    },
+    "image-with-text": {
+      "name": "Şəkil və mətn",
+      "settings": {
+        "image": {
+          "label": "Şəkil"
+        },
+        "image_position": {
+          "label": "Şəkil mövqeyi",
+          "options": {
+            "left": "Sol",
+            "right": "Sağ"
+          }
+        },
+        "image_width": {
+          "label": "Şəkil eni"
+        },
+        "heading": {
+          "label": "Başlıq"
+        },
+        "text": {
+          "label": "Mətn"
+        },
+        "button_label": {
+          "label": "Düymə etiketi"
+        },
+        "button_link": {
+          "label": "Düymə linki"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Şəkil və mətn"
+        }
+      }
+    },
+    "latest-posts": {
+      "name": "Son yazılar",
+      "settings": {
+        "heading": {
+          "label": "Başlıq"
+        },
+        "limit": {
+          "label": "Yazı sayı"
+        },
+        "show_excerpt": {
+          "label": "Qısa təsviri göstər"
+        },
+        "show_date": {
+          "label": "Tarixi göstər"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Son yazılar"
+        }
+      }
+    },
+    "main-article": {
+      "name": "Bloq: məqalə",
+      "settings": {
+        "show_image": {
+          "label": "Örtük şəkli"
+        },
+        "show_author": {
+          "label": "Müəllif"
+        },
+        "show_date": {
+          "label": "Tarix"
+        },
+        "narrow": {
+          "label": "Dar sütun"
+        }
+      }
+    },
+    "main-auth": {
+      "name": "Giriş və qeydiyyat",
+      "settings": {
+        "intro": {
+          "label": "Giriş mətni"
+        },
+        "layout": {
+          "label": "Düzülüş",
+          "options": {
+            "centered": "Mərkəzdə kart",
+            "split": "Şəkillə bölünmüş"
+          }
+        },
+        "image": {
+          "label": "Yan şəkil",
+          "info": "Yalnız bölünmüş düzülüşdə"
+        },
+        "show_providers": {
+          "label": "Sosial giriş düymələri"
+        },
+        "show_provider_hints": {
+          "label": "Microsoft düyməsi altında giriş göstərişləri"
+        }
+      }
+    },
+    "main-blog": {
+      "name": "Bloq: siyahı",
+      "settings": {
+        "heading": {
+          "label": "Başlıq"
+        },
+        "show_excerpt": {
+          "label": "Qısa təsviri göstər"
+        },
+        "columns": {
+          "label": "Sütun sayı"
+        }
+      }
+    },
+    "main-cart": {
+      "name": "Səbət",
+      "settings": {
+        "heading": {
+          "label": "Başlıq"
+        },
+        "note": {
+          "label": "Ödəniş qeydi"
+        },
+        "show_continue": {
+          "label": "\"Alış-verişə davam et\" düyməsi"
+        },
+        "continue_link": {
+          "label": "\"Alış-verişə davam et\" linki"
+        }
+      }
+    },
+    "main-category": {
+      "name": "Mağaza: məhsul siyahısı",
+      "settings": {
+        "show_breadcrumbs": {
+          "label": "Naviqasiya yolunu göstər"
+        },
+        "show_description": {
+          "label": "Kateqoriya təsviri"
+        },
+        "show_filters": {
+          "label": "Filtrlər və sıralama"
+        },
+        "columns": {
+          "label": "Sütun sayı"
+        }
+      }
+    },
+    "main-forum-category": {
+      "name": "Forum: mövzular",
+      "settings": {
+        "show_counts": {
+          "label": "Cavab və baxış sayları"
+        }
+      }
+    },
+    "main-forum-topic": {
+      "name": "Forum: mövzu",
+      "settings": {
+        "messages_limit": {
+          "label": "Göstəriləcək mesaj sayı"
+        }
+      }
+    },
+    "main-forum": {
+      "name": "Forum: kateqoriyalar",
+      "settings": {
+        "heading": {
+          "label": "Başlıq"
+        },
+        "show_statistics": {
+          "label": "Statistikanı göstər"
+        }
+      }
+    },
+    "main-help-category": {
+      "name": "Kömək: kateqoriya",
+      "settings": {
+        "open_first": {
+          "label": "İlk məqaləni açıq göstər"
+        }
+      }
+    },
+    "main-legal": {
+      "name": "Hüquqi səhifə"
+    },
+    "main-help": {
+      "name": "Kömək mərkəzi",
+      "settings": {
+        "heading": {
+          "label": "Başlıq"
+        },
+        "show_faqs": {
+          "label": "FAQ-ları göstər"
+        }
+      }
+    },
+    "main-message": {
+      "name": "Status mesajı",
+      "settings": {
+        "kind": {
+          "label": "Növ",
+          "options": {
+            "not_found": "Tapılmadı",
+            "maintenance": "Texniki xidmət"
+          }
+        },
+        "heading": {
+          "label": "Başlıq",
+          "info": "Boş olduqda lokal mətni istifadə olunur"
+        },
+        "text": {
+          "label": "Mətn"
+        },
+        "show_buttons": {
+          "label": "Düymələri göstər"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Status mesajı"
+        }
+      }
+    },
+    "main-page": {
+      "name": "Səhifə məzmunu",
+      "settings": {
+        "show_title": {
+          "label": "Başlığı göstər"
+        },
+        "narrow": {
+          "label": "Dar sütun"
+        }
+      }
+    },
+    "main-password": {
+      "name": "Parol",
+      "settings": {
+        "mode": {
+          "label": "Ekran",
+          "options": {
+            "forgot": "Parolu unutdum",
+            "reset": "Parolu sıfırla"
+          }
+        }
+      }
+    },
+    "main-product": {
+      "name": "Məhsul",
+      "settings": {
+        "show_breadcrumbs": {
+          "label": "Naviqasiya yolunu göstər"
+        },
+        "sticky_info": {
+          "label": "Sabit məhsul məlumatı"
+        },
+        "media_ratio": {
+          "label": "Şəkil nisbəti",
+          "options": {
+            "square": "Kvadrat",
+            "portrait": "Şaquli",
+            "landscape": "Üfüqi"
+          }
+        }
+      },
+      "blocks": {
+        "title": {
+          "name": "Başlıq"
+        },
+        "price": {
+          "name": "Qiymət"
+        },
+        "stock": {
+          "name": "Stok statusu",
+          "settings": {
+            "show_count": {
+              "label": "Qalan stoku göstər"
+            }
+          }
+        },
+        "buy_buttons": {
+          "name": "Al düyməsi"
+        },
+        "description": {
+          "name": "Təsvir",
+          "settings": {
+            "show_heading": {
+              "label": "Başlığı göstər"
+            }
+          }
+        },
+        "features": {
+          "name": "Kateqoriya xüsusiyyətləri"
+        },
+        "text": {
+          "name": "Mətn",
+          "settings": {
+            "text": {
+              "label": "Mətn"
+            }
+          }
+        },
+        "facts": {
+          "name": "Məhsul təfərrüatları"
+        }
+      }
+    },
+    "main-profile": {
+      "name": "Hesab",
+      "settings": {
+        "show_balance": {
+          "label": "Balansı göstər"
+        },
+        "show_top_up": {
+          "label": "Balans artırma düyməsini göstər"
+        },
+        "show_wall": {
+          "label": "Profil divarı"
+        },
+        "show_redeem": {
+          "label": "Kod istifadə formunu göstər"
+        }
+      }
+    },
+    "main-search": {
+      "name": "Axtarış",
+      "settings": {
+        "limit": {
+          "label": "Maksimum nəticə"
+        }
+      }
+    },
+    "main-server": {
+      "name": "Mağaza: kateqoriyalar",
+      "settings": {
+        "show_breadcrumbs": {
+          "label": "Naviqasiya yolunu göstər"
+        },
+        "show_description": {
+          "label": "Kateqoriya təsviri"
+        },
+        "columns": {
+          "label": "Sütun sayı"
+        }
+      }
+    },
+    "main-store": {
+      "name": "Mağaza: məhsullar",
+      "settings": {
+        "heading": {
+          "label": "Başlıq"
+        },
+        "show_servers": {
+          "label": "Serverləri göstər"
+        },
+        "featured_server": {
+          "label": "Seçilmiş server"
+        },
+        "show_status": {
+          "label": "Oyunçu sayını göstər"
+        },
+        "columns": {
+          "label": "Sütun sayı"
+        }
+      }
+    },
+    "multicolumn": {
+      "name": "Çoxsütunlu",
+      "settings": {
+        "heading": {
+          "label": "Başlıq"
+        },
+        "columns": {
+          "label": "Sütun sayı"
+        },
+        "centered": {
+          "label": "Başlığı mərkəzləşdir"
+        }
+      },
+      "blocks": {
+        "column": {
+          "name": "Sütun",
+          "settings": {
+            "icon": {
+              "label": "İkon",
+              "options": {
+                "zap": "İldırım",
+                "shield": "Qalxan",
+                "clock": "Saat",
+                "star": "Ulduz",
+                "chat": "Çat",
+                "server": "Server"
+              }
+            },
+            "title": {
+              "label": "Başlıq"
+            },
+            "text": {
+              "label": "Mətn"
+            },
+            "link": {
+              "label": "Link"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Çoxsütunlu"
+        }
+      }
+    },
+    "rich-text": {
+      "name": "Zəngin mətn",
+      "settings": {
+        "heading": {
+          "label": "Başlıq"
+        },
+        "text": {
+          "label": "Mətn"
+        },
+        "button_label": {
+          "label": "Düymə etiketi"
+        },
+        "button_link": {
+          "label": "Düymə linki"
+        },
+        "alignment": {
+          "label": "Düzülüş",
+          "options": {
+            "left": "Sol",
+            "center": "Mərkəz"
+          }
+        },
+        "background": {
+          "label": "Fon",
+          "options": {
+            "none": "Yoxdur",
+            "muted": "Səth"
+          }
+        },
+        "narrow": {
+          "label": "Dar sütun"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Zəngin mətn"
+        }
+      }
+    },
+    "stats": {
+      "name": "Statistika",
+      "settings": {
+        "heading": {
+          "label": "Başlıq"
+        },
+        "show_online": {
+          "label": "Onlayn oyunçular"
+        },
+        "show_members": {
+          "label": "Üzvlər"
+        },
+        "show_sales": {
+          "label": "Satışlar"
+        },
+        "show_servers": {
+          "label": "Serverlər"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Statistika"
+        }
+      }
+    },
+    "video": {
+      "name": "Video",
+      "settings": {
+        "heading": {
+          "label": "Başlıq"
+        },
+        "video": {
+          "label": "Video linki",
+          "info": "YouTube, Vimeo və ya .mp4 linki"
+        },
+        "caption": {
+          "label": "Başlıq altı yazı"
+        },
+        "narrow": {
+          "label": "Dar sütun"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Video"
+        }
+      }
+    },
+    "main-order-complete": {
+      "name": "Sifariş nəticəsi",
+      "settings": {
+        "show_items": {
+          "label": "Sifariş edilən məhsulları göstər"
+        },
+        "account_link": {
+          "label": "Növbəti addım linki",
+          "info": "Alıcıların aldıqlarını tapdığı yer, məs. /chest və ya /licenses"
+        }
+      }
+    },
+    "shared": {
+      "muted_background": {
+        "label": "Kölgəli fon"
+      },
+      "show_amounts": {
+        "label": "Məbləğləri göstər",
+        "info": "Yalnız mağaza icma ayarlarında məbləğləri paylaşdıqda göstərilir."
+      },
+      "hide_empty": {
+        "label": "Göstəriləcək heç nə olmadıqda bölməni gizlət"
+      },
+      "list_limit": {
+        "label": "Qeyd sayı",
+        "info": "Mağaza neçə qeydi paylaşacağını müəyyən edir (ən çox 20); daha az göstərilə bilər."
+      }
+    },
+    "main-account-orders": {
+      "name": "Sifariş tarixçəsi"
+    },
+    "main-account-order": {
+      "name": "Sifariş təfərrüatları"
+    },
+    "sale-countdown": {
+      "name": "Endirim geri sayımı",
+      "settings": {
+        "heading": {
+          "label": "Başlıq"
+        },
+        "show_discount": {
+          "label": "Endirimi göstər"
+        },
+        "store_wide_only": {
+          "label": "Yalnız bütün mağaza endirimləri",
+          "info": "Kateqoriya və məhsul endirimləri nəzərə alınmır"
+        },
+        "link": {
+          "label": "Link"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Endirim geri sayımı"
+        }
+      }
+    },
+    "community-goal": {
+      "name": "İcma hədəfi",
+      "settings": {
+        "heading": {
+          "label": "Başlıq"
+        },
+        "goal_id": {
+          "label": "Hədəf ID",
+          "info": "Mağaza panelindəki İcma hədəfləri bölməsindən hədəf ID-sini yapışdır. Bütün aktiv hədəfləri göstərmək üçün boş burax."
+        },
+        "limit": {
+          "label": "Maksimum hədəf sayı"
+        },
+        "show_description": {
+          "label": "Təsviri göstər"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "İcma hədəfi"
+        }
+      }
+    },
+    "top-donators": {
+      "name": "Ən çox ianə edənlər",
+      "settings": {
+        "heading": {
+          "label": "Başlıq"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Ən çox ianə edənlər"
+        }
+      }
+    },
+    "recent-payments": {
+      "name": "Son ödənişlər",
+      "settings": {
+        "heading": {
+          "label": "Başlıq"
+        },
+        "show_items": {
+          "label": "Alınan məhsulları göstər"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Son ödənişlər"
+        }
+      }
+    },
+    "apps": {
+      "name": "Tətbiqlər",
+      "settings": {
+        "narrow": {
+          "label": "Dar sütun"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Tətbiq blokları"
+        }
+      }
+    },
+    "main-support": {
+      "name": "Dəstək bildirişləri"
+    },
+    "main-support-new": {
+      "name": "Yeni dəstək bildirişi"
+    },
+    "main-support-ticket": {
+      "name": "Dəstək bildirişi"
+    },
+    "main-applications": {
+      "name": "Müraciətlər",
+      "settings": {
+        "heading": {
+          "label": "Başlıq"
+        },
+        "show_mine": {
+          "label": "Müraciətlərimi göstər"
+        }
+      }
+    },
+    "main-application": {
+      "name": "Müraciət forması"
+    },
+    "main-forum-new": {
+      "name": "Forum: yeni mövzu"
+    }
+  },
+  "settings_schema": {
+    "colors": {
+      "name": "Rənglər (açıq)",
+      "settings": {
+        "background": {
+          "label": "Fon"
+        },
+        "surface": {
+          "label": "Səth"
+        },
+        "foreground": {
+          "label": "Mətn"
+        },
+        "muted": {
+          "label": "Solğun mətn"
+        },
+        "border": {
+          "label": "Haşiyə"
+        },
+        "primary": {
+          "label": "Əsas"
+        },
+        "contrast": {
+          "label": "Əsas rəng üzərində mətn"
+        },
+        "accent": {
+          "label": "Vurğu"
+        },
+        "success": {
+          "label": "Uğur"
+        },
+        "danger": {
+          "label": "Təhlükə"
+        }
+      }
+    },
+    "colors_dark": {
+      "name": "Rənglər (tünd)",
+      "settings": {
+        "background": {
+          "label": "Fon"
+        },
+        "surface": {
+          "label": "Səth"
+        },
+        "foreground": {
+          "label": "Mətn"
+        },
+        "muted": {
+          "label": "Solğun mətn"
+        },
+        "border": {
+          "label": "Haşiyə"
+        },
+        "primary": {
+          "label": "Əsas"
+        },
+        "contrast": {
+          "label": "Əsas rəng üzərində mətn"
+        },
+        "accent": {
+          "label": "Vurğu"
+        }
+      }
+    },
+    "appearance": {
+      "name": "Görünüş",
+      "settings": {
+        "color_scheme": {
+          "label": "Rəng sxemi",
+          "options": {
+            "auto": "Cihaza uyğun",
+            "light": "Açıq",
+            "dark": "Tünd"
+          }
+        }
+      }
+    },
+    "typography": {
+      "name": "Tipoqrafiya",
+      "settings": {
+        "font_body": {
+          "label": "Əsas mətn şrifti",
+          "options": {
+            "system": "Sistem şrifti"
+          }
+        },
+        "font_heading": {
+          "label": "Başlıq şrifti",
+          "options": {
+            "same": "Əsas mətnlə eyni"
+          }
+        },
+        "base_size": {
+          "label": "Əsas ölçü (px)"
+        },
+        "heading_scale": {
+          "label": "Başlıq miqyası (%)"
+        }
+      }
+    },
+    "shape": {
+      "name": "Künclər",
+      "settings": {
+        "radius": {
+          "label": "Kart radiusu (px)"
+        },
+        "button_radius": {
+          "label": "Düymə radiusu (px)"
+        }
+      }
+    },
+    "spacing": {
+      "name": "Boşluqlar",
+      "settings": {
+        "section": {
+          "label": "Bölmə boşluğu (px)"
+        },
+        "container": {
+          "label": "Səhifə eni (px)"
+        },
+        "gutter": {
+          "label": "Sütun arası boşluq (px)"
+        }
+      }
+    },
+    "home": {
+      "name": "Ana səhifə",
+      "settings": {
+        "featured_category": {
+          "label": "Seçilmiş kateqoriya",
+          "info": "\"Seçilmiş məhsullar\" bölməsi bu kateqoriyanı göstərir"
+        }
+      }
+    }
+  }
+}

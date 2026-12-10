@@ -1,0 +1,497 @@
+{% assign displayUser = profileUser %}
+{% if profileUser.statusCode or profileUser == blank %}
+  {% assign displayUser = customer %}
+{% endif %}
+
+{% assign isOwnProfile = false %}
+{% if displayUser.username == customer.username %}
+  {% assign isOwnProfile = true %}
+{% endif %}
+
+{% if displayUser.username %}
+  <div class="max-w-[1360px] mx-auto px-4 sm:px-6 pt-6 pb-24 space-y-8 font-sans">
+
+    <!-- Breadcrumb -->
+    <div class="flex items-center gap-2 text-xs font-mono font-bold text-gray-400 bg-white/[0.03] py-2 px-4 rounded-full w-fit border border-white/10 backdrop-blur-md">
+      <a href="/" class="hover:text-white transition-colors flex items-center gap-1.5">
+        <i class="fa-solid fa-house text-indigo-400"></i>
+        <span>Ana Sayfa</span>
+      </a>
+      <i class="fa-solid fa-chevron-right text-[9px] text-gray-600"></i>
+      <span class="text-white">{{ displayUser.username }}</span>
+    </div>
+
+    <!-- 12-col grid: sidebar left 4, content right 8 -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- ===================== SAĞ TARAF: CONTENT (8 COLS — first on mobile) ===================== -->
+      <div class="lg:col-span-8 lg:order-2 space-y-6">
+
+        <!-- 1. DUVAR TABI -->
+        <div id="tab-wall" class="tab-content block realm-card p-6 sm:p-8 border-white/10">
+          <div class="flex items-center justify-between pb-4 mb-6 border-b border-white/10">
+            <h2 class="text-xl sm:text-2xl font-black text-white font-heading uppercase tracking-wide flex items-center gap-3">
+              <i class="fa-regular fa-comments text-indigo-400"></i>
+              <span>Profil Duvarı</span>
+            </h2>
+            <span class="text-xs font-mono text-gray-400">Topluluk Mesajları</span>
+          </div>
+
+          <!-- Mesaj Gönderme Kutusu -->
+          {% if customer %}
+            <div class="flex gap-3 mb-6 p-4 rounded-2xl bg-white/[0.02] border border-white/5">
+              <img
+                src="https://mc-heads.net/avatar/{{ customer.username }}/44"
+                class="w-10 h-10 rounded-xl bg-gray-900 border border-white/10 shrink-0"
+                alt=""
+              >
+              <div class="flex-1 space-y-2">
+                <textarea
+                  id="wall-message-input"
+                  placeholder="Duvara bir şeyler yaz..."
+                  class="w-full min-h-[80px] p-3 text-xs sm:text-sm bg-white/[0.04] border border-white/10 rounded-xl focus:outline-none focus:border-indigo-500 transition-colors font-mono text-white placeholder-gray-500 resize-none"
+                ></textarea>
+                <div class="flex justify-end">
+                  <button
+                    id="btn-send-message"
+                    class="px-5 py-2 bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-500 hover:to-indigo-600 text-white font-bold rounded-xl text-xs font-mono shadow-md transition-all cursor-pointer flex items-center gap-2"
+                  >
+                    <i class="fa-solid fa-paper-plane text-[10px]"></i>
+                    <span>Gönder</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          {% else %}
+            <div class="p-5 rounded-2xl bg-white/[0.02] border border-white/5 text-center mb-6">
+              <p class="text-xs text-gray-400 font-mono mb-3">Duvara mesaj yazabilmek için hesabınıza giriş yapmalısınız.</p>
+              <a href="/auth/sign-in" class="inline-block px-5 py-2 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-xl text-xs font-mono transition-colors">
+                Giriş Yap
+              </a>
+            </div>
+          {% endif %}
+
+          <!-- Duvar Mesajları Listesi -->
+          <div id="wall-messages-list" class="space-y-3">
+            <div class="py-10 text-center text-gray-500 font-mono text-xs flex flex-col items-center gap-2">
+              <i class="fa-solid fa-spinner fa-spin text-xl text-indigo-400"></i>
+              <span>Mesajlar yükleniyor...</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. ENVANTER TABI -->
+        <div id="tab-inventory" class="tab-content hidden realm-card p-6 sm:p-8 border-white/10">
+          <div class="flex items-center justify-between pb-4 mb-6 border-b border-white/10">
+            <h2 class="text-xl sm:text-2xl font-black text-white font-heading uppercase tracking-wide flex items-center gap-3">
+              <i class="fa-solid fa-box-open text-amber-400"></i>
+              <span>Sandık Envanteri</span>
+            </h2>
+            <span class="text-xs font-mono text-gray-400">Oyun İçi Teslimatlar</span>
+          </div>
+
+          {% if displayUser.chest and displayUser.chest.size > 0 %}
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+              {% for item in displayUser.chest %}
+                <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10 flex flex-col justify-between">
+                  <div class="flex items-center gap-3 mb-3">
+                    <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center text-xl shrink-0">
+                      <i class="fa-solid fa-gift"></i>
+                    </div>
+                    <div>
+                      <div class="font-extrabold text-white text-sm line-clamp-1">{{ item.name }}</div>
+                      <div class="text-[10px] text-gray-400 font-mono">Adet: {{ item.quantity | default: 1 }}</div>
+                    </div>
+                  </div>
+                  <a
+                    href="/chest"
+                    class="w-full text-center py-2 px-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-300 font-bold text-xs font-mono transition-all"
+                  >
+                    Sunucuya Gönder
+                  </a>
+                </div>
+              {% endfor %}
+            </div>
+          {% else %}
+            <div class="py-12 text-center text-gray-500 font-mono text-xs">
+              <i class="fa-solid fa-box-open text-4xl text-gray-600 mb-3 block"></i>
+              Sandığınızda teslim edilmeyi bekleyen eşya bulunmuyor.
+            </div>
+          {% endif %}
+        </div>
+
+      </div>
+
+      <!-- ===================== SOL TARAF: PROFİL SİDEBAR (4 COLS — sidebar) ===================== -->
+      <aside class="lg:col-span-4 lg:order-1 space-y-5 lg:sticky lg:top-24">
+
+        <!-- PROFİL KARTI -->
+        <div class="realm-card p-6 sm:p-7 relative overflow-hidden flex flex-col items-center text-center border-white/15 bg-gradient-to-b from-[#111728] to-[#0e121b]">
+          <div class="absolute -top-10 -right-10 w-36 h-36 bg-indigo-500/10 rounded-full blur-2xl pointer-events-none"></div>
+
+          <div class="relative w-24 h-24 mb-4">
+            <div class="absolute inset-0 bg-indigo-500/20 rounded-full blur-xl"></div>
+            <img
+              src="https://mc-heads.net/avatar/{{ displayUser.username }}/112"
+              alt="{{ displayUser.username }}"
+              class="relative w-full h-full object-cover rounded-2xl shadow-xl border-2 border-indigo-400/40 bg-gray-900"
+            >
+          </div>
+
+          {% if displayUser.role %}
+            <div
+              class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-mono font-black uppercase tracking-wider mb-2 border"
+              style="background-color: {{ displayUser.role.color }}15; color: {{ displayUser.role.color }}; border-color: {{ displayUser.role.color }}30;"
+            >
+              <i class="fa-solid fa-shield-halved text-xs"></i>
+              {{ displayUser.role.name }}
+            </div>
+          {% endif %}
+
+          <h1 class="text-xl sm:text-2xl font-black text-white font-heading tracking-wide mb-1">{{ displayUser.username }}</h1>
+
+          <div class="text-xs font-mono text-gray-400 mt-1 flex items-center gap-1.5">
+            <i class="fa-regular fa-calendar text-indigo-400"></i>
+            <span>Kayıt: {{ displayUser.createdAt | date: '%d.%m.%Y' }}</span>
+          </div>
+
+          {% if isOwnProfile %}
+            <div class="mt-4 pt-4 border-t border-white/10 w-full grid grid-cols-2 gap-2 text-xs font-mono">
+              <div class="p-2.5 rounded-xl bg-white/[0.03] border border-white/5 text-center">
+                <div class="text-amber-400 font-black text-base">{{ customer.balance | default: 0 | store_money }}</div>
+                <div class="text-gray-500 text-[10px] mt-0.5">Kredi</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-white/[0.03] border border-white/5 text-center">
+                <div class="text-white font-black text-base">{{ customer.chest.size | default: 0 }}</div>
+                <div class="text-gray-500 text-[10px] mt-0.5">Sandık</div>
+              </div>
+            </div>
+          {% endif %}
+        </div>
+
+        <!-- PROFIL MENÜSÜ -->
+        <div class="realm-card p-5 border-white/15">
+          <h3 class="text-xs font-mono font-bold text-gray-400 uppercase tracking-wider mb-3">
+            Profil Menüsü
+          </h3>
+          <div class="space-y-1.5 font-mono text-xs">
+            <button
+              class="tab-btn w-full flex items-center gap-3 p-2.5 rounded-xl font-bold transition-all text-left bg-indigo-600/20 text-indigo-300 border border-indigo-500/30 cursor-pointer"
+              data-target="tab-wall"
+            >
+              <i class="fa-regular fa-comments text-indigo-400"></i>
+              <span>Profil Duvarı</span>
+            </button>
+
+            {% if isOwnProfile %}
+              <button
+                class="tab-btn w-full flex items-center gap-3 p-2.5 rounded-xl font-bold transition-all text-left text-gray-300 hover:text-white hover:bg-white/5 border border-transparent cursor-pointer"
+                data-target="tab-inventory"
+              >
+                <i class="fa-solid fa-box-open text-amber-400"></i>
+                <span>Sandığım</span>
+              </button>
+              <a
+                href="/profile/settings"
+                class="w-full flex items-center gap-3 p-2.5 rounded-xl font-bold transition-all text-left text-gray-300 hover:text-white hover:bg-white/5 border border-transparent"
+              >
+                <i class="fa-solid fa-gear text-purple-400"></i>
+                <span>Hesap Ayarları</span>
+              </a>
+              <a
+                href="/profile/settings?tab=discord"
+                class="w-full flex items-center gap-3 p-2.5 rounded-xl font-bold transition-all text-left text-gray-300 hover:text-white hover:bg-white/5 border border-transparent"
+              >
+                <i class="fa-brands fa-discord text-[#5865F2]"></i>
+                <span>Discord Bağlantısı</span>
+              </a>
+              <a
+                href="/profile/settings?tab=2fa"
+                class="w-full flex items-center gap-3 p-2.5 rounded-xl font-bold transition-all text-left text-gray-300 hover:text-white hover:bg-white/5 border border-transparent"
+              >
+                <i class="fa-solid fa-shield-halved text-cyan-400"></i>
+                <span>2FA Güvenlik</span>
+              </a>
+              <button
+                onclick="logoutAccount()"
+                class="w-full flex items-center gap-3 p-2.5 rounded-xl font-bold transition-all text-left text-rose-400 hover:bg-rose-500/10 border border-transparent mt-2 cursor-pointer"
+              >
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                <span>Çıkış Yap</span>
+              </button>
+            {% endif %}
+          </div>
+        </div>
+
+      </aside>
+
+    </div>
+  </div>
+
+  <script>
+    window.TARGET_USER_ID = '{{ displayUser.id }}';
+    window.IS_OWN_PROFILE = {% if isOwnProfile %}true{% else %}false{% endif %};
+    window.CURRENT_USERNAME = '{{ customer.username | default: "" }}';
+    window.SERVER_WALL_MESSAGES = {{ displayUser.wallMessages | json | default: '[]' }};
+
+    const targetUserId = window.TARGET_USER_ID;
+    const currentUsername = window.CURRENT_USERNAME;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // ── Tab Logic ─────────────────────────────────────────────────────────
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabContents = document.querySelectorAll('.tab-content');
+
+      tabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('data-target');
+          if (!targetId) return;
+          tabBtns.forEach((b) => {
+            b.className = 'tab-btn w-full flex items-center gap-3 p-2.5 rounded-xl font-bold transition-all text-left text-gray-300 hover:text-white hover:bg-white/5 border border-transparent cursor-pointer';
+          });
+          btn.className = 'tab-btn w-full flex items-center gap-3 p-2.5 rounded-xl font-bold transition-all text-left bg-indigo-600/20 text-indigo-300 border border-indigo-500/30 cursor-pointer';
+          tabContents.forEach((c) => c.classList.add('hidden'));
+          const activeContent = document.getElementById(targetId);
+          if (activeContent) activeContent.classList.remove('hidden');
+        });
+      });
+
+      // ── Wall Logic ─────────────────────────────────────────────────────────
+      const wallContainer = document.getElementById('wall-messages-list');
+      const wallInput = document.getElementById('wall-message-input');
+      const btnSend = document.getElementById('btn-send-message');
+
+      function formatTimeAgo(dateStr) {
+        const date = new Date(dateStr);
+        const seconds = Math.floor((new Date() - date) / 1000);
+        let interval = seconds / 31536000;
+        if (interval > 1) return Math.floor(interval) + ' yıl önce';
+        interval = seconds / 2592000;
+        if (interval > 1) return Math.floor(interval) + ' ay önce';
+        interval = seconds / 86400;
+        if (interval > 1) return Math.floor(interval) + ' gün önce';
+        interval = seconds / 3600;
+        if (interval > 1) return Math.floor(interval) + ' saat önce';
+        interval = seconds / 60;
+        if (interval > 1) return Math.floor(interval) + ' dakika önce';
+        return 'az önce';
+      }
+
+      function renderWallMessages(messages = window.SERVER_WALL_MESSAGES) {
+        if (!wallContainer) return;
+        if (!Array.isArray(messages)) messages = [];
+        wallContainer.innerHTML = '';
+
+        if (messages.length === 0) {
+          wallContainer.innerHTML = '<div class="py-10 text-center text-gray-500 font-mono text-xs">Henüz duvara yazılmış bir mesaj yok. İlk mesajı sen yaz!</div>';
+          return;
+        }
+
+        messages.forEach((msg) => {
+          if (!msg.sender) return;
+          const hasReplies = msg.replies && msg.replies.length > 0;
+          const roleStyle = msg.sender.role
+            ? `style="color:${msg.sender.role.color};border-color:${msg.sender.role.color}40;background-color:${msg.sender.role.color}15;"`
+            : '';
+          const roleTag = msg.sender.role
+            ? `<span class="px-1.5 py-0.5 rounded-md text-[9px] font-bold border uppercase tracking-wider font-mono" ${roleStyle}>${msg.sender.role.name}</span>`
+            : '';
+
+          const repliesHtml = hasReplies ? `
+            <div class="mt-2.5">
+              <button class="toggle-replies-btn text-[10px] font-mono font-bold text-gray-500 hover:text-indigo-400 transition-colors flex items-center gap-1" data-id="${msg.id}">
+                <i class="fa-solid fa-chevron-down text-[9px]"></i>
+                <span>Yanıtları Göster (${msg.replies.length})</span>
+              </button>
+              <div id="replies-${msg.id}" class="hidden mt-2 ml-5 pl-3 border-l-2 border-white/10 space-y-2 mt-3">
+                ${msg.replies.map(r => `
+                  <div class="flex items-start gap-2.5 p-2.5 rounded-xl bg-white/[0.02] border border-white/5">
+                    <img src="https://mc-heads.net/avatar/${r.sender ? r.sender.username : 'Steve'}/28" class="w-7 h-7 rounded-lg bg-gray-900 border border-white/10 shrink-0 object-cover">
+                    <div class="flex-1 min-w-0">
+                      <div class="flex items-center gap-1.5 mb-0.5 flex-wrap">
+                        <span class="font-bold text-white text-xs">${r.sender ? r.sender.username : 'Oyuncu'}</span>
+                        <span class="text-[10px] font-mono text-gray-500 ml-auto">${formatTimeAgo(r.createdAt)}</span>
+                      </div>
+                      <p class="text-xs text-gray-300 font-mono leading-relaxed">${r.content}</p>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : '';
+
+          const replyFormHtml = currentUsername ? `
+            <div id="reply-form-${msg.id}" class="hidden mt-2.5 ml-5 flex gap-2.5">
+              <img src="https://mc-heads.net/avatar/${currentUsername}/28" class="w-7 h-7 rounded-lg bg-gray-900 border border-white/10 shrink-0 object-cover">
+              <div class="flex-1">
+                <textarea id="reply-input-${msg.id}" placeholder="Yanıtla..." rows="2"
+                  class="w-full p-2.5 text-xs bg-white/[0.04] border border-white/10 rounded-xl focus:outline-none focus:border-indigo-500 transition-colors font-mono text-white placeholder-gray-500 resize-none"></textarea>
+                <div class="flex justify-end gap-2 mt-1.5">
+                  <button class="cancel-reply-btn px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-gray-400 text-[10px] font-mono font-bold hover:text-white transition-colors" data-id="${msg.id}">İptal</button>
+                  <button class="send-reply-btn px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[10px] font-mono font-bold transition-colors" data-id="${msg.id}">Yanıtla</button>
+                </div>
+              </div>
+            </div>
+          ` : '';
+
+          const html = `
+            <div class="p-4 sm:p-4.5 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-white/10 transition-colors">
+              <div class="flex items-start gap-3">
+                <img src="https://mc-heads.net/avatar/${msg.sender.username}/40" class="w-10 h-10 rounded-xl bg-gray-900 border border-white/10 shrink-0 object-cover">
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center gap-2 mb-1 flex-wrap">
+                    <span class="font-extrabold text-white text-xs">${msg.sender.username}</span>
+                    ${roleTag}
+                    <span class="text-[10px] font-mono text-gray-500 ml-auto">${formatTimeAgo(msg.createdAt)}</span>
+                  </div>
+                  <p class="text-xs sm:text-sm text-gray-300 leading-relaxed font-mono">${msg.content}</p>
+
+                  ${currentUsername ? `
+                    <button class="reply-btn mt-2 text-[10px] font-mono font-bold text-gray-500 hover:text-indigo-400 transition-colors flex items-center gap-1" data-id="${msg.id}">
+                      <i class="fa-solid fa-reply text-[9px]"></i>
+                      <span>Yanıtla</span>
+                    </button>
+                  ` : ''}
+
+                  ${repliesHtml}
+                  ${replyFormHtml}
+                </div>
+              </div>
+            </div>
+          `;
+          wallContainer.insertAdjacentHTML('beforeend', html);
+        });
+      }
+
+      async function fetchWallMessages() {
+        if (!targetUserId) return;
+        try {
+          const data = await window.crafter.users.getWall(targetUserId);
+          renderWallMessages(data?.data || data || []);
+        } catch (err) {
+          console.error(err);
+        }
+      }
+
+      // Send new wall message
+      if (btnSend && wallInput) {
+        btnSend.addEventListener('click', async () => {
+          const content = wallInput.value.trim();
+          if (!content) return;
+
+          btnSend.disabled = true;
+          btnSend.innerHTML = '<i class="fa-solid fa-spinner fa-spin text-[10px]"></i><span>Gönderiliyor...</span>';
+
+          try {
+            await window.crafter.users.postWallMessage(targetUserId, content);
+            wallInput.value = '';
+            fetchWallMessages();
+          } catch (err) {
+            window.showToast?.(err.message || 'Mesaj gönderilemedi.', 'error');
+          } finally {
+            btnSend.disabled = false;
+            btnSend.innerHTML = '<i class="fa-solid fa-paper-plane text-[10px]"></i><span>Gönder</span>';
+          }
+        });
+      }
+
+      // Delegate click events on wall container
+      if (wallContainer) {
+        wallContainer.addEventListener('click', async (e) => {
+          const target = e.target.closest('button');
+          if (!target) return;
+          const msgId = target.getAttribute('data-id');
+
+          // Toggle replies
+          if (target.classList.contains('toggle-replies-btn')) {
+            const repliesDiv = document.getElementById(`replies-${msgId}`);
+            if (repliesDiv) {
+              const hidden = repliesDiv.classList.toggle('hidden');
+              target.innerHTML = hidden
+                ? '<i class="fa-solid fa-chevron-down text-[9px]"></i><span>Yanıtları Göster</span>'
+                : '<i class="fa-solid fa-chevron-up text-[9px]"></i><span>Yanıtları Gizle</span>';
+            }
+          }
+
+          // Show reply form
+          if (target.classList.contains('reply-btn')) {
+            document.querySelectorAll('[id^="reply-form-"]').forEach(f => f.classList.add('hidden'));
+            const replyForm = document.getElementById(`reply-form-${msgId}`);
+            if (replyForm) {
+              replyForm.classList.remove('hidden');
+              document.getElementById(`reply-input-${msgId}`)?.focus();
+            }
+          }
+
+          // Cancel reply
+          if (target.classList.contains('cancel-reply-btn')) {
+            const replyForm = document.getElementById(`reply-form-${msgId}`);
+            if (replyForm) {
+              replyForm.classList.add('hidden');
+              const inp = document.getElementById(`reply-input-${msgId}`);
+              if (inp) inp.value = '';
+            }
+          }
+
+          // Send reply
+          if (target.classList.contains('send-reply-btn')) {
+            const input = document.getElementById(`reply-input-${msgId}`);
+            const content = input?.value.trim();
+            if (!content) return;
+            target.disabled = true;
+            target.textContent = '...';
+            try {
+              await window.crafter.users.replyWallMessage(targetUserId, msgId, content);
+              if (input) input.value = '';
+              fetchWallMessages();
+            } catch (err) {
+              window.showToast?.(err.message || 'Yanıt gönderilemedi.', 'error');
+            } finally {
+              target.disabled = false;
+              target.textContent = 'Yanıtla';
+            }
+          }
+        });
+      }
+
+      // Crafter SDK reactive events
+      if (window.crafter) {
+        window.crafter.on('wall:message_added', () => fetchWallMessages());
+        window.crafter.on('wall:reply_added', () => fetchWallMessages());
+      }
+
+      // Initial load
+      if (Array.isArray(window.SERVER_WALL_MESSAGES) && window.SERVER_WALL_MESSAGES.length > 0) {
+        renderWallMessages(window.SERVER_WALL_MESSAGES);
+      } else {
+        fetchWallMessages();
+      }
+    });
+  </script>
+
+{% else %}
+  <div class="min-h-[50vh] flex items-center justify-center p-6">
+    <div class="realm-card p-10 max-w-md w-full text-center border-white/15">
+      <div class="w-14 h-14 rounded-2xl bg-indigo-500/15 border border-indigo-500/30 text-indigo-400 flex items-center justify-center text-2xl mx-auto mb-4 shadow">
+        <i class="fa-solid fa-user-lock"></i>
+      </div>
+      <h2 class="text-2xl font-black text-white font-heading uppercase mb-2">Giriş Yapmalısınız</h2>
+      <p class="text-xs text-gray-400 font-mono mb-6 leading-relaxed">
+        Profilinizi ve envanterinizi görüntülemek için hesabınıza giriş yapmanız gerekmektedir.
+      </p>
+      <a
+        href="/auth/sign-in"
+        class="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-500 hover:to-indigo-600 text-white font-bold text-xs font-mono uppercase tracking-wider shadow-lg transition-all"
+      >
+        <span>Giriş Yap</span>
+        <i class="fa-solid fa-arrow-right text-xs"></i>
+      </a>
+    </div>
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "profile"
+}
+{% endschema %}

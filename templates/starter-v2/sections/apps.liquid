@@ -1,0 +1,33 @@
+{%- comment -%}
+  App blocks section (#410, #679): a place for blocks from installed apps on any page (home, pages, store...).
+  The merchant adds it in the theme editor and picks app blocks under "Add block"; each block is rendered by the
+  app sandbox and uses the theme's design tokens. Without installed app blocks the section renders nothing.
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+{%- if section.blocks.size > 0 -%}
+  <div class="section">
+    <div class="container{% if s.narrow %} container--narrow{% endif %} app-blocks">
+      {%- for block in section.blocks -%}
+        <div class="app-block" {{ block.crafter_attributes }}>{{ block.content }}</div>
+      {%- endfor -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.apps.name",
+  "tag": "section",
+  "class": "section-apps",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "narrow",
+      "label": "t:sections.apps.settings.narrow.label",
+      "default": false
+    }
+  ],
+  "blocks": [{ "type": "@app" }],
+  "presets": [{ "name": "t:sections.apps.presets.preset_1.name" }]
+}
+{% endschema %}

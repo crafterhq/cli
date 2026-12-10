@@ -1,0 +1,80 @@
+{% unless template == 'auth' or template contains 'auth/' or template == 'errors/maintenance' %}
+{% assign nebula_play = false %}{% if request.path == '/play' %}{% assign nebula_play = true %}{% endif %}
+{% assign promo_source = settings.header.promo_texts %}
+{% if section.blocks.size > 0 %}{% assign promo_source = section.blocks %}{% endif %}
+      <!-- PROMO BAR (Under Hero) -->
+      {% if nebula_play == false and promo_source != blank and promo_source.size > 0 %}
+        <div class="w-full bg-white border-b border-gray-100 shadow-sm relative z-20 overflow-hidden flex text-sm font-bold py-3">
+          <div class="flex whitespace-nowrap animate-[marquee_40s_linear_infinite] hover:[animation-play-state:paused] items-center">
+            {% assign loop_count = '1,2,3,4,5,6,7,8' | split: ',' %}
+            {% for i in loop_count %}
+              {% for item in promo_source %}
+{% if item.settings %}{% assign promo = item.settings %}{% else %}{% assign promo = item %}{% endif %}
+                <div
+                  {{ item.crafter_attributes }}
+                  class="inline-flex items-center gap-2 px-8 py-2 mx-4 rounded-xl shadow-sm border border-black/5"
+                  style="
+                    {% if promo.bg_color %}background-color: {{ promo.bg_color }};{% else %}background-color: #ffffff;{% endif %}
+                    {% if promo.text_color %}color: {{ promo.text_color }};{% else %}color: #1f2937;{% endif %}
+                  "
+                >
+                  <span
+                    class="w-2 h-2 rounded-full animate-pulse"
+                    style="background-color: {% if promo.text_color %}{{ promo.text_color }}{% else %}var(--color-primary){% endif %};"
+                  ></span>
+                  {{ promo.text }}
+                </div>
+              {% endfor %}
+            {% endfor %}
+          </div>
+        </div>
+      {% endif %}
+{% endunless %}
+{% schema %}
+{
+  "name": "Kayan duyurular",
+  "enabled_on": {
+    "groups": [
+      "header"
+    ]
+  },
+  "limit": 1,
+  "blocks": [
+    {
+      "type": "promo",
+      "name": "Duyuru",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Duyuru metni"
+        },
+        {
+          "type": "color",
+          "id": "bg_color",
+          "label": "Arkaplan rengi"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Yazı rengi"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 10,
+  "presets": [
+    {
+      "name": "Kayan duyurular",
+      "blocks": [
+        {
+          "type": "promo",
+          "settings": {
+            "text": "Yeni sezon başladı!"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

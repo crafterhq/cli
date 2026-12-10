@@ -1,0 +1,77 @@
+{% assign doc_key = 'rules' %}
+{% assign doc_title = 'Kurallar' %}
+{% assign doc_desc = 'Sunucumuzda oynarken uymanız gereken genel kurallar.' %}
+{% assign doc_icon = 'fa-scroll' %}
+{% assign doc_color = 'indigo' %}
+
+{% if request.path contains 'privacy-policy' %}
+  {% assign doc_key = 'privacy_policy' %}
+  {% assign doc_title = 'Gizlilik Politikası' %}
+  {% assign doc_desc = 'Kişisel verilerinizi nasıl topladığımızı ve kullandığımızı öğrenin.' %}
+  {% assign doc_icon = 'fa-shield-halved' %}
+  {% assign doc_color = 'cyan' %}
+{% elsif request.path contains 'terms' %}
+  {% assign doc_key = 'terms_of_service' %}
+  {% assign doc_title = 'Kullanım Şartları' %}
+  {% assign doc_desc = 'Hizmetlerimizi kullanırken uymanız gereken şartları ve koşulları öğrenin.' %}
+  {% assign doc_icon = 'fa-file-contract' %}
+  {% assign doc_color = 'purple' %}
+{% endif %}
+
+{% assign content = legalDocs[doc_key] %}
+
+<div class="max-w-[1360px] mx-auto px-4 sm:px-6 pt-6 pb-24 space-y-8">
+
+  <!-- Breadcrumb -->
+  <div class="flex items-center gap-2 text-xs font-mono font-bold text-gray-400 bg-white/[0.03] py-2 px-4 rounded-full w-fit border border-white/10 backdrop-blur-md">
+    <a href="/" class="hover:text-white transition-colors flex items-center gap-1.5">
+      <i class="fa-solid fa-house text-indigo-400"></i>
+      <span>Ana Sayfa</span>
+    </a>
+    <i class="fa-solid fa-chevron-right text-[9px] text-gray-600"></i>
+    <span class="text-white">{{ doc_title }}</span>
+  </div>
+
+  <div class="max-w-4xl mx-auto space-y-6">
+
+    <!-- Header -->
+    <div class="text-center space-y-4">
+      <div class="w-16 h-16 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center text-2xl mx-auto shadow">
+        <i class="fa-solid {{ doc_icon }}"></i>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-black text-white font-heading tracking-wide">{{ doc_title }}</h1>
+      <p class="text-sm text-gray-400 font-mono max-w-xl mx-auto">{{ doc_desc }}</p>
+    </div>
+
+    <!-- Content Card -->
+    <div class="citadel-card p-8 md:p-12">
+      {% if content %}
+        <div class="prose prose-invert prose-indigo max-w-none lexical-content
+          prose-headings:font-black prose-headings:text-white
+          prose-p:text-gray-300 prose-p:font-mono prose-p:text-sm prose-p:leading-relaxed
+          prose-a:text-indigo-400 prose-a:no-underline hover:prose-a:underline
+          prose-strong:text-white
+          prose-li:text-gray-300 prose-li:font-mono prose-li:text-sm
+          prose-hr:border-white/10
+          prose-blockquote:border-indigo-500/40 prose-blockquote:text-gray-400">
+          {{ content | lexical_html }}
+        </div>
+      {% else %}
+        <div class="py-12 text-center">
+          <div class="w-14 h-14 rounded-2xl bg-white/[0.04] border border-white/10 text-gray-500 flex items-center justify-center text-2xl mx-auto mb-4">
+            <i class="fa-solid fa-face-rolling-eyes"></i>
+          </div>
+          <h3 class="text-lg font-black text-white mb-1">İçerik Bulunamadı</h3>
+          <p class="text-xs text-gray-400 font-mono">Bu sayfa henüz oluşturulmamış veya şu an için erişilemiyor.</p>
+        </div>
+      {% endif %}
+    </div>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "legal"
+}
+{% endschema %}

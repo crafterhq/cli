@@ -56,12 +56,24 @@
       "connect": "Liên kết tài khoản Microsoft",
       "connect_hint": "Tên người dùng trên trang phải trùng với tên Minecraft của bạn.",
       "unlink": "Hủy liên kết"
+    },
+    "server_status": {
+      "online": "Trực tuyến",
+      "offline": "Ngoại tuyến",
+      "stale": "Trạng thái đã biết gần nhất",
+      "checking": "Đang kiểm tra trạng thái…",
+      "players": "Người chơi",
+      "map": "Bản đồ",
+      "version": "Phiên bản",
+      "join": "Tham gia",
+      "copy_address": "Sao chép địa chỉ",
+      "offline_hint": "Máy chủ này hiện đang ngoại tuyến."
     }
   },
   "content": {
     "games": {
       "hero_heading": "Máy chủ của bạn, cộng đồng của bạn",
-      "hero_subheading": "Cấp bậc, vật phẩm trang trí và rương được giao vào game ngay khi bạn thanh toán.",
+      "hero_subheading": "Cấp bậc, vật phẩm trang trí và đặc quyền được giao vào game ngay khi bạn thanh toán.",
       "vote_button": "Bình chọn cho chúng tôi",
       "servers_heading": "Máy chủ của chúng tôi",
       "ranks_heading": "Cấp bậc",
@@ -82,7 +94,8 @@
       "open_chest": "Mở rương của tôi",
       "vote": "Bình chọn",
       "punishments": "Hình phạt",
-      "chest": "Rương"
+      "chest": "Rương",
+      "server_status_heading": "Trạng thái máy chủ"
     }
   }
 }

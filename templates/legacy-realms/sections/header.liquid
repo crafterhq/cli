@@ -1,0 +1,334 @@
+{% assign nav_source = settings.nav_links %}
+{% if section.blocks.size > 0 %}{% assign nav_source = section.blocks %}{% endif %}
+{% assign is_home = false %}
+{% assign is_home = false %}{% if template == 'index' or template == 'index.liquid' or request.path == '/' or request.path == blank %}
+      {% assign is_home = true %}
+    {% endif %}{% unless template == 'auth' or template contains 'auth/' or template == 'errors/maintenance' %}
+      
+      <!-- TOP NAVIGATION BAR (Ana Sayfada Başta Gizli -> Scroll ile Açılan Kokpit) -->
+      <header
+        id="site-navbar"
+        class="fixed top-0 inset-x-0 z-50 transition-all duration-500 bg-[#07090e]/90 backdrop-blur-xl border-b border-white/[0.08] {% if is_home %}transform -translate-y-full opacity-0 pointer-events-none{% else %}translate-y-0 opacity-100 pointer-events-auto{% endif %}"
+      >
+        <div class="max-w-[1360px] mx-auto px-4 sm:px-6 h-[72px] flex items-center justify-between">
+          
+          <!-- Sol: Mobile Menu Butonu & Logo & Canlı Sunucu Durumu -->
+          <div class="flex items-center gap-4">
+            <button
+              class="lg:hidden w-10 h-10 rounded-xl bg-white/5 hover:bg-white/10 text-gray-300 hover:text-white flex items-center justify-center transition-colors border border-white/10"
+              onclick="toggleMobileMenu()"
+              aria-label="Menü"
+            >
+              <i class="fa-solid fa-bars-staggered text-sm"></i>
+            </button>
+
+            <!-- Brand Logo -->
+            <a href="/" class="flex items-center gap-3 group">
+              {% assign default_logo = 'https://avatars.githubusercontent.com/u/3840546?s=280&v=4' %}
+              <img
+                src="{{ settings.logo_light | default: default_logo }}"
+                alt="{{ shop.name }}"
+                class="object-contain transition-transform duration-300 group-hover:scale-105"
+                style="width: {{ section.settings.logo_width | default: settings.logo_width | default: 140 }}px; max-height: 42px;"
+              >
+            </a>
+
+            <!-- Canlı Oyuncu & IP Kopyalama Rozeti -->
+            <div
+              class="hidden sm:inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 text-xs font-mono font-bold cursor-pointer transition-all"
+              onclick="copyIp('{{ settings.server_ip | default: '' }}')"
+              title="IP Adresini Kopyalamak İçin Tıklayın"
+            >
+              <span class="live-pulse"></span>
+              <span id="nav-live-count" class="text-emerald-400">
+                {% if statistics.onlinePlayers %}{{ statistics.onlinePlayers }} Oyuncu{% else %}Çevrimiçi{% endif %}
+              </span>
+              <span class="text-gray-500">|</span>
+              <span class="text-gray-300 group-hover:text-white flex items-center gap-1">
+                <span>{{ settings.server_ip | default: '' }}</span>
+                <i class="fa-regular fa-copy text-[11px] text-gray-400 ml-0.5"></i>
+              </span>
+            </div>
+          </div>
+
+          <!-- Orta: Menü Bağlantıları -->
+          <nav class="hidden lg:flex items-center gap-1 bg-white/[0.02] p-1.5 rounded-2xl border border-white/5">
+            {% if nav_source != blank %}
+              {% for item in nav_source %}
+{% if item.settings %}{% assign link = item.settings %}{% else %}{% assign link = item %}{% endif %}
+                {% assign is_active = false %}
+                {% if link.url == '/' %}
+                  {% if is_home %}
+                    {% assign is_active = true %}
+                  {% endif %}
+                {% elsif request.path contains link.url %}
+                  {% assign is_active = true %}
+                {% endif %}
+                <a
+                  {{ item.crafter_attributes }}
+                  href="{{ link.url }}"
+                  class="px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all {% if is_active %}bg-indigo-600/20 text-indigo-300 border border-indigo-500/30{% else %}text-gray-400 hover:text-white hover:bg-white/5 border border-transparent{% endif %}"
+                  {% if link.new_tab %}target="_blank"{% endif %}
+                >
+                  {{ link.title }}
+                </a>
+              {% endfor %}
+            {% else %}
+              <a href="/" class="px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all {% if is_home %}bg-indigo-600/20 text-indigo-300 border border-indigo-500/30{% else %}text-gray-400 hover:text-white hover:bg-white/5 border border-transparent{% endif %}">
+                Ana Sayfa
+              </a>
+              <a href="/store" class="px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all {% if request.path contains '/store' %}bg-indigo-600/20 text-indigo-300 border border-indigo-500/30{% else %}text-gray-400 hover:text-white hover:bg-white/5 border border-transparent{% endif %}">
+                Mağaza
+              </a>
+              <a href="/forum" class="px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all {% if request.path contains '/forum' %}bg-indigo-600/20 text-indigo-300 border border-indigo-500/30{% else %}text-gray-400 hover:text-white hover:bg-white/5 border border-transparent{% endif %}">
+                Forum
+              </a>
+              <a href="/help" class="px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all {% if request.path contains '/help' or request.path contains '/yardim' %}bg-indigo-600/20 text-indigo-300 border border-indigo-500/30{% else %}text-gray-400 hover:text-white hover:bg-white/5 border border-transparent{% endif %}">
+                Yardım & Destek
+              </a>
+            {% endif %}
+          </nav>
+
+          <!-- Sağ: Sepet & Profil/Giriş -->
+          <div class="flex items-center gap-3">
+            {% render 'legacy-localization' %}
+            <!-- Sepet Butonu -->
+            <a
+              href="/cart"
+              id="nav-cart-btn"
+              class="relative flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-gray-200 hover:text-white transition-all"
+              title="Alışveriş Sepeti"
+            >
+              <i class="fa-solid fa-basket-shopping text-sm text-indigo-400"></i>
+              <span class="text-xs font-bold font-mono hidden sm:inline">Sepet</span>
+              <span class="header-cart-badge hidden px-1.5 py-0.2 bg-gradient-to-r from-rose-500 to-pink-500 text-white text-[10px] font-black rounded-full font-mono shadow-md">
+                0
+              </span>
+            </a>
+
+            {% if customer %}
+              <!-- Giriş Yapmış Kullanıcı Dropdown -->
+              <div class="relative group">
+                <button class="flex items-center gap-2.5 p-1.5 pr-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all cursor-pointer">
+                  <img
+                    src="https://mc-heads.net/avatar/{{ customer.username }}/34"
+                    class="w-8 h-8 rounded-lg border border-indigo-400/40 bg-gray-800"
+                    alt="{{ customer.username }}"
+                  >
+                  <div class="hidden sm:flex flex-col text-left leading-tight">
+                    <span class="text-xs font-bold text-white">{{ customer.username }}</span>
+                    <span class="text-[11px] font-black text-amber-400 font-mono">{{ customer.balance | default: '0' | store_money }}</span>
+                  </div>
+                  <i class="fa-solid fa-chevron-down text-[10px] text-gray-400 ml-0.5 group-hover:rotate-180 transition-transform"></i>
+                </button>
+
+                <!-- Açılır Profil Menüsü -->
+                <div class="absolute right-0 top-full pt-2 w-72 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-[100]">
+                  <div class="realm-card p-4 shadow-2xl bg-[#090d16] border-white/15">
+                    <div class="flex items-center gap-3 pb-3 mb-3 border-b border-white/10">
+                      <img
+                        src="https://mc-heads.net/avatar/{{ customer.username }}/48"
+                        class="w-11 h-11 rounded-xl border border-indigo-500/40 shadow-md"
+                        alt=""
+                      >
+                      <div class="overflow-hidden">
+                        <div class="font-extrabold text-white truncate text-sm">{{ customer.username }}</div>
+                        <div class="text-[11px] text-gray-400 truncate">{{ customer.email }}</div>
+                        <div class="inline-flex items-center gap-1.5 mt-1 px-2 py-0.5 rounded-md bg-amber-500/10 border border-amber-500/20 text-amber-300 text-[11px] font-bold font-mono">
+                          <i class="fa-solid fa-coins text-[10px]"></i> {{ customer.balance | default: '0' }} Kredi
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2 mb-3 font-mono text-xs">
+                      <a href="/wallet" class="flex flex-col items-center justify-center p-2.5 rounded-xl bg-white/[0.03] hover:bg-indigo-600/20 border border-white/5 hover:border-indigo-500/30 text-gray-200 hover:text-white transition-all">
+                        <i class="fa-solid fa-credit-card text-indigo-400 mb-1"></i>
+                        <span>Kredi Satın Al</span>
+                      </a>
+                      <a href="/chest" class="flex flex-col items-center justify-center p-2.5 rounded-xl bg-white/[0.03] hover:bg-amber-600/20 border border-white/5 hover:border-amber-500/30 text-gray-200 hover:text-white transition-all">
+                        <i class="fa-solid fa-box-open text-amber-400 mb-1"></i>
+                        <span>Sandığım</span>
+                      </a>
+                      <a href="/profile" class="flex flex-col items-center justify-center p-2.5 rounded-xl bg-white/[0.03] hover:bg-cyan-600/20 border border-white/5 hover:border-cyan-500/30 text-gray-200 hover:text-white transition-all">
+                        <i class="fa-solid fa-user-shield text-cyan-400 mb-1"></i>
+                        <span>Profilim</span>
+                      </a>
+                      <a href="/profile/settings" class="flex flex-col items-center justify-center p-2.5 rounded-xl bg-white/[0.03] hover:bg-purple-600/20 border border-white/5 hover:border-purple-500/30 text-gray-200 hover:text-white transition-all">
+                        <i class="fa-solid fa-gear text-purple-400 mb-1"></i>
+                        <span>Ayarlar</span>
+                      </a>
+                    </div>
+
+                    {% if customer.role.permissions and customer.role.permissions.size > 0 %}
+                      <a
+                        href="https://app.crafter.net.tr/cms/auth?websiteId={{ customer.websiteId }}&accessToken={{ customer.access_token }}&refreshToken={{ customer.refresh_token }}"
+                        class="w-full flex items-center justify-center gap-2 py-2 px-3 mb-2 rounded-xl bg-purple-500/20 hover:bg-purple-500/30 border border-purple-500/40 text-purple-300 text-xs font-bold transition-all"
+                      >
+                        <i class="fa-solid fa-shield-halved"></i>
+                        Yönetim Paneli
+                      </a>
+                    {% endif %}
+
+                    <button
+                      onclick="logoutAccount()"
+                      class="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-xl hover:bg-rose-500/15 text-rose-400 text-xs font-bold transition-all"
+                    >
+                      <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                      Çıkış Yap
+                    </button>
+                  </div>
+                </div>
+              </div>
+            {% else %}
+              <!-- Giriş / Kayıt Butonları -->
+              <div class="flex items-center gap-2">
+                <a
+                  href="/auth/sign-in"
+                  class="hidden sm:inline-flex items-center px-3.5 py-2 rounded-xl text-xs font-bold text-gray-300 hover:text-white transition-colors font-mono"
+                >
+                  Giriş Yap
+                </a>
+                <a
+                  href="/auth/sign-up"
+                  class="btn-realm-primary text-xs py-2 px-4"
+                >
+                  <span>Kayıt Ol</span>
+                  <i class="fa-solid fa-bolt text-[10px]"></i>
+                </a>
+              </div>
+            {% endif %}
+          </div>
+
+        </div>
+      </header>
+
+      <!-- MOBİL ÇEKMECE MENÜ (DRAWER) -->
+      <div
+        id="mobile-menu-overlay"
+        class="fixed inset-0 z-[60] bg-black/80 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300"
+        onclick="toggleMobileMenu()"
+      ></div>
+
+      <div
+        id="mobile-menu-sidebar"
+        class="fixed inset-y-0 left-0 z-[70] w-[85%] max-w-sm bg-[#080d18] border-r border-white/10 shadow-2xl transform -translate-x-full transition-transform duration-300 ease-out flex flex-col"
+      >
+        <div class="flex items-center justify-between p-5 border-b border-white/10">
+          <img
+            src="{{ settings.logo_light | default: default_logo }}"
+            alt="{{ shop.name }}"
+            class="object-contain"
+            style="max-width: 130px; max-height: 38px;"
+          >
+          <button
+            onclick="toggleMobileMenu()"
+            class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white flex items-center justify-center"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div class="p-4 flex-grow overflow-y-auto space-y-1">
+          {% if nav_source != blank %}
+            {% for item in nav_source %}
+{% if item.settings %}{% assign link = item.settings %}{% else %}{% assign link = item %}{% endif %}
+              <a {{ item.crafter_attributes }} href="{{ link.url }}" class="flex items-center justify-between p-3 rounded-xl font-bold text-gray-300 hover:text-white hover:bg-white/5 transition-all text-sm">
+                <span>{{ link.title }}</span>
+                <i class="fa-solid fa-chevron-right text-xs text-gray-600"></i>
+              </a>
+            {% endfor %}
+          {% else %}
+            <a href="/" class="flex items-center justify-between p-3 rounded-xl font-bold text-gray-300 hover:text-white hover:bg-white/5 transition-all text-sm">
+              <span>Ana Sayfa</span>
+              <i class="fa-solid fa-chevron-right text-xs text-gray-600"></i>
+            </a>
+            <a href="/store" class="flex items-center justify-between p-3 rounded-xl font-bold text-gray-300 hover:text-white hover:bg-white/5 transition-all text-sm">
+              <span>Mağaza</span>
+              <i class="fa-solid fa-chevron-right text-xs text-gray-600"></i>
+            </a>
+            <a href="/forum" class="flex items-center justify-between p-3 rounded-xl font-bold text-gray-300 hover:text-white hover:bg-white/5 transition-all text-sm">
+              <span>Forum</span>
+              <i class="fa-solid fa-chevron-right text-xs text-gray-600"></i>
+            </a>
+            <a href="/help" class="flex items-center justify-between p-3 rounded-xl font-bold text-gray-300 hover:text-white hover:bg-white/5 transition-all text-sm">
+              <span>Yardım & Destek</span>
+              <i class="fa-solid fa-chevron-right text-xs text-gray-600"></i>
+            </a>
+          {% endif %}
+        </div>
+
+        <div class="p-5 border-t border-white/10">
+          {% if customer %}
+            <a href="/profile" class="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10 mb-3">
+              <img src="https://mc-heads.net/avatar/{{ customer.username }}/44" class="w-10 h-10 rounded-xl" alt="">
+              <div class="flex-grow">
+                <div class="font-extrabold text-white text-sm">{{ customer.username }}</div>
+                <div class="text-xs text-amber-400 font-mono font-bold">{{ customer.balance | default: '0' | store_money }} Bakiye</div>
+              </div>
+            </a>
+            <button onclick="logoutAccount()" class="w-full py-2.5 rounded-xl bg-rose-500/10 text-rose-400 text-xs font-bold border border-rose-500/20">
+              Çıkış Yap
+            </button>
+          {% else %}
+            <div class="grid grid-cols-2 gap-2">
+              <a href="/auth/sign-in" class="py-2.5 rounded-xl bg-white/5 text-white text-center text-xs font-bold border border-white/10">
+                Giriş Yap
+              </a>
+              <a href="/auth/sign-up" class="btn-realm-primary py-2.5 text-xs text-center">
+                Kayıt Ol
+              </a>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+
+    {% endunless %}
+
+{% schema %}
+{
+  "name": "Gezinme çubuğu",
+  "enabled_on": {
+    "groups": [
+      "header"
+    ]
+  },
+  "limit": 1,
+  "settings": [
+    {
+      "type": "number",
+      "id": "logo_width",
+      "label": "Logo genişliği (px)",
+      "info": "Boş bırakılırsa genel tema ayarı kullanılır."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "link",
+      "name": "Menü bağlantısı",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Başlık"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Bağlantı"
+        },
+        {
+          "type": "checkbox",
+          "id": "new_tab",
+          "label": "Yeni sekmede aç"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "Gezinme çubuğu"
+    }
+  ]
+}
+{% endschema %}

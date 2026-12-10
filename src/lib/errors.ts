@@ -1,4 +1,5 @@
 import { Errors } from '@oclif/core';
+import { loginCommandFor } from '../auth/pkce';
 import { m } from './i18n';
 
 /**
@@ -56,9 +57,11 @@ export function describeApiError(status: number, type: string, serverMessage?: s
             return m(`Giriş isteği geçersiz (${code ?? 'bilinmiyor'}).`, `Invalid login request (${code ?? 'unknown'}).`);
         case 'cli_token_scope_missing': {
             const required = Array.isArray(details?.required) ? details!.required.join(' ') : '';
+            // The command keeps the default scopes so the new login does not lose what the old one had
+            const login = loginCommandFor(Array.isArray(details?.required) ? details!.required : []);
             return m(
-                `Token'ın bu işlem için yetkisi yok (gereken kapsam: ${required}). "crafter login --scope ${required}" ile yeniden giriş yapın ya da yeni bir geliştirici token'ı oluşturun.`,
-                `Your token is missing a scope for this action (required: ${required}). Log in again with "crafter login --scope ${required}" or create a new developer token.`,
+                `Token'ın bu işlem için yetkisi yok (gereken kapsam: ${required}). "${login}" ile yeniden giriş yapın ya da yeni bir geliştirici token'ı oluşturun.`,
+                `Your token is missing a scope for this action (required: ${required}). Log in again with "${login}" or create a new developer token.`,
             );
         }
         case 'cli_token_store_not_allowed':

@@ -8,6 +8,9 @@
         },
         "show_game": {
           "label": "Visa spel"
+        },
+        "show_live_status": {
+          "label": "Visa livestatus"
         }
       }
     },
@@ -71,6 +74,67 @@
       "settings": {
         "show_uuid": {
           "label": "Visa UUID med kopieringsknapp"
+        }
+      }
+    },
+    "server-status": {
+      "name": "Serverstatus",
+      "settings": {
+        "heading": {
+          "label": "Rubrik"
+        },
+        "server": {
+          "label": "Server",
+          "info": "Lämna tomt för att visa alla servrar, eller lägg till serverblock för att välja flera."
+        },
+        "layout": {
+          "label": "Layout",
+          "options": {
+            "card": "Kort",
+            "list": "Lista",
+            "banner": "Kompakt banner"
+          }
+        },
+        "show_players": {
+          "label": "Visa spelare online"
+        },
+        "show_max_players": {
+          "label": "Visa maximalt antal spelare"
+        },
+        "show_map": {
+          "label": "Visa karta"
+        },
+        "show_version": {
+          "label": "Visa version"
+        },
+        "show_join": {
+          "label": "Visa knappen Gå med"
+        },
+        "show_copy": {
+          "label": "Visa knappen Kopiera adress"
+        },
+        "accent": {
+          "label": "Accentfärg",
+          "options": {
+            "primary": "Primär",
+            "accent": "Accent",
+            "success": "Lyckad"
+          }
+        }
+      },
+      "blocks": {
+        "server": {
+          "name": "Server",
+          "settings": {
+            "server": {
+              "label": "Server"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Serverstatus"
         }
       }
     }

@@ -47,7 +47,7 @@ export interface CheckResult {
 }
 
 /** Filters registered by the storefront (engine.ts); `t` and `locale_url` come from the locale engine (#427) */
-const ENGINE_FILTERS = ['asset_url', 'lexical_html', 'lexical_text', 't', 'locale_url', 'money', 'money_with_currency', 'money_without_currency', 'store_money'];
+const ENGINE_FILTERS = ['asset_url', 'lexical_html', 'markdown', 'lexical_text', 't', 'locale_url', 'money', 'money_with_currency', 'money_without_currency', 'store_money'];
 
 type Locale = Record<string, unknown>;
 
@@ -442,7 +442,10 @@ export async function runThemeCheck(projectDir: string): Promise<CheckResult> {
                 return;
             }
             if (block.type === '@app') {
-                add('warning', 'app_blocks_unsupported', file, m(`${at}: "@app" blokları motorda henüz yok (#410); normal blok gibi işlenir.`, `${at}: "@app" blocks are not supported by the engine yet (#410); handled as a regular block.`));
+                // Theme app blocks (#410): the section accepts blocks from installed apps; the placeholder has no name or settings
+                if (blockTypes.has('@app')) add('error', 'schema_block_duplicate', file, m(`${at}: "@app" tekrar ediyor.`, `${at}: duplicate "@app".`));
+                blockTypes.add('@app');
+                return;
             } else if (!INSTANCE_ID_PATTERN.test(block.type)) {
                 add('error', 'schema_block_invalid', file, m(`${at}: geçersiz blok tipi "${block.type}".`, `${at}: invalid block type "${block.type}".`));
             }

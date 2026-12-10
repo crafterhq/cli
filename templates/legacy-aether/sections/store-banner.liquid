@@ -1,0 +1,86 @@
+{% if template == 'store/category' %}
+<div class="ax-panel ax-banner ax-banner--store">
+  {% if category.image != blank %}
+    <div class="ax-banner__thumb">
+      <img src="{{ category.image }}" alt="{{ category.name }}">
+    </div>
+  {% endif %}
+  <div class="ax-banner__body">
+    <div class="ax-kicker">Kategori</div>
+    <h1 class="ax-title ax-banner__title">{{ category.name | default: 'Ürünler' }}</h1>
+    {% if category.description != blank %}
+      <p class="ax-banner__text">{{ category.description }}</p>
+    {% endif %}
+  </div>
+</div>
+{% elsif template == 'store/server' %}
+<div class="ax-panel ax-banner ax-banner--store">
+  {% if server.image != blank %}
+    <div class="ax-banner__thumb">
+      <img src="{{ server.image }}" alt="{{ server.name }}">
+    </div>
+  {% endif %}
+  <div class="ax-banner__body">
+    <div class="ax-kicker">Sunucu</div>
+    <h1 class="ax-title ax-banner__title">{{ server.name | default: 'Sunucuya Hoş Geldin' }}</h1>
+    <p class="ax-banner__text">
+      {% if server.description != blank %}
+        {{ server.description }}
+      {% else %}
+        Aşağıdaki kategorilerden birini seçerek bu sunucuda kullanabileceğin özel eşyaları, yetkileri ve üyelikleri inceleyebilirsin.
+      {% endif %}
+    </p>
+  </div>
+</div>
+{% else %}
+<div class="ax-panel ax-store-hero">
+  {% assign ax_banner_img = section.settings.banner_image | default: settings.store.banner_image %}
+  {% if ax_banner_img %}
+    <img class="ax-store-hero__bg" src="{{ ax_banner_img }}" alt="" aria-hidden="true">
+    <div class="ax-store-hero__shade"></div>
+  {% endif %}
+  <div class="ax-store-hero__copy">
+    <div class="ax-kicker">{{ section.settings.kicker | default: 'Cephanelik' }}</div>
+    <h1 class="ax-title ax-store-hero__title">
+      {{ section.settings.title | default: settings.store.banner_title | default: 'Mağaza' }}
+    </h1>
+    <p class="ax-store-hero__text">
+      {{ section.settings.description | default: settings.store.banner_description | default: 'Rank, kozmetik ve ekstra ürünler. İstediğini seç, sandığa düşer.' }}
+    </p>
+  </div>
+</div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Mağaza başlığı",
+  "class": "ax-shell ax-seg",
+  "settings": [
+      {
+          "type": "paragraph",
+          "content": "Boş alanlar genel 'Mağaza Ayarları' değerlerini kullanır (yalnızca mağaza ana sayfasında)."
+      },
+      {
+          "type": "text",
+          "id": "kicker",
+          "label": "Üst etiket"
+      },
+      {
+          "type": "text",
+          "id": "title",
+          "label": "Başlık"
+      },
+      {
+          "type": "textarea",
+          "id": "description",
+          "label": "Açıklama"
+      },
+      {
+          "type": "image_picker",
+          "id": "banner_image",
+          "label": "Arka plan görseli"
+      }
+  ],
+  "presets": [{ "name": "Mağaza başlığı" }]
+}
+{% endschema %}

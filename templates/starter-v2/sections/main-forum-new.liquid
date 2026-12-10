@@ -1,0 +1,55 @@
+{%- comment -%}
+  /forum/new?category=<id>: start a topic (needs the `forum` plan feature; the storefront sends the visitor back to /forum
+  when it is off). Data: `forumCategories` (categories with optional `subCategories`), `customer`.
+  Sent by assets/theme.js (data-content-form="forum-topic") to POST /api/storefront/v1/forum/category/<id>/topic as
+  { title, content: <Lexical JSON> }. A store with moderation turns the new topic `moderationStatus` into "pending": the
+  buyer then sees a note instead of the topic page.
+{%- endcomment -%}
+{%- liquid
+  assign forum_categories = forumCategories.categories | default: forumCategories
+  assign selected = request.searchParams.category
+-%}
+<div class="section">
+  <div class="container container--narrow">
+    <ol class="breadcrumbs"><li><a href="{{ '/forum' | locale_url }}">{{ 'forum.title' | t }}</a></li><li aria-current="page">{{ 'forum.new_title' | t }}</li></ol>
+    <h1>{{ 'forum.new_title' | t }}</h1>
+    {%- if customer == blank -%}
+      <p class="empty"><a href="/auth?return={{ request.path | url_encode }}">{{ 'forum.login_to_post' | t }}</a></p>
+    {%- elsif forum_categories.size == 0 -%}
+      <p class="empty">{{ 'forum.empty' | t }}</p>
+    {%- else -%}
+      <form class="form" data-content-form="forum-topic" action="/api/storefront/v1/forum/category" data-redirect="{{ '/forum' | locale_url }}" data-pending="{{ 'forum.pending_notice' | t }}" novalidate>
+        <div class="field">
+          <label for="ForumCategory">{{ 'forum.category' | t }}</label>
+          <select class="select" id="ForumCategory" name="categoryId" required>
+            {%- for forum_category in forum_categories -%}
+              <option value="{{ forum_category.id }}"{% if forum_category.id == selected %} selected{% endif %}>{{ forum_category.name }}</option>
+              {%- for sub in forum_category.subCategories -%}
+                <option value="{{ sub.id }}"{% if sub.id == selected %} selected{% endif %}>{{ forum_category.name }} / {{ sub.name }}</option>
+              {%- endfor -%}
+            {%- endfor -%}
+          </select>
+        </div>
+        <div class="field">
+          <label for="ForumTitle">{{ 'forum.topic_title' | t }}</label>
+          <input class="input" id="ForumTitle" name="title" minlength="3" maxlength="200" required>
+        </div>
+        <div class="field">
+          <label for="ForumMessage">{{ 'forum.message' | t }}</label>
+          <textarea class="input" id="ForumMessage" name="message" rows="8" maxlength="10000" required></textarea>
+        </div>
+        <p class="form__message form__message--error" data-form-error role="alert" hidden></p>
+        <p class="form__message form__message--success" data-form-success role="status" hidden></p>
+        <button class="button button--primary" type="submit">{{ 'forum.post_topic' | t }}</button>
+      </form>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main-forum-new.name",
+  "limit": 1,
+  "settings": []
+}
+{% endschema %}

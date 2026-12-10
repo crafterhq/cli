@@ -1,0 +1,60 @@
+/*
+ * Live server status section (sections/server-status.liquid). Colors, radius and spacing come from the CSS
+ * variables of snippets/design-tokens.liquid; the accent is one of the design tokens (--ss-accent).
+ */
+.server-status__list { display: grid; gap: 1rem; grid-template-columns: repeat(var(--ss-columns, 3), minmax(0, 1fr)); }
+.server-status__list--2 { --ss-columns: 2; }
+.server-status__list--3 { --ss-columns: 3; }
+.server-status__list--4 { --ss-columns: 4; }
+@media (max-width: 960px) { .server-status__list { --ss-columns: 2; } }
+@media (max-width: 600px) { .server-status__list { --ss-columns: 1; } }
+
+.server-status__item {
+  display: flex; flex-direction: column; gap: 0.9rem;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--color-border); border-radius: var(--radius-card, var(--radius-button));
+  background: var(--color-surface);
+  border-top: 3px solid var(--ss-accent);
+}
+.server-status__head { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; }
+.server-status__name { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.server-status__name a { color: inherit; text-decoration: none; }
+.server-status__name a:hover, .server-status__name a:focus-visible { text-decoration: underline; }
+.server-status__state { display: inline-flex; align-items: center; gap: 0.45rem; margin: 0; font-size: 0.85rem; font-weight: 600; white-space: nowrap; }
+.server-status__dot { flex: none; }
+
+.server-status__facts { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 0; }
+.server-status__facts > div { display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; }
+.server-status__facts > div[hidden] { display: none; }
+.server-status__facts dt { font-size: 0.75rem; color: var(--color-muted); }
+.server-status__facts dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.server-status__hint { margin: 0; font-size: 0.85rem; }
+.server-status__actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: auto; }
+
+/* States. Online keeps the design token for success; offline and stale are quieter, never red alarms. */
+[data-state="online"] .server-status__dot { background: var(--color-success); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-success) 20%, transparent); }
+[data-state="stale"] .server-status__dot { background: var(--color-muted); }
+.server-status__item[data-state="offline"] { border-top-color: var(--color-border); }
+.server-status__item[data-state="offline"] .server-status__name,
+.server-status__item[data-state="offline"] .server-status__facts { opacity: 0.7; }
+[data-state="unknown"] .server-status__dot { background: var(--color-muted); animation: server-status-pulse 1.4s ease-in-out infinite; }
+.server-status__item[data-state="unknown"] .server-status__facts > div { opacity: 0.5; }
+@keyframes server-status-pulse { 50% { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) { [data-state="unknown"] .server-status__dot { animation: none; } }
+
+/* List layout: one row per server */
+.server-status--list .server-status__list { grid-template-columns: 1fr; gap: 0.6rem; }
+.server-status--list .server-status__item { flex-direction: row; align-items: center; flex-wrap: wrap; gap: 0.75rem 1.5rem; padding: 0.8rem 1.1rem; border-top-width: 1px; border-left: 3px solid var(--ss-accent); }
+.server-status--list .server-status__head { flex: 1 1 14rem; }
+.server-status--list .server-status__actions { margin-top: 0; margin-left: auto; }
+.server-status--list .server-status__item[data-state="offline"] { border-left-color: var(--color-border); }
+
+/* Compact banner: one slim row, no heading block */
+.server-status--banner .server-status__list { grid-template-columns: 1fr; gap: 0.5rem; }
+.server-status--banner .server-status__item { flex-direction: row; align-items: center; flex-wrap: wrap; gap: 0.4rem 1.25rem; padding: 0.55rem 1rem; border-top-width: 1px; border-radius: 999px; background: color-mix(in srgb, var(--ss-accent) 8%, var(--color-surface)); }
+.server-status--banner .server-status__head { gap: 0.9rem; justify-content: flex-start; }
+.server-status--banner .server-status__name { font-size: 1rem; }
+.server-status--banner .server-status__facts { gap: 0.25rem 1rem; }
+.server-status--banner .server-status__facts > div { flex-direction: row; align-items: baseline; gap: 0.35rem; }
+.server-status--banner .server-status__hint { display: none; }
+.server-status--banner .server-status__actions { margin-top: 0; margin-left: auto; }

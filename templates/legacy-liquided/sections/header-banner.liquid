@@ -1,0 +1,94 @@
+{%- comment -%}
+  Hero banner under the navbar: server IP + online players, logo, Discord invite. Every setting falls back to the global theme setting.
+{%- endcomment -%}
+{% unless template == 'auth' or template contains 'auth/' or template == 'errors/maintenance' %}
+      <!-- BANNER SECTION (Hero Image) -->
+      <div
+        class="relative h-[300px] md:h-[380px] bg-cover bg-center flex items-center justify-center pt-[70px]"
+        style="background-image: url('{% if section.settings.banner_image != blank %}{{ section.settings.banner_image }}{% elsif settings.header.banner %}{{ settings.header.banner }}{% else %}https://images.unsplash.com/photo-1627856013091-fed6e4e30025?q=80&w=2070&auto=format&fit=crop{% endif %}');"
+      >
+        <!-- Overlay -->
+        <div class="absolute inset-0 bg-black/40 backdrop-blur-[2px]"></div>
+
+        <div class="container max-w-[1400px] mx-auto px-4 relative z-10 w-full flex items-center justify-between">
+          <!-- Left: Server IP & Players -->
+          {% assign banner_server_ip = section.settings.server_ip | default: settings.server_ip %}
+          {% assign banner_discord_url = section.settings.discord_url | default: settings.discord_url %}
+          {% if banner_server_ip != blank %}
+          <div class="hidden md:flex flex-col items-start">
+            <button
+              onclick="copyIp('{{ section.settings.server_ip | default: settings.server_ip | default: '' }}')"
+              class="flex items-center gap-4 hover:-translate-y-1 transition-all group"
+            >
+              <div class="w-16 h-16 bg-primary rounded-2xl shadow-[0_0_20px_rgba(0,0,0,0.3)] shadow-primary/40 flex items-center justify-center text-white border border-white/20 transition-transform group-hover:scale-105">
+                <i class="fa-solid fa-play text-2xl"></i>
+              </div>
+              <div class="text-left drop-shadow-md">
+                <div
+                  id="server-player-count"
+                  class="text-xs font-black text-gray-300 uppercase tracking-[0.2em] group-hover:text-white transition-colors"
+                >
+                  {% if statistics.onlinePlayers %}{{ statistics.onlinePlayers }}{% else %}YÜKLENİYOR...{% endif %}
+                  Çevrimiçi
+                </div>
+                <div class="text-[17px] font-black text-white tracking-widest mt-1 group-hover:text-primary transition-colors">
+                  {{ section.settings.server_ip | default: settings.server_ip | default: '' }}
+                </div>
+              </div>
+            </button>
+          </div>
+          {% else %}<div class="hidden md:block"></div>{% endif %}
+
+          <!-- Center: Logo -->
+          <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 mt-4 {% if settings.hero_logo_shake %}animate-shake-logo{% endif %}">
+            {% assign default_logo = 'https://avatars.githubusercontent.com/u/3840546?s=280&v=4' %}
+            <img
+              src="{{ settings.logo_light | default: default_logo }}"
+              alt="{{ shop.name }}"
+              class="object-contain drop-shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
+              style="width: {{ settings.hero_logo_width | default: 224 }}px; max-width: 90vw; height: auto;"
+            >
+          </div>
+
+          <!-- Right: Discord -->
+          {% if banner_discord_url != blank and banner_discord_url != '#' %}
+          <div class="hidden md:flex flex-col items-end">
+            <a
+              href="{{ section.settings.discord_url | default: settings.discord_url | default: '#' }}"
+              target="_blank"
+              class="discord-invite-link flex items-center gap-4 hover:-translate-y-1 transition-all group"
+            >
+              <div class="text-right drop-shadow-md">
+                <div
+                  class="discord-live-count text-xs font-black text-gray-300 uppercase tracking-[0.2em] group-hover:text-white transition-colors"
+                  data-format="{count} ÜYE AKTİF"
+                >
+                  BAĞLANILIYOR...
+                </div>
+                <div class="text-[17px] font-black text-white tracking-widest mt-1 group-hover:text-[#5865F2] transition-colors">
+                  DISCORD'A KATIL
+                </div>
+              </div>
+              <div class="w-16 h-16 bg-[#5865F2] rounded-2xl shadow-[0_0_20px_rgba(0,0,0,0.3)] shadow-[#5865F2]/40 flex items-center justify-center text-white border border-white/20 transition-transform group-hover:scale-105">
+                <i class="fa-brands fa-discord text-4xl"></i>
+              </div>
+            </a>
+          </div>
+          {% else %}<div class="hidden md:block"></div>{% endif %}
+        </div>
+      </div>
+    {% endunless %}
+
+{% schema %}
+{
+  "name": "Header banner",
+  "class": "ldq-contents",
+  "settings": [
+    { "type": "paragraph", "content": "Empty fields use the global theme settings (header banner image, server IP, Discord link, logo)." },
+    { "type": "image_picker", "id": "banner_image", "label": "Banner image" },
+    { "type": "text", "id": "server_ip", "label": "Server IP" },
+    { "type": "text", "id": "discord_url", "label": "Discord invite link" }
+  ],
+  "presets": [{ "name": "Header banner" }]
+}
+{% endschema %}

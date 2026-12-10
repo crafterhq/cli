@@ -8,6 +8,9 @@
         },
         "show_game": {
           "label": "Spel tonen"
+        },
+        "show_live_status": {
+          "label": "Live status tonen"
         }
       }
     },
@@ -71,6 +74,67 @@
       "settings": {
         "show_uuid": {
           "label": "UUID met kopieerknop tonen"
+        }
+      }
+    },
+    "server-status": {
+      "name": "Serverstatus",
+      "settings": {
+        "heading": {
+          "label": "Kop"
+        },
+        "server": {
+          "label": "Server",
+          "info": "Laat leeg om alle servers te tonen, of voeg serverblokken toe om er meerdere te kiezen."
+        },
+        "layout": {
+          "label": "Opmaak",
+          "options": {
+            "card": "Kaarten",
+            "list": "Lijst",
+            "banner": "Compacte banner"
+          }
+        },
+        "show_players": {
+          "label": "Spelers online tonen"
+        },
+        "show_max_players": {
+          "label": "Maximaal aantal spelers tonen"
+        },
+        "show_map": {
+          "label": "Kaart tonen"
+        },
+        "show_version": {
+          "label": "Versie tonen"
+        },
+        "show_join": {
+          "label": "Knop Deelnemen tonen"
+        },
+        "show_copy": {
+          "label": "Knop Adres kopiëren tonen"
+        },
+        "accent": {
+          "label": "Accentkleur",
+          "options": {
+            "primary": "Primair",
+            "accent": "Accent",
+            "success": "Succes"
+          }
+        }
+      },
+      "blocks": {
+        "server": {
+          "name": "Server",
+          "settings": {
+            "server": {
+              "label": "Server"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Serverstatus"
         }
       }
     }

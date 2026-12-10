@@ -1,0 +1,20 @@
+{
+  "sections": {
+    "slider": {
+      "type": "home-slider"
+    },
+    "news": {
+      "type": "home-news",
+      "blocks": {
+        "recent_purchases": { "type": "recent_purchases" },
+        "top_supporters": { "type": "top_supporters" },
+        "discord": { "type": "discord" }
+      },
+      "block_order": ["recent_purchases", "top_supporters", "discord"]
+    },
+    "featured": {
+      "type": "home-featured"
+    }
+  },
+  "order": ["slider", "news", "featured"]
+}

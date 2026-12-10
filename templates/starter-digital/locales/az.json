@@ -1,0 +1,92 @@
+{
+  "digital": {
+    "pricing": {
+      "details": "Təfərrüatlara bax"
+    },
+    "licenses": {
+      "title": "Lisenziyalar və yükləmələr",
+      "empty": "Hələ heç bir lisenziyan yoxdur.",
+      "key": "Lisenziya açarı",
+      "status": {
+        "active": "Aktiv",
+        "revoked": "Ləğv edilib",
+        "expired": "Müddəti bitib"
+      },
+      "revoked_reason": "Səbəb",
+      "activations": "Aktivləşdirmələr",
+      "unlimited": "Limitsiz",
+      "expires": "Bitmə tarixi",
+      "purchased": "Alınma tarixi",
+      "downloads": "Yükləmələr",
+      "download": "Yüklə",
+      "latest": "Ən son",
+      "version": "Versiya",
+      "file": "Fayl",
+      "size": "Ölçü",
+      "download_error": "Yükləməni başlatmaq mümkün olmadı. Yenidən cəhd et.",
+      "need_help": "Köməyə ehtiyacın var?",
+      "contact_support": "Dəstəklə əlaqə saxla"
+    },
+    "changelog": {
+      "all": "Bütün buraxılışlar",
+      "empty": "Hələ buraxılış yoxdur.",
+      "version": "Versiya {{ version }}"
+    },
+    "units": {
+      "b": "B",
+      "kb": "KB",
+      "mb": "MB",
+      "gb": "GB"
+    }
+  },
+  "content": {
+    "digital": {
+      "hero_heading": "Aldığın gündən işləyən proqram təminatı",
+      "hero_subheading": "Hər plan üçün ani lisenziya açarları, yükləmələr və pulsuz yeniləmələr.",
+      "see_pricing": "Qiymətlərə bax",
+      "read_docs": "Sənədləri oxu",
+      "features_heading": "Müştərilər niyə bizi seçir",
+      "feature_instant": "Ani çatdırılma",
+      "feature_instant_text": "Lisenziya açarın və yükləmə linkin ödənişdən dərhal sonra görünür.",
+      "feature_updates": "Pulsuz yeniləmələr",
+      "feature_updates_text": "Lisenziyan aktiv olduğu müddətdə hər yeni versiya hesabında olur.",
+      "pricing_heading": "Qiymətlər",
+      "pricing_text": "Sənə uyğun planı seç. Qiymətlər valyutanda göstərilir.",
+      "pricing_note": "Vergilər ödəniş zamanı hesablanır.",
+      "per_year": "/ il",
+      "most_popular": "Ən məşhur",
+      "plan_starter_features": "1 cihaz\nBütün əsas funksiyalar\nE-poçt dəstəyi",
+      "plan_pro_features": "3 cihaz\nBütün funksiyalar\nPrioritet dəstək",
+      "plan_team_features": "10 cihaz\nKomanda idarəetməsi\nXüsusi dəstək",
+      "changelog_heading": "Yeniliklər",
+      "release_110": "<p>Daha sürətli işə düşmə və yeni tünd tema.</p>",
+      "release_100": "<p>İlk ictimai buraxılış.</p>",
+      "resources_heading": "Resurslar",
+      "docs": "Sənədlər",
+      "docs_text": "Məhsulun quraşdırılması və istifadəsi üzrə bələdçilər.",
+      "my_licenses": "Lisenziyalarım",
+      "my_licenses_text": "Alışların üçün lisenziya açarları və yükləmələr.",
+      "support": "Dəstək",
+      "support_text": "Lisenziyanla bağlı sualın var? Kömək etməyə hazırıq.",
+      "faq_delivery_question": "Məhsulumu necə alıram?",
+      "faq_delivery_answer": "<p>Ödənişdən dərhal sonra lisenziya açarın və yükləmə Lisenziyalar səhifəsində və e-poçtunda görünür.</p>",
+      "faq_devices_question": "Neçə cihazda istifadə edə bilərəm?",
+      "faq_devices_answer": "<p>Hər planda aktivləşdirmə sayı göstərilir. Lisenziyalar səhifəsində neçəsini istifadə etdiyini görə bilərsən.</p>",
+      "faq_updates_question": "Yeniləmələr daxildirmi?",
+      "faq_updates_answer": "<p>Bəli. Lisenziyan aktiv olduğu müddətdə yeni versiyalar pulsuzdur.</p>",
+      "products": "Məhsullar",
+      "pricing": "Qiymətlər",
+      "changelog": "Dəyişikliklər jurnalı",
+      "announcement": "Versiya 1.1 çıxdı: yeniliklərə bax",
+      "footer_text": "<p>Ani çatdırılmalı rəqəmsal məhsullar.</p>",
+      "licenses_text": "Aldığın hər şey üçün lisenziya açarları və yükləmələr.",
+      "view_licenses": "Lisenziyalarıma bax",
+      "product_delivery_text": "<p>Lisenziya açarın və yükləmə linkin ödənişdən dərhal sonra çatdırılır.</p>",
+      "whats_included": "Nələr daxildir",
+      "included_key": "Lisenziya açarı",
+      "included_key_text": "Məhsulu aktivləşdirmək üçün şəxsi açar.",
+      "included_download": "Yükləmə",
+      "included_download_text": "Ən son versiya, əvvəlkilər isə hesabında."
+    }
+  }
+}

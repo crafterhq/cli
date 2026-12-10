@@ -1,0 +1,1070 @@
+﻿<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ 'legacy-pages.css' | asset_url }}">
+    <style>#crafter-section-header,#crafter-section-footer{display:contents}</style>
+    <script>
+/* Legacy cart bridge (#863): the 1.x theme scripts read and write the cart as an array. This keeps that shape but stores it through the
+ * Crafter SDK (Crafter.cart), so the theme never touches the cart storage itself. read() is synchronous (a mirror hydrated from
+ * Crafter.cart.get() before DOMContentLoaded); write()/clear() update the mirror at once and send the changes to the SDK in order. */
+(function () {
+  var mirror = [], coupon = null, hydrated = false, waiting = [], chain = Promise.resolve();
+  function sdk() { var c = window.Crafter; return c && c.cart && c.cart.get ? c : null; }
+  function copy(items) { return (items || []).map(function (i) { var o = {}; for (var k in i) o[k] = i[k]; return o; }); }
+  function refresh() {
+    var c = sdk(); if (!c) return;
+    c.cart.get().then(function (st) {
+      mirror = copy(st.items); coupon = st.coupon || null; var first = !hydrated; hydrated = true;
+      if (first) { var f = waiting.splice(0); f.forEach(function (fn) { try { fn(); } catch (e) { console.error(e); } }); }
+      document.dispatchEvent(new CustomEvent('legacycart:changed'));
+    });
+  }
+  function id(l) { return String(l.id != null ? l.id : l._id); }
+  function send(fn) { chain = chain.then(function () { var c = sdk(); return c ? fn(c.cart) : null; }).catch(function (e) { console.error(e); }); }
+  window.LegacyCart = {
+    read: function () { return copy(mirror); },
+    onReady: function (fn) { if (hydrated) fn(); else waiting.push(fn); },
+    write: function (next) {
+      next = (next || []).map(function (l) { var o = {}; for (var k in l) o[k] = l[k]; o.id = id(l); o.quantity = Math.max(1, parseInt(l.quantity, 10) || 1); return o; });
+      var cur = {}; mirror.forEach(function (l) { cur[id(l)] = l; }); var keep = {};
+      next.forEach(function (l) {
+        keep[l.id] = true; var old = cur[l.id];
+        if (!old) send(function (cart) { return cart.add(l, l.quantity); });
+        else if (old.quantity !== l.quantity) send(function (cart) { return cart.update(l.id, l.quantity); });
+      });
+      Object.keys(cur).forEach(function (k) { if (!keep[k]) send(function (cart) { return cart.remove(k); }); });
+      mirror = next;
+      chain = chain.then(refresh);
+    },
+    getCoupon: function () { return coupon; },
+    setCoupon: function (code) { coupon = code || null; send(function (cart) { return cart.setCoupon(code || null); }); },
+    clear: function () { mirror = []; send(function (cart) { return cart.clear(); }); }
+  };
+  document.addEventListener('legacycart:changed', function () { if (window.updateGlobalCartBadge) window.updateGlobalCartBadge(); if (window.renderSidebarCartWidgets) window.renderSidebarCartWidgets(); });
+  document.addEventListener('crafter:ready', refresh);
+  document.addEventListener('crafter:cart:updated', refresh);
+  if (sdk()) refresh();
+})();
+    </script>
+    <title>{{ page_title | default: shop.name }}</title>
+    <meta name="description" content="{{ page_description | default: shop.name | append: ' - Minecraft Mağazası' }}">
+    {{ content_for_header }}
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      :root {
+        --color-primary: {{ settings.colors.primary | default: '#f0c43a' }};
+        --color-accent: {{ settings.colors.accent | default: '#ff3b3b' }};
+        --color-bg: {{ settings.colors.background | default: '#0b0e14' }};
+        --color-surface: {{ settings.colors.surface | default: '#141925' }};
+        --color-border: {{ settings.colors.border | default: '#243044' }};
+        --color-text-primary: {{ settings.colors.text_primary | default: '#f4f1ea' }};
+        --color-text-secondary: {{ settings.colors.text_secondary | default: '#9aa6bc' }};
+      }
+    </style>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: 'var(--color-primary)',
+              accent: 'var(--color-accent)',
+              base: 'var(--color-bg)',
+              white: 'var(--color-surface)',
+              gray: {
+                50: 'color-mix(in srgb, var(--color-surface) 90%, var(--color-text-primary) 10%)',
+                100: 'var(--color-border)',
+                200: 'color-mix(in srgb, var(--color-border) 80%, var(--color-text-primary) 20%)',
+                300: 'color-mix(in srgb, var(--color-border) 55%, var(--color-text-secondary) 45%)',
+                400: 'color-mix(in srgb, var(--color-text-secondary) 85%, var(--color-surface) 15%)',
+                500: 'var(--color-text-secondary)',
+                600: 'color-mix(in srgb, var(--color-text-secondary) 70%, var(--color-text-primary) 30%)',
+                700: 'color-mix(in srgb, var(--color-text-primary) 75%, var(--color-text-secondary) 25%)',
+                800: 'color-mix(in srgb, var(--color-text-primary) 90%, var(--color-text-secondary) 10%)',
+                900: 'var(--color-text-primary)',
+              },
+            },
+            fontFamily: {
+              sans: ['Manrope', 'sans-serif'],
+              display: ['Teko', 'sans-serif'],
+            },
+          },
+        },
+      };
+    </script>
+
+    <link rel="stylesheet" href="{{ 'assets/style.css' | asset_url }}">
+    {% comment %} Theme CSS: assets/style.css — küçük kritik animasyonlar burada (CDN gecikmesine karşı) {% endcomment %}
+    <style id="aether-critical-css">
+      :root {
+        --bg-base: var(--color-bg);
+        --bg-card: var(--color-surface);
+        --line: var(--color-border);
+        --ink: var(--color-text-primary);
+        --muted: var(--color-text-secondary);
+        --brand: var(--color-primary);
+        --brand-2: var(--color-accent);
+        --mc-gold: var(--color-primary);
+        --mc-gold-hi: color-mix(in srgb, var(--color-primary) 65%, #fff);
+        --mc-gold-lo: color-mix(in srgb, var(--color-primary) 68%, #000);
+        --glow: color-mix(in srgb, var(--color-primary) 42%, transparent);
+        --glass: color-mix(in srgb, var(--color-bg) 82%, transparent);
+      }
+      body {
+        background-color: var(--color-bg);
+        color: var(--color-text-primary);
+      }
+      body::before {
+        background:
+          radial-gradient(ellipse 80% 45% at 50% -8%, color-mix(in srgb, var(--color-primary) 18%, transparent), transparent 55%),
+          radial-gradient(ellipse 40% 30% at 90% 70%, color-mix(in srgb, var(--color-accent) 10%, transparent), transparent 50%),
+          linear-gradient(180deg, color-mix(in srgb, var(--color-bg) 50%, #000), var(--color-bg) 42%) !important;
+      }
+      @keyframes logoTriangle {
+        0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+        33% { transform: translate3d(16px, -20px, 0) rotate(2deg); }
+        66% { transform: translate3d(-16px, -20px, 0) rotate(-2deg); }
+      }
+      .ax-hero__logo-wrap.is-animating.ax-logo-anim--triangle {
+        display: inline-flex;
+        animation: logoTriangle 4.2s ease-in-out infinite !important;
+        will-change: transform;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .ax-hero__logo-wrap.is-animating.ax-logo-anim--triangle { animation: none !important; }
+      }
+
+      @keyframes axScrollFloat {
+        0%, 100% { transform: translateX(-50%) translateY(0); }
+        50% { transform: translateX(-50%) translateY(8px); }
+      }
+      @keyframes axScrollWheel {
+        0% { opacity: 1; transform: translateX(-50%) translateY(0); }
+        70% { opacity: 0; transform: translateX(-50%) translateY(12px); }
+        100% { opacity: 0; transform: translateX(-50%) translateY(0); }
+      }
+      @keyframes axScrollGlow {
+        0%, 100% { opacity: 0.35; transform: scale(0.92); }
+        50% { opacity: 0.8; transform: scale(1.08); }
+      }
+      @keyframes axScrollChev {
+        0% { opacity: 0; transform: translateY(-4px); }
+        40% { opacity: 1; transform: translateY(0); }
+        100% { opacity: 0; transform: translateY(6px); }
+      }
+      .ax-hero { position: relative; }
+      .ax-hero__inner {
+        padding-bottom: 16.5rem !important;
+        transform: translateY(-1.75rem);
+      }
+      .ax-hero__scroll {
+        position: absolute !important;
+        left: 50% !important;
+        bottom: 1.1rem !important;
+        z-index: 20 !important;
+        transform: translateX(-50%);
+        display: inline-flex !important;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.35rem;
+        border: 0 !important;
+        background: transparent !important;
+        color: rgba(255,255,255,0.9);
+        cursor: pointer;
+        animation: axScrollFloat 2.4s ease-in-out infinite;
+      }
+      .ax-hero__scroll-label {
+        font-size: 0.68rem;
+        font-weight: 800;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--mc-gold);
+        text-shadow: 0 0 18px color-mix(in srgb, var(--mc-gold) 45%, transparent), 0 2px 8px rgba(0,0,0,0.55);
+      }
+      .ax-hero__scroll-mouse {
+        position: relative;
+        width: 22px;
+        height: 34px;
+        border: 2px solid color-mix(in srgb, var(--mc-gold) 85%, transparent);
+        border-radius: 12px;
+        background: rgba(10,12,18,0.45);
+        box-shadow:
+          0 0 0 1px rgba(0,0,0,0.35),
+          0 0 18px color-mix(in srgb, var(--mc-gold) 28%, transparent),
+          inset 0 1px 0 rgba(255,255,255,0.12);
+      }
+      .ax-hero__scroll-mouse::before {
+        content: '';
+        position: absolute;
+        inset: -10px;
+        border-radius: 18px;
+        background: radial-gradient(circle, color-mix(in srgb, var(--mc-gold) 28%, transparent) 0%, transparent 68%);
+        animation: axScrollGlow 2.4s ease-in-out infinite;
+        pointer-events: none;
+        z-index: -1;
+      }
+      .ax-hero__scroll-wheel {
+        position: absolute;
+        top: 7px;
+        left: 50%;
+        width: 3px;
+        height: 7px;
+        border-radius: 99px;
+        background: var(--mc-gold);
+        box-shadow: 0 0 8px color-mix(in srgb, var(--mc-gold) 80%, transparent);
+        animation: axScrollWheel 1.6s ease-in-out infinite;
+      }
+      .ax-hero__scroll-chevs {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+        margin-top: -0.1rem;
+        height: 18px;
+        overflow: hidden;
+      }
+      .ax-hero__scroll-chevs i {
+        color: var(--mc-gold);
+        font-size: 0.62rem;
+        line-height: 0.7;
+        opacity: 0;
+        animation: axScrollChev 1.6s ease-in-out infinite;
+      }
+      .ax-hero__scroll-chevs i:nth-child(2) { animation-delay: 0.18s; }
+      .ax-hero__scroll:hover .ax-hero__scroll-label { color: var(--mc-gold-hi); }
+      .ax-hero__scroll:hover .ax-hero__scroll-mouse {
+        border-color: var(--mc-gold-hi);
+        box-shadow: 0 0 22px color-mix(in srgb, var(--mc-gold) 45%, transparent), inset 0 1px 0 rgba(255,255,255,0.16);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .ax-hero__scroll,
+        .ax-hero__scroll-wheel,
+        .ax-hero__scroll-mouse::before,
+        .ax-hero__scroll-chevs i { animation: none !important; }
+        .ax-hero__scroll-chevs i { opacity: 0.85; }
+      }
+
+      /* Hero stats marquee (behind Keşfet) */
+      @keyframes axHeroStatsMarquee {
+        from { transform: translate3d(0, 0, 0); }
+        to { transform: translate3d(-50%, 0, 0); }
+      }
+      .ax-hero__stats {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 8;
+        height: 7.5rem;
+        overflow: hidden;
+        pointer-events: none;
+        background:
+          linear-gradient(180deg, transparent 0%, rgba(6,8,12,0.55) 28%, rgba(6,8,12,0.88) 100%);
+        border-top: 1px solid color-mix(in srgb, var(--mc-gold) 12%, transparent);
+        mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+        -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+      }
+      .ax-hero__stats-track {
+        display: flex !important;
+        width: max-content !important;
+        height: 100%;
+        align-items: stretch;
+        flex-wrap: nowrap !important;
+        animation: axHeroStatsMarquee var(--ax-stats-speed, 32s) linear infinite !important;
+        will-change: transform;
+        transform: translate3d(0, 0, 0);
+      }
+      .ax-hero__stat {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 auto;
+        width: min(34vw, 280px);
+        min-width: 200px;
+        padding: 0.85rem 1.25rem 1.1rem;
+        overflow: hidden;
+        border-right: 1px solid rgba(255,255,255,0.06);
+      }
+      .ax-hero__stat-bg {
+        position: absolute;
+        inset: 0;
+        background-size: 58% auto;
+        background-position: center 62%;
+        background-repeat: no-repeat;
+        opacity: 0.18;
+        filter: saturate(0.85) contrast(1.05);
+        transform: scale(1.15);
+        pointer-events: none;
+      }
+      .ax-hero__stat-bg--portal {
+        background-image:
+          radial-gradient(ellipse at 50% 55%, rgba(168,85,247,0.55) 0%, transparent 62%),
+          repeating-linear-gradient(0deg, #2a1148 0 4px, #1a0a2e 4px 8px),
+          repeating-linear-gradient(90deg, #3b1766 0 4px, #12061f 4px 8px);
+        opacity: 0.42;
+        background-size: cover;
+      }
+      .ax-hero__stat::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(6,8,12,0.15) 0%, rgba(6,8,12,0.72) 100%);
+        pointer-events: none;
+      }
+      .ax-hero__stat-val {
+        position: relative;
+        z-index: 1;
+        font-family: 'Teko', sans-serif;
+        font-size: clamp(2.4rem, 5vw, 3.4rem);
+        font-weight: 700;
+        line-height: 0.9;
+        letter-spacing: 0.04em;
+        color: var(--mc-gold);
+        text-shadow:
+          0 2px 0 rgba(0,0,0,0.55),
+          0 0 22px color-mix(in srgb, var(--mc-gold) 35%, transparent);
+      }
+      .ax-hero__stat-label {
+        position: relative;
+        z-index: 1;
+        margin-top: 0.15rem;
+        font-size: 0.68rem;
+        font-weight: 800;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: rgba(255,255,255,0.88);
+        text-shadow: 0 1px 8px rgba(0,0,0,0.65);
+      }
+      .ax-hero__scroll { bottom: 10.65rem !important; z-index: 22 !important; }
+
+      /* Kayan duyurular — stats üstünde, Keşfet altında */
+      .ax-hero .ax-marquee {
+        position: absolute !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 7.5rem !important;
+        z-index: 12 !important;
+        height: auto !important;
+        padding: 0 !important;
+        pointer-events: auto !important;
+        background: transparent !important;
+        background-image: none !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent) !important;
+        mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent) !important;
+      }
+      .ax-hero .ax-marquee__track {
+        pointer-events: auto !important;
+        padding: 0.45rem 0 !important;
+      }
+      .ax-hero .ax-marquee__item {
+        font-size: 0.78rem;
+        padding: 0.45rem 0.85rem;
+      }
+      @media (max-width: 640px) {
+        .ax-hero .ax-marquee { bottom: 5.5rem !important; }
+        .ax-hero__inner {
+          padding-bottom: 13rem !important;
+          transform: translateY(-0.5rem);
+          gap: 0.55rem !important;
+        }
+        .ax-hero__logo { max-width: min(62vw, 200px) !important; }
+        .ax-hero__brand { font-size: clamp(1.85rem, 9vw, 2.6rem) !important; }
+        .ax-hero__lead { font-size: 0.9rem !important; max-width: 22rem; }
+        .ax-hero__cta { width: 100%; flex-direction: column; }
+        .ax-hero__cta .ax-btn { width: 100%; justify-content: center; }
+        .ax-hero__status {
+          width: 100%;
+          max-width: 100%;
+          justify-content: center;
+          flex-wrap: wrap;
+          font-size: 0.72rem;
+          padding: 0.45rem 0.75rem;
+        }
+        .ax-hero__stats { height: 5.5rem; }
+        .ax-hero__stat { min-width: 150px; width: 52vw; padding: 0.55rem 0.85rem 0.75rem; }
+        .ax-hero__stat-val { font-size: 1.85rem; }
+        .ax-hero__stat-label { font-size: 0.58rem; letter-spacing: 0.12em; }
+        .ax-hero__scroll { bottom: 8rem !important; transform: translateX(-50%) scale(0.92); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .ax-hero__stats-track { animation-duration: 60s !important; }
+      }
+      .ax-hero__status { flex-wrap: wrap; justify-content: center; max-width: min(100%, 42rem); }
+      .ax-hero__motd {
+        flex-basis: 100%;
+        max-width: 36rem;
+        text-align: center;
+        text-transform: none;
+        letter-spacing: 0;
+        font-size: 0.72rem;
+        font-weight: 700;
+        opacity: 0.88;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      #server-status-dot { background: #3ddc84; }
+      #server-status-dot.is-off { background: #ff5c5c; animation: none; box-shadow: 0 0 0 3px rgba(255, 92, 92, 0.28); }
+      .ax-hero__event {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.65rem;
+        margin-top: 0.15rem;
+        padding: 0.4rem 0.85rem;
+        border: 2px solid #111;
+        background: linear-gradient(180deg, var(--mc-gold-hi), var(--mc-gold) 45%, var(--mc-gold-lo));
+        color: #141414;
+        font-weight: 800;
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 3px 0 #0d0d0d;
+      }
+      .ax-hero__event-title {
+        font-family: 'Teko', sans-serif;
+        font-size: 1.15rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        line-height: 1;
+      }
+      .ax-hero__event-clock {
+        font-variant-numeric: tabular-nums;
+        font-size: 0.92rem;
+        letter-spacing: 0.04em;
+      }
+
+      /* Toast + page loader (critical) */
+      #toast-container {
+        position: fixed;
+        left: 50%;
+        bottom: 1.35rem;
+        z-index: 120;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.45rem;
+        transform: translateX(-50%);
+        pointer-events: none;
+        width: min(92vw, 420px);
+      }
+      .ax-toast {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        width: max-content;
+        max-width: 100%;
+        padding: 0.7rem 1rem;
+        border: 2px solid #111;
+        background: linear-gradient(180deg, var(--mc-gold-hi), var(--mc-gold) 45%, var(--mc-gold-lo));
+        color: #141414;
+        font-size: 0.84rem;
+        font-weight: 800;
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 5px 0 #0d0d0d;
+        pointer-events: auto;
+        opacity: 0;
+        transform: translateY(12px);
+        transition: opacity 0.22s ease, transform 0.22s ease;
+      }
+      .ax-toast.is-in { opacity: 1; transform: translateY(0); }
+      .ax-toast--error {
+        background: linear-gradient(180deg, #3a2030, #1a1018);
+        color: #fecaca;
+        box-shadow: inset 1px 1px 0 rgba(255,255,255,0.08), 0 5px 0 #0d0d0d;
+      }
+      .ax-toast--warn {
+        background: linear-gradient(180deg, #3a3018, #1a160c);
+        color: #fcd34d;
+        box-shadow: inset 1px 1px 0 rgba(255,255,255,0.08), 0 5px 0 #0d0d0d;
+      }
+      .ax-page-loader {
+        position: fixed;
+        inset: 0;
+        z-index: 200;
+        display: grid;
+        place-items: center;
+        background:
+          radial-gradient(ellipse 60% 40% at 50% 30%, color-mix(in srgb, var(--mc-gold) 12%, transparent), transparent 60%),
+          rgba(6,8,12,0.82);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 0.12s ease, visibility 0.12s ease;
+      }
+      .ax-page-loader.is-on {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+      }
+      .ax-page-loader__panel {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.85rem;
+        padding: 1.5rem 1.75rem;
+        border: 3px solid #111;
+        background:
+          linear-gradient(180deg, rgba(255,255,255,0.05), transparent 40%),
+          linear-gradient(180deg, #1a2030, #121722);
+        box-shadow:
+          inset 2px 2px 0 rgba(255,255,255,0.08),
+          inset -2px -2px 0 rgba(0,0,0,0.35),
+          0 10px 0 rgba(0,0,0,0.4);
+        min-width: min(88vw, 280px);
+        text-align: center;
+      }
+      .ax-page-loader__cube {
+        width: 42px;
+        height: 42px;
+        border: 3px solid #111;
+        background:
+          linear-gradient(135deg, var(--mc-gold-hi) 0 50%, transparent 50%),
+          linear-gradient(225deg, var(--mc-gold) 0 50%, transparent 50%),
+          var(--mc-gold-lo);
+        box-shadow: 0 4px 0 #0d0d0d, 0 0 18px color-mix(in srgb, var(--mc-gold) 35%, transparent);
+        animation: axLoaderBounce 0.9s ease-in-out infinite;
+      }
+      .ax-page-loader__bar {
+        width: 100%;
+        height: 8px;
+        border: 2px solid #111;
+        background: rgba(0,0,0,0.4);
+        overflow: hidden;
+      }
+      .ax-page-loader__bar > span {
+        display: block;
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, var(--mc-gold-lo), var(--mc-gold-hi), var(--mc-gold));
+        box-shadow: 0 0 10px color-mix(in srgb, var(--mc-gold) 45%, transparent);
+        transition: width 0.12s linear;
+        will-change: width;
+      }
+      .ax-page-loader__text {
+        margin: 0;
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: rgba(255,255,255,0.7);
+      }
+      @keyframes axLoaderBounce {
+        0%, 100% { transform: translateY(0) rotate(0deg); }
+        50% { transform: translateY(-8px) rotate(6deg); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .ax-page-loader__cube { animation: none !important; }
+        .ax-page-loader__bar > span { transition: none !important; }
+      }
+
+      /* Marquee: kritik CSS — eski style.css CDN cache'ini baypas eder */
+      @keyframes axPromoScroll {
+        from { transform: translateX(0); }
+        to { transform: translateX(-50%); }
+      }
+      .ax-marquee {
+        position: relative !important;
+        overflow: hidden !important;
+        background: transparent !important;
+        background-image: none !important;
+        border: 0 !important;
+        border-top: 0 !important;
+        border-bottom: 0 !important;
+        box-shadow: none !important;
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+        mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+      }
+      .ax-marquee::before,
+      .ax-marquee::after {
+        content: none !important;
+        display: none !important;
+      }
+      .ax-marquee__track {
+        display: flex !important;
+        width: max-content !important;
+        animation: axPromoScroll var(--ax-promo-speed, 200s) linear infinite !important;
+        padding: 0.85rem 0 !important;
+        background: transparent !important;
+      }
+      .ax-marquee__track:hover { animation-play-state: paused !important; }
+      .ax-marquee__item {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin: 0 0.55rem;
+        padding: 0.55rem 1rem;
+        overflow: hidden;
+        border: 2px solid #111;
+        color: #141414 !important;
+        background-color: var(--mc-gold) !important;
+        background-image:
+          linear-gradient(105deg, transparent 35%, rgba(255,255,255,0.55) 50%, transparent 65%),
+          linear-gradient(180deg, var(--mc-gold-hi) 0%, var(--mc-gold) 40%, var(--mc-gold-lo) 100%) !important;
+        background-size: 220% 100%, 100% 100%;
+        background-position: 120% 0, 0 0;
+        background-repeat: no-repeat;
+        font-size: 0.84rem;
+        font-weight: 800;
+        white-space: nowrap;
+        cursor: default;
+        pointer-events: auto;
+        box-shadow:
+          inset 0 2px 0 rgba(255, 255, 255, 0.4),
+          inset 0 -2px 0 rgba(0, 0, 0, 0.16),
+          0 4px 0 #0d0d0d;
+        transition:
+          transform 0.12s ease,
+          filter 0.15s ease,
+          box-shadow 0.12s ease,
+          background-position 0.55s ease;
+      }
+      .ax-marquee__item:hover {
+        filter: brightness(1.16) saturate(1.1);
+        transform: translateY(-2px);
+        background-position: -40% 0, 0 0;
+        box-shadow:
+          inset 0 2px 0 rgba(255, 255, 255, 0.5),
+          inset 0 -2px 0 rgba(0, 0, 0, 0.14),
+          0 6px 0 #0d0d0d,
+          0 0 20px color-mix(in srgb, var(--mc-gold) 55%, transparent);
+      }
+      .ax-marquee__item .ax-live-dot {
+        width: 10px !important;
+        height: 10px !important;
+        border-radius: 1px;
+        background: #6b4a22;
+        box-shadow: inset 1px 1px 0 rgba(255,255,255,0.25), 0 0 0 1px #111;
+        animation: none;
+        flex-shrink: 0;
+      }
+
+      .ax-footer__legal {
+        margin: 0.9rem auto 0;
+        max-width: 46rem;
+        text-align: center;
+        color: color-mix(in srgb, var(--muted) 85%, transparent);
+        font-size: 0.72rem;
+        line-height: 1.55;
+        font-weight: 500;
+      }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/nprogress@0.2.0/nprogress.css">
+    <script src="https://unpkg.com/nprogress@0.2.0/nprogress.js"></script>
+    <style>
+      #nprogress .bar { background: var(--color-primary) !important; height: 3px !important; }
+      #nprogress .peg { box-shadow: 0 0 10px var(--color-primary), 0 0 5px var(--color-primary) !important; }
+      #nprogress .spinner { display: none !important; }
+    </style>
+
+    {% if settings.integrations.google_analytics_id != blank %}
+      <script async src="https://www.googletagmanager.com/gtag/js?id={{ settings.integrations.google_analytics_id }}"></script>
+      <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){ dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', '{{ settings.integrations.google_analytics_id }}');
+      </script>
+    {% endif %}
+  </head>
+
+  <body class="bg-base text-gray-900 antialiased selection:bg-primary selection:text-[#1a1005] {% if template == 'index' %}ax-home{% elsif template == 'auth' or template contains 'auth/' %}ax-auth{% else %}ax-inner{% endif %}">
+    {% assign default_logo = 'https://avatars.githubusercontent.com/u/3840546?s=280&v=4' %}
+    {% assign brand_logo = settings.logo_light | default: settings.logo_dark | default: default_logo %}
+    {% assign server_ip = settings.server_ip | default: '' %}
+
+    
+    {% sections 'header-group' %}
+
+
+    <div id="ax-page-loader" class="ax-page-loader" aria-hidden="true" aria-live="polite">
+      <div class="ax-page-loader__panel">
+        <div class="ax-page-loader__cube" aria-hidden="true"></div>
+        <div class="ax-page-loader__bar" aria-hidden="true"><span id="ax-page-loader-bar"></span></div>
+        <p class="ax-page-loader__text">Yükleniyor</p>
+      </div>
+    </div>
+
+    <div id="toast-container"></div>
+
+    <script>
+      window.addEventListener('scroll', () => {
+        const nav = document.getElementById('site-navbar');
+        if (nav) nav.classList.toggle('is-solid', window.scrollY > 20);
+      });
+      function toggleMobileMenu() {
+        const overlay = document.getElementById('mobile-menu-overlay');
+        const sidebar = document.getElementById('mobile-menu-sidebar');
+        const open = !sidebar.classList.contains('is-open');
+        sidebar.classList.toggle('is-open', open);
+        overlay.classList.toggle('is-open', open);
+        document.body.style.overflow = open ? 'hidden' : '';
+      }
+      function showToast(message, type = 'success') {
+        const container = document.getElementById('toast-container');
+        if (!container) return;
+        const toast = document.createElement('div');
+        const kind = type === 'error' || type === 'err' ? 'error' : (type === 'warning' || type === 'warn' ? 'warn' : 'success');
+        const icon = kind === 'success' ? 'fa-check' : (kind === 'warn' ? 'fa-triangle-exclamation' : 'fa-circle-info');
+        toast.className = 'ax-toast' + (kind !== 'success' ? ' ax-toast--' + (kind === 'warn' ? 'warn' : 'error') : '');
+        toast.innerHTML = '<i class="fa-solid ' + icon + '" aria-hidden="true"></i><span></span>';
+        toast.querySelector('span').textContent = message;
+        container.appendChild(toast);
+        requestAnimationFrame(() => toast.classList.add('is-in'));
+        setTimeout(() => {
+          toast.classList.remove('is-in');
+          setTimeout(() => toast.remove(), 240);
+        }, 2800);
+      }
+      window.showToast = showToast;
+
+      (function () {
+        const NAV_KEY = 'ax-page-nav';
+        let progress = 0;
+        let trickleTimer = null;
+        let finishing = false;
+
+        function barEl() {
+          return document.getElementById('ax-page-loader-bar');
+        }
+        function setProgress(value) {
+          progress = Math.max(0, Math.min(100, value));
+          const bar = barEl();
+          if (bar) bar.style.width = progress + '%';
+          try { sessionStorage.setItem(NAV_KEY, String(Math.floor(progress))); } catch (e) {}
+        }
+        function clearTrickle() {
+          if (trickleTimer) {
+            clearInterval(trickleTimer);
+            trickleTimer = null;
+          }
+        }
+        function startTrickle(from) {
+          clearTrickle();
+          setProgress(from || 0);
+          trickleTimer = setInterval(() => {
+            if (progress >= 88) return;
+            const remain = 88 - progress;
+            const step = Math.max(2.2, remain * 0.18);
+            setProgress(progress + step);
+          }, 70);
+        }
+
+        function axShowPageLoader() {
+          const el = document.getElementById('ax-page-loader');
+          if (!el) return;
+          finishing = false;
+          el.classList.add('is-on');
+          el.setAttribute('aria-hidden', 'false');
+          try { sessionStorage.setItem(NAV_KEY, '28'); } catch (e) {}
+          startTrickle(28);
+        }
+
+        function axHidePageLoader(force) {
+          const el = document.getElementById('ax-page-loader');
+          if (!el) return;
+          clearTrickle();
+          const finish = () => {
+            el.classList.remove('is-on');
+            el.setAttribute('aria-hidden', 'true');
+            setProgress(0);
+            try { sessionStorage.removeItem(NAV_KEY); } catch (e) {}
+            finishing = false;
+          };
+          if (force || !el.classList.contains('is-on')) {
+            finish();
+            return;
+          }
+          if (finishing) return;
+          finishing = true;
+          setProgress(100);
+          setTimeout(finish, 90);
+        }
+
+        function resumeIfNavigating() {
+          let saved = null;
+          try { saved = sessionStorage.getItem(NAV_KEY); } catch (e) {}
+          if (!saved) return;
+          const el = document.getElementById('ax-page-loader');
+          if (!el) return;
+          const start = Math.max(70, Math.min(92, parseFloat(saved) || 80));
+          el.classList.add('is-on');
+          el.setAttribute('aria-hidden', 'false');
+          setProgress(start);
+          requestAnimationFrame(() => {
+            setTimeout(() => axHidePageLoader(), 40);
+          });
+        }
+
+        window.axShowPageLoader = axShowPageLoader;
+        window.axHidePageLoader = axHidePageLoader;
+        resumeIfNavigating();
+        window.addEventListener('pageshow', (ev) => {
+          if (ev.persisted) axHidePageLoader(true);
+        });
+        window.addEventListener('load', () => {
+          try {
+            if (sessionStorage.getItem(NAV_KEY)) axHidePageLoader();
+          } catch (e) {}
+        });
+      })();
+      function scrollPastHero() {
+        const target = document.getElementById('MainContent') || document.querySelector('.ax-marquee');
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return;
+        }
+        const hero = document.querySelector('.ax-hero');
+        if (hero) window.scrollTo({ top: hero.offsetHeight, behavior: 'smooth' });
+      }
+      function copyIp(ip) {
+        navigator.clipboard.writeText(ip);
+        showToast('Sunucu adresi kopyalandı!', 'success');
+      }
+    </script>
+
+    <main id="MainContent" class="flex-grow w-full{% if template == 'auth' or template contains 'auth/' %} ath-main{% endif %}">
+      {{ content_for_layout }}
+    </main>
+
+    
+    {% sections 'footer-group' %}
+
+
+    <script>
+      NProgress.configure({ showSpinner: false });
+      NProgress.done();
+      try {
+        if (!sessionStorage.getItem('ax-page-nav')) axHidePageLoader(true);
+      } catch (e) {
+        axHidePageLoader(true);
+      }
+      async function logoutAccount() {
+        try { await fetch('/api/storefront/v2/auth/logout', { method: 'POST' }); } catch (err) {}
+        window.location.reload();
+      }
+      document.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const accessToken = urlParams.get('accessToken');
+        const refreshToken = urlParams.get('refreshToken');
+        const discordStatus = urlParams.get('discord_status');
+        const discordError = urlParams.get('discord_error');
+        const discordUsername = urlParams.get('discord_username');
+        const generalError = urlParams.get('error');
+        const isAuthPage = window.location.pathname.includes('/auth');
+        const isSettings = window.location.pathname.includes('/profile/settings');
+        const clean = () => {
+          const next = window.location.pathname + (urlParams.toString() ? '?' + urlParams.toString() : '');
+          window.history.replaceState({}, document.title, next);
+        };
+        if (accessToken) {
+          try {
+            localStorage.setItem('accessToken', accessToken);
+            if (refreshToken) localStorage.setItem('refreshToken', refreshToken);
+          } catch (e) {}
+          if (!isAuthPage) {
+            window.showToast?.('Giriş başarılı. Hoş geldin.', 'success');
+            urlParams.delete('accessToken');
+            urlParams.delete('refreshToken');
+            clean();
+          }
+        }
+        if (discordStatus === 'connected' && !isAuthPage && !isSettings) {
+          const uName = discordUsername ? decodeURIComponent(discordUsername) : '';
+          window.showToast?.(uName ? uName + ' Discord hesabı bağlandı.' : 'Discord hesabı bağlandı.', 'success');
+          urlParams.delete('discord_status');
+          urlParams.delete('discord_username');
+          clean();
+        }
+        if (discordError && !isAuthPage && !isSettings) {
+          let msg = decodeURIComponent(discordError);
+          if (discordError === 'NOT_LINKED') {
+            const uName = discordUsername ? decodeURIComponent(discordUsername) : 'Discord';
+            msg = uName + ' hesabı bir oyuncuyla eşleşmiyor. Önce girip profilden Discord bağla.';
+          } else if (discordError === 'ALREADY_LINKED_TO_ANOTHER_ACCOUNT') {
+            msg = 'Bu Discord hesabı başka bir oyuncuya bağlı.';
+          } else if (discordError === 'USER_BANNED') {
+            msg = 'Hesabın yasaklı.';
+          }
+          window.showToast?.(msg, 'error');
+          urlParams.delete('discord_error');
+          urlParams.delete('discord_username');
+          clean();
+        } else if (generalError && !isAuthPage && !isSettings) {
+          window.showToast?.(decodeURIComponent(generalError), 'error');
+          urlParams.delete('error');
+          clean();
+        }
+      });
+      document.addEventListener('click', (e) => {
+        const a = e.target.closest('a');
+        if (!a || !a.href) return;
+        if (a.target && a.target !== '_self') return;
+        if (a.hasAttribute('download')) return;
+        if (a.getAttribute('href')?.startsWith('#')) return;
+        if (a.host !== window.location.host) return;
+        if (a.href === window.location.href) return;
+        const url = new URL(a.href);
+        if (url.pathname === window.location.pathname && url.search === window.location.search && url.hash) return;
+        NProgress.start();
+        axShowPageLoader();
+      });
+      {% assign discord_guild = settings.discord.guild_id %}
+      {% if discord_guild == blank %}{% assign discord_guild = '1256991995147190272' %}{% endif %}
+      (function () {
+        function setStat(selector, value) {
+          document.querySelectorAll(selector).forEach((el) => { el.textContent = value; });
+        }
+        fetch('/api/storefront/v2/statistics')
+          .then((res) => res.json())
+          .then((data) => {
+            if (data && data.totalUsers != null) setStat('[data-hero-stat="registered"]', data.totalUsers);
+          })
+          .catch(() => {});
+        const guildId = '{{ discord_guild }}';
+        if (!guildId) return;
+        fetch('https://discord.com/api/guilds/' + guildId + '/widget.json')
+          .then((res) => res.json())
+          .then((data) => {
+            if (data.presence_count != null) setStat('.discord-live-count', data.presence_count);
+            if (!data.instant_invite) return;
+            document.querySelectorAll('.discord-invite-link').forEach((el) => { el.href = data.instant_invite; });
+            const code = String(data.instant_invite).split('/').filter(Boolean).pop();
+            if (!code) return;
+            return fetch('https://discord.com/api/v9/invites/' + encodeURIComponent(code) + '?with_counts=true')
+              .then((res) => res.json())
+              .then((inv) => {
+                if (inv.approximate_member_count != null) setStat('[data-hero-stat="discord-members"]', inv.approximate_member_count);
+                if (inv.approximate_presence_count != null) setStat('.discord-live-count', inv.approximate_presence_count);
+              });
+          })
+          .catch(() => {});
+      })();
+      (function () {
+        const root = document.getElementById('ax-event');
+        const clock = document.getElementById('ax-event-clock');
+        if (!root || !clock) return;
+        const raw = (root.getAttribute('data-at') || '').trim().replace(' ', 'T');
+        const target = new Date(raw);
+        if (isNaN(target.getTime())) {
+          root.hidden = true;
+          return;
+        }
+        function pad(n) { return n < 10 ? '0' + n : String(n); }
+        function tick() {
+          const diff = target.getTime() - Date.now();
+          if (diff <= 0) {
+            clock.textContent = 'Başladı';
+            return;
+          }
+          const total = Math.floor(diff / 1000);
+          const days = Math.floor(total / 86400);
+          const hours = Math.floor((total % 86400) / 3600);
+          const mins = Math.floor((total % 3600) / 60);
+          const secs = total % 60;
+          clock.textContent = days + 'g ' + pad(hours) + ':' + pad(mins) + ':' + pad(secs);
+        }
+        tick();
+        setInterval(tick, 1000);
+      })();
+      (function () {
+        const layoutServerIp = '{{ server_ip }}';
+        const countEl = document.getElementById('server-player-count');
+        const labelEl = document.getElementById('server-status-label');
+        const versionEl = document.getElementById('server-version');
+        const motdEl = document.getElementById('server-motd');
+        const dotEl = document.getElementById('server-status-dot');
+        const joinVersionEl = document.getElementById('join-version');
+        if (!layoutServerIp || (!countEl && !labelEl && !joinVersionEl)) return;
+        function readStatus(data) {
+          if (!data || typeof data !== 'object') return null;
+          const online = data.online === true;
+          const players = data.players ? data.players.online : null;
+          let version = data.version;
+          if (version && typeof version === 'object') version = version.name || version.name_raw || '';
+          let motd = '';
+          if (data.motd) {
+            if (data.motd.clean && data.motd.clean.join) motd = data.motd.clean.join(' ');
+            else if (typeof data.motd.clean === 'string') motd = data.motd.clean;
+            else if (typeof data.motd === 'string') motd = data.motd;
+          }
+          motd = String(motd || '').replace(/\u00a7./g, '').replace(/\s+/g, ' ').trim();
+          return { online: online, players: players, version: version || '', motd: motd };
+        }
+        async function fetchServerStatus() {
+          try {
+            const res = await fetch('https://mcapi.tr/api/v1/status/' + layoutServerIp);
+            if (!res.ok) throw new Error('fail');
+            const parsed = readStatus(await res.json());
+            if (parsed) return parsed;
+          } catch (e) {
+            try {
+              const res2 = await fetch('https://api.mcsrvstat.us/3/' + layoutServerIp);
+              if (!res2.ok) throw new Error('fail');
+              return readStatus(await res2.json());
+            } catch (e2) {}
+          }
+          return null;
+        }
+        fetchServerStatus().then((info) => {
+          const online = info && info.online;
+          if (labelEl) labelEl.textContent = online ? 'Açık' : 'Kapalı';
+          if (dotEl) dotEl.classList.toggle('is-off', !online);
+          const players = info && info.players != null ? info.players : null;
+          if (countEl) countEl.textContent = players != null ? (players + ' çevrimiçi') : '—';
+          if (versionEl) versionEl.textContent = info && info.version ? info.version : '—';
+          if (motdEl) motdEl.textContent = info && info.motd ? info.motd : '';
+          if (joinVersionEl && !joinVersionEl.getAttribute('data-lock') && info && info.version) {
+            joinVersionEl.textContent = info.version;
+          }
+          document.querySelectorAll('[data-hero-stat="online"]').forEach((el) => {
+            el.textContent = players != null ? players : '—';
+          });
+        });
+      })();
+      function updateGlobalCartBadge() {
+        try {
+          const cart = LegacyCart.read();
+          const count = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+          document.querySelectorAll('.header-cart-badge').forEach((el) => {
+            el.innerText = count;
+            el.classList.toggle('hidden', count <= 0);
+          });
+        } catch (e) {}
+      }
+      window.addToCart = function (product, quantity = 1) {
+        try {
+          const productId = product.id || product._id;
+          if (!productId) return;
+          let cart = LegacyCart.read();
+          const idx = cart.findIndex((i) => (i.id || i._id) === productId);
+          if (idx !== -1) cart[idx].quantity += quantity;
+          else { product.quantity = quantity; product.id = productId; cart.push(product); }
+          LegacyCart.write(cart);
+          updateGlobalCartBadge();
+          window.showToast?.('Ürün sepete eklendi!', 'success');
+        } catch (e) { console.error(e); }
+      };
+      document.addEventListener('DOMContentLoaded', updateGlobalCartBadge);
+      window.addEventListener('storage', (e) => { if (e.key === 'cart') updateGlobalCartBadge(); });
+    </script>
+
+    {% if settings.integrations.tawk_to_id != blank %}
+      <script type="text/javascript">
+        var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
+        (function () {
+          var s1 = document.createElement('script'), s0 = document.getElementsByTagName('script')[0];
+          s1.async = true;
+          s1.src = 'https://embed.tawk.to/{{ settings.integrations.tawk_to_id }}';
+          s1.charset = 'UTF-8';
+          s1.setAttribute('crossorigin', '*');
+          s0.parentNode.insertBefore(s1, s0);
+        })();
+      </script>
+    {% endif %}
+  </body>
+</html>

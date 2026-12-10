@@ -1,0 +1,31 @@
+{
+  "extends": "starter-v2",
+  "remove": [
+    "README.md",
+    "llms.txt",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "CHANGELOG.md",
+    "listing/screenshots",
+    "sections",
+    "templates",
+    "assets",
+    "layout",
+    "config"
+  ],
+  "themeInfo": {
+    "theme_name": "Purpy",
+    "theme_version": "3.0.3",
+    "theme_author": "Crafter",
+    "theme_documentation_url": "https://docs.crafter.net.tr/en/developers/themes",
+    "theme_support_url": "https://crafter.net.tr"
+  },
+  "manifest": {
+    "name": "Purpy",
+    "version": "3.0.3",
+    "description": "Dark purple gaming theme (Purpy Remastered): hero with server address tiles, event spotlight, supporter leader card.",
+    "preview": {
+      "defaultDataset": "minecraft"
+    }
+  }
+}

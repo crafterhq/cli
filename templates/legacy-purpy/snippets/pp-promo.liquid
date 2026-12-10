@@ -1,0 +1,13 @@
+  <div {{ attrs }}
+    class="inline-flex items-center gap-2 px-8 py-2 mx-4 rounded-xl border border-white/10"
+    style="
+      {% if promo.bg_color %}background-color: {{ promo.bg_color }};{% else %}background-color: rgba(255,255,255,0.06);{% endif %}
+      {% if promo.text_color %}color: {{ promo.text_color }};{% else %}color: #f1f0f3;{% endif %}
+    "
+  >
+    <span
+      class="w-2 h-2 rounded-full animate-pulse"
+      style="background-color: {% if promo.text_color %}{{ promo.text_color }}{% else %}var(--color-primary){% endif %};"
+    ></span>
+    {{ promo.text }}
+  </div>

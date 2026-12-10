@@ -25,6 +25,8 @@
   assign has_providers = false
   if s.show_providers and auth.active_providers.size > 0
     assign has_providers = true
+  elsif classic == false and auth.active_providers.size > 0
+    assign has_providers = true
   endif
   assign classic_first = false
   if auth.error.code == 'ACCOUNT_EXISTS_LINK_REQUIRED'

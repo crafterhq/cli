@@ -1,0 +1,16 @@
+{%- comment -%}
+  Order or delivery status badge: {% render 'order-status-badge', status: order.status, label: order.status_label %}
+  The label comes from the storefront in the page's language; the status key only picks the colour.
+{%- endcomment -%}
+{%- liquid
+  assign tone = 'badge--muted'
+  case status
+    when 'completed', 'delivered'
+      assign tone = 'badge--success'
+    when 'needs_attention', 'failed', 'needs_review'
+      assign tone = 'badge--danger'
+    when 'pending', 'processing'
+      assign tone = 'badge--warning'
+  endcase
+-%}
+{%- if label != blank -%}<span class="badge {{ tone }}">{{ label }}</span>{%- endif -%}

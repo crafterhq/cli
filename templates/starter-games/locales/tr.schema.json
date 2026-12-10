@@ -8,6 +8,9 @@
         },
         "show_game": {
           "label": "Oyunu göster"
+        },
+        "show_live_status": {
+          "label": "Canlı durumu göster"
         }
       }
     },
@@ -71,6 +74,67 @@
       "settings": {
         "show_uuid": {
           "label": "Kopyalama düğmeli UUID'yi göster"
+        }
+      }
+    },
+    "server-status": {
+      "name": "Sunucu durumu",
+      "settings": {
+        "heading": {
+          "label": "Başlık"
+        },
+        "server": {
+          "label": "Sunucu",
+          "info": "Tüm sunucuları göstermek için boş bırakın ya da birkaçını seçmek için sunucu blokları ekleyin."
+        },
+        "layout": {
+          "label": "Düzen",
+          "options": {
+            "card": "Kartlar",
+            "list": "Liste",
+            "banner": "Kompakt şerit"
+          }
+        },
+        "show_players": {
+          "label": "Çevrimiçi oyuncuları göster"
+        },
+        "show_max_players": {
+          "label": "En fazla oyuncu sayısını göster"
+        },
+        "show_map": {
+          "label": "Haritayı göster"
+        },
+        "show_version": {
+          "label": "Sürümü göster"
+        },
+        "show_join": {
+          "label": "Katıl düğmesini göster"
+        },
+        "show_copy": {
+          "label": "Adresi kopyala düğmesini göster"
+        },
+        "accent": {
+          "label": "Vurgu rengi",
+          "options": {
+            "primary": "Ana renk",
+            "accent": "Vurgu",
+            "success": "Başarı"
+          }
+        }
+      },
+      "blocks": {
+        "server": {
+          "name": "Sunucu",
+          "settings": {
+            "server": {
+              "label": "Sunucu"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Sunucu durumu"
         }
       }
     }

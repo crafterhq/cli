@@ -1,0 +1,258 @@
+<div class="ax-shell ax-section">
+  <div class="ax-panel ax-crumb">
+    <a href="/">Ana Sayfa</a>
+    <span>/</span>
+    <span class="ax-crumb__current">Haberler & Duyurular</span>
+  </div>
+
+  <div class="ax-page-head">
+    <h1>Haberler ve Duyurular</h1>
+    <p>En son haberler, güncellemeler ve topluluk duyurularını takip edin.</p>
+  </div>
+
+  <div class="ax-posts-layout">
+    <aside class="ax-side-stack">
+      <div class="ax-panel ax-widget">
+        <h3 class="ax-widget__title"><i class="fa-solid fa-filter"></i> Filtreler</h3>
+
+        <div class="ax-field" style="margin-bottom:1rem;">
+          <label class="ax-label" for="searchInput">Ara</label>
+          <input
+            type="text"
+            id="searchInput"
+            class="ax-input"
+            value="{{ request.searchParams.search | escape }}"
+            placeholder="Haber ara..."
+          >
+        </div>
+
+        <hr class="ax-divider">
+
+        <div class="ax-field" style="margin-bottom:1rem;">
+          <span class="ax-label">Gönderi Tipi</span>
+          <div class="ax-stack-sm" id="typeFilters">
+            <button type="button" data-type="all" class="filter-btn ax-filter-btn is-active">Tümü</button>
+            <button type="button" data-type="news" class="filter-btn ax-filter-btn">
+              <i class="fa-solid fa-newspaper"></i> Haberler
+            </button>
+            <button type="button" data-type="announcement" class="filter-btn ax-filter-btn">
+              <i class="fa-solid fa-bullhorn"></i> Duyurular
+            </button>
+            <button type="button" data-type="blog" class="filter-btn ax-filter-btn">
+              <i class="fa-solid fa-file-lines"></i> Blog
+            </button>
+            <button type="button" data-type="update" class="filter-btn ax-filter-btn">
+              <i class="fa-solid fa-bolt"></i> Güncellemeler
+            </button>
+          </div>
+        </div>
+
+        <hr class="ax-divider">
+
+        <div class="ax-field">
+          <span class="ax-label">Sıralama</span>
+          <div class="ax-stack-sm" id="sortFilters">
+            <button type="button" data-sort="createdAt" class="sort-btn ax-filter-btn is-active">
+              <i class="fa-solid fa-calendar"></i> En Yeni
+            </button>
+            <button type="button" data-sort="viewCount" class="sort-btn ax-filter-btn">
+              <i class="fa-solid fa-eye"></i> En Çok Görüntülenen
+            </button>
+            <button type="button" data-sort="likeCount" class="sort-btn ax-filter-btn">
+              <i class="fa-solid fa-heart"></i> En Çok Beğenilen
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="ax-panel ax-widget">
+        <h3 class="ax-widget__title">İstatistikler</h3>
+        <div class="ax-stat-row" style="justify-content:space-between;">
+          <span class="ax-stat-row__sub">Toplam Gönderi</span>
+          <span class="ax-stat-row__name">{{ posts.size }}</span>
+        </div>
+      </div>
+    </aside>
+
+    <div>
+      <div class="ax-news-grid" id="postsGrid">
+        {% if posts.size > 0 %}
+          {% for post in posts %}
+            <a
+              href="/posts/{{ post.slug }}"
+              class="ax-post-card post-card"
+              data-title="{{ post.title | downcase }}"
+              data-type="{{ post.type }}"
+              data-created="{{ post.createdAt }}"
+              data-views="{{ post.viewCount | default: 0 }}"
+              data-likes="{{ post.likeCount | default: 0 }}"
+            >
+              <div class="ax-post-card__media">
+                <div class="ax-post-card__badges">
+                  <span class="ax-chip ax-chip--type">
+                    {% if post.type == 'update' %}Güncelleme
+                    {% elsif post.type == 'announcement' %}Duyuru
+                    {% elsif post.type == 'blog' %}Blog
+                    {% else %}Haber{% endif %}
+                  </span>
+                  {% if post.isPinned %}
+                    <span class="ax-chip ax-chip--date"><i class="fa-solid fa-thumbtack"></i> Pin</span>
+                  {% endif %}
+                  {% if post.isHot %}
+                    <span class="ax-chip ax-chip--views">HOT</span>
+                  {% endif %}
+                </div>
+                <img
+                  src="{% if post.featuredImage != blank %}{{ post.featuredImage }}{% else %}data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 9'%3E%3Crect width='16' height='9' fill='%23e5e7eb'/%3E%3C/svg%3E{% endif %}"
+                  alt="{{ post.title }}"
+                >
+              </div>
+              <div class="ax-post-card__body">
+                <h3>{{ post.title }}</h3>
+                <p>
+                  {% if post.metaDescription != blank %}
+                    {{ post.metaDescription }}
+                  {% else %}
+                    {{
+                      post.content
+                      | lexical_text
+                      | truncate: 120
+                      | default: ''
+                    }}
+                  {% endif %}
+                </p>
+                <div class="ax-post-card__meta">
+                  <span><i class="fa-solid fa-eye"></i> {{ post.viewCount | default: 0 }}</span>
+                  <span><i class="fa-solid fa-heart"></i> {{ post.likeCount | default: 0 }}</span>
+                </div>
+                <span class="ax-post-card__cta">Devamını Oku →</span>
+              </div>
+            </a>
+          {% endfor %}
+        {% else %}
+          <div class="ax-panel ax-empty" style="grid-column:1/-1;">
+            <i class="fa-solid fa-newspaper"></i>
+            <h3>Gönderi Bulunamadı</h3>
+            <p>Bu kriterlere uygun bir içerik yok.</p>
+          </div>
+        {% endif %}
+      </div>
+
+      <div id="noResults" class="ax-panel ax-empty is-hidden" style="margin-top:1rem;">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <h3>Arama Sonucu Yok</h3>
+        <p>Aradığınız kelimeye veya filtreye uygun içerik bulunamadı.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const searchInput = document.getElementById('searchInput');
+    const typeButtons = document.querySelectorAll('.filter-btn');
+    const sortButtons = document.querySelectorAll('.sort-btn');
+    const postsGrid = document.getElementById('postsGrid');
+
+    let currentType = new URLSearchParams(window.location.search).get('type') || 'all';
+    let currentSort = new URLSearchParams(window.location.search).get('sortBy') || 'createdAt';
+    let currentSearch = new URLSearchParams(window.location.search).get('search') || '';
+
+    let debounceTimer;
+    let currentFetchController = null;
+
+    const setActive = (buttons, activeEl) => {
+      buttons.forEach((b) => b.classList.remove('is-active'));
+      if (activeEl) activeEl.classList.add('is-active');
+    };
+
+    typeButtons.forEach((btn) => {
+      if (btn.dataset.type === currentType) setActive(typeButtons, btn);
+    });
+    sortButtons.forEach((btn) => {
+      if (btn.dataset.sort === currentSort) setActive(sortButtons, btn);
+    });
+
+    searchInput.addEventListener('input', (e) => {
+      currentSearch = e.target.value;
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(() => {
+        fetchPosts();
+      }, 500);
+    });
+
+    typeButtons.forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        setActive(typeButtons, e.currentTarget);
+        currentType = e.currentTarget.dataset.type;
+        fetchPosts();
+      });
+    });
+
+    sortButtons.forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        setActive(sortButtons, e.currentTarget);
+        currentSort = e.currentTarget.dataset.sort;
+        fetchPosts();
+      });
+    });
+
+    async function fetchPosts() {
+      postsGrid.style.opacity = '0.5';
+      postsGrid.style.pointerEvents = 'none';
+
+      const params = new URLSearchParams();
+      if (currentType && currentType !== 'all') params.set('type', currentType);
+      if (currentSort && currentSort !== 'createdAt') params.set('sortBy', currentSort);
+      if (currentSearch) params.set('search', currentSearch);
+
+      const queryString = params.toString();
+      const newUrl = window.location.pathname + (queryString ? '?' + queryString : '');
+
+      if (currentFetchController) {
+        currentFetchController.abort();
+      }
+      currentFetchController = new AbortController();
+
+      try {
+        window.history.pushState({}, '', newUrl);
+
+        const response = await fetch(newUrl, {
+          signal: currentFetchController.signal,
+        });
+        const html = await response.text();
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(html, 'text/html');
+        const newGrid = doc.getElementById('postsGrid');
+        const newNoResults = doc.getElementById('noResults');
+
+        if (newGrid) {
+          postsGrid.innerHTML = newGrid.innerHTML;
+        }
+
+        const currentNoResults = document.getElementById('noResults');
+        if (newNoResults && currentNoResults) {
+          currentNoResults.className = newNoResults.className;
+        }
+      } catch (error) {
+        if (error.name === 'AbortError') return;
+        console.error('Gönderiler yüklenirken hata oluştu:', error);
+      } finally {
+        if (!currentFetchController || currentFetchController.signal.aborted === false) {
+          postsGrid.style.opacity = '1';
+          postsGrid.style.pointerEvents = 'auto';
+        }
+      }
+    }
+
+    window.addEventListener('popstate', () => {
+      window.location.reload();
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "posts"
+}
+{% endschema %}

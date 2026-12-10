@@ -1,0 +1,10 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-profile-settings"
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

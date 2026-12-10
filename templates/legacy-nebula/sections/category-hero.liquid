@@ -1,0 +1,38 @@
+  <section class="nb-market-hero nb-market-hero--compact" aria-labelledby="category-title">
+    <div class="nb-market-hero__glow nb-market-hero__glow--one"></div>
+    <div class="nb-market-hero__glow nb-market-hero__glow--two"></div>
+    <div class="nb-market-hero__content">
+      <div class="nb-market-hero__copy">
+        <span class="nb-market-pill"><i class="fa-solid fa-box-open"></i> Ürün Koleksiyonu</span>
+        <h1 id="category-title">{{ category.name | default: 'Ürünler' }}</h1>
+        {% if category.description != blank %}<p>{{ category.description | strip_html }}</p>{% endif %}
+      </div>
+      {% if category.image != blank %}<div class="nb-market-hero__art"><img src="{{ category.image }}" alt="{{ category.name }}"></div>{% endif %}
+    </div>
+  </section>
+
+  <nav class="nb-market-breadcrumb" aria-label="Sayfa yolu">
+    <a href="/store"><i class="fa-solid fa-bag-shopping"></i><span>Mağaza</span></a>
+    {% if server.slug != blank and server.slug != 'shop' %}
+    <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+    <a href="/store/{{ server.slug }}">{{ server.name | default: 'Sunucu' }}</a>
+    {% endif %}
+    <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+    <span>{{ category.name | default: 'Kategori' }}</span>
+  </nav>
+
+{% schema %}
+{
+  "name": "Kategori afişi",
+  "enabled_on": {
+    "templates": [
+      "store/category"
+    ]
+  },
+  "presets": [
+    {
+      "name": "Kategori afişi"
+    }
+  ]
+}
+{% endschema %}

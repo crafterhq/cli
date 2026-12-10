@@ -1,0 +1,311 @@
+<!-- REALMS THEME: YENİ FORUM KONUSU AÇMA (2-CONTAINER MİMARİSİ) -->
+<div class="max-w-[1360px] mx-auto px-4 sm:px-6 pt-6 pb-24 space-y-8 font-sans">
+  
+  <!-- Breadcrumb -->
+  <div class="flex items-center gap-2 text-xs font-mono font-bold text-gray-400 bg-white/[0.03] py-2 px-4 rounded-full w-fit border border-white/10 backdrop-blur-md">
+    <a href="/" class="hover:text-white transition-colors flex items-center gap-1.5">
+      <i class="fa-solid fa-house text-primary"></i>
+      <span>Ana Sayfa</span>
+    </a>
+    <i class="fa-solid fa-chevron-right text-[9px] text-gray-600"></i>
+    <a href="/forum" class="hover:text-white transition-colors">Forum</a>
+    <i class="fa-solid fa-chevron-right text-[9px] text-gray-600"></i>
+    <span class="text-white">Yeni Konu</span>
+  </div>
+
+  {% if customer %}
+    <!-- 2-CONTAINER GRID (Sol: 8 Kolon Form / Sağ: 4 Kolon Bilgi) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      
+      <!-- SOL TARAF: FORM (8 COLS) -->
+      <main class="lg:col-span-8">
+        <div class="realm-card p-6 sm:p-8 border-white/10">
+          <div class="pb-6 mb-6 border-b border-white/10 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-primary/15 border border-primary/30 text-primary flex items-center justify-center text-xl shrink-0">
+              <i class="fa-solid fa-pen-nib"></i>
+            </div>
+            <div>
+              <h1 class="text-xl sm:text-2xl font-black text-white font-heading uppercase tracking-wide">
+                Yeni Konu Aç
+              </h1>
+              <p class="text-xs text-slate-400 font-mono mt-0.5">Topluluğa yeni bir tartışma veya rehber kazandır.</p>
+            </div>
+          </div>
+
+          <form id="createTopicForm" class="space-y-6">
+            <div>
+              <label class="block text-xs font-mono uppercase tracking-wider text-slate-400 font-bold mb-2">Konu Başlığı</label>
+              <input
+                type="text"
+                name="title"
+                required
+                placeholder="Örn: 1.20 Güncellemesi ile Gelen Yenilikler Rehberi"
+                class="w-full bg-white/[0.04] border border-white/10 text-white text-sm rounded-xl px-4 py-3.5 focus:outline-none focus:border-primary/60 focus:ring-1 focus:ring-primary/60 transition-all placeholder-slate-500 font-medium"
+              >
+            </div>
+
+            <div>
+              <label class="block text-xs font-mono uppercase tracking-wider text-slate-400 font-bold mb-2">Kategori Seçimi</label>
+              <div class="relative">
+                <select
+                  name="categoryId"
+                  required
+                  class="w-full bg-[#0d1424] border border-white/10 text-white text-sm rounded-xl px-4 py-3.5 focus:outline-none focus:border-primary/60 focus:ring-1 focus:ring-primary/60 transition-all appearance-none cursor-pointer font-medium"
+                >
+                  <option value="" disabled selected class="bg-[#0f1524] text-slate-400">Lütfen bir kategori seçin...</option>
+                  {% for cat in forumCategories %}
+                    <option value="{{ cat.id }}" data-slug="{{ cat.slug | default: cat.id }}" class="bg-[#0f1524] text-white" {% if request.searchParams.category == cat.slug or request.searchParams.category == cat.id %}selected{% endif %}>{{ cat.name }}</option>
+                  {% endfor %}
+                </select>
+                <i class="fa-solid fa-chevron-down text-slate-400 text-xs absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-mono uppercase tracking-wider text-slate-400 font-bold mb-2">İçerik & Açıklama</label>
+              <div class="bg-white/[0.02] border border-white/10 rounded-2xl overflow-hidden focus-within:border-primary/60 transition-all flex flex-col">
+                <!-- Toolbar -->
+                <div class="flex flex-wrap items-center gap-1 p-2.5 bg-white/[0.04] border-b border-white/10">
+                  <button type="button" id="bold-btn" class="p-2 text-slate-400 hover:bg-white/10 hover:text-white rounded-lg transition-colors cursor-pointer" title="Kalın">
+                    <i class="fa-solid fa-bold text-xs"></i>
+                  </button>
+                  <button type="button" id="italic-btn" class="p-2 text-slate-400 hover:bg-white/10 hover:text-white rounded-lg transition-colors cursor-pointer" title="İtalik">
+                    <i class="fa-solid fa-italic text-xs"></i>
+                  </button>
+                  <button type="button" id="underline-btn" class="p-2 text-slate-400 hover:bg-white/10 hover:text-white rounded-lg transition-colors cursor-pointer" title="Altı Çizili">
+                    <i class="fa-solid fa-underline text-xs"></i>
+                  </button>
+                  <button type="button" id="strike-btn" class="p-2 text-slate-400 hover:bg-white/10 hover:text-white rounded-lg transition-colors cursor-pointer" title="Üstü Çizili">
+                    <i class="fa-solid fa-strikethrough text-xs"></i>
+                  </button>
+                  <div class="w-px h-5 bg-white/10 mx-1"></div>
+                  <button type="button" id="left-btn" class="p-2 text-slate-400 hover:bg-white/10 hover:text-white rounded-lg transition-colors cursor-pointer" title="Sola Hizala">
+                    <i class="fa-solid fa-align-left text-xs"></i>
+                  </button>
+                  <button type="button" id="center-btn" class="p-2 text-slate-400 hover:bg-white/10 hover:text-white rounded-lg transition-colors cursor-pointer" title="Ortala">
+                    <i class="fa-solid fa-align-center text-xs"></i>
+                  </button>
+                  <button type="button" id="right-btn" class="p-2 text-slate-400 hover:bg-white/10 hover:text-white rounded-lg transition-colors cursor-pointer" title="Sağa Hizala">
+                    <i class="fa-solid fa-align-right text-xs"></i>
+                  </button>
+                </div>
+                <!-- Editor Input -->
+                <div
+                  id="lexical-editor"
+                  class="min-h-[220px] p-5 outline-none text-sm text-slate-100 font-sans cursor-text placeholder-slate-500"
+                  contenteditable="true"
+                ></div>
+              </div>
+            </div>
+
+            <div class="pt-4 flex justify-end">
+              <button
+                type="submit"
+                class="px-8 py-3.5 bg-primary hover:brightness-110 text-white font-mono font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-lg shadow-primary/20 flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <i class="fa-solid fa-paper-plane text-xs"></i>
+                <span>Konuyu Paylaş</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </main>
+
+      <!-- SAĞ TARAF: BİLGİ & YAZAR KARTI (4 COLS - STICKY) -->
+      <aside class="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
+        
+        <!-- Yazar Bilgisi -->
+        <div class="realm-card p-6 border-white/15">
+          <div class="flex items-center gap-3.5 pb-4 mb-4 border-b border-white/10">
+            <img
+              src="https://mc-heads.net/avatar/{{ customer.username }}/48"
+              class="w-12 h-12 rounded-xl border border-primary/40 bg-gray-900"
+              alt=""
+            >
+            <div>
+              <div class="font-extrabold text-white text-sm">{{ customer.username }}</div>
+              <div class="text-[11px] font-mono text-emerald-400">Yazar Hesabı</div>
+            </div>
+          </div>
+          <a
+            href="/profile"
+            class="w-full block text-center px-4 py-2.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl text-xs font-mono font-bold text-slate-300 hover:text-white transition-colors"
+          >
+            Profile Git &rarr;
+          </a>
+        </div>
+
+        <!-- Önemli Bilgi -->
+        <div class="realm-card p-5 border-white/15 text-xs font-mono text-slate-400 space-y-2 leading-relaxed">
+          <div class="font-bold text-white uppercase text-[11px] flex items-center gap-2 mb-2">
+            <i class="fa-solid fa-shield-halved text-cyan-400"></i>
+            <span>Yayınlama Kuralları</span>
+          </div>
+          <p>&bull; Konu açarken kurallara uymaya özen gösterin.</p>
+          <p>&bull; Argo, küfür veya kışkırtıcı içerikler uyarısız silinir.</p>
+          <p>&bull; Konunuza uygun doğru kategoriyi seçtiğinizden emin olun.</p>
+        </div>
+
+      </aside>
+
+    </div>
+
+    <style>
+      .editor-text-bold {
+        font-weight: 700;
+      }
+      .editor-text-italic {
+        font-style: italic;
+      }
+      .editor-text-underline {
+        text-decoration: underline;
+      }
+      .editor-text-strikethrough {
+        text-decoration: line-through;
+      }
+      .editor-text-underlineStrikethrough {
+        text-decoration: underline line-through;
+      }
+      #lexical-editor {
+        color: #f1f5f9 !important;
+      }
+      #lexical-editor p {
+        color: #cbd5e1 !important;
+        margin-bottom: 0.75rem !important;
+        line-height: 1.7 !important;
+      }
+      #lexical-editor p:last-child {
+        margin-bottom: 0 !important;
+      }
+    </style>
+
+    <script type="module">
+      import { createEditor, FORMAT_TEXT_COMMAND, FORMAT_ELEMENT_COMMAND } from 'https://esm.sh/lexical@0.14.5';
+      import { registerRichText } from 'https://esm.sh/@lexical/rich-text@0.14.5';
+
+      window.lexicalContentJSON = null;
+
+      const myTheme = {
+        text: {
+          bold: 'editor-text-bold',
+          italic: 'editor-text-italic',
+          underline: 'editor-text-underline',
+          strikethrough: 'editor-text-strikethrough',
+          underlineStrikethrough: 'editor-text-underlineStrikethrough',
+        },
+      };
+
+      const config = {
+        namespace: 'ForumNewTopic',
+        theme: myTheme,
+        onError: (error) => {
+          console.error('Lexical Hatası:', error);
+        },
+      };
+
+      const editor = createEditor(config);
+      const editorElement = document.getElementById('lexical-editor');
+
+      if (editorElement) {
+        editor.setRootElement(editorElement);
+        registerRichText(editor);
+
+        document.getElementById('bold-btn')?.addEventListener('mousedown', (e) => {
+          e.preventDefault();
+          editor.dispatchCommand(FORMAT_TEXT_COMMAND, 'bold');
+        });
+        document.getElementById('italic-btn')?.addEventListener('mousedown', (e) => {
+          e.preventDefault();
+          editor.dispatchCommand(FORMAT_TEXT_COMMAND, 'italic');
+        });
+        document.getElementById('underline-btn')?.addEventListener('mousedown', (e) => {
+          e.preventDefault();
+          editor.dispatchCommand(FORMAT_TEXT_COMMAND, 'underline');
+        });
+        document.getElementById('strike-btn')?.addEventListener('mousedown', (e) => {
+          e.preventDefault();
+          editor.dispatchCommand(FORMAT_TEXT_COMMAND, 'strikethrough');
+        });
+
+        document.getElementById('left-btn')?.addEventListener('mousedown', (e) => {
+          e.preventDefault();
+          editor.dispatchCommand(FORMAT_ELEMENT_COMMAND, 'left');
+        });
+        document.getElementById('center-btn')?.addEventListener('mousedown', (e) => {
+          e.preventDefault();
+          editor.dispatchCommand(FORMAT_ELEMENT_COMMAND, 'center');
+        });
+        document.getElementById('right-btn')?.addEventListener('mousedown', (e) => {
+          e.preventDefault();
+          editor.dispatchCommand(FORMAT_ELEMENT_COMMAND, 'right');
+        });
+
+        editor.registerUpdateListener(({ editorState }) => {
+          editorState.read(() => {
+            window.lexicalContentJSON = editorState.toJSON();
+          });
+        });
+
+        document.getElementById('createTopicForm')?.addEventListener('submit', async (e) => {
+          e.preventDefault();
+
+          if (!window.lexicalContentJSON || !window.lexicalContentJSON.root.children.length) {
+            window.showToast?.('Lütfen bir içerik girin.', 'error');
+            return;
+          }
+
+          const btn = e.target.querySelector('button[type="submit"]');
+          const originalText = btn.innerHTML;
+          btn.disabled = true;
+          btn.innerHTML = '<span class="animate-pulse flex items-center justify-center gap-2"><svg class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Gönderiliyor...</span>';
+
+          const formData = new FormData(e.target);
+          const categoryId = formData.get('categoryId');
+          const selectEl = e.target.querySelector('select[name="categoryId"]');
+          const selectedOption = selectEl ? selectEl.options[selectEl.selectedIndex] : null;
+          const categorySlug = selectedOption?.dataset?.slug || categoryId;
+
+          const data = {
+            title: formData.get('title'),
+            content: window.lexicalContentJSON,
+          };
+
+          try {
+            const result = await window.crafter.forum.createTopic(categoryId, data);
+            window.showToast?.('Konu başarıyla oluşturuldu!', 'success');
+            const topicUrlId = result?.id || result?.slug || '';
+            const redirectCategory = result?.category?.slug || categorySlug;
+            if (topicUrlId) {
+              window.location.href = `/forum/${redirectCategory}/${topicUrlId}`;
+            } else {
+              window.location.href = `/forum/${redirectCategory}`;
+            }
+          } catch (err) {
+            window.showToast?.(err.message || 'Bağlantı hatası.', 'error');
+            btn.disabled = false;
+            btn.innerHTML = originalText;
+          }
+        });
+      }
+    </script>
+  {% else %}
+    <div class="realm-card p-12 flex flex-col items-center text-center max-w-lg mx-auto">
+      <div class="w-16 h-16 rounded-2xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-primary text-2xl mx-auto mb-4">
+        <i class="fa-solid fa-lock"></i>
+      </div>
+      <h3 class="text-2xl font-black text-white font-heading uppercase tracking-wide mb-2">Giriş Yapmalısın</h3>
+      <p class="text-xs text-slate-400 font-medium mb-6">
+        Yeni bir konu oluşturmak ve tartışmalara katılmak için lütfen hesabına giriş yap.
+      </p>
+      <a href="/auth/sign-in" class="px-8 py-3 bg-primary hover:brightness-110 text-white font-mono font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-lg shadow-primary/20">
+        Giriş Yap
+      </a>
+    </div>
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "forum / new"
+}
+{% endschema %}

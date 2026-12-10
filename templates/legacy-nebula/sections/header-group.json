@@ -1,0 +1,24 @@
+{
+  "type": "header",
+  "name": "Header group",
+  "sections": {
+    "announcement": {
+      "type": "announcement-bar"
+    },
+    "header": {
+      "type": "header"
+    },
+    "hero": {
+      "type": "page-hero"
+    },
+    "promo": {
+      "type": "promo-bar"
+    }
+  },
+  "order": [
+    "announcement",
+    "header",
+    "hero",
+    "promo"
+  ]
+}

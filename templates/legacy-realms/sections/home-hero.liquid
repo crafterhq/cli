@@ -1,0 +1,580 @@
+{% if section.settings.banner_image != blank %}{% assign hero_banner = section.settings.banner_image %}{% else %}{% assign hero_banner = settings.header.banner %}{% endif %}
+{% assign promo_source = settings.header.promo_texts %}
+{% if section.blocks.size > 0 %}{% assign promo_source = section.blocks %}{% endif %}
+  <section class="relative h-screen min-h-[720px] max-h-[1080px] w-full flex flex-col justify-between overflow-hidden border-b border-white/[0.08] bg-[#07090e]">
+    <!-- Hero Backdrop Art (Kristal Netliğinde, Çamursuz Doğal Atmosfer) -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none select-none">
+      <img
+        src="{% if hero_banner != blank %}{{ hero_banner }}{% else %}https://i.pinimg.com/originals/de/17/5d/de175de475f78c2cf034e7f38e95d929.png{% endif %}"
+        alt="Hero Background"
+        class="w-full h-full object-cover object-center scale-105 filter brightness-95 transition-transform duration-1000"
+      >
+      <!-- Üst ve alt geçiş için doğal sinematik degrade (orta alan tamamen şeffaf ve net) -->
+      <div class="absolute inset-0 bg-gradient-to-b from-[#07090e]/75 via-transparent to-[#07090e]"></div>
+      <div class="absolute inset-0 bg-black/25"></div>
+    </div>
+
+    <!-- 1.1 HERO ÜST KOKPİT BARI (Şık & Fonksiyonel Portal Çubuğu) -->
+    <div class="relative z-20 w-full max-w-[1360px] mx-auto px-4 sm:px-6 pt-5 pb-2 flex items-center justify-between">
+      <!-- Sol: Mobile Menu Butonu & Brand Logo & Canlı Sinyal -->
+      <div class="flex items-center gap-3 sm:gap-4">
+        <button
+          class="lg:hidden w-10 h-10 rounded-xl bg-white/5 hover:bg-white/10 text-gray-300 hover:text-white flex items-center justify-center transition-colors border border-white/10 shrink-0"
+          onclick="toggleMobileMenu()"
+          aria-label="Menü"
+        >
+          <i class="fa-solid fa-bars-staggered text-sm"></i>
+        </button>
+
+        <a href="/" class="flex items-center gap-3 group">
+          {% assign default_logo = 'https://avatars.githubusercontent.com/u/3840546?s=280&v=4' %}
+          <img
+            src="{{ settings.logo_light | default: default_logo }}"
+            alt="{{ shop.name }}"
+            class="object-contain drop-shadow-[0_2px_14px_rgba(99,102,241,0.5)] transition-transform duration-300 group-hover:scale-105"
+            style="width: {{ settings.logo_width | default: 140 }}px; max-height: 42px;"
+          >
+        </a>
+
+        <div
+          onclick="copyIp('{{ settings.server_ip | default: '' }}')"
+          class="hidden md:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-xs font-mono font-bold cursor-pointer transition-all"
+          title="IP Adresini Kopyala"
+        >
+          <span class="live-pulse"></span>
+          <span class="text-emerald-400 font-mono font-bold flex items-center gap-1">
+            <span class="server-online-count">{{ statistics.onlinePlayers | default: 0 }}</span> Oyuncu
+          </span>
+          <span class="text-gray-500">|</span>
+          <span class="text-gray-300">{{ settings.server_ip | default: '' }}</span>
+        </div>
+      </div>
+
+      <!-- Orta: Hızlı Menü Bağlantıları -->
+      <nav class="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-2xl bg-white/[0.03] border border-white/10 backdrop-blur-md">
+        {% if settings.nav_links and settings.nav_links.size > 0 %}
+          {% for link in settings.nav_links %}
+            <a
+              href="{{ link.url | default: '/' }}"
+              {% if link.new_tab %}
+                target="_blank" rel="noopener noreferrer"
+              {% endif %}
+              class="px-3.5 py-1 rounded-xl text-xs font-bold uppercase tracking-wider {% if request.path == link.url %}text-indigo-300 bg-indigo-600/20 border border-indigo-500/30{% else %}text-gray-300 hover:text-white hover:bg-white/5 transition-colors{% endif %}"
+            >
+              {{ link.title }}
+            </a>
+          {% endfor %}
+        {% else %}
+          <a
+            href="/"
+            class="px-3.5 py-1 rounded-xl text-xs font-bold uppercase tracking-wider text-indigo-300 bg-indigo-600/20 border border-indigo-500/30"
+          >
+            Ana Sayfa
+          </a>
+          <a
+            href="/store"
+            class="px-3.5 py-1 rounded-xl text-xs font-bold uppercase tracking-wider text-gray-300 hover:text-white hover:bg-white/5 transition-colors"
+          >
+            Mağaza
+          </a>
+          <a
+            href="/forum"
+            class="px-3.5 py-1 rounded-xl text-xs font-bold uppercase tracking-wider text-gray-300 hover:text-white hover:bg-white/5 transition-colors"
+          >
+            Forum
+          </a>
+          <a
+            href="/help"
+            class="px-3.5 py-1 rounded-xl text-xs font-bold uppercase tracking-wider text-gray-300 hover:text-white hover:bg-white/5 transition-colors"
+          >
+            Destek
+          </a>
+        {% endif %}
+      </nav>
+
+      <!-- Sağ: Sepet ve Kullanıcı Profil / Giriş Çubuğu -->
+      <div class="flex items-center gap-3">
+        <!-- Sepet Butonu -->
+        <a
+          href="/cart"
+          class="relative flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-bold font-mono text-gray-200 border border-white/10 transition-colors"
+          title="Alışveriş Sepeti"
+        >
+          <i class="fa-solid fa-basket-shopping text-indigo-400"></i>
+          <span class="hidden sm:inline">Sepet</span>
+          <span class="header-cart-badge hidden px-1.5 py-0.2 bg-gradient-to-r from-rose-500 to-pink-500 text-white text-[10px] font-black rounded-full font-mono shadow-md">
+            0
+          </span>
+        </a>
+
+        {% if customer %}
+          <!-- Giriş Yapmış Kullanıcı Dropdown Menüsü -->
+          <div class="relative group">
+            <button class="flex items-center gap-2.5 p-1.5 pr-3 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 transition-all cursor-pointer">
+              <img
+                src="https://mc-heads.net/avatar/{{ customer.username }}/34"
+                class="w-8 h-8 rounded-lg border border-indigo-400/50 bg-gray-800 shadow-md"
+                alt="{{ customer.username }}"
+              >
+              <div class="flex flex-col text-left leading-tight">
+                <span class="text-xs font-bold text-white group-hover:text-indigo-300 transition-colors">
+                  {{- customer.username -}}
+                </span>
+                <span class="text-[11px] font-black text-amber-400 font-mono">
+                  {{- customer.balance | default: '0' | store_money }}</span
+                >
+              </div>
+              <i
+                class="fa-solid fa-chevron-down text-[10px] text-gray-400 ml-1 group-hover:rotate-180 transition-transform"
+              ></i>
+            </button>
+
+            <!-- Açılır Profil Menüsü -->
+            <div class="absolute right-0 top-full pt-2 w-72 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-[100]">
+              <div class="realm-card p-4 shadow-2xl bg-[#090d16] border-white/15">
+                <div class="flex items-center gap-3 pb-3 mb-3 border-b border-white/10">
+                  <img
+                    src="https://mc-heads.net/avatar/{{ customer.username }}/48"
+                    class="w-11 h-11 rounded-xl border border-indigo-500/40 shadow-md"
+                    alt=""
+                  >
+                  <div class="overflow-hidden">
+                    <div class="font-extrabold text-white truncate text-sm">{{ customer.username }}</div>
+                    <div class="text-[11px] text-gray-400 truncate">{{ customer.email }}</div>
+                    <div class="inline-flex items-center gap-1.5 mt-1 px-2 py-0.5 rounded-md bg-amber-500/10 border border-amber-500/20 text-amber-300 text-[11px] font-bold font-mono">
+                      <i class="fa-solid fa-coins text-[10px]"></i> {{ customer.balance | default: '0' }} Kredi
+                    </div>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2 mb-3 font-mono text-xs">
+                  <a
+                    href="/wallet"
+                    class="flex flex-col items-center justify-center p-2.5 rounded-xl bg-white/[0.03] hover:bg-indigo-600/20 border border-white/5 hover:border-indigo-500/30 text-gray-200 hover:text-white transition-all"
+                  >
+                    <i class="fa-solid fa-credit-card text-indigo-400 mb-1"></i>
+                    <span>Kredi Satın Al</span>
+                  </a>
+                  <a
+                    href="/chest"
+                    class="flex flex-col items-center justify-center p-2.5 rounded-xl bg-white/[0.03] hover:bg-amber-600/20 border border-white/5 hover:border-amber-500/30 text-gray-200 hover:text-white transition-all"
+                  >
+                    <i class="fa-solid fa-box-open text-amber-400 mb-1"></i>
+                    <span>Sandığım</span>
+                  </a>
+                  <a
+                    href="/profile"
+                    class="flex flex-col items-center justify-center p-2.5 rounded-xl bg-white/[0.03] hover:bg-cyan-600/20 border border-white/5 hover:border-cyan-500/30 text-gray-200 hover:text-white transition-all"
+                  >
+                    <i class="fa-solid fa-user-shield text-cyan-400 mb-1"></i>
+                    <span>Profilim</span>
+                  </a>
+                  <a
+                    href="/profile/settings"
+                    class="flex flex-col items-center justify-center p-2.5 rounded-xl bg-white/[0.03] hover:bg-purple-600/20 border border-white/5 hover:border-purple-500/30 text-gray-200 hover:text-white transition-all"
+                  >
+                    <i class="fa-solid fa-gear text-purple-400 mb-1"></i>
+                    <span>Ayarlar</span>
+                  </a>
+                </div>
+
+                {% if customer.role.permissions and customer.role.permissions.size > 0 %}
+                  <a
+                    href="https://app.crafter.net.tr/cms/auth?websiteId={{ customer.websiteId }}&accessToken={{ customer.access_token }}&refreshToken={{ customer.refresh_token }}"
+                    class="w-full flex items-center justify-center gap-2 py-2 px-3 mb-2 rounded-xl bg-purple-500/20 hover:bg-purple-500/30 border border-purple-500/40 text-purple-300 text-xs font-bold transition-all"
+                  >
+                    <i class="fa-solid fa-shield-halved"></i>
+                    Yönetim Paneli
+                  </a>
+                {% endif %}
+
+                <button
+                  onclick="logoutAccount()"
+                  class="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-xl hover:bg-rose-500/15 text-rose-400 text-xs font-bold transition-all cursor-pointer"
+                >
+                  <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                  Çıkış Yap
+                </button>
+              </div>
+            </div>
+          </div>
+        {% else %}
+          <!-- Ziyaretçi: Giriş ve Kayıt Butonları -->
+          <div class="flex items-center gap-2">
+            <a
+              href="/auth/sign-in"
+              class="px-3.5 py-2 rounded-xl text-xs font-bold font-mono text-gray-300 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 transition-colors"
+            >
+              Giriş
+            </a>
+            <a
+              href="/auth/sign-up"
+              class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-indigo-600 via-indigo-500 to-indigo-600 hover:from-indigo-500 hover:to-indigo-400 shadow-[0_0_18px_rgba(99,102,241,0.5)] border border-indigo-400/30 flex items-center gap-1.5 transition-all"
+            >
+              <span>Kayıt Ol</span>
+              <i class="fa-solid fa-bolt text-[10px]"></i>
+            </a>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- 1.2 HERO ANA MERKEZ İÇERİK (Dikey Ortalanmış) -->
+    <div class="relative z-10 max-w-[1360px] mx-auto px-4 sm:px-6 my-auto flex flex-col items-center text-center py-2 sm:py-4">
+      <!-- Sezon Rozeti -->
+      <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-xs font-mono font-bold text-indigo-300 uppercase tracking-widest mb-4 sm:mb-6 backdrop-blur-xl shadow-lg">
+        <span class="live-pulse"></span>
+        <span>{{ section.settings.badge | default: settings.header.season_badge | default: 'SEZON IV &bull; ÇEVRİMİÇİ VE HAZIR' }}</span>
+      </div>
+
+      <!-- Monumental Headline -->
+      <h1 class="text-4xl sm:text-6xl md:text-7xl font-black text-white font-heading tracking-wide uppercase leading-[1.05] mb-4 sm:mb-5 max-w-4xl drop-shadow-[0_12px_40px_rgba(0,0,0,0.9)]">
+        {% assign hero_title = section.settings.title | default: settings.header.hero_title %}{% if hero_title != blank %}
+          {{ hero_title }}
+        {% else %}
+          EFSANEVİ BİR ÇAĞA <br>
+          <span class="bg-gradient-to-r from-indigo-400 via-cyan-300 to-amber-300 bg-clip-text text-transparent">
+            HÜKMETMEYE HAZIR MISIN?
+          </span>
+        {% endif %}
+      </h1>
+
+      <p class="text-xs sm:text-base text-gray-300 max-w-2xl font-medium leading-relaxed mb-6 sm:mb-8 drop-shadow-md">
+        {{
+          section.settings.subtitle | default: settings.header.hero_subtitle
+          | default: 'Realms Network evreninde kendi krallığını kur, devasa savaşlara katıl ve sunucunun en güçlü şampiyonu ol.'
+        }}
+      </p>
+
+      <!-- Network Console Station (IP & Sinyal & Kopyala) -->
+      <div class="w-full max-w-xl p-2.5 sm:p-3 rounded-2xl bg-[#090d16]/95 border border-indigo-500/25 backdrop-blur-2xl shadow-[0_15px_40px_rgba(0,0,0,0.8),0_0_30px_rgba(99,102,241,0.15)] flex flex-col sm:flex-row items-center justify-between gap-3 mb-6 sm:mb-8 hover:border-indigo-400/50 hover:shadow-[0_20px_50px_rgba(0,0,0,0.9),0_0_40px_rgba(99,102,241,0.25)] transition-all duration-300 group">
+        <div class="flex items-center gap-3.5 pl-2 text-left w-full sm:w-auto">
+          <div class="w-12 h-12 rounded-xl bg-indigo-500/15 border border-indigo-500/30 text-indigo-400 flex items-center justify-center text-xl shrink-0 group-hover:scale-105 group-hover:text-indigo-300 transition-all shadow-inner">
+            <i class="fa-solid fa-gamepad"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 font-mono text-[10px] font-extrabold uppercase tracking-wider">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span class="server-online-count">{{ statistics.onlinePlayers | default: 0 }}</span> ÇEVRİMİÇİ
+              </span>
+              <span class="text-gray-500 text-[10px]">&bull;</span>
+              <span class="text-gray-400 font-mono text-[11px] font-medium">
+                {{- settings.server_version | default: '1.16 - 1.21+' -}}
+              </span>
+            </div>
+            <div class="text-base sm:text-lg font-mono font-black text-white tracking-wider select-all">
+              {{ settings.server_ip | default: '' }}
+            </div>
+          </div>
+        </div>
+
+        <!-- Copy Action Button (Belirgin & Canlı Renkler) -->
+        <button
+          onclick="copyIp('{{ settings.server_ip | default: '' }}')"
+          class="w-full sm:w-auto h-11 px-6 rounded-xl bg-gradient-to-r from-indigo-600 via-indigo-500 to-indigo-600 hover:from-indigo-500 hover:to-indigo-400 text-white font-extrabold text-xs font-mono uppercase tracking-wider shadow-[0_0_20px_rgba(99,102,241,0.5)] border border-indigo-400/30 flex items-center justify-center gap-2 cursor-pointer transition-all hover:scale-105 active:scale-95 group-hover:shadow-[0_0_25px_rgba(99,102,241,0.75)] shrink-0"
+        >
+          <i class="fa-regular fa-copy text-sm"></i>
+          <span>IP'yi Kopyala</span>
+        </button>
+      </div>
+
+      <!-- Action Buttons (Canlı & Belirgin Renkler) -->
+      <div class="flex flex-wrap items-center justify-center gap-4 mb-6 sm:mb-8">
+        <!-- Mağazayı Keşfet (Altın Renk) -->
+        <a
+          href="{{ section.settings.cta_url | default: settings.header.hero_cta_url | default: '/store' }}"
+          class="px-8 py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-gray-950 font-black text-xs sm:text-sm font-mono uppercase tracking-wider shadow-[0_0_25px_rgba(245,158,11,0.55)] border border-amber-300/70 flex items-center gap-2.5 transition-all hover:scale-105 active:scale-95 cursor-pointer"
+        >
+          <i class="fa-solid fa-store text-base text-gray-950"></i>
+          <span>{{ section.settings.cta_text | default: settings.header.hero_cta_text | default: 'Mağazayı Keşfet' }}</span>
+        </a>
+
+        <!-- Discord Topluluğu (Discord Mavisi & Canlı Bilgi) -->
+        <a
+          href="{{ settings.discord_url | default: settings.discord.url | default: 'https://discord.gg' }}"
+          target="_blank"
+          class="discord-invite-link px-7 py-3.5 rounded-2xl bg-[#5865F2] hover:bg-[#4752c4] text-white font-bold text-xs sm:text-sm font-mono uppercase tracking-wider shadow-[0_0_20px_rgba(88,101,242,0.45)] border border-indigo-300/30 flex items-center gap-2.5 transition-all hover:scale-105 active:scale-95 cursor-pointer"
+        >
+          <i class="fa-brands fa-discord text-base text-white"></i>
+          <span>Discord'a Katıl</span>
+          <span class="px-2 py-0.5 rounded-full bg-black/30 text-[10px] font-mono text-emerald-300 flex items-center gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span id="hero-discord-count" class="discord-live-count discord-online-count">0 Çevrimiçi</span>
+          </span>
+        </a>
+      </div>
+
+      <!-- Hero Micro-Stats Row (Gerçek Bilgilerle Canlı İstatistikler) -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-3xl w-full">
+        <!-- Canlı Oyuncu -->
+        <div class="px-4 py-3 rounded-2xl bg-white/[0.04] border border-white/10 backdrop-blur-md hover:border-emerald-500/40 transition-colors flex flex-col items-center">
+          <div class="flex items-center gap-1.5 text-base sm:text-xl font-black font-mono text-emerald-400">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span class="server-online-count">{{ statistics.onlinePlayers | default: 0 }}</span>
+          </div>
+          <div class="text-[10px] font-mono text-gray-400 font-bold uppercase tracking-wider mt-0.5">Canlı Oyuncu</div>
+        </div>
+
+        <!-- Kayıtlı Oyuncu -->
+        <div class="px-4 py-3 rounded-2xl bg-white/[0.04] border border-white/10 backdrop-blur-md hover:border-indigo-500/40 transition-colors flex flex-col items-center">
+          <div class="text-base sm:text-xl font-black font-mono text-white">
+            {{ stats.totalUsers | default: statistics.totalUsers | default: 0 }}
+          </div>
+          <div class="text-[10px] font-mono text-indigo-300 font-bold uppercase tracking-wider mt-0.5">
+            Kayıtlı Savaşçı
+          </div>
+        </div>
+
+        <!-- Toplam Oynama -->
+        <div class="px-4 py-3 rounded-2xl bg-white/[0.04] border border-white/10 backdrop-blur-md hover:border-amber-500/40 transition-colors flex flex-col items-center">
+          <div class="text-base sm:text-xl font-black font-mono text-amber-400">
+            {{ stats.playTime.allTime | default: statistics.playTime | default: 0 }} Saat
+          </div>
+          <div class="text-[10px] font-mono text-gray-400 font-bold uppercase tracking-wider mt-0.5">Toplam Oynama</div>
+        </div>
+
+        <!-- Discord Loncası -->
+        <div class="px-4 py-3 rounded-2xl bg-white/[0.04] border border-white/10 backdrop-blur-md hover:border-[#5865F2]/40 transition-colors flex flex-col items-center">
+          <div class="text-base sm:text-xl font-black font-mono text-[#828cf8]" data-hero-stat="discord-members">0</div>
+          <div class="text-[10px] font-mono text-gray-400 font-bold uppercase tracking-wider mt-0.5">Discord Üyesi</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1.3 HERO ALTI: AŞAĞI KAYDIR İNDİKATÖRÜ VE KUSURSUZ KAYAN YAZI -->
+    <div class="relative z-10 w-full flex flex-col items-center">
+      <!-- Aşağı Kaydır Cue -->
+      <a
+        href="#main-content"
+        class="mb-2 flex flex-col items-center gap-1 text-[10px] font-mono font-bold uppercase tracking-widest text-gray-400 hover:text-white transition-colors group"
+      >
+        <span>AŞAĞI KAYDIR</span>
+        <div class="w-5 h-8 rounded-full border border-white/20 group-hover:border-indigo-400 flex items-start justify-center p-1 transition-colors">
+          <div class="w-1 h-1.5 rounded-full bg-indigo-400 animate-scroll-bounce"></div>
+        </div>
+      </a>
+
+      {% if settings.home.show_marquee != false %}
+        <!-- KUSURSUZ KAYAN YAZI (SEAMLESS INFINITE TICKER) -->
+        <div class="w-full bg-[#05070c] border-t border-white/[0.08] py-2.5 text-xs font-mono">
+          <div class="ticker-container">
+            <!-- TRACK 1 -->
+            <div class="ticker-row">
+              {% if stats.latest.purchases.size > 0 %}
+                {% for purchase in stats.latest.purchases %}
+                  <div class="inline-flex items-center gap-2.5 px-5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-gray-300 shrink-0">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span class="font-bold text-white">{{ purchase.username }}</span>
+                    <span class="text-gray-400">adlı oyuncu</span>
+                    <span class="text-amber-400 font-bold">{{ purchase.productName }}</span>
+                    <span class="text-gray-400">satın aldı!</span>
+                  </div>
+                {% endfor %}
+              {% endif %}
+
+              {% if promo_source and promo_source.size > 0 %}
+                {% for entry in promo_source %}
+{% if entry.settings %}{% assign item = entry.settings %}{% else %}{% assign item = entry %}{% endif %}
+                  <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/25 text-indigo-300 shrink-0">
+                    <span class="w-2 h-2 rounded-full bg-indigo-400 animate-pulse"></span>
+                    {% if item.badge != blank %}
+                      <span class="font-bold text-white uppercase tracking-wider">{{ item.badge }}</span>
+                      <span class="text-gray-500">&bull;</span>
+                    {% endif %}
+                    <span>{{ item.text }}</span>
+                  </div>
+                {% endfor %}
+              {% else %}
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/25 text-indigo-300 shrink-0">
+                  <span class="w-2 h-2 rounded-full bg-indigo-400 animate-pulse"></span>
+                  <span class="font-bold text-white uppercase tracking-wider">SEZON IV</span>
+                  <span class="text-gray-500">&bull;</span>
+                  <span>Büyük Sıralama & Lonca Mücadelesi Başladı!</span>
+                </div>
+
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-300 shrink-0">
+                  <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                  <span class="font-bold text-white uppercase tracking-wider">FIRSAT</span>
+                  <span class="text-gray-500">&bull;</span>
+                  <span>Kredi Alımlarında %20 Ekstra Hediye Bakiye!</span>
+                </div>
+
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/25 text-cyan-300 shrink-0">
+                  <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                  <span class="font-bold text-white uppercase tracking-wider">TURNUVA</span>
+                  <span class="text-gray-500">&bull;</span>
+                  <span>Haftalık Klan Turnuvası Her Pazar Saat 20:00'da!</span>
+                </div>
+
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 shrink-0">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                  <span class="font-bold text-white uppercase tracking-wider">EKONOMİ</span>
+                  <span class="text-gray-500">&bull;</span>
+                  <span>Adil Ticaret, Oyuncu Pazarı & 0 Pay-to-Win</span>
+                </div>
+
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#5865F2]/10 border border-[#5865F2]/25 text-[#9ba4fa] shrink-0">
+                  <span class="w-2 h-2 rounded-full bg-[#5865F2] animate-pulse"></span>
+                  <span class="font-bold text-white uppercase tracking-wider">DISCORD</span>
+                  <span class="text-gray-500">&bull;</span>
+                  <span>Loncamıza Katıl, Çekilişleri ve Hediyeleri Kaçırma!</span>
+                </div>
+
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-500/10 border border-rose-500/25 text-rose-300 shrink-0">
+                  <span class="w-2 h-2 rounded-full bg-rose-400 animate-pulse"></span>
+                  <span class="font-bold text-white uppercase tracking-wider">ALTYAPI</span>
+                  <span class="text-gray-500">&bull;</span>
+                  <span>1.16 - 1.21+ Düşük Ping & Sıfır Gecikmeli PvP</span>
+                </div>
+              {% endif %}
+            </div>
+
+            <!-- TRACK 2 (EXACT DUPLICATE FOR 100% SEAMLESS & SYMMETRICAL LOOP) -->
+            <div class="ticker-row" aria-hidden="true">
+              {% if stats.latest.purchases.size > 0 %}
+                {% for purchase in stats.latest.purchases %}
+                  <div class="inline-flex items-center gap-2.5 px-5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-gray-300 shrink-0">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span class="font-bold text-white">{{ purchase.username }}</span>
+                    <span class="text-gray-400">adlı oyuncu</span>
+                    <span class="text-amber-400 font-bold">{{ purchase.productName }}</span>
+                    <span class="text-gray-400">satın aldı!</span>
+                  </div>
+                {% endfor %}
+              {% endif %}
+
+              {% if promo_source and promo_source.size > 0 %}
+                {% for entry in promo_source %}
+{% if entry.settings %}{% assign item = entry.settings %}{% else %}{% assign item = entry %}{% endif %}
+                  <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/25 text-indigo-300 shrink-0">
+                    <span class="w-2 h-2 rounded-full bg-indigo-400 animate-pulse"></span>
+                    {% if item.badge != blank %}
+                      <span class="font-bold text-white uppercase tracking-wider">{{ item.badge }}</span>
+                      <span class="text-gray-500">&bull;</span>
+                    {% endif %}
+                    <span>{{ item.text }}</span>
+                  </div>
+                {% endfor %}
+              {% else %}
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/25 text-indigo-300 shrink-0">
+                  <span class="w-2 h-2 rounded-full bg-indigo-400 animate-pulse"></span>
+                  <span class="font-bold text-white uppercase tracking-wider">SEZON IV</span>
+                  <span class="text-gray-500">&bull;</span>
+                  <span>Büyük Sıralama & Lonca Mücadelesi Başladı!</span>
+                </div>
+
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-300 shrink-0">
+                  <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                  <span class="font-bold text-white uppercase tracking-wider">FIRSAT</span>
+                  <span class="text-gray-500">&bull;</span>
+                  <span>Kredi Alımlarında %20 Ekstra Hediye Bakiye!</span>
+                </div>
+
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/25 text-cyan-300 shrink-0">
+                  <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                  <span class="font-bold text-white uppercase tracking-wider">TURNUVA</span>
+                  <span class="text-gray-500">&bull;</span>
+                  <span>Haftalık Klan Turnuvası Her Pazar Saat 20:00'da!</span>
+                </div>
+
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 shrink-0">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                  <span class="font-bold text-white uppercase tracking-wider">EKONOMİ</span>
+                  <span class="text-gray-500">&bull;</span>
+                  <span>Adil Ticaret, Oyuncu Pazarı & 0 Pay-to-Win</span>
+                </div>
+
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#5865F2]/10 border border-[#5865F2]/25 text-[#9ba4fa] shrink-0">
+                  <span class="w-2 h-2 rounded-full bg-[#5865F2] animate-pulse"></span>
+                  <span class="font-bold text-white uppercase tracking-wider">DISCORD</span>
+                  <span class="text-gray-500">&bull;</span>
+                  <span>Loncamıza Katıl, Çekilişleri ve Hediyeleri Kaçırma!</span>
+                </div>
+
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-500/10 border border-rose-500/25 text-rose-300 shrink-0">
+                  <span class="w-2 h-2 rounded-full bg-rose-400 animate-pulse"></span>
+                  <span class="font-bold text-white uppercase tracking-wider">ALTYAPI</span>
+                  <span class="text-gray-500">&bull;</span>
+                  <span>1.16 - 1.21+ Düşük Ping & Sıfır Gecikmeli PvP</span>
+                </div>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  </section>
+
+{% schema %}
+{
+  "name": "Ana sayfa afişi",
+  "enabled_on": {
+    "templates": [
+      "index"
+    ]
+  },
+  "limit": 1,
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "banner_image",
+      "label": "Arkaplan görseli",
+      "info": "Boş bırakılırsa genel tema ayarı kullanılır."
+    },
+    {
+      "type": "text",
+      "id": "badge",
+      "label": "Sezon rozeti",
+      "info": "Boş bırakılırsa genel tema ayarı kullanılır."
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Başlık",
+      "info": "Boş bırakılırsa genel tema ayarı kullanılır."
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Alt başlık",
+      "info": "Boş bırakılırsa genel tema ayarı kullanılır."
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "Buton yazısı",
+      "info": "Boş bırakılırsa genel tema ayarı kullanılır."
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "Buton bağlantısı"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "promo",
+      "name": "Kayan duyuru",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Duyuru metni"
+        },
+        {
+          "type": "text",
+          "id": "badge",
+          "label": "Rozet"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 10,
+  "presets": [
+    {
+      "name": "Ana sayfa afişi"
+    }
+  ]
+}
+{% endschema %}

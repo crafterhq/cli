@@ -1,0 +1,131 @@
+{%- comment -%}
+  Featured products of the category chosen in the global "home.featured_category" setting.
+{%- endcomment -%}
+{% if category_products and category_products.size > 0 %}
+<div class="container max-w-[1400px] mx-auto px-4">
+  <!-- ALT: ÖNE ÇIKAN ÜRÜNLER -->
+    <div class="mb-20">
+      <div class="flex items-center justify-between mb-8">
+        <h3 class="text-2xl font-black text-gray-900 tracking-tight flex items-center gap-3">
+          <span class="w-2 h-8 bg-primary rounded-full"></span>
+          {{ section.settings.heading }}
+        </h3>
+        <a
+          href="/store"
+          class="text-sm font-bold text-primary hover:text-blue-700 transition-colors flex items-center gap-1"
+          >{{ section.settings.link_text }}
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+          </svg>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {% for product in category_products limit: section.settings.count %}
+          <div class="bg-white border border-gray-100 rounded-3xl p-5 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col group relative overflow-hidden">
+            <!-- Product Badges -->
+            <div class="absolute top-4 left-4 z-10 flex flex-col gap-2">
+              {% assign home_type = product.type | default: 'in_game' %}
+              <span class="bg-gray-900 text-white text-[10px] font-black uppercase tracking-widest px-2 py-1 rounded-lg w-fit">
+                {% if home_type == 'digital' %}{{ settings.store.type_digital | default: 'Dijital kod' }}{% elsif home_type == 'downloadable' %}{{ settings.store.type_downloadable | default: 'İndirilebilir' }}{% else %}{{ settings.store.type_in_game | default: 'Oyuna teslim' }}{% endif %}
+              </span>
+              {% if product.discountValue and product.discountValue > 0 %}
+                <span class="bg-red-500 text-white text-[10px] font-black uppercase tracking-widest px-2 py-1 rounded-lg w-fit">
+                  -{{ product.discountValue -}}
+                  {%- if product.discountType == 'percentage' %}%{% else %}{{ localization.available_currencies.first.symbol }}{% endif %} İndirim
+                </span>
+              {% endif %}
+
+              <!-- Stok Durumu -->
+              {% if home_type == 'in_game' and product.stock <= 0 %}
+                <span class="bg-emerald-50 text-emerald-600 border border-emerald-200 text-[10px] font-black uppercase tracking-widest px-2 py-1 rounded-lg flex items-center gap-1.5 w-fit">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                  Sınırsız
+                </span>
+              {% elsif product.stock <= 0 %}
+                <span class="bg-gray-100 text-gray-500 text-[10px] font-black uppercase tracking-widest px-2 py-1 rounded-lg w-fit">Tükendi</span>
+              {% elsif product.stock <= 10 %}
+                <span class="bg-orange-50 text-orange-600 border border-orange-200 text-[10px] font-black uppercase tracking-widest px-2 py-1 rounded-lg flex items-center gap-1.5 w-fit">
+                  <span class="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse"></span>
+                  Son {{ product.stock }}
+                </span>
+              {% endif %}
+            </div>
+
+            <!-- Product Image Area -->
+            <a
+              href="/store/{{ product.serverSlug }}/{{ product.categorySlug }}/{{ product.slug }}"
+              class="w-full aspect-square bg-gray-50 rounded-2xl mb-4 flex items-center justify-center border border-gray-100 overflow-hidden relative block"
+            >
+              {% if product.images and product.images.size > 0 %}
+                <img
+                  src="{{ product.images[0] }}"
+                  alt="{{ product.name }}"
+                  class="w-3/4 h-3/4 object-contain filter drop-shadow-xl group-hover:scale-110 transition-transform duration-500"
+                >
+              {% elsif product.image != blank %}
+                <img
+                  src="{{ product.image }}"
+                  alt="{{ product.name }}"
+                  class="w-3/4 h-3/4 object-contain filter drop-shadow-xl group-hover:scale-110 transition-transform duration-500"
+                >
+              {% else %}
+                <svg
+                  class="w-24 h-24 text-gray-200 group-hover:scale-110 transition-transform duration-500"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/>
+                </svg>
+              {% endif %}
+
+              <div class="absolute inset-0 bg-gradient-to-t from-gray-900/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-center pb-4">
+                <button class="bg-primary hover:bg-blue-600 text-white text-sm font-bold py-2 px-6 rounded-xl transition-colors shadow-lg shadow-primary/30">
+                  {{ section.settings.button_text }}
+                </button>
+              </div>
+            </a>
+
+            <!-- Product Info -->
+            <div class="text-center mt-auto">
+              <a href="/store/{{ product.server_id }}/{{ product.category }}/{{ product.slug }}">
+                <h4 class="text-lg font-black text-gray-900 group-hover:text-primary transition-colors line-clamp-1">
+                  {{ product.name }}
+                </h4>
+              </a>
+              <div class="flex items-center justify-center gap-2 mt-2">
+                {% if product.discountValue and product.discountValue > 0 %}
+                  <span class="text-gray-400 font-bold line-through text-sm">{{ product.price | money }}</span>
+                  <span class="text-primary font-black text-xl">
+                    {% if product.discountType == 'percentage' %}
+                      {{ product.price | times: product.discountValue | divided_by: 100 | minus: product.price | abs | money }}
+                    {% else %}
+                      {{ product.price | minus: product.discountValue | money }}
+                    {% endif %}
+                  </span>
+                {% else %}
+                  <span class="text-primary font-black text-xl">{{ product.price | money }}</span>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+</div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Featured products",
+  "settings": [
+    { "type": "paragraph", "content": "Products come from the featured category chosen in the global Home settings." },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Öne Çıkan Ürünler" },
+    { "type": "text", "id": "link_text", "label": "Link text", "default": "Mağazaya Git" },
+    { "type": "range", "id": "count", "label": "Number of products", "min": 4, "max": 12, "step": 4, "default": 4 },
+    { "type": "text", "id": "button_text", "label": "Hover button text", "default": "İncele" }
+  ],
+  "presets": [{ "name": "Featured products" }]
+}
+{% endschema %}

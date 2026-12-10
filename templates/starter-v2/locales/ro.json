@@ -28,7 +28,82 @@
     "description": "Descriere",
     "empty": "Încă nu există produse aici.",
     "not_found": "Produsul nu a fost găsit",
-    "delivery_servers": "Livrat pe"
+    "delivery_servers": "Livrat pe",
+    "purchase_limit": {
+      "lifetime": "Limită: {{ max }} per client",
+      "day": "Limită: {{ max }} per client pe zi",
+      "week": "Limită: {{ max }} per client pe săptămână",
+      "month": "Limită: {{ max }} per client pe lună"
+    },
+    "limit_reached": "Ai atins limita de cumpărare pentru acest produs.",
+    "requires_products": "Necesită: {{ products }}",
+    "requires_any_product": "Necesită unul dintre: {{ products }}",
+    "add_error": "Acest produs nu a putut fi adăugat în coș.",
+    "variables": {
+      "heading": "Opțiunile produsului",
+      "required": "obligatoriu",
+      "choose": "Alege o opțiune",
+      "choose_options": "Alege opțiunile",
+      "price_up": "+{{ amount }}",
+      "price_down": "−{{ amount }}",
+      "price_options": "{{ amount }} pentru opțiunile alese",
+      "price_now": "Preț cu opțiunile alese: {{ amount }}",
+      "yes": "Da",
+      "invalid": "Verifică câmpurile marcate.",
+      "errors": {
+        "required": "Acest câmp este obligatoriu.",
+        "unknown": "Această opțiune nu este disponibilă pentru produs.",
+        "type": "Valoarea are un format greșit.",
+        "pattern": "Valoarea nu corespunde formatului cerut.",
+        "unsafe": "Folosește un singur cuvânt: doar litere, cifre, _ . - și fără spații.",
+        "too_short": "Valoarea este prea scurtă.",
+        "too_long": "Valoarea este prea lungă.",
+        "too_small": "Valoarea este prea mică.",
+        "too_large": "Valoarea este prea mare.",
+        "option": "Alege una dintre opțiunile din listă."
+      }
+    },
+    "tier": {
+      "upgrade_for": "Upgrade pentru",
+      "upgrade": "Fă upgrade",
+      "higher_owned": "Deții un nivel superior",
+      "higher_owned_note": "Deții deja un nivel superior din acest grup.",
+      "owned": "deținut",
+      "ladder_label": "Niveluri {{ group }}",
+      "credit_note": "{{ tier }} îți este scăzut: {{ amount }} reducere."
+    },
+    "gallery_show": "Afișează imaginea {{ number }}",
+    "facts": {
+      "billing": "Facturare",
+      "billed_month": "În fiecare lună",
+      "billed_year": "În fiecare an",
+      "billed_months": "La fiecare {{ count }} luni",
+      "billed_years": "La fiecare {{ count }} ani",
+      "short_month": "/ lună",
+      "short_year": "/ an",
+      "short_months": "la fiecare {{ count }} luni",
+      "short_years": "la fiecare {{ count }} ani",
+      "duration": "Durată (zile)",
+      "gift_card": "Card cadou",
+      "gift_card_custom": "Alege orice sumă între {{ min }} și {{ max }} la finalizarea comenzii",
+      "gift_card_fixed": "Aplică codul la finalizarea comenzii",
+      "gift": "Cadou",
+      "giftable": "Poți trimite acest produs altui jucător la finalizarea comenzii",
+      "requirement": "Cerință",
+      "verified_minecraft": "Este necesar un cont Minecraft verificat",
+      "download": "Descărcare",
+      "license": "Licență",
+      "license_key": "Cheia este livrată după achiziție",
+      "activations": "{{ count }} activări",
+      "downloads": "Descărcări",
+      "download_limit": "Până la {{ count }} descărcări"
+    },
+    "buy_with_credits": "Cumpără cu credite",
+    "credits_only": "Ladă: recompensele sunt obiecte din joc, nu se pot transforma în bani · 18+",
+    "odds": {
+      "title": "Șanse de drop",
+      "note": "Recompensele sunt obiecte aleatorii din joc și nu se pot transforma în bani. Poți plăti cu cardul sau cu credite din magazin."
+    }
   },
   "cart": {
     "title": "Coș",
@@ -62,6 +137,12 @@
         "invalid_for_product": "Acest cupon nu se aplică produselor din coșul tău.",
         "invalid_type": "Acest cupon nu poate fi folosit pentru această comandă."
       }
+    },
+    "variable_issue_hint": "Elimină acest produs și adaugă-l din nou cu opțiuni valide.",
+    "upgrade": {
+      "from": "Upgrade de la {{ tier }}",
+      "generic": "Preț upgrade",
+      "credit": "Credit de nivel: −{{ amount }}"
     }
   },
   "store": {
@@ -116,17 +197,58 @@
     "microsoft": "Conectează-te cu Microsoft",
     "microsoft_hint": "Folosește contul Minecraft: Java Edition. Achizițiile sunt livrate în contul tău verificat.",
     "microsoft_bedrock_hint": "Jucătorii Bedrock se pot conecta cu contul Xbox.",
-    "connected": "Conectat: {{ username }}"
+    "connected": "Conectat: {{ username }}",
+    "challenge": {
+      "two_factor_title": "Verificare în doi pași",
+      "two_factor_hint": "Introdu codul de 6 cifre din aplicația de autentificare.",
+      "two_factor_email_hint": "Introdu codul de 6 cifre trimis pe adresa ta de e-mail.",
+      "two_factor_discord_hint": "Introdu codul de 6 cifre primit pe Discord.",
+      "email_title": "Verificarea e-mailului",
+      "email_hint": "Introdu codul de 6 cifre trimis la {{ email }}.",
+      "email_temp_hint": "Contul tău nu are o adresă de e-mail verificată. Contactează echipa magazinului pentru a continua.",
+      "code_label": "Cod de verificare",
+      "submit": "Verifică",
+      "resend": "Retrimite codul",
+      "resent": "Codul a fost retrimis.",
+      "back": "Conectează-te cu alt cont",
+      "recovery": "Funcționează și un cod de recuperare."
+    }
   },
   "account": {
     "title": "Contul meu",
     "guest": "Autentifică-te pentru a vedea profilul",
     "member_since": "Membru din",
     "balance": "Sold",
-    "top_up": "Reîncarcă soldul",
+    "top_up": "Cumpără credite",
     "wall": "Peretele profilului",
     "no_wall": "Încă nu există mesaje.",
-    "data_export": "Descarcă datele tale"
+    "data_export": "Descarcă datele tale",
+    "orders": "Comenzi",
+    "orders_lead": "Cumpărăturile tale din acest magazin.",
+    "orders_empty": "Nu ai plasat încă nicio comandă.",
+    "orders_load_failed": "Comenzile nu au putut fi încărcate. Reîncarcă pagina.",
+    "order_not_found": "Nu am găsit această comandă.",
+    "order_number": "Comanda {{ number }}",
+    "older_orders": "Afișează comenzile mai vechi",
+    "back_to_account": "Înapoi la contul meu",
+    "back_to_orders": "Toate comenzile",
+    "order_items": "Articole",
+    "order_subtotal": "Subtotal",
+    "order_discount": "Reducere",
+    "order_tax": "Taxă",
+    "order_total": "Total",
+    "order_refunded": "Rambursat",
+    "order_receipt": "Chitanță",
+    "order_invoice": "Factură",
+    "community_privacy": "Confidențialitate în comunitate",
+    "subscriptions": "Abonamente",
+    "redeem": {
+      "title": "Folosește un cod",
+      "help": "Ai un cod? Introdu-l pentru a primi recompensa.",
+      "label": "Cod",
+      "submit": "Folosește",
+      "success": "Cod folosit. Contul tău a fost actualizat."
+    }
   },
   "blog": {
     "title": "Blog",
@@ -145,7 +267,18 @@
     "not_found": "Subiectul nu a fost găsit.",
     "pinned": "Fixat",
     "locked": "Blocat",
-    "login_to_reply": "Autentifică-te pentru a răspunde"
+    "login_to_reply": "Autentifică-te pentru a răspunde",
+    "new_topic": "Subiect nou",
+    "new_title": "Începe un subiect",
+    "category": "Categorie",
+    "topic_title": "Titlu",
+    "message": "Mesaj",
+    "post_topic": "Publică subiectul",
+    "reply": "Răspunde",
+    "send_reply": "Trimite răspunsul",
+    "pending_notice": "Subiectul tău a fost trimis și așteaptă aprobarea.",
+    "locked_notice": "Acest subiect este blocat.",
+    "login_to_post": "Autentifică-te pentru a începe un subiect"
   },
   "help": {
     "title": "Ajutor",
@@ -168,6 +301,16 @@
   },
   "page": {
     "empty": "Conținutul paginii nu a fost găsit."
+  },
+  "legal": {
+    "rules": "Reguli",
+    "privacy_policy": "Politica de confidențialitate",
+    "terms_of_service": "Termeni și condiții",
+    "empty": "Această pagină nu a fost încă creată.",
+    "index_title": "Politici",
+    "platform_heading": "Documente Crafter",
+    "version": "Versiunea {{ version }}",
+    "back_to_index": "Toate politicile"
   },
   "errors": {
     "not_found_title": "Pagina nu a fost găsită",
@@ -211,7 +354,8 @@
       "blog": "Blog",
       "forum": "Forum",
       "help": "Ajutor",
-      "contact": "Contact"
+      "contact": "Contact",
+      "applications": "Candidaturi"
     },
     "footer": {
       "text": "<p>Un magazin rapid și sigur pentru jucători.</p>",
@@ -224,7 +368,7 @@
     },
     "hero": {
       "heading": "Bine ai venit pe serverul nostru",
-      "subheading": "Ranguri, cufere și multe altele, livrate <strong>instant</strong>.",
+      "subheading": "Ranguri, cosmetice și multe altele, livrate <strong>instant</strong>.",
       "shop_button": "Mergi la magazin",
       "join_server": "Intră pe server",
       "how_to_join": "Cum mă alătur?"
@@ -271,6 +415,11 @@
     },
     "order": {
       "account_label": "Mergi la contul meu"
+    },
+    "community": {
+      "goals_heading": "Obiectivele comunității",
+      "donators_heading": "Donatori de top",
+      "payments_heading": "Plăți recente"
     }
   },
   "formats": {
@@ -299,5 +448,79 @@
       "failed": "Livrarea a eșuat. Echipa noastră a fost anunțată.",
       "refunded": "Rambursat"
     }
+  },
+  "sale": {
+    "ends_in": "Se încheie în {{ time }}",
+    "ends_in_days": "Se încheie în {{ days }} z {{ hours }} h",
+    "ended": "Reducerea s-a încheiat",
+    "off": "{{ amount }} reducere",
+    "shop_now": "Vezi reducerile"
+  },
+  "community": {
+    "anonymous": "Anonim",
+    "goal_reached": "Obiectiv atins!",
+    "goal_monthly": "Obiectiv lunar",
+    "goal_progress": "{{ progress }} din {{ target }}",
+    "goal_percent": "{{ percent }}% realizat",
+    "goal_ends": "Se încheie pe",
+    "goals_empty": "Nu există obiective active acum.",
+    "donators_empty": "Încă nu există donatori de top.",
+    "payments_empty": "Încă nu există plăți recente.",
+    "just_now": "chiar acum",
+    "minutes_ago": "acum {{ count }} min",
+    "hours_ago": "acum {{ count }} h",
+    "days_ago": "acum {{ count }} z"
+  },
+  "support": {
+    "title": "Asistență",
+    "lead": "Tichetele tale de asistență din acest magazin.",
+    "new": "Tichet nou",
+    "login": "Autentifică-te pentru a-ți vedea tichetele.",
+    "empty": "Nu ai deschis încă niciun tichet.",
+    "new_title": "Deschide un tichet de asistență",
+    "no_categories": "Tichetele de asistență nu sunt încă disponibile în acest magazin.",
+    "subject": "Subiect",
+    "category": "Categorie",
+    "message": "Mesaj",
+    "attachments": "Atașamente",
+    "attachments_hint": "PNG, JPG, WEBP sau PDF, maximum 10 MB fiecare, cel mult 5 fișiere.",
+    "create_submit": "Trimite tichetul",
+    "reply_title": "Răspunde",
+    "reply_submit": "Trimite răspunsul",
+    "close": "Închide tichetul",
+    "reopen": "Redeschide tichetul",
+    "closed_note": "Acest tichet este închis. Redeschide-l dacă mai ai nevoie de ajutor.",
+    "system": "Răspuns automat",
+    "you": "Tu",
+    "not_found": "Tichetul nu a fost găsit.",
+    "status": {
+      "open": "Deschis",
+      "replied": "Răspuns primit",
+      "in_progress": "În lucru",
+      "closed": "Închis"
+    },
+    "errors": {
+      "file_type": "Se pot atașa doar fișiere PNG, JPG, WEBP și PDF.",
+      "file_size": "Fiecare fișier poate avea cel mult 10 MB.",
+      "too_many": "Poți atașa cel mult 5 fișiere.",
+      "upload_failed": "Un fișier nu a putut fi încărcat. Încearcă din nou."
+    }
+  },
+  "applications": {
+    "title": "Candidaturi",
+    "lead": "Candidează pentru a te alătura echipei. Alege un formular pentru a începe.",
+    "apply": "Candidează",
+    "empty": "Momentan nu există candidaturi deschise.",
+    "mine": "Candidaturile tale",
+    "team_note": "Notă de la echipă",
+    "status": {
+      "pending": "În așteptare",
+      "approved": "Aprobată",
+      "rejected": "Respinsă"
+    },
+    "login": "Autentifică-te pentru a candida",
+    "submit": "Trimite candidatura",
+    "sent": "Candidatura ta a fost trimisă.",
+    "not_found": "Acest formular de candidatură nu a fost găsit."
   }
 }

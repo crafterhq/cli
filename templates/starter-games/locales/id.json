@@ -56,12 +56,24 @@
       "connect": "Hubungkan akun Microsoft",
       "connect_hint": "Nama pengguna di situs harus sama dengan nama Minecraft-mu.",
       "unlink": "Putuskan"
+    },
+    "server_status": {
+      "online": "Online",
+      "offline": "Offline",
+      "stale": "Status terakhir yang diketahui",
+      "checking": "Memeriksa status…",
+      "players": "Pemain",
+      "map": "Peta",
+      "version": "Versi",
+      "join": "Gabung",
+      "copy_address": "Salin alamat",
+      "offline_hint": "Server ini sedang offline."
     }
   },
   "content": {
     "games": {
       "hero_heading": "Servermu, komunitasmu",
-      "hero_subheading": "Rank, kosmetik, dan peti dikirim ke dalam game begitu kamu membayar.",
+      "hero_subheading": "Rank, kosmetik, dan perk dikirim ke dalam game begitu kamu membayar.",
       "vote_button": "Vote untuk kami",
       "servers_heading": "Server kami",
       "ranks_heading": "Rank",
@@ -82,7 +94,8 @@
       "open_chest": "Buka petiku",
       "vote": "Vote",
       "punishments": "Hukuman",
-      "chest": "Peti"
+      "chest": "Peti",
+      "server_status_heading": "Status server"
     }
   }
 }

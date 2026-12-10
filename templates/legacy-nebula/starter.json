@@ -1,0 +1,31 @@
+{
+  "extends": "starter-v2",
+  "remove": [
+    "README.md",
+    "llms.txt",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "CHANGELOG.md",
+    "listing/screenshots",
+    "sections",
+    "templates",
+    "assets",
+    "layout",
+    "config"
+  ],
+  "themeInfo": {
+    "theme_name": "Nebula",
+    "theme_version": "3.0.3",
+    "theme_author": "Crafter",
+    "theme_documentation_url": "https://docs.crafter.net.tr/en/developers/themes",
+    "theme_support_url": "https://crafter.net.tr"
+  },
+  "manifest": {
+    "name": "Nebula",
+    "version": "3.0.3",
+    "description": "Dark, flat store theme with gold accents (Crafter Nebula): hero with server address and member count, supporters and purchases, how-to-play guide page.",
+    "preview": {
+      "defaultDataset": "minecraft"
+    }
+  }
+}

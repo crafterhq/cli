@@ -1,0 +1,142 @@
+{
+  "sections": {
+    "server-list": {
+      "name": "Server siyahısı",
+      "settings": {
+        "show_address": {
+          "label": "Kopyalama düyməli server ünvanı"
+        },
+        "show_game": {
+          "label": "Oyunu göstər"
+        },
+        "show_live_status": {
+          "label": "Canlı statusu göstər"
+        }
+      }
+    },
+    "rank-tiers": {
+      "name": "Rütbələr və kosmetika",
+      "settings": {
+        "category": {
+          "info": "Boş olduqda: mağazanın bütün məhsulları"
+        },
+        "show_images": {
+          "label": "Şəkilləri göstər"
+        },
+        "show_description": {
+          "label": "Təsviri göstər"
+        }
+      }
+    },
+    "main-chest": {
+      "name": "Sandıq",
+      "settings": {
+        "show_used": {
+          "label": "İstifadə olunmuş məhsulları göstər"
+        }
+      }
+    },
+    "main-vote": {
+      "name": "Səs ver"
+    },
+    "main-punishments": {
+      "name": "Cəzalar",
+      "settings": {
+        "show_filters": {
+          "label": "Növ filtrləri"
+        },
+        "show_staff": {
+          "label": "İşçini göstər"
+        }
+      }
+    },
+    "discord-widget": {
+      "name": "Discord",
+      "settings": {
+        "invite_url": {
+          "label": "Dəvət linki"
+        },
+        "server_id": {
+          "label": "Vidjet üçün server ID",
+          "info": "Discord server ayarlarında vidjeti aktiv et, sonra server ID-ni yapışdır. Vidjeti gizlətmək üçün boş burax."
+        },
+        "widget_theme": {
+          "label": "Vidjet teması",
+          "options": {
+            "dark": "Tünd",
+            "light": "Açıq"
+          }
+        }
+      }
+    },
+    "player-account": {
+      "name": "Minecraft hesabı",
+      "settings": {
+        "show_uuid": {
+          "label": "Kopyalama düyməli UUID göstər"
+        }
+      }
+    },
+    "server-status": {
+      "name": "Server statusu",
+      "settings": {
+        "heading": {
+          "label": "Başlıq"
+        },
+        "server": {
+          "label": "Server",
+          "info": "Bütün serverləri göstərmək üçün boş burax və ya bir neçəsini seçmək üçün server blokları əlavə et."
+        },
+        "layout": {
+          "label": "Düzülüş",
+          "options": {
+            "card": "Kartlar",
+            "list": "Siyahı",
+            "banner": "Yığcam banner"
+          }
+        },
+        "show_players": {
+          "label": "Onlayn oyunçuları göstər"
+        },
+        "show_max_players": {
+          "label": "Maksimum oyunçu sayını göstər"
+        },
+        "show_map": {
+          "label": "Xəritəni göstər"
+        },
+        "show_version": {
+          "label": "Versiyanı göstər"
+        },
+        "show_join": {
+          "label": "Qoşul düyməsini göstər"
+        },
+        "show_copy": {
+          "label": "Ünvanı kopyala düyməsini göstər"
+        },
+        "accent": {
+          "label": "Vurğu rəngi",
+          "options": {
+            "primary": "Əsas",
+            "accent": "Vurğu",
+            "success": "Uğur"
+          }
+        }
+      },
+      "blocks": {
+        "server": {
+          "name": "Server",
+          "settings": {
+            "server": {
+              "label": "Server"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Server statusu"
+        }
+      }
+    }
+  }
+}

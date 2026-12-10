@@ -1,0 +1,359 @@
+<style>
+  .rdm .hidden { display: none !important; }
+  .rdm-layout {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 1rem;
+    align-items: start;
+  }
+  @media (max-width: 900px) { .rdm-layout { grid-template-columns: 1fr; } }
+  .rdm-card { padding: 1.35rem; }
+  .rdm-card h3 {
+    margin: 0 0 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: 'Teko', sans-serif;
+    font-size: 1.3rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    line-height: 1;
+  }
+  .rdm-card h3 i { color: var(--mc-gold); }
+  .rdm-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border: 2px solid #111;
+  }
+  .rdm-alert--ok { background: rgba(34,197,94,0.12); }
+  .rdm-alert--err { background: rgba(239,68,68,0.12); }
+  .rdm-alert__icon {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border: 2px solid #111;
+    background: rgba(0,0,0,0.25);
+    font-size: 1.1rem;
+  }
+  .rdm-alert--ok .rdm-alert__icon { color: #86efac; }
+  .rdm-alert--err .rdm-alert__icon { color: #fca5a5; }
+  .rdm-alert h4 {
+    margin: 0 0 0.25rem;
+    font-size: 1rem;
+    font-weight: 800;
+  }
+  .rdm-alert p {
+    margin: 0;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+  .rdm-rewards { display: grid; gap: 0.55rem; margin-top: 0.75rem; }
+  .rdm-reward {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    border: 2px solid #111;
+    background: rgba(0,0,0,0.28);
+  }
+  .rdm-reward__icon {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border: 2px solid #111;
+    background: color-mix(in srgb, var(--mc-gold) 12%, transparent);
+    color: var(--mc-gold);
+    font-weight: 800;
+  }
+  .rdm-reward small {
+    display: block;
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .rdm-reward strong {
+    display: block;
+    margin-top: 0.15rem;
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: #86efac;
+  }
+  .rdm-reward ul {
+    margin: 0.25rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .rdm-reward li {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .rdm-reward li::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--mc-gold);
+  }
+  .rdm-field { margin-bottom: 1rem; }
+  .rdm-field label {
+    display: block;
+    margin-bottom: 0.45rem;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .rdm-field input {
+    width: 100%;
+    min-height: 52px;
+    padding: 0.85rem 1rem;
+    border: 2px solid #111;
+    background: rgba(0,0,0,0.35);
+    color: var(--ink);
+    font: inherit;
+    font-size: 1.1rem;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    outline: none;
+  }
+  .rdm-field input::placeholder {
+    letter-spacing: 0.08em;
+    font-weight: 600;
+    text-transform: none;
+    color: rgba(255,255,255,0.28);
+  }
+  .rdm-field input:focus {
+    border-color: var(--mc-gold);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--mc-gold) 25%, transparent);
+  }
+  .rdm-info ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.75rem;
+  }
+  .rdm-info li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+  .rdm-info li i {
+    margin-top: 0.15rem;
+    color: var(--mc-gold);
+    flex-shrink: 0;
+  }
+  .rdm-info li.rdm-warn i { color: #fca5a5; }
+  .rdm-gate {
+    max-width: 420px;
+    margin: 3rem auto;
+    padding: 2rem 1.5rem;
+    text-align: center;
+  }
+  .rdm-gate__icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 1rem;
+    display: grid;
+    place-items: center;
+    border: 2px solid #111;
+    background: color-mix(in srgb, var(--mc-gold) 12%, transparent);
+    color: var(--mc-gold);
+    font-size: 1.5rem;
+  }
+  .rdm-gate h2 {
+    margin: 0 0 0.45rem;
+    font-family: 'Teko', sans-serif;
+    font-size: 2rem;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+  .rdm-gate p {
+    margin: 0 0 1.25rem;
+    color: var(--muted);
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  @keyframes rdmSpin { to { transform: rotate(360deg); } }
+  .rdm-spin { animation: rdmSpin 0.8s linear infinite; }
+</style>
+
+{% if customer %}
+  <div class="ax-shell ax-section rdm">
+    <div class="ax-panel ax-crumb">
+      <a href="/">Ana Sayfa</a>
+      <span>/</span>
+      <span class="ax-crumb__current">{{ settings.pages.redeem_title | default: 'Kupon Bozdur' }}</span>
+    </div>
+
+    <div class="ax-section__head">
+      <div>
+        <div class="ax-kicker">{{ settings.pages.redeem_kicker | default: 'Ödül' }}</div>
+        <h1 class="ax-title">{{ settings.pages.redeem_title | default: 'Kupon Bozdur' }}</h1>
+        <p style="color: var(--muted); margin-top: 0.35rem;">
+          {{ settings.pages.redeem_description | default: 'Sunucudan aldığın kodu buraya yaz.' }}
+        </p>
+      </div>
+    </div>
+
+    <div class="rdm-layout">
+      <div class="ax-panel rdm-card">
+        <div id="redeem-success" class="rdm-alert rdm-alert--ok hidden">
+          <div class="rdm-alert__icon"><i class="fa-solid fa-check"></i></div>
+          <div>
+            <h4>Tebrikler! Kupon Kullanıldı</h4>
+            <p id="redeem-success-text">Ödülleriniz hesabınıza tanımlandı.</p>
+            <div id="redeem-rewards" class="rdm-rewards"></div>
+          </div>
+        </div>
+
+        <div id="redeem-error" class="rdm-alert rdm-alert--err hidden">
+          <div class="rdm-alert__icon"><i class="fa-solid fa-xmark"></i></div>
+          <div>
+            <h4>Kupon Geçersiz</h4>
+            <p id="redeem-error-text">Bu kupon kodunu kullanamazsınız.</p>
+          </div>
+        </div>
+
+        <form id="redeem-form">
+          <div class="rdm-field">
+            <label for="input-code">Kupon Kodu</label>
+            <input type="text" id="input-code" placeholder="XXXX-XXXX-XXXX" autocomplete="off">
+          </div>
+          <button type="submit" id="btn-submit" class="ax-btn ax-btn--primary">
+            <i class="fa-solid fa-gift"></i>
+            Kuponu Bozdur
+          </button>
+        </form>
+      </div>
+
+      <aside class="ax-panel rdm-card rdm-info">
+        <h3><i class="fa-solid fa-circle-info"></i> Kısa not</h3>
+        <ul>
+          <li>
+            <i class="fa-solid fa-check"></i>
+            Kod geçerliyse ödül hesaba / sandığa gelir.
+          </li>
+          <li>
+            <i class="fa-solid fa-check"></i>
+            Bakiye cüzdana, eşya sandığa.
+          </li>
+          <li class="rdm-warn">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            Kodlar tek seferlik. Başkasına aktaramazsın.
+          </li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('redeem-form');
+      const inputCode = document.getElementById('input-code');
+      const btnSubmit = document.getElementById('btn-submit');
+      const boxSuccess = document.getElementById('redeem-success');
+      const textSuccess = document.getElementById('redeem-success-text');
+      const rewardsList = document.getElementById('redeem-rewards');
+      const boxError = document.getElementById('redeem-error');
+      const textError = document.getElementById('redeem-error-text');
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const code = inputCode.value.trim();
+        if (!code) return;
+
+        boxSuccess.classList.add('hidden');
+        boxError.classList.add('hidden');
+        rewardsList.innerHTML = '';
+        btnSubmit.disabled = true;
+        btnSubmit.innerHTML = '<i class="fa-solid fa-spinner rdm-spin"></i> Kontrol Ediliyor...';
+
+        try {
+          const res = await fetch('/api/storefront/redeem-codes/use', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ code }),
+          });
+          const data = await res.json();
+
+          if (res.ok && !data.error) {
+            boxSuccess.classList.remove('hidden');
+            textSuccess.innerText = data.message || 'Kupon başarıyla bozduruldu.';
+            inputCode.value = '';
+
+            if (data.bonus || (data.products && data.products.length > 0)) {
+              let html = '';
+              if (data.bonus) {
+                html += `
+                  <div class="rdm-reward">
+                    <div class="rdm-reward__icon">₺</div>
+                    <div>
+                      <small>Kazanılan Bakiye</small>
+                      <strong>+${data.bonus} ₺</strong>
+                    </div>
+                  </div>`;
+              }
+              if (data.products && data.products.length > 0) {
+                const pList = data.products.map((p) => `<li>${p.name}</li>`).join('');
+                html += `
+                  <div class="rdm-reward">
+                    <div class="rdm-reward__icon"><i class="fa-solid fa-cube"></i></div>
+                    <div>
+                      <small>Kazanılan Ürünler</small>
+                      <ul>${pList}</ul>
+                    </div>
+                  </div>`;
+              }
+              rewardsList.innerHTML = html;
+            }
+          } else {
+            boxError.classList.remove('hidden');
+            textError.innerText = data.message || data.error || 'Kupon geçersiz veya kullanılmış.';
+          }
+        } catch (err) {
+          boxError.classList.remove('hidden');
+          textError.innerText = 'Sunucuyla bağlantı kurulamadı.';
+        } finally {
+          btnSubmit.disabled = false;
+          btnSubmit.innerHTML = '<i class="fa-solid fa-gift"></i> Kuponu Bozdur';
+        }
+      });
+    });
+  </script>
+{% else %}
+  <div class="ax-shell ax-section rdm">
+    <div class="ax-panel rdm-gate">
+      <div class="rdm-gate__icon"><i class="fa-solid fa-lock"></i></div>
+      <h2>Giriş Yapmalısınız</h2>
+      <p>Kupon kodlarını kullanabilmek için hesabına giriş yapman gerekiyor.</p>
+      <a href="/auth/sign-in" class="ax-btn ax-btn--primary">Giriş Yap</a>
+    </div>
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "redeem"
+}
+{% endschema %}

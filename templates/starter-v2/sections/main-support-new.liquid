@@ -1,0 +1,39 @@
+{%- comment -%}
+  /support/new: open a support ticket. Data: `ticketCategories` ({ id, name }). Sent by assets/theme.js
+  (data-ticket-form="create"): files first, then { title, categoryId, message (Lexical), attachments: [{ id }] }.
+{%- endcomment -%}
+<div class="section">
+  <div class="container container--narrow">
+    <ol class="breadcrumbs"><li><a href="{{ '/support' | locale_url }}">{{ 'support.title' | t }}</a></li><li aria-current="page">{{ 'support.new_title' | t }}</li></ol>
+    <h1>{{ 'support.new_title' | t }}</h1>
+    {%- if customer == blank -%}
+      <p class="empty"><a href="/auth?return={{ request.path | url_encode }}">{{ 'support.login' | t }}</a></p>
+    {%- elsif ticketCategories == blank or ticketCategories.size == 0 -%}
+      <p class="empty">{{ 'support.no_categories' | t }}</p>
+    {%- else -%}
+      <form class="form" data-ticket-form="create" action="/api/storefront/v2/tickets" data-redirect="{{ '/support/' | locale_url }}" novalidate>
+        <div class="field">
+          <label for="TicketTitle">{{ 'support.subject' | t }}</label>
+          <input class="input" id="TicketTitle" name="title" maxlength="150" required>
+        </div>
+        <div class="field">
+          <label for="TicketCategory">{{ 'support.category' | t }}</label>
+          <select class="select" id="TicketCategory" name="categoryId" required>
+            {%- for category in ticketCategories -%}
+              <option value="{{ category.id }}">{{ category.name }}</option>
+            {%- endfor -%}
+          </select>
+        </div>
+        {% render 'ticket-composer', id: 'New', submit: 'support.create_submit' %}
+      </form>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main-support-new.name",
+  "limit": 1,
+  "settings": []
+}
+{% endschema %}

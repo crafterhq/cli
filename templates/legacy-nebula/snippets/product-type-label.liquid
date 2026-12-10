@@ -1,0 +1,5 @@
+{%- case type -%}
+  {%- when 'digital' -%}{{ settings.store.type_digital | default: 'Dijital kod' | escape }}
+  {%- when 'downloadable' -%}{{ settings.store.type_downloadable | default: 'İndirilebilir dosya' | escape }}
+  {%- else -%}{{ settings.store.type_in_game | default: 'Oyun içi ürün' | escape }}
+{%- endcase -%}

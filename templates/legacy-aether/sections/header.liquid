@@ -1,0 +1,170 @@
+{% assign server_ip = section.settings.server_ip | default: settings.server_ip | default: '' %}
+{% assign default_logo = 'https://avatars.githubusercontent.com/u/3840546?s=280&v=4' %}
+{% assign brand_logo = section.settings.logo | default: settings.logo_light | default: settings.logo_dark | default: default_logo %}
+{% unless template == 'auth' or template contains 'auth/' %}
+      <div class="ax-nav-wrap">
+        <header id="site-navbar" class="ax-nav{% unless template == 'index' %} is-solid{% endunless %}">
+          <button class="ax-icon-btn md:hidden" type="button" onclick="toggleMobileMenu()" aria-label="Menü">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+
+          <a href="/" class="ax-nav__brand">
+            <img src="{{ brand_logo }}" alt="{{ shop.name }}" style="width: {{ section.settings.logo_width | default: settings.logo_width | default: 120 }}px;">
+          </a>
+
+          <nav class="ax-nav__links" aria-label="Ana menü">
+            {% if section.blocks.size > 0 %}
+              {% for block in section.blocks %}
+                {% render 'ax-navlink', title: block.settings.title, url: block.settings.url, new_tab: block.settings.new_tab, path: request.path, attrs: block.crafter_attributes %}
+              {% endfor %}
+            {% elsif settings.nav_links != blank %}
+              {% for link in settings.nav_links %}
+                {% render 'ax-navlink', title: link.title, url: link.url, new_tab: link.new_tab, path: request.path, attrs: '' %}
+              {% endfor %}
+            {% else %}
+              <a href="/" class="ax-nav__link{% if request.path == '/' or request.path == blank %} is-active{% endif %}">Ana Sayfa</a>
+              <a href="/store" class="ax-nav__link{% if request.path contains '/store' %} is-active{% endif %}">Mağaza</a>
+              <a href="/forum" class="ax-nav__link{% if request.path contains '/forum' %} is-active{% endif %}">Forum</a>
+              <a href="/posts" class="ax-nav__link{% if request.path contains '/posts' %} is-active{% endif %}">Haberler</a>
+              <a href="/vote" class="ax-nav__link{% if request.path contains '/vote' %} is-active{% endif %}">Oy Ver</a>
+              <a href="/applications" class="ax-nav__link{% if request.path contains '/applications' %} is-active{% endif %}">Başvurular</a>
+              <a href="/punishments" class="ax-nav__link{% if request.path contains '/punishments' %} is-active{% endif %}">Cezalar</a>
+              <a href="/redeem" class="ax-nav__link{% if request.path contains '/redeem' %} is-active{% endif %}">Kod Bozdur</a>
+              <a href="/help" class="ax-nav__link{% if request.path contains '/help' or request.path contains '/yardim' or request.path contains '/support' %} is-active{% endif %}">Destek</a>
+              <a href="/team" class="ax-nav__link{% if request.path contains '/team' %} is-active{% endif %}">Ekip</a>
+              <a href="/guide" class="ax-nav__link{% if request.path contains '/guide' %} is-active{% endif %}">Rehber</a>
+            {% endif %}
+          </nav>
+
+          <div class="ax-nav__actions">
+            <button type="button" class="ax-ip-chip" onclick="copyIp('{{ server_ip }}')">
+              <i class="fa-regular fa-copy"></i>
+              <span>{{ server_ip }}</span>
+            </button>
+            {% render 'legacy-localization' %}
+            <a href="/cart" id="nav-cart-btn" class="ax-icon-btn" aria-label="Sepet">
+              <i class="fa-solid fa-bag-shopping"></i>
+              <span class="header-cart-badge ax-badge hidden">0</span>
+            </a>
+            {% if customer %}
+              <div class="ax-user">
+                <button type="button" class="ax-user__btn" aria-haspopup="true" aria-expanded="false">
+                  <img src="https://mc-heads.net/avatar/{{ customer.username }}/28" alt="">
+                  <span>{{ customer.username }}</span>
+                  <span id="nav-credit" class="ax-credit">{{ customer.balance | default: '0' }}&nbsp;₺</span>
+                  <i class="fa-solid fa-caret-down" style="font-size: 0.7rem; opacity: 0.7;"></i>
+                </button>
+                <div class="ax-user__menu" role="menu">
+                  <a href="/profile" role="menuitem"><i class="fa-solid fa-user"></i> Profilim</a>
+                  <a href="/gift" role="menuitem"><i class="fa-solid fa-gift"></i> Hediye</a>
+                  <a href="/profile/settings" role="menuitem"><i class="fa-solid fa-gear"></i> Ayarlar</a>
+                  <a href="/chest" role="menuitem"><i class="fa-solid fa-box-open"></i> Sandık</a>
+                  <a href="/wallet" role="menuitem"><i class="fa-solid fa-wallet"></i> Kredi Satın Al</a>
+                  {% if customer.role.permissions and customer.role.permissions.size > 0 %}
+                    <div class="ax-user__sep"></div>
+                    <a
+                      href="https://app.crafter.net.tr/cms/auth?websiteId={{ customer.websiteId }}&accessToken={{ customer.access_token }}&refreshToken={{ customer.refresh_token }}"
+                      role="menuitem"
+                      target="_blank"
+                      rel="noopener"
+                    >
+                      <i class="fa-solid fa-shield-halved"></i> Yönetim Paneli
+                    </a>
+                  {% endif %}
+                  <div class="ax-user__sep"></div>
+                  <button type="button" onclick="logoutAccount()" role="menuitem"><i class="fa-solid fa-right-from-bracket"></i> Çıkış Yap</button>
+                </div>
+              </div>
+              <a href="/profile" class="sm:hidden"><img src="https://mc-heads.net/avatar/{{ customer.username }}/32" alt="" style="width:36px;height:36px;border:2px solid var(--mc-border);"></a>
+            {% else %}
+              <a href="/auth/sign-in" class="ax-btn ax-btn--ghost ax-btn--sm">Giriş Yap</a>
+            {% endif %}
+          </div>
+        </header>
+      </div>
+
+      <div id="mobile-menu-overlay" class="ax-drawer-overlay" onclick="toggleMobileMenu()"></div>
+      <aside id="mobile-menu-sidebar" class="ax-drawer">
+        <div class="flex items-center justify-between mb-6">
+          <img src="{{ brand_logo }}" alt="{{ shop.name }}" style="width: {{ section.settings.logo_width | default: settings.logo_width | default: 120 }}px; max-width: 140px;">
+          <button class="ax-icon-btn" type="button" onclick="toggleMobileMenu()" aria-label="Kapat"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="flex flex-col gap-1 flex-grow overflow-y-auto">
+          {% if section.blocks.size > 0 %}
+            {% for block in section.blocks %}
+              <a href="{{ block.settings.url }}" class="ax-drawer__link"{% if block.settings.new_tab %} target="_blank"{% endif %}><span>{{ block.settings.title }}</span><i class="fa-solid fa-chevron-right text-xs opacity-50"></i></a>
+            {% endfor %}
+          {% elsif settings.nav_links != blank %}
+            {% for link in settings.nav_links %}
+              <a href="{{ link.url }}" class="ax-drawer__link"{% if link.new_tab %} target="_blank"{% endif %}><span>{{ link.title }}</span><i class="fa-solid fa-chevron-right text-xs opacity-50"></i></a>
+            {% endfor %}
+          {% else %}
+            <a href="/" class="ax-drawer__link"><span>Ana Sayfa</span><i class="fa-solid fa-chevron-right text-xs opacity-50"></i></a>
+            <a href="/store" class="ax-drawer__link"><span>Mağaza</span><i class="fa-solid fa-chevron-right text-xs opacity-50"></i></a>
+            <a href="/forum" class="ax-drawer__link"><span>Forum</span><i class="fa-solid fa-chevron-right text-xs opacity-50"></i></a>
+            <a href="/posts" class="ax-drawer__link"><span>Haberler</span><i class="fa-solid fa-chevron-right text-xs opacity-50"></i></a>
+            <a href="/vote" class="ax-drawer__link"><span>Oy Ver</span><i class="fa-solid fa-chevron-right text-xs opacity-50"></i></a>
+            <a href="/applications" class="ax-drawer__link"><span>Başvurular</span><i class="fa-solid fa-chevron-right text-xs opacity-50"></i></a>
+            <a href="/punishments" class="ax-drawer__link"><span>Cezalar</span><i class="fa-solid fa-chevron-right text-xs opacity-50"></i></a>
+            <a href="/redeem" class="ax-drawer__link"><span>Kod Bozdur</span><i class="fa-solid fa-chevron-right text-xs opacity-50"></i></a>
+            <a href="/help" class="ax-drawer__link"><span>Destek</span><i class="fa-solid fa-chevron-right text-xs opacity-50"></i></a>
+            <a href="/team" class="ax-drawer__link"><span>Ekip</span><i class="fa-solid fa-chevron-right text-xs opacity-50"></i></a>
+            <a href="/guide" class="ax-drawer__link"><span>Rehber</span><i class="fa-solid fa-chevron-right text-xs opacity-50"></i></a>
+          {% endif %}
+        </div>
+        <div class="pt-4 mt-4" style="border-top:1px solid var(--line);">
+          {% if customer %}
+            <a href="/profile" class="flex items-center gap-3 p-3" style="background:color-mix(in srgb,#fff 5%,transparent); border:2px solid var(--mc-border); text-decoration:none; color:inherit; margin-bottom:0.65rem;">
+              <img src="https://mc-heads.net/avatar/{{ customer.username }}/48" alt="" style="width:44px;height:44px;border:2px solid var(--mc-border);">
+              <div>
+                <div class="font-bold">{{ customer.username }}</div>
+                <div class="text-xs" style="color:var(--muted);">Kredi: {{ customer.balance | default: '0' }} ₺</div>
+              </div>
+            </a>
+            <div class="ax-stack-sm">
+              {% if customer.role.permissions and customer.role.permissions.size > 0 %}
+                <a
+                  href="https://app.crafter.net.tr/cms/auth?websiteId={{ customer.websiteId }}&accessToken={{ customer.access_token }}&refreshToken={{ customer.refresh_token }}"
+                  class="ax-btn ax-btn--primary ax-btn--sm"
+                  style="width:100%;"
+                  target="_blank"
+                  rel="noopener"
+                >Yönetim Paneli</a>
+              {% endif %}
+              <a href="/gift" class="ax-btn ax-btn--ghost ax-btn--sm" style="width:100%;">Hediye</a>
+              <a href="/profile/settings" class="ax-btn ax-btn--ghost ax-btn--sm" style="width:100%;">Ayarlar</a>
+              <button type="button" class="ax-btn ax-btn--ghost ax-btn--sm" style="width:100%;" onclick="logoutAccount()">Çıkış Yap</button>
+            </div>
+          {% else %}
+            <div class="grid gap-2">
+              <a href="/auth/sign-in" class="ax-btn ax-btn--ghost">Giriş Yap</a>
+              <a href="/auth/sign-up" class="ax-btn ax-btn--primary">Kayıt Ol</a>
+            </div>
+          {% endif %}
+        </div>
+      </aside>
+
+{% endunless %}
+{% schema %}
+{
+  "name": "Üst menü",
+  "settings": [
+    { "type": "paragraph", "content": "Menü bağlantılarını blok olarak ekle. Blok yoksa genel ayardaki üst menü, o da yoksa varsayılan menü gösterilir." },
+    { "type": "image_picker", "id": "logo", "label": "Logo (boşsa genel ayar)" },
+    { "type": "number", "id": "logo_width", "label": "Logo genişliği (px, boşsa genel ayar)" },
+    { "type": "text", "id": "server_ip", "label": "Sunucu IP (boşsa genel ayar)" }
+  ],
+  "blocks": [
+    {
+      "type": "link",
+      "name": "Menü bağlantısı",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Başlık" },
+        { "type": "url", "id": "url", "label": "Adres" },
+        { "type": "checkbox", "id": "new_tab", "label": "Yeni sekmede aç" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Üst menü" }]
+}
+{% endschema %}

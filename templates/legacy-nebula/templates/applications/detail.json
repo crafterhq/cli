@@ -1,0 +1,10 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-applications-detail"
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

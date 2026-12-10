@@ -38,6 +38,8 @@ const CUSTOMER_ROOTS = new Set([
     'formDetail',
     'search',
     'request',
+    // Community data (#691): buyer usernames, goal titles and purchased item names
+    'community',
 ]);
 
 /** If one of these filters comes before `raw`, the value is already escaped/encoded or trusted HTML */
@@ -45,6 +47,7 @@ const NEUTRALIZING_FILTERS = new Set([
     'escape',
     'escape_once',
     'lexical_html',
+    'markdown',
     'json',
     'url_encode',
     'url_escape',

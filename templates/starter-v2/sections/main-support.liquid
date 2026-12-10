@@ -1,0 +1,50 @@
+{%- comment -%}
+  /support: the signed-in buyer's support tickets in this store. Data: `tickets` (newest first), each
+  { id, title, status, category: { name } | nil, createdAt, updatedAt }. Ticket titles are customer data: output
+  escaping is on in v2, so | raw is not used.
+{%- endcomment -%}
+<div class="section">
+  <div class="container container--narrow stack">
+    <div class="support__head">
+      <div>
+        <h1>{{ 'support.title' | t }}</h1>
+        <p class="muted">{{ 'support.lead' | t }}</p>
+      </div>
+      {%- if customer -%}
+        <a class="button button--primary" href="{{ '/support/new' | locale_url }}">{{ 'support.new' | t }}</a>
+      {%- endif -%}
+    </div>
+    {%- if customer == blank -%}
+      <p class="empty"><a href="/auth?return={{ request.path | url_encode }}">{{ 'support.login' | t }}</a></p>
+    {%- elsif tickets == blank or tickets.size == 0 -%}
+      <p class="empty">{{ 'support.empty' | t }}</p>
+    {%- else -%}
+      <ul class="order-list">
+        {%- for ticket in tickets -%}
+          <li>
+            <a class="card card--link order-card" href="{{ '/support/' | append: ticket.id | locale_url }}">
+              <div class="order-card__head">
+                <div>
+                  <h2 class="h3">{{ ticket.title }}</h2>
+                  <p class="muted">
+                    {%- if ticket.category -%}{{ ticket.category.name }} &middot; {% endif -%}
+                    {% render 'date', value: ticket.updatedAt %}
+                  </p>
+                </div>
+                {% render 'ticket-status-badge', status: ticket.status %}
+              </div>
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main-support.name",
+  "limit": 1,
+  "settings": []
+}
+{% endschema %}

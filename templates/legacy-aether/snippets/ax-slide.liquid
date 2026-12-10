@@ -1,0 +1,27 @@
+  <div class="ax-feature__slide" data-feature-slide {% unless first %}style="display:none"{% endunless %}{{ attrs }}>
+    <div class="ax-feature__media">
+      {% if s.image != blank %}
+        <img src="{{ s.image }}" alt="{{ s.title | default: shop_name }}" loading="{% if first %}eager{% else %}lazy{% endif %}">
+      {% else %}
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,color-mix(in srgb,var(--brand) 25%,#111),#0b0e14);"></div>
+      {% endif %}
+      <div class="ax-feature__corners" aria-hidden="true">
+        <span class="c-tl"></span><span class="c-tr"></span><span class="c-bl"></span><span class="c-br"></span>
+      </div>
+    </div>
+    <div class="ax-feature__copy">
+      <div class="ax-feature__head">
+      <h2 class="ax-feature__title">{{ s.title | default: fb_title | default: g_title | default: 'Son Güncelleme' }}</h2>
+      <span class="ax-feature__badge">Haberler</span>
+    </div>
+    <p class="ax-feature__excerpt">{{ s.description | default: fb_desc | default: g_desc | default: 'Patch notları ve duyurular burada.' }}</p>
+      {% if s.button_text != blank %}
+        <div class="ax-feature__foot">
+          <a href="{{ s.button_url | default: '/' }}" class="ax-btn ax-btn--primary">
+            {{ s.button_text }}
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+      {% endif %}
+    </div>
+  </div>

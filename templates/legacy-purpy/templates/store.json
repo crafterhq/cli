@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "store-header": {
+      "type": "store-header"
+    },
+    "store-servers": {
+      "type": "store-servers"
+    }
+  },
+  "order": [
+    "store-header",
+    "store-servers"
+  ]
+}

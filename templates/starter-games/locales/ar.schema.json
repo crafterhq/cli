@@ -8,6 +8,9 @@
         },
         "show_game": {
           "label": "عرض اللعبة"
+        },
+        "show_live_status": {
+          "label": "إظهار الحالة المباشرة"
         }
       }
     },
@@ -71,6 +74,67 @@
       "settings": {
         "show_uuid": {
           "label": "عرض UUID مع زر النسخ"
+        }
+      }
+    },
+    "server-status": {
+      "name": "حالة الخادم",
+      "settings": {
+        "heading": {
+          "label": "العنوان"
+        },
+        "server": {
+          "label": "الخادم",
+          "info": "اتركه فارغًا لعرض كل الخوادم، أو أضف كتل خوادم لاختيار عدة خوادم."
+        },
+        "layout": {
+          "label": "التخطيط",
+          "options": {
+            "card": "بطاقات",
+            "list": "قائمة",
+            "banner": "شريط مدمج"
+          }
+        },
+        "show_players": {
+          "label": "إظهار اللاعبين المتصلين"
+        },
+        "show_max_players": {
+          "label": "إظهار الحد الأقصى للاعبين"
+        },
+        "show_map": {
+          "label": "إظهار الخريطة"
+        },
+        "show_version": {
+          "label": "إظهار الإصدار"
+        },
+        "show_join": {
+          "label": "إظهار زر الانضمام"
+        },
+        "show_copy": {
+          "label": "إظهار زر نسخ العنوان"
+        },
+        "accent": {
+          "label": "لون التمييز",
+          "options": {
+            "primary": "الأساسي",
+            "accent": "التمييز",
+            "success": "النجاح"
+          }
+        }
+      },
+      "blocks": {
+        "server": {
+          "name": "الخادم",
+          "settings": {
+            "server": {
+              "label": "الخادم"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "حالة الخادم"
         }
       }
     }

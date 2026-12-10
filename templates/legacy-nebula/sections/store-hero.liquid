@@ -1,0 +1,61 @@
+  <section class="nb-market-hero" aria-labelledby="store-title">
+    <div class="nb-market-hero__glow nb-market-hero__glow--one"></div>
+    <div class="nb-market-hero__glow nb-market-hero__glow--two"></div>
+    <div class="nb-market-hero__content">
+      <div class="nb-market-hero__copy">
+        <span class="nb-market-pill"><i class="fa-solid fa-bag-shopping"></i> {{ section.settings.kicker | default: settings.store.kicker | default: 'Marketplace' | escape }}</span>
+        <h1 id="store-title">{{ section.settings.title | default: settings.store.banner_title | default: 'Mağaza' }}</h1>
+        <p>{{ section.settings.description | default: settings.store.banner_description | default: 'Sunucu deneyimini bir üst seviyeye taşıyacak özel ürünler, rütbeler ve kasalar.' }}</p>
+      </div>
+      {% assign banner_image = section.settings.image | default: settings.store.banner_image %}{% if banner_image != blank %}<div class="nb-market-hero__art"><img src="{{ banner_image }}" alt=""></div>{% endif %}
+    </div>
+  </section>
+
+  <nav class="nb-market-breadcrumb" aria-label="Sayfa yolu">
+    <a href="/" aria-label="Ana sayfa"><i class="fa-solid fa-house"></i></a>
+    <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+    <span>Mağaza</span>
+  </nav>
+
+
+{% schema %}
+{
+  "name": "Mağaza afişi",
+  "enabled_on": {
+    "templates": [
+      "store"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Etiket",
+      "info": "Boş bırakılırsa genel tema ayarı kullanılır."
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Başlık",
+      "info": "Boş bırakılırsa genel tema ayarı kullanılır."
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Açıklama",
+      "info": "Boş bırakılırsa genel tema ayarı kullanılır."
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Görsel",
+      "info": "Boş bırakılırsa genel tema ayarı kullanılır."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Mağaza afişi"
+    }
+  ]
+}
+{% endschema %}

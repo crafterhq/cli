@@ -1,0 +1,171 @@
+<!-- REALMS CITADEL: BAŞVURU MERKEZİ -->
+<div class="max-w-[1360px] mx-auto px-4 sm:px-6 pt-6 pb-24 space-y-8 font-sans">
+
+  <!-- Breadcrumb -->
+  <div class="flex items-center gap-2 text-xs font-mono font-bold text-gray-400 bg-white/[0.03] py-2 px-4 rounded-full w-fit border border-white/10 backdrop-blur-md">
+    <a href="/" class="hover:text-white transition-colors flex items-center gap-1.5">
+      <i class="fa-solid fa-house text-indigo-400"></i>
+      <span>Ana Sayfa</span>
+    </a>
+    <i class="fa-solid fa-chevron-right text-[9px] text-gray-600"></i>
+    <span class="text-white">Başvurular</span>
+  </div>
+
+  <!-- Header -->
+  <div>
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-mono font-bold uppercase tracking-wider mb-2">
+      <i class="fa-solid fa-file-pen text-[10px]"></i>
+      Kadro Başvuruları
+    </div>
+    <h1 class="text-3xl sm:text-4xl font-black text-white font-heading tracking-wide">
+      Başvuru Merkezi
+    </h1>
+    <p class="text-xs sm:text-sm text-gray-400 mt-1">
+      Mevcut pozisyonlar için başvuru yapabilir veya mevcut başvurularınızı takip edebilirsiniz.
+    </p>
+  </div>
+
+  <!-- Tabs Navigation -->
+  <div class="flex bg-white/[0.04] rounded-2xl p-1 w-full max-w-sm border border-white/10">
+    <button
+      class="tab-btn flex-1 text-center py-2.5 rounded-xl font-bold text-xs transition-all bg-indigo-600 text-white font-mono"
+      data-target="tab-forms"
+    >
+      Mevcut Formlar
+    </button>
+    <button
+      class="tab-btn flex-1 text-center py-2.5 rounded-xl font-bold text-xs transition-all text-gray-400 hover:text-white font-mono"
+      data-target="tab-my-apps"
+    >
+      Başvurularım
+    </button>
+  </div>
+
+  <!-- Mevcut Formlar -->
+  <div id="tab-forms" class="tab-content block">
+    {% if staffForms.size == 0 %}
+      <div class="citadel-card py-16 text-center">
+        <div class="w-14 h-14 rounded-2xl bg-white/[0.04] border border-white/10 text-gray-500 flex items-center justify-center text-2xl mx-auto mb-4">
+          <i class="fa-solid fa-file-circle-xmark"></i>
+        </div>
+        <h3 class="text-lg font-black text-white mb-1">Form Bulunamadı</h3>
+        <p class="text-xs text-gray-400 font-mono">Şu anda başvurabileceğiniz aktif bir form bulunmuyor.</p>
+      </div>
+    {% else %}
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        {% for form in staffForms %}
+          <a
+            href="/applications/{{ form.slug }}"
+            class="citadel-card group p-6 hover:border-emerald-500/40 transition-all block"
+          >
+            <div class="flex items-start justify-between mb-4">
+              <h3 class="text-base font-black text-white group-hover:text-emerald-300 transition-colors line-clamp-2 flex-1 mr-3">
+                {{ form.title }}
+              </h3>
+              <div class="w-8 h-8 rounded-xl bg-white/5 text-gray-400 group-hover:bg-emerald-600 group-hover:text-white flex items-center justify-center text-xs transition-colors shrink-0">
+                <i class="fa-solid fa-arrow-right text-[10px]"></i>
+              </div>
+            </div>
+            <p class="text-xs font-mono text-gray-400 line-clamp-2 mb-5 leading-relaxed">{{ form.description }}</p>
+
+            <div class="flex items-center justify-between text-xs font-mono pt-3 border-t border-white/5">
+              <div class="flex items-center gap-1.5 text-gray-500">
+                <i class="fa-solid fa-list-check text-indigo-400"></i>
+                {{ form.inputs.size }} Alan
+              </div>
+              {% if form.isActive %}
+                <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 font-bold">Aktif</span>
+              {% else %}
+                <span class="px-2.5 py-1 rounded-lg bg-white/5 text-gray-500 border border-white/10 font-bold">Pasif</span>
+              {% endif %}
+            </div>
+          </a>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+
+  <!-- Başvurularım -->
+  <div id="tab-my-apps" class="tab-content hidden">
+    {% if myApplications.size == 0 %}
+      <div class="citadel-card py-16 text-center">
+        <div class="w-14 h-14 rounded-2xl bg-white/[0.04] border border-white/10 text-gray-500 flex items-center justify-center text-2xl mx-auto mb-4">
+          <i class="fa-solid fa-clipboard-list"></i>
+        </div>
+        <h3 class="text-lg font-black text-white mb-1">Başvuru Yok</h3>
+        <p class="text-xs text-gray-400 font-mono">Henüz herhangi bir forma başvuru yapmamışsınız.</p>
+      </div>
+    {% else %}
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        {% for app in myApplications %}
+          <div class="citadel-card p-6 flex flex-col h-full">
+            <h3 class="text-base font-black text-white mb-4 line-clamp-1">{{ app.form.title }}</h3>
+
+            <div class="space-y-3 flex-1">
+              {% for value in app.values %}
+                <div>
+                  <span class="block text-[10px] font-mono font-bold text-gray-500 uppercase tracking-wider mb-1">
+                    {{- value.inputId -}}
+                  </span>
+                  <span class="text-xs font-mono text-gray-300 bg-white/[0.03] border border-white/5 px-3 py-1.5 rounded-xl inline-block w-full">
+                    {{- value.value -}}
+                  </span>
+                </div>
+              {% endfor %}
+            </div>
+
+            <div class="flex items-center justify-between mt-5 pt-4 border-t border-white/5">
+              <span class="text-[11px] font-bold text-gray-500 font-mono">{{ app.createdAt | date: '%d.%m.%Y' }}</span>
+
+              {% if app.status == 'PENDING' or app.status == 'pending' %}
+                <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-400 border border-amber-500/30 text-[10px] font-bold uppercase">Bekliyor</span>
+              {% elsif app.status == 'APPROVED' or app.status == 'approved' %}
+                <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-[10px] font-bold uppercase">Onaylandı</span>
+              {% elsif app.status == 'REJECTED' or app.status == 'rejected' %}
+                <span class="px-2.5 py-1 rounded-lg bg-red-500/15 text-red-400 border border-red-500/30 text-[10px] font-bold uppercase">Reddedildi</span>
+              {% else %}
+                <span class="px-2.5 py-1 rounded-lg bg-white/5 text-gray-400 border border-white/10 text-[10px] font-bold uppercase">{{- app.status | capitalize -}}</span>
+              {% endif %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const btns = document.querySelectorAll('.tab-btn');
+    const contents = document.querySelectorAll('.tab-content');
+
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        btns.forEach((b) => {
+          b.classList.remove('bg-indigo-600', 'text-white');
+          b.classList.add('text-gray-400');
+        });
+        btn.classList.add('bg-indigo-600', 'text-white');
+        btn.classList.remove('text-gray-400');
+
+        contents.forEach((c) => {
+          c.classList.add('hidden');
+          c.classList.remove('block');
+        });
+
+        const targetId = btn.getAttribute('data-target');
+        const target = document.getElementById(targetId);
+        if (target) {
+          target.classList.remove('hidden');
+          target.classList.add('block');
+        }
+      });
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "applications"
+}
+{% endschema %}

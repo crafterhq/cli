@@ -1,0 +1,27 @@
+<main class="nb-market nb-licenses" data-nebula-licenses>
+  <nav class="nb-market-breadcrumb" aria-label="Sayfa yolu"><a href="/store">Mağaza</a><span>/</span><span>Lisanslar</span></nav>
+  <header class="nb-legacy-hero nb-legacy-hero--compact nb-license-hero"><h1>Lisanslarım</h1><p>Dijital kodlarına ve satın aldığın dosyalara buradan ulaşabilirsin.</p></header>
+
+  {% if customer %}
+    <section class="nb-commerce-panel" aria-labelledby="licenses-title">
+      <div class="nb-market-section__head"><h2 id="licenses-title">Satın Aldıklarım</h2><button class="nb-commerce-button" type="button" data-license-reload>Yenile</button></div>
+      <div data-license-list aria-live="polite"></div>
+      <p class="nb-commerce-note">Oyun içi ürünlerin <a href="/chest">sandığında</a>. İndirme bağlantıları her indirmede yenilenir.</p>
+    </section>
+  {% else %}
+    <section class="nb-commerce-panel"><h2>Kodlarını ve dosyalarını görüntüle</h2><p>Satın aldığın ürünleri görmek ve indirmek için giriş yapmalısın.</p><a class="nb-commerce-button" href="/auth/sign-in?return=%2Flicenses">Giriş Yap</a></section>
+  {% endif %}
+
+  <section class="nb-commerce-panel" aria-labelledby="license-verify-title">
+    <h2 id="license-verify-title">Lisans Doğrula</h2>
+    <p class="nb-commerce-note">Lisansın geçerliliğini giriş yapmadan kontrol edebilirsin. Doğrulama, ürün kodunu veya indirme bağlantısını göstermez.</p>
+    <form class="nb-license-verify" data-license-verify><label class="nb-commerce-field">Lisans anahtarı<input type="text" name="key" required autocomplete="off" spellcheck="false"></label><button class="nb-commerce-button" type="submit">Doğrula</button></form>
+    <p data-license-result role="status" aria-live="polite"></p>
+  </section>
+</main>
+
+{% schema %}
+{
+  "name": "licenses"
+}
+{% endschema %}

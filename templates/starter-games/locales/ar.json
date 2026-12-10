@@ -56,12 +56,24 @@
       "connect": "ربط حساب Microsoft",
       "connect_hint": "يجب أن يطابق اسم المستخدم في الموقع اسمك في Minecraft.",
       "unlink": "إلغاء الربط"
+    },
+    "server_status": {
+      "online": "متصل",
+      "offline": "غير متصل",
+      "stale": "آخر حالة معروفة",
+      "checking": "جارٍ التحقق من الحالة…",
+      "players": "اللاعبون",
+      "map": "الخريطة",
+      "version": "الإصدار",
+      "join": "انضم",
+      "copy_address": "نسخ العنوان",
+      "offline_hint": "هذا الخادم غير متصل حاليًا."
     }
   },
   "content": {
     "games": {
       "hero_heading": "خادمك، مجتمعك",
-      "hero_subheading": "الرتب ومستحضرات المظهر والصناديق تصلك داخل اللعبة فور الدفع.",
+      "hero_subheading": "الرتب ومستحضرات المظهر والمزايا تصلك داخل اللعبة فور الدفع.",
       "vote_button": "صوّت لنا",
       "servers_heading": "خوادمنا",
       "ranks_heading": "الرتب",
@@ -82,7 +94,8 @@
       "open_chest": "افتح صندوقي",
       "vote": "التصويت",
       "punishments": "العقوبات",
-      "chest": "الصندوق"
+      "chest": "الصندوق",
+      "server_status_heading": "حالة الخادم"
     }
   }
 }

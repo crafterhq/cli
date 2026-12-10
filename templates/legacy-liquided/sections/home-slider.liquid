@@ -1,0 +1,73 @@
+{%- comment -%}
+  Home slider. Slides come from the section blocks; while the section has no blocks the global "home.slider" setting is used,
+  so stores that never edited the page keep their slider unchanged. The container is always rendered: its top margin is the page spacing under the navbar.
+{%- endcomment -%}
+<div class="container max-w-[1400px] mx-auto px-4 mt-8">
+  {%- assign use_blocks = false -%}
+  {%- if section.blocks.size > 0 -%}{%- assign use_blocks = true -%}{%- endif -%}
+  {%- assign slide_count = settings.home.slider.size -%}
+  {%- if use_blocks -%}{%- assign slide_count = section.blocks.size -%}{%- endif -%}
+  {% if slide_count > 0 %}
+    <div class="w-full mb-12">
+      <div class="relative w-full h-[400px] rounded-3xl overflow-hidden shadow-2xl group">
+        <div
+          class="flex w-full h-full transition-transform duration-500"
+          style="width: {{ slide_count | times: 100 }}%;"
+        >
+          {% if use_blocks %}
+            {% for block in section.blocks %}
+              {% render 'home-slide',
+                image: block.settings.image,
+                title: block.settings.title,
+                description: block.settings.description,
+                button_text: block.settings.button_text,
+                button_url: block.settings.button_url,
+                attrs: block.crafter_attributes,
+                default_title: section.settings.default_title,
+                default_description: section.settings.default_description
+              %}
+            {% endfor %}
+          {% else %}
+            {% for slide in settings.home.slider %}
+              {% render 'home-slide',
+                image: slide.image,
+                title: slide.title,
+                description: slide.description,
+                button_text: slide.button_text,
+                button_url: slide.button_url,
+                default_title: section.settings.default_title,
+                default_description: section.settings.default_description
+              %}
+            {% endfor %}
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "Home slider",
+  "settings": [
+    { "type": "paragraph", "content": "Add Slide blocks to edit the slider here. With no blocks, the slides from the global Home settings are shown." },
+    { "type": "text", "id": "default_title", "label": "Title when a slide has none", "default": "Maceraya Hazır Mısın?" },
+    { "type": "textarea", "id": "default_description", "label": "Description when a slide has none", "default": "Sunucumuzdaki en yeni güncellemeleri keşfet ve hemen aramıza katıl." }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "textarea", "id": "description", "label": "Description" },
+        { "type": "text", "id": "button_text", "label": "Button text" },
+        { "type": "url", "id": "button_url", "label": "Button link" }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [{ "name": "Home slider", "blocks": [{ "type": "slide" }] }]
+}
+{% endschema %}

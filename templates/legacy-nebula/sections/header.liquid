@@ -1,0 +1,527 @@
+{% unless template == 'auth' or template contains 'auth/' or template == 'errors/maintenance' %}
+{% assign nebula_brand_name = settings.brand_name | default: shop.name | default: 'HYPIXEL' %}
+{% assign nav_source = settings.nav_links %}
+{% if section.blocks.size > 0 %}{% assign nav_source = section.blocks %}{% endif %}
+{% assign nav_logo_width = section.settings.logo_width | default: settings.logo_width | default: 44 %}
+      <!-- NAVBAR SECTION (Fixed & Transparent -> Solid White) -->
+      <header
+        id="site-navbar"
+        class="fixed top-0 w-full z-50 transition-all duration-300 bg-transparent border-b border-transparent text-white"
+      >
+        <div class="container max-w-[1400px] mx-auto px-4 flex items-center justify-between h-[70px]">
+          <!-- Mobile Menu Toggle (Left on mobile) -->
+          <button class="md:hidden flex items-center hover:opacity-75 transition-opacity" onclick="toggleMobileMenu()" aria-label="Menüyü aç">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+
+          <!-- Logo (Left on Desktop, Center on Mobile) -->
+          <a href="/" class="flex items-center gap-3 hover:scale-105 transition-transform duration-300 hidden md:flex">
+            {% assign default_logo = 'assets/nebula-mark.webp' | asset_url %}
+            <img
+              src="{{ settings.logo_light | default: default_logo }}"
+              alt="{{ nebula_brand_name }}"
+              class="object-contain drop-shadow-md nav-logo-light"
+              style="width: {{ nav_logo_width }}px; max-height: 48px;"
+            >
+            <img
+              src="{{ settings.logo_light | default: settings.logo_dark | default: default_logo }}"
+              alt="{{ nebula_brand_name }}"
+              class="object-contain drop-shadow-md nav-logo-dark hidden"
+              style="width: {{ nav_logo_width }}px; max-height: 48px;"
+            >
+            <span class="nebula-brand-name">{{ nebula_brand_name }}</span>
+          </a>
+
+          <!-- Center: Navigation Links -->
+          <nav class="hidden md:flex items-center gap-8 h-full">
+            {% if nav_source != blank %}
+              {% for item in nav_source %}
+{% if item.settings %}{% assign link = item.settings %}{% else %}{% assign link = item %}{% endif %}
+                {% assign is_active = false %}
+                {% if link.url == '/' %}
+                  {% if request.path == '/' or request.path == blank %}
+                    {% assign is_active = true %}
+                  {% endif %}
+                {% elsif link.url != blank and link.url != '#' and request.path contains link.url %}
+                  {% assign is_active = true %}
+                {% endif %}
+                {% for child in link.children %}
+                  {% if child.url != blank and child.url != '/' and child.url != '#' and request.path contains child.url %}{% assign is_active = true %}{% endif %}
+                {% endfor %}
+                {% if link.children != blank %}
+                  <details {{ item.crafter_attributes }} class="nb-nav-item{% if is_active %} is-active{% endif %}" data-nebula-nav>
+                    <summary class="nb-nav-trigger">{{ link.title | escape }}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9 6 6 6-6"/></svg></summary>
+                    <div class="nb-nav-submenu" data-lenis-prevent>
+                      {% if link.url != blank and link.url != '#' %}<a href="{{ link.url | escape }}"{% if link.new_tab %} target="_blank" rel="noopener noreferrer"{% endif %}>Tümü</a>{% endif %}
+                      {% for child in link.children %}<a href="{{ child.url | escape }}"{% if child.new_tab %} target="_blank" rel="noopener noreferrer"{% endif %}{% if request.path == child.url %} aria-current="page"{% endif %}>{{ child.title | escape }}</a>{% endfor %}
+                    </div>
+                  </details>
+                {% else %}
+                <a
+                  {{ item.crafter_attributes }}
+                  href="{{ link.url }}"
+                  class="h-full flex items-center text-[15px] font-bold transition-all relative group {% if is_active %}opacity-100{% else %}opacity-80 hover:opacity-100{% endif %}"
+                  {% if link.new_tab %}
+                    target="_blank"
+                  {% endif %}
+                >
+                  {{ link.title }}
+                  <span
+                    class="absolute bottom-0 left-0 w-full h-[3px] bg-primary transition-transform origin-left {% if is_active %}scale-x-100{% else %}scale-x-0 group-hover:scale-x-100{% endif %}"
+                  ></span>
+                </a>
+                {% endif %}
+              {% endfor %}
+            {% else %}
+              <a
+                href="/"
+                class="h-full flex items-center text-[15px] font-bold transition-all relative group {% if request.path == '/' or request.path == blank %}opacity-100{% else %}opacity-80 hover:opacity-100{% endif %}"
+              >
+                Anasayfa
+                <span
+                  class="absolute bottom-0 left-0 w-full h-[3px] bg-primary transition-transform origin-left {% if request.path == '/' or request.path == blank %}scale-x-100{% else %}scale-x-0 group-hover:scale-x-100{% endif %}"
+                ></span>
+              </a>
+              <a
+                href="/store"
+                class="h-full flex items-center text-[15px] font-bold transition-all relative group {% if request.path contains '/store' %}opacity-100{% else %}opacity-80 hover:opacity-100{% endif %}"
+              >
+                Mağaza
+                <span
+                  class="absolute bottom-0 left-0 w-full h-[3px] bg-primary transition-transform origin-left {% if request.path contains '/store' %}scale-x-100{% else %}scale-x-0 group-hover:scale-x-100{% endif %}"
+                ></span>
+              </a>
+              <a
+                href="/forum"
+                class="h-full flex items-center text-[15px] font-bold transition-all relative group {% if request.path contains '/forum' %}opacity-100{% else %}opacity-80 hover:opacity-100{% endif %}"
+              >
+                Forum
+                <span
+                  class="absolute bottom-0 left-0 w-full h-[3px] bg-primary transition-transform origin-left {% if request.path contains '/forum' %}scale-x-100{% else %}scale-x-0 group-hover:scale-x-100{% endif %}"
+                ></span>
+              </a>
+              <a
+                href="/help"
+                class="h-full flex items-center text-[15px] font-bold transition-all relative group {% if request.path contains '/yardim' %}opacity-100{% else %}opacity-80 hover:opacity-100{% endif %}"
+              >
+                Yardım
+                <span
+                  class="absolute bottom-0 left-0 w-full h-[3px] bg-primary transition-transform origin-left {% if request.path contains '/yardim' %}scale-x-100{% else %}scale-x-0 group-hover:scale-x-100{% endif %}"
+                ></span>
+              </a>
+              <a
+                href="/play"
+                class="h-full flex items-center text-[15px] font-bold transition-all relative group {% if request.path == '/play' %}opacity-100{% else %}opacity-80 hover:opacity-100{% endif %}"
+              >
+                Nasıl Oynanır
+                <span
+                  class="absolute bottom-0 left-0 w-full h-[3px] bg-primary transition-transform origin-left {% if request.path == '/play' %}scale-x-100{% else %}scale-x-0 group-hover:scale-x-100{% endif %}"
+                ></span>
+              </a>
+            {% endif %}
+          </nav>
+
+          <!-- Right: Auth Buttons & Cart -->
+          <div class="flex items-center gap-4">
+            {% if settings.home.show_theme_toggle != false %}
+              <button type="button" class="nebula-theme-toggle" onclick="toggleNebulaTheme()" aria-label="Tema modunu değiştir"><i class="fa-solid fa-moon"></i></button>
+            {% endif %}
+            {% render 'legacy-localization' %}
+            <!-- Cart Button -->
+            <a
+              href="/cart"
+              id="nav-cart-btn"
+              class="relative p-2 transition-colors flex items-center justify-center bg-white/10 hover:bg-white/20 rounded-full"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+              </svg>
+              <!-- Badge will be populated via JS from localStorage -->
+              <span class="header-cart-badge hidden absolute -top-1 -right-1 w-4 h-4 bg-red-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center shadow-sm"
+                >0</span
+              >
+            </a>
+
+            {% if customer %}
+              <!-- Desktop Profile Dropdown (Hover) -->
+              <div class="relative group hidden md:block py-4">
+                <a
+                  href="/profile"
+                  class="flex items-center gap-2 text-sm font-bold hover:opacity-80 transition-opacity cursor-pointer"
+                >
+                  <img
+                    src="https://mc-heads.net/avatar/{{ customer.username }}/32"
+                    class="w-8 h-8 rounded-full border-2 border-white/20 shadow-sm"
+                    alt=""
+                  >
+                  <span class="hidden sm:block drop-shadow-sm">{{ customer.username }}</span>
+                  <span
+                    id="nav-credit"
+                    class="nebula-nav-credit hidden lg:inline-flex"
+                    title="Kredi bakiyesi: {{ customer.balance | default: '0' | store_money }}"
+                  >
+                    <i class="fa-solid fa-wallet" aria-hidden="true"></i>
+                    <strong data-nebula-balance>{{ customer.balance | default: '0' | store_money }}</strong>
+                  </span>
+                </a>
+
+                <!-- Dropdown Menu -->
+                <div class="absolute right-0 top-[100%] w-72 bg-white rounded-2xl shadow-xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform origin-top-right translate-y-2 group-hover:translate-y-0 text-gray-800 z-[100]">
+                  <!-- User Info -->
+                  <div class="p-4 border-b border-gray-50 flex items-center gap-3">
+                    <img
+                      src="https://mc-heads.net/avatar/{{ customer.username }}/48"
+                      class="w-12 h-12 rounded-full border-2 border-primary/20"
+                      alt=""
+                    >
+                    <div class="overflow-hidden">
+                      <div class="font-black text-gray-900 truncate">{{ customer.username }}</div>
+                      <div class="text-xs font-bold text-gray-500 truncate">{{ customer.email }}</div>
+                    </div>
+                  </div>
+
+                  <!-- Menu Grid -->
+                  <div class="p-3 grid grid-cols-2 gap-2">
+                    <a
+                      href="/wallet"
+                      class="flex flex-col items-center justify-center p-4 rounded-xl bg-gray-50 hover:bg-primary/5 hover:text-primary transition-colors text-center group/item border border-transparent hover:border-primary/10"
+                    >
+                      <svg
+                        class="w-6 h-6 mb-2 text-gray-400 group-hover/item:text-primary transition-colors"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                      </svg>
+                      <span class="text-xs font-bold">Kredi Satın Al</span>
+                    </a>
+
+                    <a
+                      href="/chest"
+                      class="flex flex-col items-center justify-center p-4 rounded-xl bg-gray-50 hover:bg-primary/5 hover:text-primary transition-colors text-center group/item border border-transparent hover:border-primary/10"
+                    >
+                      <svg
+                        class="w-6 h-6 mb-2 text-gray-400 group-hover/item:text-primary transition-colors"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                      </svg>
+                      <span class="text-xs font-bold">Sandık</span>
+                    </a>
+
+                    <a
+                      href="/licenses"
+                      class="flex flex-col items-center justify-center p-4 rounded-xl bg-gray-50 hover:bg-primary/5 hover:text-primary transition-colors text-center group/item border border-transparent hover:border-primary/10"
+                    >
+                      <svg
+                        class="w-6 h-6 mb-2 text-gray-400 group-hover/item:text-primary transition-colors"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                      >
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H3v-4l6.257-6.257A6 6 0 1121 9z"/>
+                      </svg>
+                      <span class="text-xs font-bold">Lisanslarım</span>
+                    </a>
+
+                    <a
+                      href="/profile"
+                      class="flex flex-col items-center justify-center p-4 rounded-xl bg-gray-50 hover:bg-primary/5 hover:text-primary transition-colors text-center group/item border border-transparent hover:border-primary/10"
+                    >
+                      <svg
+                        class="w-6 h-6 mb-2 text-gray-400 group-hover/item:text-primary transition-colors"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                      </svg>
+                      <span class="text-xs font-bold">Profil</span>
+                    </a>
+
+                    <a
+                      href="/profile/settings"
+                      class="flex flex-col items-center justify-center p-4 rounded-xl bg-gray-50 hover:bg-primary/5 hover:text-primary transition-colors text-center group/item border border-transparent hover:border-primary/10"
+                    >
+                      <svg
+                        class="w-6 h-6 mb-2 text-gray-400 group-hover/item:text-primary transition-colors"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                      </svg>
+                      <span class="text-xs font-bold">Ayarlar</span>
+                    </a>
+
+                    {% if customer.role.permissions and customer.role.permissions.size > 0 %}
+                      <a
+                        href="https://app.crafter.net.tr/cms/auth?websiteId={{ customer.websiteId }}&accessToken={{ customer.access_token }}&refreshToken={{ customer.refresh_token }}"
+                        class="col-span-2 flex items-center justify-center gap-2 p-3 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-600 transition-colors text-center border border-purple-100"
+                      >
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                        <span class="text-xs font-bold">Yönetim Paneli</span>
+                      </a>
+                    {% endif %}
+                  </div>
+
+                  <!-- Logout -->
+                  <div class="p-3 border-t border-gray-50">
+                    <button
+                      onclick="logoutAccount()"
+                      class="w-full flex items-center justify-center gap-2 p-3 rounded-xl hover:bg-red-50 text-red-500 transition-colors text-center text-xs font-bold"
+                    >
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                      </svg>
+                      Çıkış Yap
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Mobile Auth Toggle -->
+              <a
+                href="/profile"
+                class="md:hidden flex items-center gap-2 text-sm font-bold hover:opacity-80 transition-opacity"
+              >
+                <img
+                  src="https://mc-heads.net/avatar/{{ customer.username }}/32"
+                  class="w-8 h-8 rounded-full border-2 border-white/20 shadow-sm"
+                  alt=""
+                >
+              </a>
+
+            {% else %}
+              <a
+                href="/auth/sign-in"
+                class="hidden sm:flex items-center gap-1.5 text-sm font-bold opacity-90 hover:opacity-100 transition-opacity drop-shadow-sm"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                </svg>
+                Giriş Yap
+              </a>
+              <a
+                href="/auth/sign-up"
+                class="bg-primary text-white text-sm font-bold px-5 py-2 rounded-lg hover:brightness-110 transition-all shadow-md shadow-primary/30 border border-white/10"
+              >
+                Kayıt Ol
+              </a>
+            {% endif %}
+          </div>
+        </div>
+      </header>
+
+      <!-- Mobile Menu Overlay -->
+      <div
+        id="mobile-menu-overlay"
+        class="fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300"
+        onclick="toggleMobileMenu()"
+      ></div>
+
+      <!-- Mobile Menu Sidebar -->
+      <div
+        id="mobile-menu-sidebar"
+        data-lenis-prevent
+        class="fixed inset-y-0 left-0 z-[70] w-[85%] max-w-sm bg-white shadow-2xl transform -translate-x-full transition-transform duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] flex flex-col"
+      >
+        <!-- Sidebar Header -->
+        <div class="flex items-center justify-between p-6 border-b border-gray-100">
+          {% assign default_logo = 'assets/nebula-mark.webp' | asset_url %}
+          <img
+            src="{{ settings.logo_light | default: settings.logo_dark | default: default_logo }}"
+            alt="{{ nebula_brand_name }}"
+            class="object-contain"
+            style="width: {{ settings.logo_width | default: 160 }}px; max-width: 140px; height: auto;"
+          >
+          <button
+            onclick="toggleMobileMenu()"
+            aria-label="Menüyü kapat"
+            class="text-gray-400 hover:text-gray-900 bg-gray-50 hover:bg-gray-100 p-2 rounded-full transition-all"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Navigation Links -->
+        <div class="flex flex-col p-4 text-lg font-bold text-gray-600 overflow-y-auto flex-grow gap-1">
+          {% if nav_source != blank %}
+            {% for item in nav_source %}
+{% if item.settings %}{% assign link = item.settings %}{% else %}{% assign link = item %}{% endif %}
+              {% assign is_active = false %}
+              {% if link.url == '/' %}
+                {% if request.path == '/' or request.path == blank %}
+                  {% assign is_active = true %}
+                {% endif %}
+              {% elsif link.url != blank and link.url != '#' and request.path contains link.url %}
+                {% assign is_active = true %}
+              {% endif %}
+              {% for child in link.children %}
+                {% if child.url != blank and child.url != '/' and child.url != '#' and request.path contains child.url %}{% assign is_active = true %}{% endif %}
+              {% endfor %}
+              {% if link.children != blank %}
+                <details {{ item.crafter_attributes }} class="nb-mobile-nav{% if is_active %} is-active{% endif %}" data-nebula-nav{% if is_active %} open{% endif %}>
+                  <summary class="nb-nav-trigger">{{ link.title | escape }}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9 6 6 6-6"/></svg></summary>
+                  <div class="nb-mobile-nav__links">
+                    {% if link.url != blank and link.url != '#' %}<a href="{{ link.url | escape }}"{% if link.new_tab %} target="_blank" rel="noopener noreferrer"{% endif %}>Tümü</a>{% endif %}
+                    {% for child in link.children %}<a href="{{ child.url | escape }}"{% if child.new_tab %} target="_blank" rel="noopener noreferrer"{% endif %}{% if request.path == child.url %} aria-current="page"{% endif %}>{{ child.title | escape }}</a>{% endfor %}
+                  </div>
+                </details>
+              {% else %}
+              <a
+                {{ item.crafter_attributes }}
+                href="{{ link.url }}"
+                class="flex items-center justify-between px-4 py-3.5 rounded-2xl hover:bg-gray-50 hover:text-primary transition-all {% if is_active %}text-primary bg-primary/5{% endif %}"
+                {% if link.new_tab %}target="_blank" rel="noopener noreferrer"{% endif %}
+              >
+                <span>{{ link.title }}</span>
+                <svg class="w-4 h-4 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                </svg>
+              </a>
+              {% endif %}
+            {% endfor %}
+          {% else %}
+            <a
+              href="/"
+              class="flex items-center justify-between px-4 py-3.5 rounded-2xl hover:bg-gray-50 hover:text-primary transition-all {% if request.path == '/' or request.path == blank %}text-primary bg-primary/5{% endif %}"
+            >
+              <span>Ana Sayfa</span>
+              <svg class="w-4 h-4 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+              </svg>
+            </a>
+            <a
+              href="/store"
+              class="flex items-center justify-between px-4 py-3.5 rounded-2xl hover:bg-gray-50 hover:text-primary transition-all {% if request.path contains '/store' %}text-primary bg-primary/5{% endif %}"
+            >
+              <span>Mağaza</span>
+              <svg class="w-4 h-4 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+              </svg>
+            </a>
+            <a
+              href="/forum"
+              class="flex items-center justify-between px-4 py-3.5 rounded-2xl hover:bg-gray-50 hover:text-primary transition-all {% if request.path contains '/forum' %}text-primary bg-primary/5{% endif %}"
+            >
+              <span>Forum</span>
+              <svg class="w-4 h-4 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+              </svg>
+            </a>
+            <a
+              href="/play"
+              class="flex items-center justify-between px-4 py-3.5 rounded-2xl hover:bg-gray-50 hover:text-primary transition-all {% if request.path == '/play' %}text-primary bg-primary/5{% endif %}"
+            >
+              <span>Nasıl Oynanır</span>
+              <svg class="w-4 h-4 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+              </svg>
+            </a>
+          {% endif %}
+        </div>
+
+        <!-- User / Auth Info -->
+        <div class="p-6 border-t border-gray-100 bg-gray-50/50">
+          {% if customer %}
+            <a
+              href="/profile"
+              class="flex items-center gap-4 bg-white p-4 rounded-2xl border border-gray-100 shadow-sm"
+            >
+              <img
+                src="https://mc-heads.net/avatar/{{ customer.username }}/48"
+                class="w-12 h-12 rounded-full border-2 border-primary/20"
+                alt=""
+              >
+              <div class="flex-grow">
+                <div class="font-black text-gray-900">{{ customer.username }}</div>
+                <div class="text-xs font-bold text-gray-500">
+                  Kredi: <span class="text-primary" data-nebula-balance>{{ customer.balance | default: '0' | store_money }}</span>
+                </div>
+              </div>
+              <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+              </svg>
+            </a>
+          {% else %}
+            <div class="flex flex-col gap-3">
+              <a
+                href="/auth/sign-in"
+                class="flex items-center justify-center w-full py-3.5 bg-white text-gray-900 font-bold rounded-2xl border border-gray-200 hover:border-gray-300 transition-colors shadow-sm"
+              >
+                Giriş Yap
+              </a>
+              <a
+                href="/auth/sign-up"
+                class="flex items-center justify-center w-full py-3.5 bg-primary text-white font-bold rounded-2xl hover:brightness-110 transition-colors shadow-md shadow-primary/30"
+              >
+                Kayıt Ol
+              </a>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+
+      {% assign nebula_cover = 'assets/nebula-cover-sunset.webp' | asset_url %}
+      {% assign nebula_logo = 'assets/nebula-mark.webp' | asset_url %}
+      {% assign nebula_home = false %}
+{% endunless %}
+{% schema %}
+{
+  "name": "Gezinme çubuğu",
+  "enabled_on": {
+    "groups": [
+      "header"
+    ]
+  },
+  "limit": 1,
+  "settings": [
+    {
+      "type": "number",
+      "id": "logo_width",
+      "label": "Logo genişliği (px)",
+      "info": "Boş bırakılırsa genel tema ayarı kullanılır."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "link",
+      "name": "Menü bağlantısı",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Başlık"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Bağlantı"
+        },
+        {
+          "type": "checkbox",
+          "id": "new_tab",
+          "label": "Yeni sekmede aç"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "Gezinme çubuğu"
+    }
+  ]
+}
+{% endschema %}

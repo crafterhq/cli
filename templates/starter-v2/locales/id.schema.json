@@ -539,6 +539,10 @@
         }
       }
     },
+    "main-legal": {
+      "name": "Halaman hukum",
+      "settings": {}
+    },
     "main-help": {
       "name": "Pusat bantuan",
       "settings": {
@@ -654,6 +658,9 @@
               "label": "Teks"
             }
           }
+        },
+        "facts": {
+          "name": "Detail produk"
         }
       }
     },
@@ -668,6 +675,9 @@
         },
         "show_wall": {
           "label": "Dinding profil"
+        },
+        "show_redeem": {
+          "label": "Tampilkan formulir tukar kode"
         }
       }
     },
@@ -861,7 +871,138 @@
     "shared": {
       "muted_background": {
         "label": "Latar berbayang"
+      },
+      "show_amounts": {
+        "label": "Tampilkan jumlah",
+        "info": "Hanya ditampilkan jika toko membagikan jumlah di pengaturan komunitas."
+      },
+      "hide_empty": {
+        "label": "Sembunyikan bagian jika tidak ada yang ditampilkan"
+      },
+      "list_limit": {
+        "label": "Jumlah entri",
+        "info": "Toko menentukan berapa entri yang dibagikan (hingga 20); bisa jadi lebih sedikit yang ditampilkan."
       }
+    },
+    "main-account-orders": {
+      "name": "Riwayat pesanan"
+    },
+    "main-account-order": {
+      "name": "Detail pesanan"
+    },
+    "sale-countdown": {
+      "name": "Hitung mundur promo",
+      "settings": {
+        "heading": {
+          "label": "Judul"
+        },
+        "show_discount": {
+          "label": "Tampilkan diskon"
+        },
+        "store_wide_only": {
+          "label": "Hanya promo seluruh toko",
+          "info": "Promo kategori dan produk dilewati"
+        },
+        "link": {
+          "label": "Tautan"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Hitung mundur promo"
+        }
+      }
+    },
+    "community-goal": {
+      "name": "Target komunitas",
+      "settings": {
+        "heading": {
+          "label": "Judul"
+        },
+        "goal_id": {
+          "label": "ID target",
+          "info": "Tempel ID target dari Target komunitas di panel toko. Kosongkan untuk menampilkan semua target aktif."
+        },
+        "limit": {
+          "label": "Jumlah target maksimum"
+        },
+        "show_description": {
+          "label": "Tampilkan deskripsi"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Target komunitas"
+        }
+      }
+    },
+    "top-donators": {
+      "name": "Donatur teratas",
+      "settings": {
+        "heading": {
+          "label": "Judul"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Donatur teratas"
+        }
+      }
+    },
+    "recent-payments": {
+      "name": "Pembayaran terbaru",
+      "settings": {
+        "heading": {
+          "label": "Judul"
+        },
+        "show_items": {
+          "label": "Tampilkan item yang dibeli"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Pembayaran terbaru"
+        }
+      }
+    },
+    "apps": {
+      "name": "Aplikasi",
+      "settings": {
+        "narrow": {
+          "label": "Kolom sempit"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Blok aplikasi"
+        }
+      }
+    },
+    "main-support": {
+      "name": "Tiket dukungan"
+    },
+    "main-support-new": {
+      "name": "Tiket dukungan baru"
+    },
+    "main-support-ticket": {
+      "name": "Tiket dukungan"
+    },
+    "main-applications": {
+      "name": "Lamaran",
+      "settings": {
+        "heading": {
+          "label": "Judul"
+        },
+        "show_mine": {
+          "label": "Tampilkan lamaran saya"
+        }
+      }
+    },
+    "main-application": {
+      "name": "Formulir lamaran"
+    },
+    "main-forum-new": {
+      "name": "Forum: topik baru"
     }
   },
   "settings_schema": {

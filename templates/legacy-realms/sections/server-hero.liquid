@@ -1,0 +1,58 @@
+  <!-- Server Hero Banner (Benzersiz Realms Estetiği) -->
+  <div class="relative w-full rounded-3xl overflow-hidden border border-white/15 p-6 sm:p-10 shadow-2xl bg-gradient-to-r from-[#0d1322] via-[#121a30] to-[#0a0f1d] flex flex-col md:flex-row items-center gap-6 sm:gap-8">
+    {% if server.image != blank %}
+      <div class="shrink-0 relative z-10">
+        <img
+          src="{{ server.image }}"
+          alt="{{ server.name }}"
+          class="w-24 h-24 sm:w-32 sm:h-32 object-contain rounded-2xl p-2.5 bg-white/5 border border-white/10 shadow-2xl"
+        >
+      </div>
+    {% else %}
+      <div class="w-24 h-24 sm:w-32 sm:h-32 rounded-2xl bg-gradient-to-br from-indigo-600 to-purple-700 flex items-center justify-center text-white text-4xl shadow-2xl shrink-0 border border-white/15">
+        <i class="fa-solid fa-server"></i>
+      </div>
+    {% endif %}
+
+    <div class="flex-grow relative z-10 text-center md:text-left">
+      <div class="flex flex-wrap items-center justify-center md:justify-start gap-2 mb-2.5">
+        <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 font-mono text-[11px] font-bold uppercase tracking-wider">
+          <i class="fa-solid fa-gamepad text-[10px]"></i>
+          Sunucu Mağazası
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-mono text-[11px] font-bold uppercase tracking-wider">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          Aktif Dünyalar
+        </span>
+      </div>
+      
+      <h1 class="text-3xl sm:text-5xl font-black text-white font-heading tracking-wide uppercase mb-2">
+        {{ server.name | default: 'Sunucu Dünyası' }}
+      </h1>
+      
+      <p class="text-xs sm:text-sm text-gray-300 font-medium max-w-2xl leading-relaxed">
+        Bu sunucuda geçerli özel rütbeleri, VIP ayrıcalıklarını, spawner/eşya paketlerini ve sandık anahtarlarını keşfedin. Satın aldığınız tüm eşyalar anında sandığınıza teslim edilir.
+      </p>
+    </div>
+
+    <!-- Background Ambient Glow -->
+    <div class="absolute -right-10 -bottom-10 w-96 h-96 bg-indigo-600/15 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute left-1/3 -top-10 w-64 h-64 bg-purple-600/10 rounded-full blur-3xl pointer-events-none"></div>
+  </div>
+
+{% schema %}
+{
+  "name": "Sunucu afişi",
+  "enabled_on": {
+    "templates": [
+      "store/server"
+    ]
+  },
+  "limit": 1,
+  "presets": [
+    {
+      "name": "Sunucu afişi"
+    }
+  ]
+}
+{% endschema %}

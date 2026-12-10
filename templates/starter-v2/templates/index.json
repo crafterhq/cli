@@ -15,6 +15,9 @@
       "block_order": ["shop", "join"]
     },
     "stats": { "type": "stats", "settings": { "show_sales": false } },
+    "goals": { "type": "community-goal", "settings": { "heading": "t:content.community.goals_heading", "limit": 3, "hide_empty": true } },
+    "donators": { "type": "top-donators", "settings": { "heading": "t:content.community.donators_heading", "limit": 5, "hide_empty": true } },
+    "payments": { "type": "recent-payments", "settings": { "heading": "t:content.community.payments_heading", "limit": 5, "hide_empty": true } },
     "featured": {
       "type": "featured-products",
       "settings": { "heading": "t:content.featured_products", "limit": 4, "columns": "4" }
@@ -49,5 +52,5 @@
       "block_order": ["q1", "q2", "q3"]
     }
   },
-  "order": ["hero", "stats", "featured", "features", "story", "news", "trailer", "faq"]
+  "order": ["hero", "stats", "goals", "donators", "payments", "featured", "features", "story", "news", "trailer", "faq"]
 }

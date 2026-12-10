@@ -1,0 +1,40 @@
+{% if template == 'store/product' %}
+<div class="ax-panel ax-crumb">
+  <a href="/store">Mağaza</a>
+  <span>/</span>
+  <a href="/store/{{ server.slug }}">{{ server.name | default: 'Sunucu' }}</a>
+  <span>/</span>
+  <a href="/store/{{ server.slug }}/{{ category.slug }}">{{ category.name | default: 'Kategori' }}</a>
+  <span>/</span>
+  <span class="ax-crumb__current">{{ product.name }}</span>
+</div>
+{% elsif template == 'store/category' %}
+<div class="ax-panel ax-crumb">
+  <a href="/store">Mağaza</a>
+  <span>/</span>
+  <a href="/store/{{ server.slug }}">{{ server.name | default: 'Sunucu' }}</a>
+  <span>/</span>
+  <span class="ax-crumb__current">{{ category.name | default: 'Kategori' }}</span>
+</div>
+{% elsif template == 'store/server' %}
+<div class="ax-panel ax-crumb">
+  <a href="/store">Mağaza</a>
+  <span>/</span>
+  <span class="ax-crumb__current">{{ server.name | default: 'Sunucu' }}</span>
+</div>
+{% else %}
+<div class="ax-panel ax-crumb">
+  <a href="/">Ana Sayfa</a>
+  <span>/</span>
+  <span class="ax-crumb__current">Mağaza</span>
+</div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Ekmek kırıntısı (mağaza)",
+  "class": "ax-shell ax-seg",
+  "settings": [],
+  "presets": [{ "name": "Ekmek kırıntısı (mağaza)" }]
+}
+{% endschema %}

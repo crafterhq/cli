@@ -539,6 +539,10 @@
         }
       }
     },
+    "main-legal": {
+      "name": "Právní stránka",
+      "settings": {}
+    },
     "main-help": {
       "name": "Centrum nápovědy",
       "settings": {
@@ -654,6 +658,9 @@
               "label": "Text"
             }
           }
+        },
+        "facts": {
+          "name": "Podrobnosti produktu"
         }
       }
     },
@@ -668,6 +675,9 @@
         },
         "show_wall": {
           "label": "Profilová zeď"
+        },
+        "show_redeem": {
+          "label": "Zobrazit formulář pro uplatnění kódu"
         }
       }
     },
@@ -861,7 +871,138 @@
     "shared": {
       "muted_background": {
         "label": "Stínované pozadí"
+      },
+      "show_amounts": {
+        "label": "Zobrazit částky",
+        "info": "Zobrazí se jen tehdy, když obchod v nastavení komunity sdílí částky."
+      },
+      "hide_empty": {
+        "label": "Skrýt sekci, když není co zobrazit"
+      },
+      "list_limit": {
+        "label": "Počet položek",
+        "info": "Obchod určuje, kolik položek sdílí (až 20); může se zobrazit méně."
       }
+    },
+    "main-account-orders": {
+      "name": "Historie objednávek"
+    },
+    "main-account-order": {
+      "name": "Podrobnosti objednávky"
+    },
+    "sale-countdown": {
+      "name": "Odpočet akce",
+      "settings": {
+        "heading": {
+          "label": "Nadpis"
+        },
+        "show_discount": {
+          "label": "Zobrazit slevu"
+        },
+        "store_wide_only": {
+          "label": "Jen akce na celý obchod",
+          "info": "Akce na kategorie a produkty se přeskočí"
+        },
+        "link": {
+          "label": "Odkaz"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Odpočet akce"
+        }
+      }
+    },
+    "community-goal": {
+      "name": "Cíl komunity",
+      "settings": {
+        "heading": {
+          "label": "Nadpis"
+        },
+        "goal_id": {
+          "label": "ID cíle",
+          "info": "Vložte ID cíle ze sekce Cíle komunity v panelu obchodu. Nechte prázdné pro zobrazení všech aktivních cílů."
+        },
+        "limit": {
+          "label": "Maximální počet cílů"
+        },
+        "show_description": {
+          "label": "Zobrazit popis"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Cíl komunity"
+        }
+      }
+    },
+    "top-donators": {
+      "name": "Nejlepší dárci",
+      "settings": {
+        "heading": {
+          "label": "Nadpis"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Nejlepší dárci"
+        }
+      }
+    },
+    "recent-payments": {
+      "name": "Nedávné platby",
+      "settings": {
+        "heading": {
+          "label": "Nadpis"
+        },
+        "show_items": {
+          "label": "Zobrazit zakoupené položky"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Nedávné platby"
+        }
+      }
+    },
+    "apps": {
+      "name": "Aplikace",
+      "settings": {
+        "narrow": {
+          "label": "Úzký sloupec"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Bloky aplikací"
+        }
+      }
+    },
+    "main-support": {
+      "name": "Požadavky na podporu"
+    },
+    "main-support-new": {
+      "name": "Nový požadavek na podporu"
+    },
+    "main-support-ticket": {
+      "name": "Požadavek na podporu"
+    },
+    "main-applications": {
+      "name": "Přihlášky",
+      "settings": {
+        "heading": {
+          "label": "Nadpis"
+        },
+        "show_mine": {
+          "label": "Zobrazit moje přihlášky"
+        }
+      }
+    },
+    "main-application": {
+      "name": "Formulář přihlášky"
+    },
+    "main-forum-new": {
+      "name": "Fórum: nové téma"
     }
   },
   "settings_schema": {

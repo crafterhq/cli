@@ -1,0 +1,11 @@
+{%- comment -%}Compatibility: stores that saved the old one-section store template keep working. New stores use templates/store.json.{%- endcomment -%}
+{% section 'store-banner' %}
+{% section 'store-servers' %}
+{% section 'store-catalog' %}
+
+{% schema %}
+{
+  "name": "Store (all sections)",
+  "enabled_on": { "templates": [] }
+}
+{% endschema %}

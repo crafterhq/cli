@@ -1,0 +1,49 @@
+  <section class="nb-market-section" aria-labelledby="server-categories-title">
+    <header class="nb-market-section__head">
+      <div><span class="nb-market-eyebrow">SUNUCU PAKETLERİ</span><h2 id="server-categories-title">Kategoriler</h2></div>
+      {% if categories and categories.size > 0 %}<span class="nb-market-count">{{ categories.size }} kategori listeleniyor</span>{% endif %}
+    </header>
+
+    {% if categories and categories.size > 0 %}
+      <div class="nb-market-grid">
+        {% for cat in categories %}
+          <a href="/store/{{ server.slug }}/{{ cat.slug }}" class="nb-market-card">
+            <div class="nb-market-card__media">
+              {% if cat.image != blank %}
+                <img src="{{ cat.image }}" alt="{{ cat.name }}" loading="lazy">
+              {% else %}
+                <div class="nb-market-card__placeholder"><i class="fa-solid fa-box-open"></i></div>
+              {% endif %}
+              <div class="nb-market-card__shade"></div>
+              <div class="nb-market-card__caption">
+                <h3>{{ cat.name }}</h3>
+                {% if cat.description != blank %}<p>{{ cat.description | strip_html | truncate: 105 }}</p>{% endif %}
+              </div>
+            </div>
+            <div class="nb-market-card__action">
+              <span>Kategoriyi Görüntüle</span>
+              <span class="nb-market-card__arrow"><i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="nb-market-empty"><span><i class="fa-solid fa-box-open"></i></span><h3>Henüz kategori eklenmemiş</h3><p>Bu sunucu için mağaza kategorisi bulunmuyor.</p></div>
+    {% endif %}
+  </section>
+
+{% schema %}
+{
+  "name": "Sunucu kategorileri",
+  "enabled_on": {
+    "templates": [
+      "store/server"
+    ]
+  },
+  "presets": [
+    {
+      "name": "Sunucu kategorileri"
+    }
+  ]
+}
+{% endschema %}

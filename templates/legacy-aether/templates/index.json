@@ -1,0 +1,66 @@
+{
+  "sections": {
+    "join": {
+      "type": "join-steps"
+    },
+    "feature": {
+      "type": "news-feature"
+    },
+    "news": {
+      "type": "news-feed"
+    },
+    "support": {
+      "type": "support-cards",
+      "blocks": {
+        "card1": {
+          "type": "card",
+          "settings": {
+            "label": "Hesap & Giriş",
+            "url": "/help",
+            "color": "#2f6b4f"
+          }
+        },
+        "card2": {
+          "type": "card",
+          "settings": {
+            "label": "Teknik Destek",
+            "url": "/support",
+            "color": "#8a5a2b"
+          }
+        },
+        "card3": {
+          "type": "card",
+          "settings": {
+            "label": "Kredi & Mağaza",
+            "url": "/store",
+            "color": "#3d4658"
+          }
+        },
+        "card4": {
+          "type": "card",
+          "settings": {
+            "label": "Kurallar & İtiraz",
+            "url": "/help",
+            "color": "#2f4f7a"
+          }
+        }
+      },
+      "block_order": [
+        "card1",
+        "card2",
+        "card3",
+        "card4"
+      ]
+    },
+    "products": {
+      "type": "product-showcase"
+    }
+  },
+  "order": [
+    "join",
+    "feature",
+    "news",
+    "support",
+    "products"
+  ]
+}

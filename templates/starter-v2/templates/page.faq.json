@@ -1,0 +1,42 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page"
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "t:content.faq.delivery_question",
+            "answer": "t:content.faq.delivery_answer"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "t:content.faq.payment_question",
+            "answer": "t:content.faq.payment_answer"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "t:content.faq.refund_question",
+            "answer": "t:content.faq.refund_answer"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3"
+      ]
+    }
+  },
+  "order": [
+    "main",
+    "faq"
+  ]
+}

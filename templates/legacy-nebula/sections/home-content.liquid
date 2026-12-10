@@ -1,0 +1,337 @@
+{% assign nebula_cover = 'assets/nebula-cover-sunset.webp' | asset_url %}
+<div class="nebula-home-grid">
+  <div class="nebula-main-column">
+{% for block in section.blocks %}{% case block.type %}
+{% when 'featured' %}
+      {% if settings.home.featured_category != blank and category_products and category_products.size > 0 %}
+        <section {{ block.crafter_attributes }} class="nebula-content-section">
+          <header class="nebula-section-title">
+            <div><span class="nebula-title-icon nebula-title-icon--star"><i class="fa-solid fa-star"></i></span><span><h2>{{ block.settings.title | default: settings.home.featured_title | default: 'Öne Çıkan Ürünler' }}</h2><small>{{ block.settings.subtitle | default: settings.home.featured_subtitle | default: 'Sunucuda fark yaratacak avantajlar' }}</small></span></div>
+            <a href="/store">{{ block.settings.link_text | default: settings.home.featured_link_text | default: 'Mağazayı görüntüle' }} <i class="fa-solid fa-arrow-right"></i></a>
+          </header>
+
+          <div class="nebula-featured-products">
+            {% for product in category_products limit: 4 %}
+              <a href="/store/{{ product.serverSlug }}/{{ product.categorySlug }}/{{ product.slug }}" class="nebula-featured-card">
+                <div class="nebula-featured-card__media">
+                  {% if product.images and product.images.size > 0 %}<img src="{{ product.images[0] }}" alt="{{ product.name }}">{% elsif product.image != blank %}<img src="{{ product.image }}" alt="{{ product.name }}">{% else %}<span><i class="fa-solid fa-cart-shopping"></i></span>{% endif %}
+                  <div></div>
+                  {% if product.discountValue and product.discountValue > 0 %}<em>İNDİRİM</em>{% endif %}
+                </div>
+                <div class="nebula-featured-card__body"><span><strong>{{ product.name }}</strong><small>{% render 'product-type-label', type: product.type, settings: settings %}</small></span><b>{{ product.price | money }}</b></div>
+              </a>
+            {% endfor %}
+          </div>
+        </section>
+      {% endif %}
+
+{% when 'news' %}
+      <section {{ block.crafter_attributes }} class="nebula-content-section">
+        <header class="nebula-section-title nebula-section-title--bordered">
+          <div><span class="nebula-title-icon"><i class="fa-solid fa-gamepad"></i></span><span><h2>{{ block.settings.title | default: settings.home.news_title | default: 'Haberler & Duyurular' }}</h2><small>{{ block.settings.subtitle | default: settings.home.news_subtitle | default: 'Sunucudan en son gelişmeler' }}</small></span></div>
+          <a href="/posts">{{ block.settings.link_text | default: settings.home.news_link_text | default: 'Tümünü gör' }} <i class="fa-solid fa-arrow-right"></i></a>
+        </header>
+
+        <div class="nebula-post-list">
+          {% if posts.size > 0 %}
+            {% for post in posts limit: 5 %}
+              <a href="/posts/{{ post.slug }}" class="nebula-post-card">
+                <div class="nebula-post-card__image"><img src="{{ post.featuredImage | default: nebula_cover }}" alt="{{ post.title }}"><span></span><em>{% if post.type == 'announcement' %}DUYURU{% elsif post.type == 'update' %}GÜNCELLEME{% elsif post.type == 'blog' %}BLOG{% else %}HABER{% endif %}</em></div>
+                <div class="nebula-post-card__content">
+                  <small><i class="fa-regular fa-calendar"></i>{{ post.createdAt | date: '%d %B %Y' }}<b>•</b><i class="fa-regular fa-user"></i>{{ post.author.username | default: post.authorName | default: shop.name }}</small>
+                  <h3>{{ post.title }}</h3>
+                  <p>{% if post.metaDescription != blank %}{{ post.metaDescription }}{% else %}{{ post.content | lexical_text | truncate: 150 }}{% endif %}</p>
+                  <footer>
+                    <span class="nebula-post-card__metrics">
+                      <em title="Görüntülenme"><i class="fa-regular fa-eye"></i><strong>{{ post.viewCount | default: 0 }}</strong></em>
+                      <em title="Beğeni"><i class="fa-regular fa-heart"></i><strong>{{ post.likeCount | default: 0 }}</strong></em>
+                    </span>
+                    <b>Devamını oku <i class="fa-solid fa-arrow-right"></i></b>
+                  </footer>
+                </div>
+              </a>
+            {% endfor %}
+          {% else %}
+            <div class="nebula-empty"><i class="fa-regular fa-newspaper"></i><strong>Henüz haber yayınlanmadı.</strong><span>Yeni gönderiler burada listelenecek.</span></div>
+          {% endif %}
+        </div>
+      </section>
+{% endcase %}{% endfor %}
+  </div>
+
+  <aside class="nebula-sidebar">
+{% for block in section.blocks %}{% case block.type %}
+{% when 'discord' %}
+      <section {{ block.crafter_attributes }} class="nebula-discord-card">
+        <i class="fa-brands fa-discord"></i><span class="nebula-discord-glow"></span>
+        <div><small>TOPLULUK MERKEZİ</small><h3>{{ block.settings.title | default: settings.home.discord_title | default: 'Discord Sunucusu' }}</h3><p>{{ block.settings.description | default: settings.home.discord_description | default: 'Duyuruları kaçırma, diğer oyuncularla tanış ve ekibini kur.' }}</p></div>
+        <span class="nebula-discord-count"><i></i><b class="discord-live-count" data-format="{count}">—</b> çevrimiçi üye</span>
+        <a class="discord-invite-link" href="{{ settings.discord_url | default: '#' }}" target="_blank">{{ block.settings.join_text | default: settings.home.discord_join_text | default: 'Sunucuya katıl' }} <i class="fa-solid fa-arrow-right"></i></a>
+      </section>
+
+{% when 'supporters' %}
+{% if settings.home.show_supporters != false and block.settings.hidden != true %}
+<section {{ block.crafter_attributes }} class="nebula-side-card">
+  <header>
+    <span class="nebula-title-icon nebula-title-icon--star">
+      <i class="fa-solid fa-trophy"></i>
+    </span>
+    <div>
+      <h3>{{ block.settings.title | default: settings.home.supporters_title | default: 'Son Destekçiler' }}</h3>
+      <small>{{ block.settings.subtitle | default: settings.home.supporters_subtitle | default: 'Topluluğa güç verenler' }}</small>
+    </div>
+  </header>
+
+  <div class="nebula-supporter-list">
+    {% if stats.topCreditLoaders.size > 0 %}
+    {% for loader in stats.topCreditLoaders limit: 5 %}
+    <a class="nebula-supporter" href="/profile/{{ loader.username }}">
+      <span>
+            <img src="https://mc-heads.net/avatar/{{ loader.username }}/64" alt="{{ loader.username }}">
+            <i>{{ forloop.index }}</i>
+          </span>
+
+      <div>
+        <strong>{{ loader.username }}</strong>
+        <small>Kredi satın aldı</small>
+      </div>
+
+      <b>{{ loader.totalAmount | money }}</b>
+    </a>
+    {% endfor %}
+    {% else %}
+    <div class="nebula-mini-empty">
+      <i class="fa-solid fa-trophy"></i>
+      <span>Destekçi verileri burada görünür.</span>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+
+
+{% when 'purchases' %}
+{% if settings.home.show_purchases != false and block.settings.hidden != true %}
+<section {{ block.crafter_attributes }} class="nebula-side-card">
+  <header>
+    <span class="nebula-title-icon nebula-title-icon--green">
+      <i class="fa-solid fa-bag-shopping"></i>
+    </span>
+    <div>
+      <h3>{{ block.settings.title | default: settings.home.purchases_title | default: 'Son Satın Alımlar' }}</h3>
+      <small>{{ block.settings.subtitle | default: settings.home.purchases_subtitle | default: 'Mağaza hareketleri' }}</small>
+    </div>
+  </header>
+
+  <div class="nebula-supporter-list">
+    {% if stats.latest.purchases.size > 0 %}
+    {% for purchase in stats.latest.purchases limit: 5 %}
+
+    <a class="nebula-supporter" href="/profile/{{ purchase.username }}">
+      <span>
+            <img
+              src="https://mc-heads.net/avatar/{{ purchase.username }}/64"
+              alt="{{ purchase.username }}"
+            >
+          </span>
+
+      <div>
+        <strong>{{ purchase.username }}</strong>
+        <small>{{ purchase.productName }}</small>
+      </div>
+
+      <b class="nebula-price-green">{{ purchase.amount | money }}</b>
+    </a>
+
+    {% endfor %}
+    {% else %}
+    <div class="nebula-mini-empty">
+      <i class="fa-solid fa-bag-shopping"></i>
+      <span>Satın alımlar burada görünür.</span>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+
+{% when 'quick-links' %}
+      <section {{ block.crafter_attributes }} class="nebula-quick-card"><small>{{ block.settings.title | default: settings.home.quick_access_title | default: 'HIZLI ERİŞİM' }}</small><a href="/vote"><i class="fa-solid fa-check-to-slot"></i><span><strong>Oy Ver</strong><em>Sunucuyu destekle, ödül kazan.</em></span><b>→</b></a><a href="/support"><i class="fa-solid fa-headset"></i><span><strong>Destek</strong><em>Bir sorunun mu var?</em></span><b>→</b></a><a href="/punishments"><i class="fa-solid fa-shield-halved"></i><span><strong>Ceza Sorgula</strong><em>İşlem kayıtlarını görüntüle.</em></span><b>→</b></a></section>
+{% endcase %}{% endfor %}
+  </aside>
+</div>
+
+{% schema %}
+{
+  "name": "Ana sayfa içeriği",
+  "enabled_on": {
+    "templates": [
+      "index"
+    ]
+  },
+  "blocks": [
+    {
+      "type": "featured",
+      "name": "Öne çıkan ürünler (sol)",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Başlık",
+          "info": "Boş bırakılırsa genel tema ayarı kullanılır."
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Alt başlık",
+          "info": "Boş bırakılırsa genel tema ayarı kullanılır."
+        },
+        {
+          "type": "text",
+          "id": "link_text",
+          "label": "Bağlantı yazısı",
+          "info": "Boş bırakılırsa genel tema ayarı kullanılır."
+        }
+      ],
+      "limit": 1
+    },
+    {
+      "type": "news",
+      "name": "Haberler (sol)",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Başlık",
+          "info": "Boş bırakılırsa genel tema ayarı kullanılır."
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Alt başlık",
+          "info": "Boş bırakılırsa genel tema ayarı kullanılır."
+        },
+        {
+          "type": "text",
+          "id": "link_text",
+          "label": "Bağlantı yazısı",
+          "info": "Boş bırakılırsa genel tema ayarı kullanılır."
+        }
+      ],
+      "limit": 1
+    },
+    {
+      "type": "discord",
+      "name": "Discord kartı (yan)",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Başlık",
+          "info": "Boş bırakılırsa genel tema ayarı kullanılır."
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Açıklama",
+          "info": "Boş bırakılırsa genel tema ayarı kullanılır."
+        },
+        {
+          "type": "text",
+          "id": "join_text",
+          "label": "Buton yazısı",
+          "info": "Boş bırakılırsa genel tema ayarı kullanılır."
+        }
+      ],
+      "limit": 1
+    },
+    {
+      "type": "supporters",
+      "name": "Son destekçiler (yan)",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Başlık",
+          "info": "Boş bırakılırsa genel tema ayarı kullanılır."
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Alt başlık",
+          "info": "Boş bırakılırsa genel tema ayarı kullanılır."
+        },
+        {
+          "type": "checkbox",
+          "id": "hidden",
+          "label": "Gizle",
+          "info": "Genel \"göster\" ayarına ek olarak bu bölümü gizler."
+        }
+      ],
+      "limit": 1
+    },
+    {
+      "type": "purchases",
+      "name": "Son satın alımlar (yan)",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Başlık",
+          "info": "Boş bırakılırsa genel tema ayarı kullanılır."
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Alt başlık",
+          "info": "Boş bırakılırsa genel tema ayarı kullanılır."
+        },
+        {
+          "type": "checkbox",
+          "id": "hidden",
+          "label": "Gizle",
+          "info": "Genel \"göster\" ayarına ek olarak bu bölümü gizler."
+        }
+      ],
+      "limit": 1
+    },
+    {
+      "type": "quick-links",
+      "name": "Hızlı erişim (yan)",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Başlık",
+          "info": "Boş bırakılırsa genel tema ayarı kullanılır."
+        }
+      ],
+      "limit": 1
+    }
+  ],
+  "presets": [
+    {
+      "name": "Ana sayfa içeriği",
+      "blocks": [
+        {
+          "type": "featured"
+        },
+        {
+          "type": "news"
+        },
+        {
+          "type": "discord"
+        },
+        {
+          "type": "supporters"
+        },
+        {
+          "type": "purchases"
+        },
+        {
+          "type": "quick-links"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

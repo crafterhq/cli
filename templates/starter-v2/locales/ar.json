@@ -28,7 +28,82 @@
     "description": "الوصف",
     "empty": "لا توجد منتجات هنا بعد.",
     "not_found": "المنتج غير موجود",
-    "delivery_servers": "يُسلَّم إلى"
+    "delivery_servers": "يُسلَّم إلى",
+    "purchase_limit": {
+      "lifetime": "الحد: {{ max }} لكل عميل",
+      "day": "الحد: {{ max }} لكل عميل يوميًا",
+      "week": "الحد: {{ max }} لكل عميل أسبوعيًا",
+      "month": "الحد: {{ max }} لكل عميل شهريًا"
+    },
+    "limit_reached": "لقد بلغت حد الشراء لهذا المنتج.",
+    "requires_products": "يتطلب: {{ products }}",
+    "requires_any_product": "يتطلب أحد: {{ products }}",
+    "add_error": "تعذّرت إضافة هذا المنتج إلى السلة.",
+    "variables": {
+      "heading": "خيارات المنتج",
+      "required": "مطلوب",
+      "choose": "اختر خيارًا",
+      "choose_options": "اختر الخيارات",
+      "price_up": "+{{ amount }}",
+      "price_down": "−{{ amount }}",
+      "price_options": "{{ amount }} للخيارات المحددة",
+      "price_now": "السعر مع الخيارات المحددة: {{ amount }}",
+      "yes": "نعم",
+      "invalid": "تحقق من الحقول المحددة.",
+      "errors": {
+        "required": "هذا الحقل مطلوب.",
+        "unknown": "هذا الخيار غير متاح لهذا المنتج.",
+        "type": "تنسيق القيمة غير صحيح.",
+        "pattern": "القيمة لا تطابق التنسيق المطلوب.",
+        "unsafe": "استخدم كلمة واحدة: أحرف وأرقام و _ . - فقط وبدون مسافات.",
+        "too_short": "القيمة قصيرة جدًا.",
+        "too_long": "القيمة طويلة جدًا.",
+        "too_small": "القيمة صغيرة جدًا.",
+        "too_large": "القيمة كبيرة جدًا.",
+        "option": "اختر أحد الخيارات المدرجة."
+      }
+    },
+    "tier": {
+      "upgrade_for": "ترقية مقابل",
+      "upgrade": "ترقية",
+      "higher_owned": "تملك مستوى أعلى",
+      "higher_owned_note": "أنت تملك بالفعل مستوى أعلى من هذه المجموعة.",
+      "owned": "مملوك",
+      "ladder_label": "مستويات {{ group }}",
+      "credit_note": "تم احتساب {{ tier }}: خصم {{ amount }}."
+    },
+    "gallery_show": "عرض الصورة {{ number }}",
+    "facts": {
+      "billing": "الفوترة",
+      "billed_month": "كل شهر",
+      "billed_year": "كل سنة",
+      "billed_months": "كل {{ count }} أشهر",
+      "billed_years": "كل {{ count }} سنوات",
+      "short_month": "/ شهريًا",
+      "short_year": "/ سنويًا",
+      "short_months": "كل {{ count }} أشهر",
+      "short_years": "كل {{ count }} سنوات",
+      "duration": "المدة (بالأيام)",
+      "gift_card": "بطاقة هدية",
+      "gift_card_custom": "اختر أي مبلغ من {{ min }} إلى {{ max }} عند الدفع",
+      "gift_card_fixed": "طبّق الرمز عند الدفع",
+      "gift": "هدية",
+      "giftable": "يمكنك إرسال هذا إلى لاعب آخر عند الدفع",
+      "requirement": "المتطلبات",
+      "verified_minecraft": "يلزم حساب Minecraft موثّق",
+      "download": "التنزيل",
+      "license": "الترخيص",
+      "license_key": "يُسلَّم المفتاح بعد الشراء",
+      "activations": "{{ count }} عمليات تفعيل",
+      "downloads": "التنزيلات",
+      "download_limit": "حتى {{ count }} تنزيلات"
+    },
+    "buy_with_credits": "اشترِ بالرصيد",
+    "credits_only": "صندوق: المكافآت عناصر داخل اللعبة ولا يمكن صرفها نقدًا · 18+",
+    "odds": {
+      "title": "نسب الحصول",
+      "note": "المكافآت عناصر عشوائية داخل اللعبة ولا يمكن صرفها نقدًا. يمكنك الدفع بالبطاقة أو برصيد المتجر."
+    }
   },
   "cart": {
     "title": "السلة",
@@ -62,6 +137,12 @@
         "invalid_for_product": "لا تنطبق هذه القسيمة على المنتجات في سلتك.",
         "invalid_type": "لا يمكن استخدام هذه القسيمة في هذا الطلب."
       }
+    },
+    "variable_issue_hint": "أزل هذا المنتج ثم أضفه مرة أخرى بخيارات صالحة.",
+    "upgrade": {
+      "from": "ترقية من {{ tier }}",
+      "generic": "سعر الترقية",
+      "credit": "رصيد المستوى: −{{ amount }}"
     }
   },
   "store": {
@@ -116,17 +197,58 @@
     "microsoft": "تسجيل الدخول باستخدام Microsoft",
     "microsoft_hint": "استخدم حساب Minecraft: Java Edition. تُسلَّم المشتريات إلى حسابك الموثَّق.",
     "microsoft_bedrock_hint": "يمكن للاعبي Bedrock تسجيل الدخول بحساب Xbox.",
-    "connected": "تم الربط: {{ username }}"
+    "connected": "تم الربط: {{ username }}",
+    "challenge": {
+      "two_factor_title": "التحقق بخطوتين",
+      "two_factor_hint": "أدخل الرمز المكوّن من 6 أرقام من تطبيق المصادقة.",
+      "two_factor_email_hint": "أدخل الرمز المكوّن من 6 أرقام المرسل إلى بريدك الإلكتروني.",
+      "two_factor_discord_hint": "أدخل الرمز المكوّن من 6 أرقام المرسل إليك عبر Discord.",
+      "email_title": "التحقق من البريد الإلكتروني",
+      "email_hint": "أدخل الرمز المكوّن من 6 أرقام المرسل إلى {{ email }}.",
+      "email_temp_hint": "ليس لحسابك بريد إلكتروني موثّق. تواصل مع فريق المتجر للمتابعة.",
+      "code_label": "رمز التحقق",
+      "submit": "تحقق",
+      "resend": "إعادة إرسال الرمز",
+      "resent": "تم إرسال الرمز مرة أخرى.",
+      "back": "تسجيل الدخول بحساب آخر",
+      "recovery": "يمكنك أيضًا استخدام رمز الاسترداد."
+    }
   },
   "account": {
     "title": "حسابي",
     "guest": "سجّل الدخول لعرض الملف الشخصي",
     "member_since": "عضو منذ",
     "balance": "الرصيد",
-    "top_up": "شحن الرصيد",
+    "top_up": "شراء رصيد",
     "wall": "حائط الملف الشخصي",
     "no_wall": "لا توجد رسائل بعد.",
-    "data_export": "تنزيل بياناتك"
+    "data_export": "تنزيل بياناتك",
+    "orders": "الطلبات",
+    "orders_lead": "مشترياتك في هذا المتجر.",
+    "orders_empty": "لم تقدّم أي طلبات بعد.",
+    "orders_load_failed": "تعذّر تحميل طلباتك. يُرجى تحديث الصفحة.",
+    "order_not_found": "تعذّر العثور على هذا الطلب.",
+    "order_number": "الطلب {{ number }}",
+    "older_orders": "عرض الطلبات الأقدم",
+    "back_to_account": "العودة إلى حسابي",
+    "back_to_orders": "كل الطلبات",
+    "order_items": "العناصر",
+    "order_subtotal": "المجموع الفرعي",
+    "order_discount": "الخصم",
+    "order_tax": "الضريبة",
+    "order_total": "الإجمالي",
+    "order_refunded": "تم الاسترداد",
+    "order_receipt": "الإيصال",
+    "order_invoice": "الفاتورة",
+    "community_privacy": "الخصوصية في المجتمع",
+    "subscriptions": "الاشتراكات",
+    "redeem": {
+      "title": "استرداد رمز",
+      "help": "لديك رمز؟ أدخله للحصول على مكافأتك.",
+      "label": "رمز الاسترداد",
+      "submit": "استرداد",
+      "success": "تم استرداد الرمز. تم تحديث حسابك."
+    }
   },
   "blog": {
     "title": "المدونة",
@@ -145,7 +267,18 @@
     "not_found": "الموضوع غير موجود.",
     "pinned": "مثبّت",
     "locked": "مغلق",
-    "login_to_reply": "سجّل الدخول للرد"
+    "login_to_reply": "سجّل الدخول للرد",
+    "new_topic": "موضوع جديد",
+    "new_title": "بدء موضوع",
+    "category": "الفئة",
+    "topic_title": "العنوان",
+    "message": "الرسالة",
+    "post_topic": "نشر الموضوع",
+    "reply": "رد",
+    "send_reply": "إرسال الرد",
+    "pending_notice": "تم إرسال موضوعك وهو بانتظار الموافقة.",
+    "locked_notice": "هذا الموضوع مقفل.",
+    "login_to_post": "سجّل الدخول لبدء موضوع"
   },
   "help": {
     "title": "المساعدة",
@@ -168,6 +301,16 @@
   },
   "page": {
     "empty": "محتوى الصفحة غير موجود."
+  },
+  "legal": {
+    "rules": "القواعد",
+    "privacy_policy": "سياسة الخصوصية",
+    "terms_of_service": "شروط الخدمة",
+    "empty": "لم تتم كتابة هذه الصفحة بعد.",
+    "index_title": "السياسات",
+    "platform_heading": "مستندات Crafter",
+    "version": "الإصدار {{ version }}",
+    "back_to_index": "جميع السياسات"
   },
   "errors": {
     "not_found_title": "الصفحة غير موجودة",
@@ -211,7 +354,8 @@
       "blog": "المدونة",
       "forum": "المنتدى",
       "help": "المساعدة",
-      "contact": "اتصل بنا"
+      "contact": "اتصل بنا",
+      "applications": "طلبات الانضمام"
     },
     "footer": {
       "text": "<p>متجر سريع وآمن للاعبين.</p>",
@@ -224,7 +368,7 @@
     },
     "hero": {
       "heading": "مرحبًا بك في خادمنا",
-      "subheading": "رتب وصناديق والمزيد، تُسلَّم <strong>فورًا</strong>.",
+      "subheading": "رتب ومستحضرات مظهر والمزيد، تُسلَّم <strong>فورًا</strong>.",
       "shop_button": "انتقل إلى المتجر",
       "join_server": "انضم إلى الخادم",
       "how_to_join": "كيف أنضم؟"
@@ -271,6 +415,11 @@
     },
     "order": {
       "account_label": "الانتقال إلى حسابي"
+    },
+    "community": {
+      "goals_heading": "أهداف المجتمع",
+      "donators_heading": "كبار الداعمين",
+      "payments_heading": "أحدث المدفوعات"
     }
   },
   "formats": {
@@ -299,5 +448,79 @@
       "failed": "فشل التسليم. تم إبلاغ فريقنا.",
       "refunded": "تم الاسترداد"
     }
+  },
+  "sale": {
+    "ends_in": "ينتهي خلال {{ time }}",
+    "ends_in_days": "ينتهي خلال {{ days }} يوم {{ hours }} ساعة",
+    "ended": "انتهى العرض",
+    "off": "خصم {{ amount }}",
+    "shop_now": "تسوّق العرض"
+  },
+  "community": {
+    "anonymous": "مجهول",
+    "goal_reached": "تم بلوغ الهدف!",
+    "goal_monthly": "هدف شهري",
+    "goal_progress": "{{ progress }} من {{ target }}",
+    "goal_percent": "اكتمل {{ percent }}%",
+    "goal_ends": "ينتهي في",
+    "goals_empty": "لا توجد أهداف نشطة حاليًا.",
+    "donators_empty": "لا يوجد كبار داعمين لعرضهم بعد.",
+    "payments_empty": "لا توجد مدفوعات حديثة لعرضها بعد.",
+    "just_now": "الآن",
+    "minutes_ago": "منذ {{ count }} د",
+    "hours_ago": "منذ {{ count }} س",
+    "days_ago": "منذ {{ count }} ي"
+  },
+  "support": {
+    "title": "الدعم",
+    "lead": "تذاكر الدعم الخاصة بك في هذا المتجر.",
+    "new": "تذكرة جديدة",
+    "login": "سجّل الدخول لعرض تذاكر الدعم الخاصة بك.",
+    "empty": "لم تفتح أي تذكرة دعم بعد.",
+    "new_title": "فتح تذكرة دعم",
+    "no_categories": "تذاكر الدعم غير متاحة في هذا المتجر بعد.",
+    "subject": "الموضوع",
+    "category": "الفئة",
+    "message": "الرسالة",
+    "attachments": "المرفقات",
+    "attachments_hint": "PNG أو JPG أو WEBP أو PDF، حتى 10 ميغابايت لكل ملف، 5 ملفات كحد أقصى.",
+    "create_submit": "إرسال التذكرة",
+    "reply_title": "رد",
+    "reply_submit": "إرسال الرد",
+    "close": "إغلاق التذكرة",
+    "reopen": "إعادة فتح التذكرة",
+    "closed_note": "هذه التذكرة مغلقة. أعد فتحها إذا كنت لا تزال بحاجة إلى المساعدة.",
+    "system": "رد تلقائي",
+    "you": "أنت",
+    "not_found": "لم يتم العثور على هذه التذكرة.",
+    "status": {
+      "open": "مفتوحة",
+      "replied": "تم الرد",
+      "in_progress": "قيد المعالجة",
+      "closed": "مغلقة"
+    },
+    "errors": {
+      "file_type": "يمكن إرفاق ملفات PNG و JPG و WEBP و PDF فقط.",
+      "file_size": "يجب ألا يتجاوز حجم كل ملف 10 ميغابايت.",
+      "too_many": "يمكنك إرفاق 5 ملفات كحد أقصى.",
+      "upload_failed": "تعذّر رفع ملف. حاول مرة أخرى."
+    }
+  },
+  "applications": {
+    "title": "طلبات الانضمام",
+    "lead": "قدّم طلبًا للانضمام إلى الفريق. اختر نموذجًا للبدء.",
+    "apply": "تقديم طلب",
+    "empty": "لا توجد طلبات مفتوحة حاليًا.",
+    "mine": "طلباتك",
+    "team_note": "ملاحظة من الفريق",
+    "status": {
+      "pending": "قيد المراجعة",
+      "approved": "مقبول",
+      "rejected": "مرفوض"
+    },
+    "login": "سجّل الدخول لتقديم طلب",
+    "submit": "إرسال الطلب",
+    "sent": "تم إرسال طلبك.",
+    "not_found": "تعذّر العثور على نموذج الطلب هذا."
   }
 }

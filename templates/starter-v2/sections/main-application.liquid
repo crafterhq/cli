@@ -1,0 +1,65 @@
+{%- comment -%}
+  /applications/<form>: one application form. Data: `formDetail` (`id`, `title`, `description`, `inputs[]` with `name`, `type`
+  text | number | email | phone | datetime | checkbox | radio | select, `index`). The form is sent by assets/theme.js
+  (data-content-form="application") to POST /api/storefront/v1/staff-forms/<id>/apply as
+  { values: [{ inputId: <input name>, value: <string> }] }. The backend sends no options for radio and select inputs, so
+  they are plain text fields. The backend allows one pending or approved application per buyer and form.
+{%- endcomment -%}
+<div class="section">
+  <div class="container container--narrow">
+    {%- if formDetail and formDetail.id -%}
+      <ol class="breadcrumbs"><li><a href="{{ '/applications' | locale_url }}">{{ 'applications.title' | t }}</a></li><li aria-current="page">{{ formDetail.title }}</li></ol>
+      <h1>{{ formDetail.title }}</h1>
+      {%- if formDetail.description != blank -%}<p class="muted">{{ formDetail.description }}</p>{%- endif -%}
+      {%- if customer == blank -%}
+        <p class="empty"><a href="/auth?return={{ request.path | url_encode }}">{{ 'applications.login' | t }}</a></p>
+      {%- else -%}
+        <form class="form" data-content-form="application" action="/api/storefront/v1/staff-forms/{{ formDetail.id | url_encode }}/apply" data-redirect="{{ '/applications' | locale_url }}" data-success="{{ 'applications.sent' | t }}" novalidate>
+          {%- assign sorted_inputs = formDetail.inputs | sort: 'index' -%}
+          {%- for input in sorted_inputs -%}
+            {%- assign field_id = 'Application' | append: forloop.index -%}
+            {%- if input.type == 'checkbox' -%}
+              <div class="field">
+                <label class="check-row" for="{{ field_id }}"><input type="checkbox" id="{{ field_id }}" data-input-name="{{ input.name }}" data-input-type="checkbox"> <span>{{ input.name }}</span></label>
+              </div>
+            {%- else -%}
+              <div class="field">
+                <label for="{{ field_id }}">{{ input.name }}</label>
+                {%- case input.type -%}
+                  {%- when 'number' -%}
+                    <input class="input" type="number" id="{{ field_id }}" data-input-name="{{ input.name }}" required>
+                  {%- when 'email' -%}
+                    <input class="input" type="email" id="{{ field_id }}" data-input-name="{{ input.name }}" autocomplete="email" maxlength="254" required>
+                  {%- when 'phone' -%}
+                    <input class="input" type="tel" id="{{ field_id }}" data-input-name="{{ input.name }}" autocomplete="tel" maxlength="40" required>
+                  {%- when 'datetime' -%}
+                    <input class="input" type="datetime-local" id="{{ field_id }}" data-input-name="{{ input.name }}" required>
+                  {%- when 'radio', 'select' -%}
+                    <input class="input" type="text" id="{{ field_id }}" data-input-name="{{ input.name }}" maxlength="500" required>
+                  {%- else -%}
+                    <textarea class="input" id="{{ field_id }}" data-input-name="{{ input.name }}" rows="3" maxlength="2000" required></textarea>
+                {%- endcase -%}
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+          <p class="form__message form__message--error" data-form-error role="alert" hidden></p>
+          <p class="form__message form__message--success" data-form-success role="status" hidden></p>
+          <button class="button button--primary" type="submit">{{ 'applications.submit' | t }}</button>
+        </form>
+      {%- endif -%}
+    {%- else -%}
+      <div class="message-page">
+        <h1>{{ 'applications.not_found' | t }}</h1>
+        <p><a class="button button--primary" href="{{ '/applications' | locale_url }}">{{ 'applications.title' | t }}</a></p>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main-application.name",
+  "limit": 1,
+  "settings": []
+}
+{% endschema %}

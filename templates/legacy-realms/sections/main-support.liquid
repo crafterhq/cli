@@ -1,0 +1,284 @@
+<!-- REALMS THEME: DESTEK MERKEZİ (2-CONTAINER MİMARİSİ) -->
+<div class="max-w-[1360px] mx-auto px-4 sm:px-6 pt-6 pb-24 space-y-8 font-sans">
+  
+  <!-- Breadcrumb -->
+  <div class="flex items-center gap-2 text-xs font-mono font-bold text-gray-400 bg-white/[0.03] py-2 px-4 rounded-full w-fit border border-white/10 backdrop-blur-md">
+    <a href="/" class="hover:text-white transition-colors flex items-center gap-1.5">
+      <i class="fa-solid fa-house text-primary"></i>
+      <span>Ana Sayfa</span>
+    </a>
+    <i class="fa-solid fa-chevron-right text-[9px] text-gray-600"></i>
+    <span class="text-white">Destek Merkezi</span>
+  </div>
+
+  <!-- Header Banner -->
+  <div class="relative w-full rounded-3xl overflow-hidden border border-white/10 p-8 sm:p-10 bg-gradient-to-r from-[#0d1322] via-[#101830] to-[#0a0f1d] shadow-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+    <div class="relative z-10 max-w-2xl">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/25 text-cyan-400 text-xs font-mono font-bold uppercase tracking-wider mb-2">
+        <i class="fa-solid fa-headset text-xs"></i>
+        <span>Canlı Destek & Biletler</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-black text-white font-heading tracking-wide uppercase">
+        Destek Taleplerim
+      </h1>
+      <p class="text-xs sm:text-sm text-slate-300 font-medium leading-relaxed mt-1">
+        Yardıma veya desteğe ihtiyaç duyduğunuz tüm konularda yönetim ve destek ekibimizle iletişime geçin.
+      </p>
+    </div>
+
+    {% if customer %}
+      <a
+        href="/support/new"
+        class="relative z-10 self-start sm:self-auto px-6 py-3 rounded-2xl bg-gradient-to-r from-primary to-indigo-600 hover:brightness-110 text-white font-bold text-xs font-mono uppercase tracking-wider shadow-lg shadow-primary/30 border border-primary/40 flex items-center gap-2 transition-all cursor-pointer shrink-0"
+      >
+        <i class="fa-solid fa-plus text-xs"></i>
+        <span>Yeni Talep Oluştur</span>
+      </a>
+    {% endif %}
+  </div>
+
+  <!-- 2-CONTAINER GRID (Sol: 8 Kolon / Sağ: 4 Kolon) -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    
+    <!-- SOL TARAF: TALEPLER LİSTESİ (8 COLS) -->
+    <main class="lg:col-span-8">
+      {% if customer %}
+        <div class="space-y-4">
+          <!-- Empty State -->
+          <div
+            id="tickets-empty"
+            class="hidden realm-card p-12 text-center flex-col items-center justify-center border-white/10"
+          >
+            <div class="w-16 h-16 bg-white/[0.04] border border-white/10 rounded-2xl flex items-center justify-center text-slate-400 text-2xl mx-auto mb-4">
+              <i class="fa-regular fa-folder-open"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-1">Gösterilecek Talep Yok</h3>
+            <p class="text-xs text-slate-400 max-w-sm mb-6">
+              Bu filtreye uygun herhangi bir destek talebi bulunamadı.
+            </p>
+            <a
+              href="/support/new"
+              class="px-6 py-2.5 bg-primary hover:brightness-110 text-white font-mono text-xs font-bold uppercase tracking-wider rounded-xl transition-all shadow-lg shadow-primary/20 inline-block"
+            >
+              Yeni Talep Oluştur
+            </a>
+          </div>
+
+          <!-- Tickets List -->
+          <div id="tickets-list" class="hidden flex-col space-y-3">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      {% else %}
+        <!-- Guest Notice -->
+        <div class="realm-card p-12 text-center flex flex-col items-center border-white/10">
+          <div class="w-16 h-16 bg-white/[0.04] border border-white/10 rounded-2xl flex items-center justify-center text-primary text-2xl mb-4">
+            <i class="fa-solid fa-lock"></i>
+          </div>
+          <h3 class="text-2xl font-black text-white font-heading uppercase tracking-wide mb-2">Giriş Yapmalısın</h3>
+          <p class="text-xs text-slate-400 font-medium max-w-md mb-8">
+            Destek taleplerini görüntülemek ve yeni bir talep oluşturmak için hesabına giriş yapman gerekiyor.
+          </p>
+          <a
+            href="/auth/sign-in"
+            class="px-8 py-3.5 bg-primary hover:brightness-110 text-white font-mono font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-lg shadow-primary/20"
+          >
+            Giriş Yap
+          </a>
+        </div>
+      {% endif %}
+    </main>
+
+    <!-- SAĞ TARAF: SIDEBAR (4 COLS - STICKY) -->
+    <aside class="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
+      
+      {% if customer %}
+        <!-- User Info Card -->
+        <div class="realm-card p-5 border-white/15">
+          <div class="flex items-center gap-3.5 pb-4 mb-4 border-b border-white/10">
+            <img
+              src="https://mc-heads.net/avatar/{{ customer.username }}/48"
+              class="w-12 h-12 rounded-xl border border-primary/40 bg-gray-900"
+              alt=""
+            >
+            <div>
+              <div class="font-extrabold text-white text-sm">{{ customer.username }}</div>
+              <div class="text-[11px] font-mono text-emerald-400">Aktif Oyuncu</div>
+            </div>
+          </div>
+          <a
+            href="/support/new"
+            class="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-primary hover:brightness-110 text-white font-bold text-xs font-mono uppercase tracking-wider shadow-lg shadow-primary/20 transition-all cursor-pointer"
+          >
+            <i class="fa-solid fa-plus"></i>
+            <span>Yeni Talep Oluştur</span>
+          </a>
+        </div>
+
+        <!-- Filters Card -->
+        <div class="realm-card p-5 border-white/15">
+          <h3 class="text-xs font-mono uppercase tracking-wider font-extrabold text-white mb-4 flex items-center gap-2">
+            <i class="fa-solid fa-filter text-primary"></i>
+            <span>Durum Filtresi</span>
+          </h3>
+
+          <div class="space-y-1.5 flex flex-col font-mono" id="statusFilters">
+            <button
+              data-status="ALL"
+              class="filter-btn w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all bg-primary/15 text-primary border border-primary/30 flex justify-between items-center cursor-pointer"
+            >
+              <span>Tümü</span>
+              <span class="px-2 py-0.5 bg-primary/20 rounded-md text-[10px]" id="count-ALL">0</span>
+            </button>
+            <button
+              data-status="OPEN"
+              class="filter-btn w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all text-slate-400 hover:text-white hover:bg-white/[0.04] border border-transparent flex justify-between items-center cursor-pointer"
+            >
+              <span>Açık</span>
+              <span class="px-2 py-0.5 bg-white/5 text-slate-400 rounded-md text-[10px]" id="count-OPEN">0</span>
+            </button>
+            <button
+              data-status="REPLIED"
+              class="filter-btn w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all text-slate-400 hover:text-white hover:bg-white/[0.04] border border-transparent flex justify-between items-center cursor-pointer"
+            >
+              <span>Yanıtlandı</span>
+              <span class="px-2 py-0.5 bg-white/5 text-slate-400 rounded-md text-[10px]" id="count-REPLIED">0</span>
+            </button>
+            <button
+              data-status="CLOSED"
+              class="filter-btn w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all text-slate-400 hover:text-white hover:bg-white/[0.04] border border-transparent flex justify-between items-center cursor-pointer"
+            >
+              <span>Kapalı</span>
+              <span class="px-2 py-0.5 bg-white/5 text-slate-400 rounded-md text-[10px]" id="count-CLOSED">0</span>
+            </button>
+          </div>
+        </div>
+      {% endif %}
+
+      <!-- Önemli Bilgi Kartı -->
+      <div class="realm-card p-5 border-white/15 text-xs font-mono text-slate-400 space-y-2 leading-relaxed">
+        <div class="font-bold text-white uppercase text-[11px] flex items-center gap-2 mb-2">
+          <i class="fa-solid fa-clock text-cyan-400"></i>
+          <span>Yanıt Süresi</span>
+        </div>
+        <p>
+          Destek taleplerinize ortalama <strong class="text-white font-bold">12-24 saat</strong> içerisinde geri dönüş yapılmaktadır.
+        </p>
+        <p>
+          Lütfen aynı konuyla alakalı mükerrer veya art arda yeni bilet açmaktan kaçının.
+        </p>
+      </div>
+
+    </aside>
+
+  </div>
+
+</div>
+
+<script>
+  let allTickets = [];
+  let currentFilter = 'ALL';
+
+  function formatDate(isoStr) {
+    const d = new Date(isoStr);
+    return d.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  }
+
+  function getStatusBadge(status) {
+    if (status === 'OPEN') return '<span class="px-2.5 py-1 bg-emerald-500/10 text-emerald-400 rounded-lg text-[10px] font-mono font-bold border border-emerald-500/20">Açık</span>';
+    if (status === 'REPLIED') return '<span class="px-2.5 py-1 bg-sky-500/10 text-sky-400 rounded-lg text-[10px] font-mono font-bold border border-sky-500/20">Yanıtlandı</span>';
+    if (status === 'CLOSED') return '<span class="px-2.5 py-1 bg-white/5 text-slate-400 rounded-lg text-[10px] font-mono font-bold border border-white/10">Kapalı</span>';
+    return `<span class="px-2.5 py-1 bg-white/5 text-slate-400 rounded-lg text-[10px] font-mono font-bold border border-white/10">${status}</span>`;
+  }
+
+  function updateCounts() {
+    const counts = { ALL: allTickets.length, OPEN: 0, REPLIED: 0, CLOSED: 0 };
+    allTickets.forEach(t => {
+      if (counts[t.status] !== undefined) counts[t.status]++;
+    });
+    
+    document.getElementById('count-ALL').innerText = counts.ALL;
+    document.getElementById('count-OPEN').innerText = counts.OPEN;
+    document.getElementById('count-REPLIED').innerText = counts.REPLIED;
+    document.getElementById('count-CLOSED').innerText = counts.CLOSED;
+  }
+
+  function renderTickets() {
+    const listEl = document.getElementById('tickets-list');
+    const emptyEl = document.getElementById('tickets-empty');
+    if (!listEl) return;
+    
+    let filtered = allTickets;
+    if (currentFilter !== 'ALL') {
+      filtered = allTickets.filter(t => t.status === currentFilter);
+    }
+    
+    if (filtered.length === 0) {
+      listEl.classList.add('hidden');
+      listEl.classList.remove('flex');
+      emptyEl?.classList.remove('hidden');
+      emptyEl?.classList.add('flex');
+    } else {
+      emptyEl?.classList.add('hidden');
+      emptyEl?.classList.remove('flex');
+      listEl.classList.remove('hidden');
+      listEl.classList.add('flex');
+      
+      listEl.innerHTML = filtered.map(t => `
+        <a href="/support/${t.id}" class="realm-card p-4 sm:p-5 block hover:border-primary/40 transition-all group">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary group-hover:scale-105 transition-transform shrink-0">
+                <i class="fa-solid fa-ticket text-base"></i>
+              </div>
+              <div>
+                <h4 class="text-sm sm:text-base font-extrabold text-white group-hover:text-primary transition-colors line-clamp-1">${t.title}</h4>
+                <div class="flex items-center gap-2 mt-1 text-[11px] font-mono text-slate-400">
+                  <span class="uppercase tracking-wider">#${t.id.substring(0,6)}</span>
+                  <span>&bull;</span>
+                  <span>${formatDate(t.createdAt)}</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0">
+              ${getStatusBadge(t.status)}
+              <i class="fa-solid fa-chevron-right text-slate-500 group-hover:text-primary group-hover:translate-x-1 transition-all text-xs"></i>
+            </div>
+          </div>
+        </a>
+      `).join('');
+    }
+  }
+
+  function initTickets() {
+    allTickets = {{ tickets | json | raw }} || [];
+    allTickets.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+    updateCounts();
+    renderTickets();
+  }
+
+  // Filter Buttons Logic
+  document.querySelectorAll('#statusFilters .filter-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      document.querySelectorAll('#statusFilters .filter-btn').forEach(b => {
+        b.className = 'filter-btn w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all text-slate-400 hover:text-white hover:bg-white/[0.04] border border-transparent flex justify-between items-center cursor-pointer';
+        b.querySelector('span:last-child').className = 'px-2 py-0.5 bg-white/5 text-slate-400 rounded-md text-[10px]';
+      });
+      
+      const clicked = e.currentTarget;
+      clicked.className = 'filter-btn w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all bg-primary/15 text-primary border border-primary/30 flex justify-between items-center cursor-pointer';
+      clicked.querySelector('span:last-child').className = 'px-2 py-0.5 bg-primary/20 rounded-md text-[10px]';
+      
+      currentFilter = clicked.dataset.status;
+      renderTickets();
+    });
+  });
+
+  initTickets();
+</script>
+
+{% schema %}
+{
+  "name": "support"
+}
+{% endschema %}

@@ -1,0 +1,116 @@
+<div class="ax-section__head">
+  <div>
+    <div class="ax-kicker"><i class="fa-solid fa-bullhorn"></i> {{ section.settings.kicker | default: 'Güncel' }}</div>
+    <h2 class="ax-title">{{ section.settings.title | default: 'Haberler' }}</h2>
+  </div>
+  <a href="/posts" class="ax-link">Tümünü gör <i class="fa-solid fa-arrow-right"></i></a>
+</div>
+
+<div class="ax-bento">
+  <div>
+    <div class="ax-news-grid">
+      {% if posts.size > 0 %}
+        {% for post in posts limit: section.settings.post_count | default: 3 %}
+          <a href="/posts/{{ post.slug }}" class="ax-post-card">
+            <div class="ax-post-card__media">
+              {% if post.featuredImage != blank %}
+                <img src="{{ post.featuredImage }}" alt="{{ post.title }}" loading="lazy">
+              {% endif %}
+              <div class="ax-post-card__badges">
+                <span class="ax-chip ax-chip--date">{{ post.createdAt | date: '%d.%m.%Y' }}</span>
+                <span class="ax-chip ax-chip--views"><i class="fa-regular fa-eye"></i> {{ post.viewCount | default: 0 }}</span>
+                <span class="ax-chip ax-chip--type">
+                  {% if post.type == 'update' %}Güncelleme
+                  {% elsif post.type == 'announcement' %}Duyuru
+                  {% elsif post.type == 'news' %}Haber
+                  {% else %}{{ post.type | default: 'Yazı' }}{% endif %}
+                </span>
+              </div>
+            </div>
+            <div class="ax-post-card__body">
+              <h3>{{ post.title }}</h3>
+              <p>
+                {% if post.metaDescription != blank %}
+                  {{ post.metaDescription }}
+                {% else %}
+                  {{ post.content | lexical_text | truncate: 90 | default: 'Devamını okumak için tıkla.' }}
+                {% endif %}
+              </p>
+              <span class="ax-post-card__cta">Devamını Oku</span>
+            </div>
+          </a>
+        {% endfor %}
+      {% else %}
+        <div class="ax-panel" style="grid-column:1/-1;padding:2rem;text-align:center;color:var(--muted);">Henüz gönderi yok.</div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="ax-side-stack">
+    <div class="ax-panel ax-widget">
+      <div class="ax-widget__title"><i class="fa-solid fa-bag-shopping"></i> Son satın alımlar</div>
+      {% if stats.latest.purchases.size > 0 %}
+        {% for purchase in stats.latest.purchases limit: 4 %}
+          <div class="ax-stat-row">
+            <img src="https://mc-heads.net/avatar/{{ purchase.username }}/64" alt="" loading="lazy">
+            <div style="min-width:0;">
+              <div class="ax-stat-row__name">{{ purchase.username }}</div>
+              <div class="ax-stat-row__sub">{{ purchase.productName }}</div>
+            </div>
+            <div class="ax-stat-row__val">₺{{ purchase.amount }}</div>
+          </div>
+        {% endfor %}
+      {% else %}
+        <div style="padding:0.75rem;text-align:center;color:var(--muted);font-size:0.9rem;">Henüz veri yok.</div>
+      {% endif %}
+    </div>
+
+    <div class="ax-panel ax-widget">
+      <div class="ax-widget__title"><i class="fa-solid fa-crown"></i> En çok yükleyenler</div>
+      {% if stats.topCreditLoaders.size > 0 %}
+        {% for loader in stats.topCreditLoaders limit: 4 %}
+          <div class="ax-stat-row">
+            <img src="https://mc-heads.net/avatar/{{ loader.username }}/64" alt="" loading="lazy">
+            <div style="min-width:0;">
+              <div class="ax-stat-row__name">{{ loader.username }}</div>
+              <div class="ax-stat-row__sub">#{{ forloop.index }} destekçi</div>
+            </div>
+            <div class="ax-stat-row__val">{{ loader.totalAmount }} ₺</div>
+          </div>
+        {% endfor %}
+      {% else %}
+        <div style="padding:0.75rem;text-align:center;color:var(--muted);font-size:0.9rem;">Henüz veri yok.</div>
+      {% endif %}
+    </div>
+
+    {% assign discord_guild = section.settings.discord_guild_id | default: settings.discord.guild_id %}
+    {% if discord_guild == blank %}{% assign discord_guild = '1256991995147190272' %}{% endif %}
+    {% if discord_guild != blank %}
+      <div class="ax-panel overflow-hidden">
+        <iframe
+          src="https://discord.com/widget?id={{ discord_guild }}&theme=dark"
+          width="100%"
+          height="300"
+          allowtransparency="true"
+          frameborder="0"
+          sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"
+          title="Discord"
+        ></iframe>
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Haberler ve yan paneller",
+  "class": "ax-shell ax-seg",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Üst etiket" },
+    { "type": "text", "id": "title", "label": "Başlık" },
+    { "type": "number", "id": "post_count", "label": "Gösterilecek haber sayısı" },
+    { "type": "text", "id": "discord_guild_id", "label": "Discord sunucu kimliği (boşsa genel ayar)" }
+  ],
+  "presets": [{ "name": "Haberler ve yan paneller" }]
+}
+{% endschema %}

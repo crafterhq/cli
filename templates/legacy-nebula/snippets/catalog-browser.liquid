@@ -1,0 +1,21 @@
+<section class="nb-market-section nb-catalog" data-nebula-catalog data-category="{{ catalog_category_id | default: catalog_category_slug | escape }}" aria-labelledby="catalog-title">
+  <header class="nb-market-section__head">
+    <div><span class="nb-market-eyebrow">ÜRÜN KATALOĞU</span><h2 id="catalog-title">{{ catalog_title | default: 'Tüm Ürünler' }}</h2></div>
+    <a href="/licenses" class="nb-commerce-button text-sm">
+      <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H3v-4l6.257-6.257A6 6 0 1121 9z"/>
+      </svg>
+      <span>Lisanslarım</span>
+    </a>
+  </header>
+  <div class="nb-catalog-layout">
+    <form class="nb-catalog-sidebar" aria-label="Ürün filtreleri">
+      <label class="nb-commerce-field">Ürün ara<input type="search" name="q" placeholder="Ürün adı veya etiket…"></label>
+      <div data-catalog-filters></div>
+      <p class="nb-commerce-note">Fiyat aralığı ürün indirimini içerir. Toplu indirim ve kuponlar ödeme sırasında hesaplanır.</p>
+      <button type="submit" class="nb-commerce-button">Filtrele</button>
+      <button type="reset" class="nb-commerce-button nb-commerce-button--muted">Temizle</button>
+    </form>
+    <div><p data-catalog-status role="status" aria-live="polite">Ürünler yükleniyor…</p><button class="nb-commerce-button" type="button" data-catalog-retry hidden>Tekrar dene</button><div class="nb-product-grid" data-catalog-products aria-busy="true"></div></div>
+  </div>
+</section>

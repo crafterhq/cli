@@ -1,0 +1,64 @@
+  <!-- Store Hero Banner -->
+  <div class="relative w-full rounded-3xl overflow-hidden border border-white/10 p-8 sm:p-12 bg-gradient-to-r from-[#0d1322] via-[#101830] to-[#0a0f1d] shadow-2xl">
+    <div class="relative z-10 max-w-2xl">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-400 text-xs font-mono font-bold uppercase tracking-wider mb-4">
+        <i class="fa-solid fa-store text-[11px]"></i>
+        {{ section.settings.kicker | default: settings.store.kicker | default: 'Resmi Realm Pazarı' }}
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-black text-white font-heading tracking-wide uppercase mb-3 drop-shadow-lg">
+        {{ section.settings.title | default: settings.store.banner_title | default: 'Maceranı Güçlendir' }}
+      </h1>
+      <p class="text-xs sm:text-sm text-gray-300 font-medium leading-relaxed max-w-xl">
+        {{ section.settings.description | default: settings.store.banner_description | default: 'Oyun dünyalarında üstünlük sağlamak, özel kozmetikler, rütbeler ve envanter paketlerine ulaşmak için dünyanızı seçin.' }}
+      </p>
+    </div>
+
+    {% if section.settings.image != blank %}{% assign banner_image = section.settings.image %}{% else %}{% assign banner_image = settings.store.banner_image %}{% endif %}{% if banner_image %}
+      <img src="{{ banner_image }}" alt="" class="absolute inset-y-0 right-0 hidden lg:block w-1/2 h-full object-cover opacity-30">
+    {% endif %}
+    <div class="absolute -right-10 -bottom-10 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute right-1/3 -top-20 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+  </div>
+
+{% schema %}
+{
+  "name": "Mağaza afişi",
+  "enabled_on": {
+    "templates": [
+      "store"
+    ]
+  },
+  "limit": 1,
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Etiket",
+      "info": "Boş bırakılırsa genel tema ayarı kullanılır."
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Başlık",
+      "info": "Boş bırakılırsa genel tema ayarı kullanılır."
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Açıklama",
+      "info": "Boş bırakılırsa genel tema ayarı kullanılır."
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Görsel",
+      "info": "Boş bırakılırsa genel tema ayarı kullanılır."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Mağaza afişi"
+    }
+  ]
+}
+{% endschema %}

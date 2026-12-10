@@ -1,0 +1,29 @@
+{%- comment -%}
+  Tier ladder (#688): the product's tier group from lowest to highest (VIP → MVP → Legend), the current tier marked.
+  product.tier_group: { id, name, position (1 = lowest), size, product_ids, products }; nil when the product is in no
+  group. product.upgrade.from_product: the owned lower tier whose remaining value is credited (signed-in buyers only).
+  Usage: {% render 'tier-ladder', product: product %}
+{%- endcomment -%}
+{%- assign ladder = product.tier_group -%}
+{%- if ladder and ladder.products.size > 1 -%}
+  {%- assign ladder_upgrade = product.upgrade -%}
+  <nav class="tier-ladder" aria-label="{{ 'product.tier.ladder_label' | t: group: ladder.name }}">
+    <ol class="tier-ladder__list">
+      {%- for tier in ladder.products -%}
+        {%- if tier.id == product.id -%}
+          <li class="tier-ladder__step is-current"><span aria-current="page">{{ tier.name }}</span></li>
+        {%- else -%}
+          <li class="tier-ladder__step{% if tier.id == ladder_upgrade.from_product_id %} is-owned{% endif %}">
+            <a href="{{ tier.url | locale_url }}">{{ tier.name }}{% if tier.id == ladder_upgrade.from_product_id %} <span class="visually-hidden">{{ 'product.tier.owned' | t }}</span>{% endif %}</a>
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ol>
+    {%- if ladder_upgrade.credit > 0 and ladder_upgrade.blocked == blank -%}
+      {%- capture ladder_credit -%}{{ ladder_upgrade.credit | money }}{%- endcapture -%}
+      <p class="tier-ladder__note muted">{{ 'product.tier.credit_note' | t: tier: ladder_upgrade.from_product.name, amount: ladder_credit }}</p>
+    {%- elsif ladder_upgrade.blocked -%}
+      <p class="tier-ladder__note muted">{{ 'product.tier.higher_owned_note' | t }}</p>
+    {%- endif -%}
+  </nav>
+{%- endif -%}

@@ -28,7 +28,82 @@
     "description": "商品描述",
     "empty": "暂无商品。",
     "not_found": "未找到商品",
-    "delivery_servers": "发放至"
+    "delivery_servers": "发放至",
+    "purchase_limit": {
+      "lifetime": "限购：每位顾客 {{ max }} 件",
+      "day": "限购：每位顾客每天 {{ max }} 件",
+      "week": "限购：每位顾客每周 {{ max }} 件",
+      "month": "限购：每位顾客每月 {{ max }} 件"
+    },
+    "limit_reached": "你已达到该商品的购买上限。",
+    "requires_products": "需要先拥有：{{ products }}",
+    "requires_any_product": "需要先拥有其中之一：{{ products }}",
+    "add_error": "无法将该商品加入购物车。",
+    "variables": {
+      "heading": "商品选项",
+      "required": "必填",
+      "choose": "请选择一个选项",
+      "choose_options": "选择选项",
+      "price_up": "+{{ amount }}",
+      "price_down": "−{{ amount }}",
+      "price_options": "所选选项 {{ amount }}",
+      "price_now": "含所选选项的价格：{{ amount }}",
+      "yes": "是",
+      "invalid": "请检查标出的字段。",
+      "errors": {
+        "required": "此字段为必填项。",
+        "unknown": "此选项不适用于该商品。",
+        "type": "值的格式不正确。",
+        "pattern": "值与要求的格式不符。",
+        "unsafe": "请使用一个单词：仅限字母、数字、_ . -，不含空格。",
+        "too_short": "值太短。",
+        "too_long": "值太长。",
+        "too_small": "值太小。",
+        "too_large": "值太大。",
+        "option": "请选择列表中的一个选项。"
+      }
+    },
+    "tier": {
+      "upgrade_for": "升级价",
+      "upgrade": "升级",
+      "higher_owned": "已拥有更高等级",
+      "higher_owned_note": "你已拥有该组中更高的等级。",
+      "owned": "已拥有",
+      "ladder_label": "{{ group }} 等级",
+      "credit_note": "已抵扣你的 {{ tier }}：减 {{ amount }}。"
+    },
+    "gallery_show": "显示图片 {{ number }}",
+    "facts": {
+      "billing": "计费",
+      "billed_month": "每月",
+      "billed_year": "每年",
+      "billed_months": "每 {{ count }} 个月",
+      "billed_years": "每 {{ count }} 年",
+      "short_month": "/ 月",
+      "short_year": "/ 年",
+      "short_months": "每 {{ count }} 个月",
+      "short_years": "每 {{ count }} 年",
+      "duration": "时长（天）",
+      "gift_card": "礼品卡",
+      "gift_card_custom": "结账时可选择 {{ min }} 至 {{ max }} 之间的任意金额",
+      "gift_card_fixed": "结账时使用该代码",
+      "gift": "礼物",
+      "giftable": "结账时可将此商品赠送给其他玩家",
+      "requirement": "要求",
+      "verified_minecraft": "需要已验证的 Minecraft 账号",
+      "download": "下载",
+      "license": "许可证",
+      "license_key": "购买后发放密钥",
+      "activations": "{{ count }} 次激活",
+      "downloads": "下载",
+      "download_limit": "最多可下载 {{ count }} 次"
+    },
+    "buy_with_credits": "使用积分购买",
+    "credits_only": "宝箱：奖励为游戏内物品，不可兑现 · 18+",
+    "odds": {
+      "title": "掉落概率",
+      "note": "奖励为随机的游戏内物品，不可兑现。可使用银行卡或店铺额度购买。"
+    }
   },
   "cart": {
     "title": "购物车",
@@ -62,6 +137,12 @@
         "invalid_for_product": "该优惠码不适用于购物车中的商品。",
         "invalid_type": "该优惠码无法用于此订单。"
       }
+    },
+    "variable_issue_hint": "请移除此商品，并使用有效的选项重新添加。",
+    "upgrade": {
+      "from": "从 {{ tier }} 升级",
+      "generic": "升级价格",
+      "credit": "等级抵扣：−{{ amount }}"
     }
   },
   "store": {
@@ -116,17 +197,58 @@
     "microsoft": "使用 Microsoft 登录",
     "microsoft_hint": "使用你的 Minecraft: Java Edition 账号。购买的物品会发放到你已验证的账号。",
     "microsoft_bedrock_hint": "Bedrock 玩家可以使用 Xbox 账号登录。",
-    "connected": "已关联：{{ username }}"
+    "connected": "已关联：{{ username }}",
+    "challenge": {
+      "two_factor_title": "两步验证",
+      "two_factor_hint": "请输入验证器应用中的6位验证码。",
+      "two_factor_email_hint": "请输入发送到你邮箱的6位验证码。",
+      "two_factor_discord_hint": "请输入通过 Discord 发送给你的6位验证码。",
+      "email_title": "邮箱验证",
+      "email_hint": "请输入发送到 {{ email }} 的6位验证码。",
+      "email_temp_hint": "你的账户没有已验证的邮箱地址。请联系商店工作人员以继续。",
+      "code_label": "验证码",
+      "submit": "验证",
+      "resend": "重新发送验证码",
+      "resent": "验证码已重新发送。",
+      "back": "使用其他账户登录",
+      "recovery": "也可以使用恢复码。"
+    }
   },
   "account": {
     "title": "我的账户",
     "guest": "登录后查看个人资料",
     "member_since": "注册时间",
     "balance": "余额",
-    "top_up": "充值余额",
+    "top_up": "购买积分",
     "wall": "留言墙",
     "no_wall": "暂无留言。",
-    "data_export": "下载您的数据"
+    "data_export": "下载您的数据",
+    "orders": "订单",
+    "orders_lead": "你在本店的购买记录。",
+    "orders_empty": "你还没有任何订单。",
+    "orders_load_failed": "无法加载你的订单，请刷新页面。",
+    "order_not_found": "找不到此订单。",
+    "order_number": "订单 {{ number }}",
+    "older_orders": "显示更早的订单",
+    "back_to_account": "返回我的账户",
+    "back_to_orders": "全部订单",
+    "order_items": "商品",
+    "order_subtotal": "小计",
+    "order_discount": "折扣",
+    "order_tax": "税费",
+    "order_total": "合计",
+    "order_refunded": "已退款",
+    "order_receipt": "收据",
+    "order_invoice": "发票",
+    "community_privacy": "社区隐私",
+    "subscriptions": "订阅",
+    "redeem": {
+      "title": "兑换代码",
+      "help": "有兑换码？输入即可领取奖励。",
+      "label": "兑换码",
+      "submit": "兑换",
+      "success": "兑换成功，你的账号已更新。"
+    }
   },
   "blog": {
     "title": "博客",
@@ -145,7 +267,18 @@
     "not_found": "未找到主题。",
     "pinned": "置顶",
     "locked": "已锁定",
-    "login_to_reply": "登录后回复"
+    "login_to_reply": "登录后回复",
+    "new_topic": "新主题",
+    "new_title": "发布主题",
+    "category": "分类",
+    "topic_title": "标题",
+    "message": "内容",
+    "post_topic": "发布主题",
+    "reply": "回复",
+    "send_reply": "发送回复",
+    "pending_notice": "你的主题已提交，等待审核。",
+    "locked_notice": "该主题已锁定。",
+    "login_to_post": "登录后发布主题"
   },
   "help": {
     "title": "帮助",
@@ -168,6 +301,16 @@
   },
   "page": {
     "empty": "未找到页面内容。"
+  },
+  "legal": {
+    "rules": "规则",
+    "privacy_policy": "隐私政策",
+    "terms_of_service": "服务条款",
+    "empty": "此页面尚未编写。",
+    "index_title": "政策",
+    "platform_heading": "Crafter 文档",
+    "version": "版本 {{ version }}",
+    "back_to_index": "所有政策"
   },
   "errors": {
     "not_found_title": "页面不存在",
@@ -211,7 +354,8 @@
       "blog": "博客",
       "forum": "论坛",
       "help": "帮助",
-      "contact": "联系我们"
+      "contact": "联系我们",
+      "applications": "申请"
     },
     "footer": {
       "text": "<p>为玩家打造的快速、安全的商店。</p>",
@@ -224,7 +368,7 @@
     },
     "hero": {
       "heading": "欢迎来到我们的服务器",
-      "subheading": "等级、宝箱等，<strong>即时</strong>发放。",
+      "subheading": "等级、装扮等，<strong>即时</strong>发放。",
       "shop_button": "前往商店",
       "join_server": "加入服务器",
       "how_to_join": "如何加入？"
@@ -271,6 +415,11 @@
     },
     "order": {
       "account_label": "前往我的账户"
+    },
+    "community": {
+      "goals_heading": "社区目标",
+      "donators_heading": "支持者排行",
+      "payments_heading": "最近付款"
     }
   },
   "formats": {
@@ -299,5 +448,79 @@
       "failed": "发放失败，已通知我们的团队。",
       "refunded": "已退款"
     }
+  },
+  "sale": {
+    "ends_in": "距结束 {{ time }}",
+    "ends_in_days": "距结束 {{ days }} 天 {{ hours }} 小时",
+    "ended": "促销已结束",
+    "off": "立减 {{ amount }}",
+    "shop_now": "查看促销"
+  },
+  "community": {
+    "anonymous": "匿名",
+    "goal_reached": "目标已达成！",
+    "goal_monthly": "月度目标",
+    "goal_progress": "{{ progress }} / {{ target }}",
+    "goal_percent": "已完成 {{ percent }}%",
+    "goal_ends": "结束于",
+    "goals_empty": "当前没有进行中的目标。",
+    "donators_empty": "暂无支持者排行。",
+    "payments_empty": "暂无最近付款。",
+    "just_now": "刚刚",
+    "minutes_ago": "{{ count }} 分钟前",
+    "hours_ago": "{{ count }} 小时前",
+    "days_ago": "{{ count }} 天前"
+  },
+  "support": {
+    "title": "客服支持",
+    "lead": "你在本店的客服工单。",
+    "new": "新建工单",
+    "login": "登录后查看你的客服工单。",
+    "empty": "你还没有提交过客服工单。",
+    "new_title": "提交客服工单",
+    "no_categories": "本店暂未开放客服工单。",
+    "subject": "主题",
+    "category": "分类",
+    "message": "消息",
+    "attachments": "附件",
+    "attachments_hint": "PNG、JPG、WEBP 或 PDF，每个不超过 10 MB，最多 5 个文件。",
+    "create_submit": "提交工单",
+    "reply_title": "回复",
+    "reply_submit": "发送回复",
+    "close": "关闭工单",
+    "reopen": "重新打开工单",
+    "closed_note": "此工单已关闭。如仍需帮助，请重新打开。",
+    "system": "自动回复",
+    "you": "你",
+    "not_found": "未找到此工单。",
+    "status": {
+      "open": "待处理",
+      "replied": "已回复",
+      "in_progress": "处理中",
+      "closed": "已关闭"
+    },
+    "errors": {
+      "file_type": "只能附加 PNG、JPG、WEBP 和 PDF 文件。",
+      "file_size": "每个文件不能超过 10 MB。",
+      "too_many": "最多可附加 5 个文件。",
+      "upload_failed": "有文件上传失败，请重试。"
+    }
+  },
+  "applications": {
+    "title": "申请",
+    "lead": "申请加入团队，选择一个表单即可开始。",
+    "apply": "申请",
+    "empty": "目前没有开放的申请。",
+    "mine": "我的申请",
+    "team_note": "团队备注",
+    "status": {
+      "pending": "待审核",
+      "approved": "已通过",
+      "rejected": "已拒绝"
+    },
+    "login": "登录后申请",
+    "submit": "提交申请",
+    "sent": "你的申请已提交。",
+    "not_found": "找不到该申请表单。"
   }
 }

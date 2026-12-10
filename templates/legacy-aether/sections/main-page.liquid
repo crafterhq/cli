@@ -1,0 +1,26 @@
+<div class="ax-shell ax-section">
+  <div class="ax-panel ax-crumb">
+    <a href="/">Ana Sayfa</a>
+    <span>/</span>
+    <span class="ax-crumb__current">{{ page.title }}</span>
+  </div>
+
+  <div class="ax-panel" style="padding: clamp(1.25rem, 3vw, 2.25rem); max-width: 860px; margin-inline: auto;">
+    <header style="margin-bottom: 1.5rem; padding-bottom: 1.25rem; border-bottom: 2px solid color-mix(in srgb, #fff 8%, transparent); text-align: center;">
+      <div class="ax-kicker">Sayfa</div>
+      <h1 class="ax-title" style="font-size: clamp(2rem, 4vw, 2.8rem); margin-bottom: 0.4rem;">{{ page.title }}</h1>
+      {% if page.metaDescription %}
+        <p style="color: var(--muted); max-width: 36rem; margin-inline: auto;">{{ page.metaDescription }}</p>
+      {% endif %}
+    </header>
+    <article class="ax-prose">
+      {{ page.content | lexical_html }}
+    </article>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "page"
+}
+{% endschema %}

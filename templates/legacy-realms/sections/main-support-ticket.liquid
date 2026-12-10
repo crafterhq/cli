@@ -1,0 +1,356 @@
+<!-- REALMS THEME: DESTEK BİLETİ DETAY (2-CONTAINER MİMARİSİ) -->
+<div class="max-w-[1360px] mx-auto px-4 sm:px-6 pt-6 pb-24 space-y-8 font-sans">
+  
+  <!-- Breadcrumb -->
+  <div class="flex items-center gap-2 text-xs font-mono font-bold text-gray-400 bg-white/[0.03] py-2 px-4 rounded-full w-fit border border-white/10 backdrop-blur-md">
+    <a href="/" class="hover:text-white transition-colors flex items-center gap-1.5">
+      <i class="fa-solid fa-house text-primary"></i>
+      <span>Ana Sayfa</span>
+    </a>
+    <i class="fa-solid fa-chevron-right text-[9px] text-gray-600"></i>
+    <a href="/support" class="hover:text-white transition-colors">Destek Merkezi</a>
+    <i class="fa-solid fa-chevron-right text-[9px] text-gray-600"></i>
+    <span class="text-white line-clamp-1 max-w-[220px]">{{ ticket.title }}</span>
+  </div>
+
+  <!-- 2-CONTAINER GRID (Sol: 8 Kolon / Sağ: 4 Kolon) -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    
+    <!-- SOL TARAF: MESAJLAŞMA AKIŞI VE YANIT FORMU (8 COLS) -->
+    <main class="lg:col-span-8 space-y-6">
+      
+      <!-- Ticket Header Card -->
+      <div class="realm-card p-6 sm:p-8 border-white/10 relative overflow-hidden">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-3">
+          <h1 class="text-xl sm:text-2xl font-black text-white font-heading tracking-wide">{{ ticket.title }}</h1>
+          <div class="shrink-0 font-mono">
+            {% if ticket.status == 'OPEN' %}
+              <span class="px-3 py-1 bg-emerald-500/10 text-emerald-400 rounded-lg text-xs font-bold border border-emerald-500/20">
+                Açık
+              </span>
+            {% elsif ticket.status == 'REPLIED' %}
+              <span class="px-3 py-1 bg-sky-500/10 text-sky-400 rounded-lg text-xs font-bold border border-sky-500/20">
+                Yanıtlandı
+              </span>
+            {% elsif ticket.status == 'CLOSED' %}
+              <span class="px-3 py-1 bg-white/5 text-slate-400 rounded-lg text-xs font-bold border border-white/10">
+                Kapalı
+              </span>
+            {% else %}
+              <span class="px-3 py-1 bg-white/5 text-slate-400 rounded-lg text-xs font-bold border border-white/10">
+                {{ ticket.status }}
+              </span>
+            {% endif %}
+          </div>
+        </div>
+        <div class="text-xs font-mono text-slate-400">
+          Talep Numarası: <span class="uppercase tracking-wider text-slate-300 font-bold">#{{ ticket.id | slice: 0, 8 }}</span>
+        </div>
+      </div>
+
+      <!-- Messages Thread -->
+      <div class="space-y-6">
+        {% for message in ticket.messages %}
+          {% assign isCustomer = false %}
+          {% if message.senderId == customer.id %}
+            {% assign isCustomer = true %}
+          {% endif %}
+
+          <div class="flex gap-4 {% if isCustomer %}flex-row-reverse{% endif %}">
+            <!-- Avatar -->
+            <div class="shrink-0">
+              <img
+                src="https://mc-heads.net/avatar/{{ message.sender.username }}/48"
+                class="w-11 h-11 rounded-xl border {% if isCustomer %}border-primary/40 bg-primary/10{% else %}border-white/15 bg-gray-900{% endif %}"
+                alt="{{ message.sender.username }}"
+              >
+            </div>
+
+            <!-- Bubble -->
+            <div class="max-w-[85%]">
+              <div class="flex items-center gap-2 mb-1.5 {% if isCustomer %}justify-end{% endif %}">
+                <span class="text-xs font-bold font-mono {% if isCustomer %}text-primary{% else %}text-white{% endif %}">
+                  {{ message.sender.username }}
+                </span>
+                <span class="text-[10px] font-mono text-slate-500" id="date-{{ forloop.index }}"></span>
+              </div>
+
+              <div class="p-5 rounded-2xl {% if isCustomer %}bg-primary/10 text-slate-100 border border-primary/25 rounded-tr-sm{% else %}realm-card border-white/10 text-slate-200 rounded-tl-sm{% endif %}">
+                <div class="prose prose-invert prose-indigo max-w-none text-sm break-words lexical-content leading-relaxed">
+                  {{ message.content | lexical_html }}
+                </div>
+              </div>
+            </div>
+
+            <script>
+              document.getElementById('date-{{ forloop.index }}').innerText = new Date(
+                '{{ message.createdAt }}'
+              ).toLocaleDateString('tr-TR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+            </script>
+          </div>
+        {% endfor %}
+      </div>
+
+      <!-- Reply Form -->
+      {% if ticket.status != 'CLOSED' %}
+        <div class="realm-card p-6 sm:p-8 border-primary/30 mt-8">
+          <h3 class="text-base font-black text-white font-heading uppercase tracking-wide mb-4 flex items-center gap-2">
+            <div class="w-8 h-8 rounded-xl bg-primary/15 text-primary flex items-center justify-center border border-primary/30">
+              <i class="fa-solid fa-reply text-xs"></i>
+            </div>
+            <span>Yanıt Yaz</span>
+          </h3>
+          <form id="replyForm" class="space-y-4">
+            <div class="bg-white/[0.02] border border-white/10 rounded-2xl overflow-hidden focus-within:border-primary/50 transition-all flex flex-col">
+              <!-- Toolbar -->
+              <div class="flex flex-wrap items-center gap-1 p-2 bg-white/[0.04] border-b border-white/10">
+                <button type="button" id="bold-btn" class="p-2 text-slate-400 hover:bg-white/10 hover:text-white rounded-lg transition-colors cursor-pointer" title="Kalın">
+                  <i class="fa-solid fa-bold text-xs"></i>
+                </button>
+                <button type="button" id="italic-btn" class="p-2 text-slate-400 hover:bg-white/10 hover:text-white rounded-lg transition-colors cursor-pointer" title="İtalik">
+                  <i class="fa-solid fa-italic text-xs"></i>
+                </button>
+                <button type="button" id="underline-btn" class="p-2 text-slate-400 hover:bg-white/10 hover:text-white rounded-lg transition-colors cursor-pointer" title="Altı Çizili">
+                  <i class="fa-solid fa-underline text-xs"></i>
+                </button>
+                <button type="button" id="strike-btn" class="p-2 text-slate-400 hover:bg-white/10 hover:text-white rounded-lg transition-colors cursor-pointer" title="Üstü Çizili">
+                  <i class="fa-solid fa-strikethrough text-xs"></i>
+                </button>
+                <div class="w-px h-5 bg-white/10 mx-1"></div>
+                <button type="button" id="left-btn" class="p-2 text-slate-400 hover:bg-white/10 hover:text-white rounded-lg transition-colors cursor-pointer" title="Sola Hizala">
+                  <i class="fa-solid fa-align-left text-xs"></i>
+                </button>
+                <button type="button" id="center-btn" class="p-2 text-slate-400 hover:bg-white/10 hover:text-white rounded-lg transition-colors cursor-pointer" title="Ortala">
+                  <i class="fa-solid fa-align-center text-xs"></i>
+                </button>
+                <button type="button" id="right-btn" class="p-2 text-slate-400 hover:bg-white/10 hover:text-white rounded-lg transition-colors cursor-pointer" title="Sağa Hizala">
+                  <i class="fa-solid fa-align-right text-xs"></i>
+                </button>
+              </div>
+              <div
+                id="lexical-editor"
+                class="min-h-[140px] p-4 outline-none text-sm text-slate-100 font-sans cursor-text placeholder-slate-500"
+                contenteditable="true"
+              ></div>
+            </div>
+            <div class="flex justify-end">
+              <button
+                type="submit"
+                class="px-8 py-3 bg-primary hover:brightness-110 text-white font-mono font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-lg shadow-primary/20 flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <i class="fa-solid fa-paper-plane text-xs"></i>
+                <span>Cevabı Gönder</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      {% else %}
+        <div class="realm-card p-6 text-center mt-8 bg-white/[0.02] border-white/10">
+          <div class="w-12 h-12 bg-white/5 border border-white/10 text-slate-400 rounded-xl flex items-center justify-center text-lg mx-auto mb-2">
+            <i class="fa-solid fa-lock"></i>
+          </div>
+          <p class="font-bold text-white text-sm">Bu destek talebi kapatılmıştır.</p>
+          <p class="text-xs text-slate-400 mt-1 font-mono">Kapatılan biletlere yeni mesaj gönderilemez.</p>
+        </div>
+      {% endif %}
+    </main>
+
+    <!-- SAĞ TARAF: BİLET DETAYLARI SIDEBAR (4 COLS - STICKY) -->
+    <aside class="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
+      <div class="realm-card p-6 border-white/15">
+        <h3 class="font-heading font-black text-white uppercase tracking-wider text-xs flex items-center gap-2 pb-4 mb-4 border-b border-white/10">
+          <i class="fa-solid fa-circle-info text-cyan-400"></i>
+          <span>Talep Özeti</span>
+        </h3>
+
+        <div class="space-y-4 font-mono text-xs">
+          <div>
+            <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold mb-1">Oluşturan</div>
+            <div class="flex items-center gap-2 font-bold text-white">
+              <img
+                src="https://mc-heads.net/avatar/{{ ticket.createdByUser.username }}/24"
+                class="w-6 h-6 rounded-md bg-gray-900 border border-white/10"
+                alt=""
+              >
+              <span>{{ ticket.createdByUser.username }}</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold mb-1">Oluşturulma Tarihi</div>
+            <div class="text-slate-300 font-medium" id="ticket-created-at"></div>
+          </div>
+
+          <div>
+            <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold mb-1">Son Güncelleme</div>
+            <div class="text-slate-300 font-medium" id="ticket-updated-at"></div>
+          </div>
+
+          {% if ticket.category %}
+            <div>
+              <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold mb-1">Kategori</div>
+              <div class="text-primary font-bold">{{ ticket.category.name }}</div>
+            </div>
+          {% endif %}
+
+          <div>
+            <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold mb-1">Atanan Yetkililer</div>
+            {% if ticket.assignedUsers and ticket.assignedUsers.size > 0 %}
+              <div class="flex flex-wrap gap-2 mt-1.5">
+                {% for staff in ticket.assignedUsers %}
+                  <div class="flex items-center gap-1.5 px-2.5 py-1 bg-white/5 rounded-lg border border-white/10">
+                    <img src="https://mc-heads.net/avatar/{{ staff.username }}/16" class="w-4 h-4 rounded-sm" alt="">
+                    <span class="text-slate-300 text-xs font-bold">{{ staff.username }}</span>
+                  </div>
+                {% endfor %}
+              </div>
+            {% else %}
+              <div class="text-slate-500 mt-1">Henüz yetkili atanmadı.</div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+
+</div>
+
+<style>
+  .editor-text-bold {
+    font-weight: 700;
+  }
+  .editor-text-italic {
+    font-style: italic;
+  }
+  .editor-text-underline {
+    text-decoration: underline;
+  }
+  .editor-text-strikethrough {
+    text-decoration: line-through;
+  }
+  .editor-text-underlineStrikethrough {
+    text-decoration: underline line-through;
+  }
+  #lexical-editor {
+    color: #f1f5f9 !important;
+  }
+  #lexical-editor p {
+    color: #cbd5e1 !important;
+    margin-bottom: 0.75rem !important;
+    line-height: 1.7 !important;
+  }
+  #lexical-editor p:last-child {
+    margin-bottom: 0 !important;
+  }
+</style>
+
+<script type="module">
+  import { createEditor, FORMAT_TEXT_COMMAND, FORMAT_ELEMENT_COMMAND } from 'https://esm.sh/lexical@0.14.5';
+  import { registerRichText } from 'https://esm.sh/@lexical/rich-text@0.14.5';
+
+  document.getElementById('ticket-created-at').innerText = new Date('{{ ticket.createdAt }}').toLocaleDateString(
+    'tr-TR',
+    { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' }
+  );
+  document.getElementById('ticket-updated-at').innerText = new Date('{{ ticket.updatedAt }}').toLocaleDateString(
+    'tr-TR',
+    { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' }
+  );
+
+  window.lexicalContentJSON = null;
+
+  const myTheme = {
+    text: {
+      bold: 'editor-text-bold',
+      italic: 'editor-text-italic',
+      underline: 'editor-text-underline',
+      strikethrough: 'editor-text-strikethrough',
+      underlineStrikethrough: 'editor-text-underlineStrikethrough',
+    },
+  };
+
+  const config = {
+    namespace: 'SupportReplyTicket',
+    theme: myTheme,
+    onError: (error) => {
+      console.error('Lexical Hatası:', error);
+    },
+  };
+
+  const editor = createEditor(config);
+  const editorElement = document.getElementById('lexical-editor');
+
+  if (editorElement) {
+    editor.setRootElement(editorElement);
+    registerRichText(editor);
+
+    document.getElementById('bold-btn')?.addEventListener('mousedown', (e) => {
+      e.preventDefault();
+      editor.dispatchCommand(FORMAT_TEXT_COMMAND, 'bold');
+    });
+    document.getElementById('italic-btn')?.addEventListener('mousedown', (e) => {
+      e.preventDefault();
+      editor.dispatchCommand(FORMAT_TEXT_COMMAND, 'italic');
+    });
+    document.getElementById('underline-btn')?.addEventListener('mousedown', (e) => {
+      e.preventDefault();
+      editor.dispatchCommand(FORMAT_TEXT_COMMAND, 'underline');
+    });
+    document.getElementById('strike-btn')?.addEventListener('mousedown', (e) => {
+      e.preventDefault();
+      editor.dispatchCommand(FORMAT_TEXT_COMMAND, 'strikethrough');
+    });
+
+    document.getElementById('left-btn')?.addEventListener('mousedown', (e) => {
+      e.preventDefault();
+      editor.dispatchCommand(FORMAT_ELEMENT_COMMAND, 'left');
+    });
+    document.getElementById('center-btn')?.addEventListener('mousedown', (e) => {
+      e.preventDefault();
+      editor.dispatchCommand(FORMAT_ELEMENT_COMMAND, 'center');
+    });
+    document.getElementById('right-btn')?.addEventListener('mousedown', (e) => {
+      e.preventDefault();
+      editor.dispatchCommand(FORMAT_ELEMENT_COMMAND, 'right');
+    });
+
+    editor.registerUpdateListener(({ editorState }) => {
+      editorState.read(() => {
+        window.lexicalContentJSON = editorState.toJSON();
+      });
+    });
+  }
+
+  document.getElementById('replyForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    if (!window.lexicalContentJSON || !window.lexicalContentJSON.root.children.length) {
+      window.showToast?.('Lütfen bir mesaj yazın.', 'error');
+      return;
+    }
+
+    const btn = e.target.querySelector('button[type="submit"]');
+    const originalText = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = '<span class="animate-pulse flex items-center justify-center gap-2"><svg class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Gönderiliyor...</span>';
+
+    const ticketId = '{{ ticket.id }}';
+
+    try {
+      await window.crafter.tickets.reply(ticketId, window.lexicalContentJSON);
+      window.showToast?.('Yanıtınız başarıyla gönderildi!', 'success');
+      window.location.reload();
+    } catch (err) {
+      window.showToast?.(err.message || 'Bağlantı hatası.', 'error');
+      btn.disabled = false;
+      btn.innerHTML = originalText;
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "support / ticket"
+}
+{% endschema %}

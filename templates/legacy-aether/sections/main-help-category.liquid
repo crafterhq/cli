@@ -1,0 +1,224 @@
+<style>
+  .hc .hidden { display: none !important; }
+  .hc-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+  .hc-layout {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 1rem;
+    align-items: start;
+  }
+  @media (max-width: 960px) { .hc-layout { grid-template-columns: 1fr; } }
+  .hc-side { padding: 1.2rem; position: sticky; top: 5.5rem; }
+  .hc-side__head {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid rgba(255,255,255,0.08);
+  }
+  .hc-side__icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border: 2px solid #111;
+    background: rgba(0,0,0,0.35);
+    color: var(--mc-gold);
+    flex-shrink: 0;
+    font-size: 1.2rem;
+  }
+  .hc-side__head h1 {
+    margin: 0;
+    font-family: 'Teko', sans-serif;
+    font-size: 1.35rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    line-height: 1.05;
+  }
+  .hc-side__head p {
+    margin: 0.25rem 0 0;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .hc-side h3 {
+    margin: 0 0 0.65rem;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .hc-list { display: flex; flex-direction: column; gap: 0.4rem; }
+  .hc-art {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    width: 100%;
+    padding: 0.75rem;
+    border: 2px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    transition: color 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+  }
+  .hc-art:hover { color: var(--ink); background: rgba(0,0,0,0.22); }
+  .hc-art.is-active {
+    color: #141414;
+    border-color: #111;
+    background: linear-gradient(180deg, var(--mc-gold-hi), var(--mc-gold) 42%, var(--mc-gold-lo));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 3px 0 #0d0d0d;
+  }
+  .hc-art__ico {
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    border: 2px solid #111;
+    background: rgba(0,0,0,0.28);
+    flex-shrink: 0;
+  }
+  .hc-art.is-active .hc-art__ico { background: rgba(0,0,0,0.18); }
+  .hc-main { min-height: 420px; overflow: hidden; }
+  .hc-main__title {
+    padding: 1.25rem 1.4rem;
+    border-bottom: 2px solid rgba(255,255,255,0.08);
+    background: rgba(0,0,0,0.18);
+  }
+  .hc-main__title h2 {
+    margin: 0;
+    font-family: 'Teko', sans-serif;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    line-height: 1.05;
+  }
+  .hc-main__body { padding: 1.4rem; }
+  .hc-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    min-height: 420px;
+    padding: 2rem;
+    text-align: center;
+    color: var(--muted);
+  }
+  .hc-empty i { font-size: 2rem; color: var(--mc-gold); }
+  .hc-empty h3 {
+    margin: 0;
+    font-family: 'Teko', sans-serif;
+    font-size: 1.6rem;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+</style>
+
+<div class="ax-shell ax-section hc min-h-[50vh]">
+  <div class="hc-top">
+    <div class="ax-panel ax-crumb" style="margin-bottom:0;">
+      <a href="/help">Yardım Merkezi</a>
+      <span>/</span>
+      <span class="ax-crumb__current">{{ categoryDetail.name | default: 'Kategori' }}</span>
+    </div>
+    <a href="/help" class="ax-btn ax-btn--ghost ax-btn--sm"><i class="fa-solid fa-arrow-left"></i> Geri Dön</a>
+  </div>
+
+  <div class="hc-layout">
+    <aside class="ax-panel hc-side">
+      <div class="hc-side__head">
+        <div class="hc-side__icon">
+          {% if categoryDetail.icon == 'CubeIcon' %}
+            <i class="fa-solid fa-cube"></i>
+          {% elsif categoryDetail.icon == 'DiscordIcon' %}
+            <i class="fa-brands fa-discord"></i>
+          {% else %}
+            <i class="fa-solid fa-circle-question"></i>
+          {% endif %}
+        </div>
+        <div>
+          <h1>{{ categoryDetail.name }}</h1>
+          <p>{{ categoryDetail.description }}</p>
+        </div>
+      </div>
+
+      <h3>İçerikler ({{ categoryDetail.items.size | default: 0 }})</h3>
+      <div class="hc-list" id="article-list">
+        {% for item in categoryDetail.items %}
+          <button
+            type="button"
+            onclick="showArticle('{{ item.id }}')"
+            class="article-btn hc-art{% if forloop.first %} is-active{% endif %}"
+            data-id="{{ item.id }}"
+          >
+            <span class="hc-art__ico"><i class="fa-regular fa-file-lines"></i></span>
+            <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ item.title }}</span>
+          </button>
+        {% else %}
+          <div class="ax-alert ax-alert--warn">Bu kategoride içerik bulunmuyor.</div>
+        {% endfor %}
+      </div>
+    </aside>
+
+    <div class="ax-panel hc-main">
+      <div id="articles-container">
+        {% for item in categoryDetail.items %}
+          <div id="article-{{ item.id }}" class="article-content{% unless forloop.first %} hidden{% endunless %}">
+            <div class="hc-main__title"><h2>{{ item.title }}</h2></div>
+            <div class="hc-main__body prose">
+              {% if item.content.root.children %}
+                {% for node in item.content.root.children %}
+                  {% if node.type == 'paragraph' %}
+                    <p>{{ node.children[0].text }}</p>
+                  {% elsif node.type == 'heading' %}
+                    <h3>{{ node.children[0].text }}</h3>
+                  {% else %}
+                    <div>{{ node.children[0].text }}</div>
+                  {% endif %}
+                {% endfor %}
+              {% else %}
+                <p>Bu makale için içerik bulunamadı.</p>
+              {% endif %}
+            </div>
+          </div>
+        {% else %}
+          <div class="hc-empty">
+            <i class="fa-solid fa-book-open"></i>
+            <h3>Makale Seçin</h3>
+            <p>Okumak istediğiniz içeriği sol menüden seçebilirsiniz.</p>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function showArticle(articleId) {
+    document.querySelectorAll('.article-content').forEach((el) => el.classList.add('hidden'));
+    const selectedArticle = document.getElementById('article-' + articleId);
+    if (selectedArticle) selectedArticle.classList.remove('hidden');
+
+    document.querySelectorAll('.article-btn').forEach((btn) => {
+      btn.classList.toggle('is-active', btn.getAttribute('data-id') === articleId);
+    });
+  }
+</script>
+
+{% schema %}
+{
+  "name": "help / category"
+}
+{% endschema %}

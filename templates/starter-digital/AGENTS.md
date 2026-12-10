@@ -36,8 +36,8 @@ snippets/*.liquid            shared pieces: money, price, date, file-size, produ
 assets/theme.css, theme.js   shared core styles and behaviour; assets/digital.js: license downloads
 config/settings_schema.json  global settings (colors, fonts, spacing) and theme_info (name, version)
 locales/en.default.json      storefront texts, English is the default and must stay complete
-locales/<lang>.json          the same keys in 19 more languages (tr, de, fr, es, it, pt-BR, nl, pl, ru, uk, ar,
-                             ja, ko, zh-CN, sv, cs, ro, id, vi)
+locales/<lang>.json          the same keys in 20 more languages (tr, de, fr, es, it, pt-BR, nl, pl, ru, uk, ar,
+                             ja, ko, zh-CN, sv, cs, ro, id, vi, az)
 locales/*.schema.json        texts of the theme editor (section names, setting labels)
 schemas/                     JSON Schema for {% schema %}, templates/section groups and settings_schema.json
 listing/                     marketplace listing (Markdown + screenshots), CHANGELOG.md: release notes
@@ -51,8 +51,8 @@ and are not uploaded to stores.
 | Page | Template | Section | Liquid objects |
 |---|---|---|---|
 | `/` | `index` | hero, multicolumn (features), pricing-plans, changelog, multicolumn (resources), faq | `catalog`, block product pickers |
-| `/store`, `/products/<p>`, `/categories/<c>` | `store`, `store/product`, `store/category` | main-store, main-product, main-category | `catalog`, `product`, `category`, `products` |
-| `/cart` | `cart` | main-cart | `cart` (checkout is a link to `/checkout?purpose=cart`) |
+| `/store`, `/products/<p>`, `/categories/<c>` | `store`, `store/product`, `store/category` | main-store, main-product, main-category | `catalog`, `product` (`product.upgrade`, `product.tier_group`), `product.variables` (#689), `category`, `products` |
+| `/cart` | `cart` | main-cart | `cart`, `item.upgrade`, `item.variables`, `item.variable_issues` (#689) (checkout is a link to `/checkout?purpose=cart`) |
 | `/order/complete` | `order-complete` | main-order-complete | `order_result` |
 | `/licenses` | `licenses` | main-licenses | `licenses` (license keys, versions, downloads, activations) |
 | `/changelog` (a page with the `changelog` template suffix) | `page.changelog` | main-page, changelog | `page`, section blocks |
@@ -65,6 +65,11 @@ never print or cache a download URL in Liquid.
 Account data export: main-profile shows a "Download your data" link (`account.data_export`) to
 `{{ customer.data_export_url }}` (the GDPR export page, `/profile/data-export`) only when the storefront sets it. Keep
 the link on the account page and keep the `if`; do not build your own export or print other customer data for it.
+
+Community (#691): the `community-goal`, `top-donators` and `recent-payments` sections read `community.goals`,
+`community.top_donators` and `community.recent_payments` (amounts in the store currency through `| money`, `amount` nil
+unless the store shows amounts, `name` nil means "Anonymous"). Names, goal titles and item names are buyer or store
+text: never `| raw`. main-profile links to `{{ customer.community_settings_url }}` (hide my name) when it is set.
 
 Use only objects the storefront provides (see the theme v2 docs and the comment at the top of each section). Do not
 invent objects or fields; if something is missing, leave it out and note it.

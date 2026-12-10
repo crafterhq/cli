@@ -1,0 +1,202 @@
+  <!-- 2-CONTAINER GRID (Sol: 8 Kolon / Sağ: 4 Kolon) -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    
+    <!-- SOL TARAF: OYUN DÜNYALARI, KATALOG VE MAĞAZA REHBERİ -->
+    <div class="lg:col-span-8 space-y-10">
+      
+      <!-- Dünyalar Listesi -->
+      <section>
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-mono font-bold uppercase tracking-wider mb-2">
+              <i class="fa-solid fa-earth-americas text-[10px]"></i>
+              Sunucu Seçimi
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-black text-white font-heading tracking-wide uppercase">
+              Oyun Dünyaları & Sunucular
+            </h2>
+            <p class="text-xs text-gray-400 mt-1">Eşyalarını görmek istediğiniz oyun dünyasına tıklayın</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {% if servers and servers.size > 0 %}
+            {% for server in servers %}
+              <a
+                href="/store/{{ server.slug }}"
+                class="realm-card group relative h-[230px] rounded-3xl overflow-hidden block border border-white/10 hover:border-indigo-500/50 transition-all duration-300 shadow-xl"
+              >
+                {% if server.image != blank %}
+                  <img
+                    src="{{ server.image }}"
+                    alt="{{ server.name }}"
+                    class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  >
+                {% else %}
+                  <div class="absolute inset-0 w-full h-full bg-gradient-to-br from-[#0e1628] to-[#060912]"></div>
+                {% endif %}
+
+                <div class="absolute inset-0 bg-gradient-to-t from-[#07090e] via-[#07090e]/75 to-transparent group-hover:via-[#07090e]/65 transition-all"></div>
+
+                <div class="relative z-10 w-full h-full flex flex-col justify-between p-6">
+                  <div class="flex items-center justify-between">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/10 text-[10px] font-extrabold uppercase tracking-widest text-indigo-400 font-mono">
+                      <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                      Aktif Bölge
+                    </span>
+                    <span class="w-8 h-8 rounded-xl bg-white/10 text-white flex items-center justify-center text-xs group-hover:bg-indigo-600 transition-colors">
+                      <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </span>
+                  </div>
+
+                  <div>
+                    <h3 class="text-2xl font-black text-white font-heading tracking-wide group-hover:text-indigo-300 transition-colors drop-shadow-md mb-2">
+                      {{ server.name }}
+                    </h3>
+                    <div class="flex items-center justify-between text-xs font-mono text-gray-400">
+                      <span class="text-emerald-400 font-bold flex items-center gap-1">
+                        <i class="fa-solid fa-box text-[10px]"></i> Özel Kategoriler
+                      </span>
+                      <span class="text-indigo-400 font-bold group-hover:translate-x-1 transition-transform flex items-center gap-1">
+                        Mağazaya Git <i class="fa-solid fa-chevron-right text-[9px]"></i>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </a>
+            {% endfor %}
+          {% else %}
+            <div class="col-span-full realm-card p-12 text-center text-xs font-mono text-gray-500">
+              Henüz aktif bir sunucu dünyası bulunmamaktadır.
+            </div>
+          {% endif %}
+        </div>
+      </section>
+
+      <section class="space-y-4">
+        <div>
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-mono font-bold uppercase tracking-wider mb-2">
+            <i class="fa-solid fa-layer-group text-[10px]"></i>
+            Katalog
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-black text-white font-heading tracking-wide uppercase">
+            Tüm Ürünler
+          </h2>
+        </div>
+        {% render 'catalog-browser' %}
+      </section>
+
+      <section class="realm-card p-6 sm:p-8 border-white/10 bg-[#0a0f1d]">
+        <h3 class="text-xl font-black text-white font-heading uppercase mb-4 flex items-center gap-2.5">
+          <i class="fa-solid fa-circle-question text-indigo-400"></i>
+          Alışveriş Hakkında Bilgilendirme
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-gray-300 leading-relaxed font-mono">
+          <div class="p-4 rounded-2xl bg-white/[0.02] border border-white/5">
+            <div class="font-bold text-white mb-1 flex items-center gap-2">
+              <i class="fa-solid fa-box-open text-amber-400"></i>
+              Nasıl Teslim Edilir?
+            </div>
+            Oyun içi ürünler <a href="/chest" class="text-amber-400 font-bold underline hover:text-amber-300">Sandığınıza</a>, dijital kod ve indirilebilir dosyalar <a href="/licenses" class="text-amber-400 font-bold underline hover:text-amber-300">Lisanslarınıza</a> gider.
+          </div>
+          <div class="p-4 rounded-2xl bg-white/[0.02] border border-white/5">
+            <div class="font-bold text-white mb-1 flex items-center gap-2">
+              <i class="fa-solid fa-shield-halved text-emerald-400"></i>
+              Güvenli Ödeme
+            </div>
+            Tüm ödemeler 256-Bit SSL şifreleme ve 3D Secure korumalı altyapımız üzerinden güvenle gerçekleşmektedir.
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- SAĞ TARAF: SEPET, HESAP, SÜZGEÇ -->
+    <aside class="store-rail lg:col-span-4 space-y-6">
+      {% render 'catalog-filters' %}
+
+      <!-- WIDGET 1: HIZLI SEPET ÖZETİ (DİNAMİK) -->
+      <div class="sidebar-cart-widget realm-card p-5 border-white/15 bg-gradient-to-b from-[#111728] to-[#0e121b]">
+        <div class="flex items-center justify-between pb-3.5 mb-3.5 border-b border-white/10">
+          <div class="flex items-center gap-2 text-xs font-mono font-bold text-white uppercase">
+            <i class="fa-solid fa-basket-shopping text-indigo-400"></i>
+            <span>Alışveriş Sepeti</span>
+          </div>
+          <span class="header-cart-badge px-2 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-mono font-bold">
+            0
+          </span>
+        </div>
+        <p class="text-xs text-gray-400 leading-relaxed mb-4">
+          Eklediğiniz ürünleri sepetinizden görüntüleyebilir veya kupon kodu uygulayabilirsiniz.
+        </p>
+        <a
+          href="/cart"
+          class="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-500 hover:to-indigo-600 text-white font-bold text-xs font-mono shadow-lg transition-all"
+        >
+          <span>Sepete Git ve Öde</span>
+          <i class="fa-solid fa-arrow-right text-[10px]"></i>
+        </a>
+      </div>
+
+      <!-- WIDGET 2: OYUNCU KOKPİTİ -->
+      <div class="realm-card p-5 border-white/15">
+        {% if customer %}
+          <div class="flex items-center gap-3 pb-3 mb-3 border-b border-white/10">
+            <img
+              src="https://mc-heads.net/avatar/{{ customer.username }}/44"
+              class="w-10 h-10 rounded-xl border border-indigo-500/40 bg-gray-900"
+              alt=""
+            >
+            <div class="min-w-0">
+              <div class="font-extrabold text-white text-sm truncate">{{ customer.username }}</div>
+              <div class="text-xs font-mono text-amber-400 font-black">{{ customer.balance | default: 0 | store_money }} Kredi</div>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2 font-mono text-xs">
+            <a href="/wallet" class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-300 font-bold transition-all text-center">
+              <i class="fa-solid fa-coins"></i>
+              <span>Kredi Satın Al</span>
+            </a>
+            <a href="/chest" class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-500/30 text-indigo-300 font-bold transition-all text-center">
+              <i class="fa-solid fa-box-open"></i>
+              <span>Sandığım</span>
+            </a>
+          </div>
+        {% else %}
+          <div class="text-center pb-3 mb-3 border-b border-white/10">
+            <div class="text-sm font-bold text-white mb-1">Hesabına Giriş Yap</div>
+            <p class="text-[11px] text-gray-400 font-mono">Kredi satın almak ve sepetini kaydetmek için giriş yapmalısın.</p>
+          </div>
+          <a
+            href="/auth/sign-in?return=/store"
+            class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-bold text-xs font-mono transition-all"
+          >
+            Giriş Yap
+          </a>
+        {% endif %}
+      </div>
+
+    </aside>
+  </div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    if (window.CrafterStore) window.CrafterStore.mountCatalog({});
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Mağaza sunucuları ve yan panel",
+  "enabled_on": {
+    "templates": [
+      "store"
+    ]
+  },
+  "limit": 1,
+  "presets": [
+    {
+      "name": "Mağaza sunucuları ve yan panel"
+    }
+  ]
+}
+{% endschema %}

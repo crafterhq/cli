@@ -9,6 +9,7 @@ features:
   - Chest, vote rewards and a public punishments list
   - Forum, blog, help center and Discord block
   - 20 languages, customer currencies, light and dark mode
+  - Staff application forms, forum posting, redeem codes and a subscriptions link
 ---
 
 ## Overview

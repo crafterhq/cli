@@ -1,0 +1,15 @@
+{% assign is_active = false %}
+{% if link.url == '/' %}
+  {% if path == '/' or path == blank %}
+    {% assign is_active = true %}
+  {% endif %}
+{% elsif path contains link.url %}
+  {% assign is_active = true %}
+{% endif %}
+<a {{ attrs }}
+  href="{{ link.url }}"
+  class="px-4 py-2.5 rounded-xl font-black text-xs sm:text-sm uppercase tracking-wider transition-all duration-200 whitespace-nowrap flex items-center gap-2 border {% if is_active %}text-white bg-primary shadow-lg shadow-primary/30 border-primary/60{% else %}text-gray-300 hover:text-white hover:bg-white/5 border-transparent hover:border-white/10{% endif %}"
+  {% if link.new_tab %}target="_blank"{% endif %}
+>
+  <span>{{ link.title }}</span>
+</a>

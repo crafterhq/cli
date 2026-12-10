@@ -1,0 +1,7 @@
+{% assign is_active = false %}
+{% if url == '/' %}
+  {% if path == '/' or path == blank %}{% assign is_active = true %}{% endif %}
+{% elsif url != blank and path contains url %}
+  {% assign is_active = true %}
+{% endif %}
+<a href="{{ url }}" class="ax-nav__link{% if is_active %} is-active{% endif %}"{% if new_tab %} target="_blank"{% endif %} {{ attrs }}>{{ title }}</a>

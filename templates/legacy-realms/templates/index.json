@@ -1,0 +1,66 @@
+{
+  "sections": {
+    "hero": {
+      "type": "home-hero"
+    },
+    "body": {
+      "type": "home-body",
+      "blocks": {
+        "stats-strip-1": {
+          "type": "stats-strip"
+        },
+        "game-modes-2": {
+          "type": "game-modes"
+        },
+        "featured-products-3": {
+          "type": "featured-products"
+        },
+        "top-supporters-4": {
+          "type": "top-supporters"
+        },
+        "recent-signups-5": {
+          "type": "recent-signups"
+        },
+        "news-6": {
+          "type": "news"
+        },
+        "features-7": {
+          "type": "features"
+        },
+        "user-cockpit-8": {
+          "type": "user-cockpit"
+        },
+        "server-status-9": {
+          "type": "server-status"
+        },
+        "recent-purchases-10": {
+          "type": "recent-purchases"
+        },
+        "discord-widget-11": {
+          "type": "discord-widget"
+        },
+        "cta-12": {
+          "type": "cta"
+        }
+      },
+      "block_order": [
+        "stats-strip-1",
+        "game-modes-2",
+        "featured-products-3",
+        "top-supporters-4",
+        "recent-signups-5",
+        "news-6",
+        "features-7",
+        "user-cockpit-8",
+        "server-status-9",
+        "recent-purchases-10",
+        "discord-widget-11",
+        "cta-12"
+      ]
+    }
+  },
+  "order": [
+    "hero",
+    "body"
+  ]
+}

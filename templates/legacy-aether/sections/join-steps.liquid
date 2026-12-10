@@ -1,0 +1,78 @@
+{% unless settings.home.show_join == false %}
+{% assign join_ip = section.settings.server_ip | default: settings.server_ip | default: '' %}
+{% assign join_version = section.settings.join_version | default: settings.home.join_version %}
+<style>
+  .ax-join { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.85rem; margin-bottom: 1.75rem; }
+  @media (max-width: 800px) { .ax-join { grid-template-columns: 1fr; } }
+  .ax-join__step {
+    display: flex; align-items: center; gap: 0.9rem;
+    padding: 1rem 1.05rem;
+    border: 3px solid #111;
+    background: linear-gradient(180deg, rgba(255,255,255,0.05), transparent 40%), var(--bg-card, #141925);
+    box-shadow: inset 2px 2px 0 rgba(255,255,255,0.06), 0 4px 0 rgba(0,0,0,0.35);
+  }
+  .ax-join__num {
+    flex: 0 0 auto; width: 42px; height: 42px;
+    display: grid; place-items: center;
+    border: 2px solid #111;
+    background: linear-gradient(180deg, var(--mc-gold-hi), var(--mc-gold) 45%, var(--mc-gold-lo));
+    color: #141414;
+    font-family: 'Teko', sans-serif; font-size: 1.6rem; line-height: 1;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 3px 0 #0d0d0d;
+  }
+  .ax-join__step h3 {
+    margin: 0 0 0.2rem;
+    font-family: 'Teko', sans-serif; font-size: 1.35rem; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1;
+  }
+  .ax-join__step p { margin: 0; color: var(--muted); font-size: 0.86rem; font-weight: 700; }
+  .ax-join__ip {
+    margin-top: 0.35rem; border: 2px solid #111; background: rgba(0,0,0,0.28); color: var(--ink);
+    font-weight: 800; padding: 0.25rem 0.55rem; cursor: pointer;
+  }
+  .ax-join__ip:hover { border-color: var(--mc-gold); color: var(--mc-gold); }
+</style>
+<div class="ax-join" aria-label="{{ section.settings.aria_label | default: 'Nasıl girilir' }}">
+  <div class="ax-join__step">
+    <span class="ax-join__num">1</span>
+    <div>
+      <h3>{{ section.settings.step1_title | default: "IP'yi kopyala" }}</h3>
+      <p>{{ section.settings.step1_text | default: 'Adresi kopyala, çok oyunculuya yapıştır.' }}</p>
+      <button type="button" class="ax-join__ip" onclick="copyIp('{{ join_ip }}')">{{ join_ip }}</button>
+    </div>
+  </div>
+  <div class="ax-join__step">
+    <span class="ax-join__num">2</span>
+    <div>
+      <h3>{{ section.settings.step2_title | default: 'Sürümü seç' }}</h3>
+      <p>{{ section.settings.step2_text | default: 'Başlatıcıda bu sürümü aç.' }}</p>
+      <p id="join-version"{% if join_version != blank %} data-lock="1"{% endif %} style="color:var(--mc-gold);margin-top:0.35rem;">{{ join_version | default: 'Sürüm yükleniyor' }}</p>
+    </div>
+  </div>
+  <div class="ax-join__step">
+    <span class="ax-join__num">3</span>
+    <div>
+      <h3>{{ section.settings.step3_title | default: 'Sunucuya gir' }}</h3>
+      <p>{{ section.settings.step3_text | default: 'Bağlan, oyuna düş, markete bak.' }}</p>
+    </div>
+  </div>
+</div>
+{% endunless %}
+
+{% schema %}
+{
+  "name": "Katılım adımları",
+  "class": "ax-shell ax-seg",
+  "settings": [
+    { "type": "text", "id": "server_ip", "label": "Sunucu IP (boşsa genel ayar)" },
+    { "type": "text", "id": "join_version", "label": "Sürüm metni (boşsa genel ayar, yoksa otomatik)" },
+    { "type": "text", "id": "step1_title", "label": "1. adım başlığı" },
+    { "type": "text", "id": "step1_text", "label": "1. adım metni" },
+    { "type": "text", "id": "step2_title", "label": "2. adım başlığı" },
+    { "type": "text", "id": "step2_text", "label": "2. adım metni" },
+    { "type": "text", "id": "step3_title", "label": "3. adım başlığı" },
+    { "type": "text", "id": "step3_text", "label": "3. adım metni" },
+    { "type": "text", "id": "aria_label", "label": "Erişilebilirlik etiketi" }
+  ],
+  "presets": [{ "name": "Katılım adımları" }]
+}
+{% endschema %}

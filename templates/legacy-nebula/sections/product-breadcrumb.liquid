@@ -1,0 +1,38 @@
+{% assign product_type = product.type | default: 'in_game' %}
+{% assign product_server_slug = server.slug | default: 'shop' %}
+{% assign product_unavailable = false %}
+{% if product.available == false %}
+  {% assign product_unavailable = true %}
+{% elsif product.type == 'digital' or product.type == 'downloadable' %}
+  {% if product.stock == 0 %}{% assign product_unavailable = true %}{% endif %}
+{% endif %}
+  <nav class="nb-market-breadcrumb" aria-label="Sayfa yolu">
+    <a href="/store"><i class="fa-solid fa-bag-shopping"></i><span>Mağaza</span></a>
+    {% if product_type == 'in_game' and server.slug != blank and server.slug != 'shop' %}
+    <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+    <a href="/store/{{ server.slug }}">{{ server.name | default: 'Sunucu' }}</a>
+    {% endif %}
+    {% if category.slug != blank %}
+    <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+    <a href="/store/{{ product_server_slug }}/{{ category.slug }}">{{ category.name | default: 'Kategori' }}</a>
+    {% endif %}
+    <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+    <span>{{ product.name }}</span>
+  </nav>
+
+{% schema %}
+{
+  "name": "Ürün yolu",
+  "enabled_on": {
+    "templates": [
+      "store/product"
+    ]
+  },
+  "limit": 1,
+  "presets": [
+    {
+      "name": "Ürün yolu"
+    }
+  ]
+}
+{% endschema %}

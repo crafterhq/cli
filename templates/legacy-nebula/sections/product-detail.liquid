@@ -1,0 +1,117 @@
+{% assign product_type = product.type | default: 'in_game' %}
+{% assign product_server_slug = server.slug | default: 'shop' %}
+{% assign product_unavailable = false %}
+{% if product.available == false %}
+  {% assign product_unavailable = true %}
+{% elsif product.type == 'digital' or product.type == 'downloadable' %}
+  {% if product.stock == 0 %}{% assign product_unavailable = true %}{% endif %}
+{% endif %}
+  <div class="nb-product-detail">
+    <section class="nb-product-detail__visual" aria-label="Ürün görselleri">
+      <div class="nb-product-detail__image group">
+        {% if product.discountValue and product.discountValue > 0 %}
+          <span class="nb-product-detail__discount">-{{ product.discountValue }}{% if product.discountType == 'percentage' %}%{% else %}{{ localization.available_currencies.first.symbol }}{% endif %} İndirim</span>
+        {% endif %}
+        {% if product.images and product.images.size > 0 %}
+          <img id="mainProductImage" src="{{ product.images[0] }}" alt="{{ product.name }}" onload="this.style.imageRendering = (this.naturalWidth <= 64 && this.naturalHeight <= 64) ? 'pixelated' : 'auto'">
+        {% elsif product.image != blank %}
+          <img id="mainProductImage" src="{{ product.image }}" alt="{{ product.name }}" onload="this.style.imageRendering = (this.naturalWidth <= 64 && this.naturalHeight <= 64) ? 'pixelated' : 'auto'">
+        {% else %}
+          <span class="nb-product-detail__placeholder"><i class="fa-solid fa-box-open"></i></span>
+        {% endif %}
+      </div>
+
+      {% if product.images and product.images.size > 1 %}
+        <div class="nb-product-thumbs" data-lenis-prevent>
+          {% for img in product.images %}
+            <button type="button" onclick="document.getElementById('mainProductImage').src = '{{ img }}'" aria-label="{{ product.name }} görseli {{ forloop.index }}">
+              <img src="{{ img }}" alt="" loading="lazy">
+            </button>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <div class="nb-product-meta-cards">
+        {% if product_type == 'in_game' and server.name != blank %}<div><span><i class="fa-solid fa-server"></i></span><small>Sunucu</small><strong>{{ server.name }}</strong></div>{% endif %}
+        <div><span><i class="fa-solid fa-layer-group"></i></span><small>Kategori</small><strong>{{ category.name | default: 'Kategori' }}</strong></div>
+      </div>
+    </section>
+
+    <section class="nb-product-detail__info" aria-labelledby="product-title">
+      <span class="nb-market-eyebrow">{{ category.name | default: 'MAĞAZA ÜRÜNÜ' }}</span>
+      <h1 id="product-title">{{ product.name }}</h1>
+      {% render 'credits-only-badge', product: product %}
+
+      <div class="nb-product-detail__badges">
+        <span class="nb-product-tag">{% render 'product-type-label', type: product_type, settings: settings %}</span>
+        {% if product_type == 'in_game' and server.game != blank %}<span class="nb-product-tag">{% render 'game-label', game: server.game %}</span>{% endif %}
+        {% if product_unavailable %}
+          <span class="nb-product-status nb-product-status--low">Stokta yok</span>
+        {% elsif product.stock <= 0 %}
+          <span class="nb-product-status nb-product-status--ok"><i class="fa-solid fa-circle-check"></i> Sınırsız Stok</span>
+        {% elsif product.stock <= 10 %}
+          <span class="nb-product-status nb-product-status--low"><i class="fa-solid fa-fire"></i> Son {{ product.stock }} Adet</span>
+        {% else %}
+          <span class="nb-product-status"><i class="fa-solid fa-box"></i> {{ product.stock }} Stok</span>
+        {% endif %}
+        {% if product.tags and product.tags.size > 0 %}
+          {% for tag in product.tags %}<span class="nb-product-tag"><i class="fa-solid fa-tag"></i> {{ tag }}</span>{% endfor %}
+        {% endif %}
+      </div>
+
+      <div class="nb-product-detail__description">
+        <h2><i class="fa-solid fa-circle-info"></i> Ürün Açıklaması</h2>
+        <div class="prose prose-lg max-w-none">{{ product.description | lexical_html | default: '<p>Bu ürün için henüz detaylı bir açıklama girilmemiş.</p>' }}</div>
+      </div>
+
+      <div class="nb-product-buybox">
+        <div class="nb-product-buybox__price">
+          <small>Ödenecek Tutar</small>
+          {% if product.discountValue and product.discountValue > 0 %}
+            <span>{{ product.price | money }}</span>
+            <strong>
+              {% if product.discountType == 'percentage' %}
+                {{ product.price | times: product.discountValue | divided_by: 100 | minus: product.price | abs | money }}
+              {% else %}
+                {{ product.price | minus: product.discountValue | money }}
+              {% endif %}
+            </strong>
+          {% else %}
+            <strong>{{ product.price | money }}</strong>
+          {% endif %}
+        </div>
+{%- if product.odds.size > 0 -%}
+<div class="crafter-odds" style="margin:12px 0;font-size:13px">
+  <strong>Düşme oranları</strong>
+  <ul style="margin:6px 0 0;padding:0;list-style:none">
+    {%- for odd in product.odds -%}
+    <li style="display:flex;justify-content:space-between;gap:12px"><span>{{ odd.name | escape }}</span><span>%{{ odd.probability }}</span></li>
+    {%- endfor -%}
+  </ul>
+  <p style="margin:6px 0 0;opacity:.75">Ödüller rastgele verilir. Bu ürün yalnızca mağaza kredisiyle satın alınır.</p>
+</div>
+{%- endif -%}
+        <button data-product="{{ product | json | escape }}" onclick="window.addToCart(JSON.parse(this.dataset.product))" {% if product_unavailable %}disabled{% endif %}>
+          <i class="fa-solid fa-cart-plus"></i> {% if product_unavailable %}Stokta yok{% else %}Sepete Ekle{% endif %}
+        </button>
+        <p class="nb-commerce-note">{% case product_type %}{% when 'digital' %}Satın aldığın kod, Lisanslarım sayfasında görünür.{% when 'downloadable' %}{% if product.hasFile %}Dosyanı satın alma sonrasında Lisanslarım sayfasından indirebilirsin.{% else %}Bu ürüne henüz dosya eklenmemiş.{% endif %}{% else %}{% if product.serverIds.size > 1 %}{{ product.serverIds.size }} sunucuya teslim edilir; ürününü sandığından kullanabilirsin.{% else %}Ürünün satın alma sonrasında sandığına teslim edilir.{% endif %}{% endcase %}</p>
+      </div>
+    </section>
+  </div>
+
+{% schema %}
+{
+  "name": "Ürün detayı",
+  "enabled_on": {
+    "templates": [
+      "store/product"
+    ]
+  },
+  "limit": 1,
+  "presets": [
+    {
+      "name": "Ürün detayı"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,1311 @@
+<!doctype html>
+<html lang="tr" class="dark">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ 'legacy-pages.css' | asset_url }}">
+    <style>#crafter-section-header,#crafter-section-footer{display:contents}</style>
+    <script>
+/* Legacy cart bridge (#863): the 1.x theme scripts read and write the cart as an array. This keeps that shape but stores it through the
+ * Crafter SDK (Crafter.cart), so the theme never touches the cart storage itself. read() is synchronous (a mirror hydrated from
+ * Crafter.cart.get() before DOMContentLoaded); write()/clear() update the mirror at once and send the changes to the SDK in order. */
+(function () {
+  var mirror = [], coupon = null, hydrated = false, waiting = [], chain = Promise.resolve();
+  function sdk() { var c = window.Crafter; return c && c.cart && c.cart.get ? c : null; }
+  function copy(items) { return (items || []).map(function (i) { var o = {}; for (var k in i) o[k] = i[k]; return o; }); }
+  function refresh() {
+    var c = sdk(); if (!c) return;
+    c.cart.get().then(function (st) {
+      mirror = copy(st.items); coupon = st.coupon || null; var first = !hydrated; hydrated = true;
+      if (first) { var f = waiting.splice(0); f.forEach(function (fn) { try { fn(); } catch (e) { console.error(e); } }); }
+      document.dispatchEvent(new CustomEvent('legacycart:changed'));
+    });
+  }
+  function id(l) { return String(l.id != null ? l.id : l._id); }
+  function send(fn) { chain = chain.then(function () { var c = sdk(); return c ? fn(c.cart) : null; }).catch(function (e) { console.error(e); }); }
+  window.LegacyCart = {
+    read: function () { return copy(mirror); },
+    onReady: function (fn) { if (hydrated) fn(); else waiting.push(fn); },
+    write: function (next) {
+      next = (next || []).map(function (l) { var o = {}; for (var k in l) o[k] = l[k]; o.id = id(l); o.quantity = Math.max(1, parseInt(l.quantity, 10) || 1); return o; });
+      var cur = {}; mirror.forEach(function (l) { cur[id(l)] = l; }); var keep = {};
+      next.forEach(function (l) {
+        keep[l.id] = true; var old = cur[l.id];
+        if (!old) send(function (cart) { return cart.add(l, l.quantity); });
+        else if (old.quantity !== l.quantity) send(function (cart) { return cart.update(l.id, l.quantity); });
+      });
+      Object.keys(cur).forEach(function (k) { if (!keep[k]) send(function (cart) { return cart.remove(k); }); });
+      mirror = next;
+      chain = chain.then(refresh);
+    },
+    getCoupon: function () { return coupon; },
+    setCoupon: function (code) { coupon = code || null; send(function (cart) { return cart.setCoupon(code || null); }); },
+    clear: function () { mirror = []; send(function (cart) { return cart.clear(); }); }
+  };
+  document.addEventListener('legacycart:changed', function () { if (window.updateGlobalCartBadge) window.updateGlobalCartBadge(); if (window.renderSidebarCartWidgets) window.renderSidebarCartWidgets(); });
+  document.addEventListener('crafter:ready', refresh);
+  document.addEventListener('crafter:cart:updated', refresh);
+  if (sdk()) refresh();
+})();
+    </script>
+    {{ content_for_header }}
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Rajdhani:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              realm: {
+                primary: 'var(--color-primary, #6366f1)',
+                bg: '#07090e',
+                surface: '#0e121b',
+                surfaceLight: '#141a27',
+                border: 'rgba(255, 255, 255, 0.08)',
+              }
+            },
+            fontFamily: {
+              sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+              heading: ['"Rajdhani"', 'sans-serif'],
+              mono: ['"JetBrains Mono"', 'monospace'],
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Theme Custom CSS -->
+    <link rel="stylesheet" href="{{ 'assets/style.css' | asset_url }}">
+
+    <!-- FontAwesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- NProgress Transition -->
+    <link rel="stylesheet" href="https://unpkg.com/nprogress@0.2.0/nprogress.css">
+    <script src="https://unpkg.com/nprogress@0.2.0/nprogress.js"></script>
+
+    <!-- Crafter CMS SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@crafter-cms/sdk@1.1.0/dist/crafter.min.js"></script>
+    <script>
+      window.crafter = new Crafter();
+      window.CRAFTER_TYPE_LABELS = {
+        in_game: {{ settings.store.type_in_game | default: 'Oyuna teslim' | json | raw }},
+        digital: {{ settings.store.type_digital | default: 'Dijital kod' | json | raw }},
+        downloadable: {{ settings.store.type_downloadable | default: 'İndirilebilir' | json | raw }}
+      };
+    </script>
+    <script src="{{ 'assets/store.js' | asset_url }}"></script>
+
+    <style>
+      :root {
+        --color-primary: {{ settings.colors.primary | default: '#6366f1' }};
+        --color-primary-hover: {{ settings.colors.primary_hover | default: '#4f46e5' }};
+        --color-primary-glow: {{ settings.colors.primary_glow | default: 'rgba(99, 102, 241, 0.35)' }};
+        --color-secondary: {{ settings.colors.secondary | default: '#06b6d4' }};
+        --color-bg: {{ settings.colors.background | default: '#07090e' }};
+
+        --realm-bg: {{ settings.colors.background | default: '#07090e' }};
+        --realm-surface: {{ settings.colors.surface | default: '#0e121b' }};
+        --realm-surface-2: {{ settings.colors.surface_light | default: '#141a27' }};
+        --realm-card-bg: {{ settings.colors.card_bg | default: '#090d16' }};
+        --realm-primary: {{ settings.colors.primary | default: '#6366f1' }};
+        --realm-primary-glow: {{ settings.colors.primary_glow | default: 'rgba(99, 102, 241, 0.35)' }};
+        --realm-gold: {{ settings.colors.accent_gold | default: '#f59e0b' }};
+        --realm-emerald: {{ settings.colors.accent_emerald | default: '#10b981' }};
+        --realm-border: {{ settings.colors.border | default: 'rgba(255, 255, 255, 0.08)' }};
+        --realm-border-accent: {{ settings.colors.border_accent | default: 'rgba(99, 102, 241, 0.35)' }};
+        --realm-text-primary: {{ settings.colors.text_primary | default: '#f3f4f6' }};
+        --realm-text-secondary: {{ settings.colors.text_secondary | default: '#94a3b8' }};
+        --realm-text-accent: {{ settings.colors.text_accent | default: '#818cf8' }};
+        --realm-navbar-bg: {{ settings.colors.navbar_bg | default: 'rgba(7, 9, 14, 0.92)' }};
+        --realm-footer-bg: {{ settings.colors.footer_bg | default: '#05070a' }};
+      }
+
+      /* Dynamic Theme Color Overrides */
+      #site-navbar { background-color: var(--realm-navbar-bg) !important; }
+      footer { background-color: var(--realm-footer-bg) !important; }
+      .bg-indigo-600, .bg-indigo-700 { background-color: var(--color-primary) !important; }
+      .hover\:bg-indigo-500:hover, .hover\:bg-indigo-600:hover { background-color: var(--color-primary-hover) !important; }
+      .text-indigo-400, .text-indigo-300 { color: var(--realm-text-accent) !important; }
+      .border-indigo-500\/30, .border-indigo-500\/40, .border-indigo-500\/20, .border-indigo-500\/50 { border-color: var(--realm-border-accent) !important; }
+
+      /* Base & Typography */
+      body {
+        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        background-color: var(--realm-bg);
+        color: #e2e8f0;
+        min-height: 100vh;
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+        background-image: 
+          radial-gradient(circle 900px at 50% 0px, rgba(99, 102, 241, 0.16), transparent 70%),
+          radial-gradient(circle 700px at 90% 40%, rgba(6, 182, 212, 0.08), transparent 60%),
+          radial-gradient(circle 600px at 10% 80%, rgba(245, 158, 11, 0.06), transparent 60%);
+        background-attachment: fixed;
+      }
+      .font-heading { font-family: 'Rajdhani', sans-serif; letter-spacing: 0.02em; }
+      .font-mono { font-family: 'JetBrains Mono', monospace; }
+
+      /* NProgress */
+      #nprogress .bar {
+        background: var(--color-primary) !important;
+        height: 3px !important;
+        box-shadow: 0 0 12px var(--color-primary);
+      }
+      #nprogress .peg { box-shadow: 0 0 12px var(--color-primary) !important; }
+      #nprogress .spinner { display: none !important; }
+
+      /* Scrollbar */
+      ::-webkit-scrollbar { width: 7px; height: 7px; }
+      ::-webkit-scrollbar-track { background: var(--realm-bg); }
+      ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 999px; }
+      ::-webkit-scrollbar-thumb:hover { background: var(--realm-primary); }
+
+      /* Realm Cards */
+      .realm-card {
+        background: var(--realm-surface);
+        border: 1px solid var(--realm-border);
+        border-radius: 24px;
+        transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        overflow: hidden;
+      }
+      .realm-card:hover {
+        border-color: var(--realm-border-light);
+        transform: translateY(-3px);
+        box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.8), 0 0 25px -6px var(--realm-primary-glow);
+      }
+
+      /* Radar Pulse */
+      .live-pulse {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 8px;
+        height: 8px;
+      }
+      .live-pulse::before {
+        content: '';
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        background: var(--realm-emerald);
+      }
+      .live-pulse::after {
+        content: '';
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        background: var(--realm-emerald);
+        animation: pulseEffect 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+      }
+      @keyframes pulseEffect {
+        0% { transform: scale(1); opacity: 0.8; }
+        100% { transform: scale(3); opacity: 0; }
+      }
+
+      /* Custom Buttons */
+      .btn-realm-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px 24px;
+        border-radius: 14px;
+        font-weight: 700;
+        font-size: 0.875rem;
+        background: linear-gradient(135deg, var(--realm-primary) 0%, #4f46e5 100%);
+        color: #ffffff !important;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 0 4px 20px var(--realm-primary-glow);
+        transition: all 0.25s ease;
+        cursor: pointer;
+        text-decoration: none;
+      }
+      .btn-realm-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 26px var(--realm-primary-glow);
+        filter: brightness(1.1);
+        color: #ffffff !important;
+      }
+
+      .btn-realm-secondary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px 24px;
+        border-radius: 14px;
+        font-weight: 700;
+        font-size: 0.875rem;
+        background: rgba(255, 255, 255, 0.07);
+        color: #e2e8f0 !important;
+        border: 1px solid var(--realm-border-light);
+        backdrop-filter: blur(8px);
+        transition: all 0.25s ease;
+        cursor: pointer;
+        text-decoration: none;
+      }
+      .btn-realm-secondary:hover {
+        background: rgba(255, 255, 255, 0.12);
+        color: #ffffff !important;
+        transform: translateY(-2px);
+      }
+
+      .btn-realm-gold {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px 24px;
+        border-radius: 14px;
+        font-weight: 800;
+        font-size: 0.875rem;
+        background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+        color: #0b0700 !important;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        box-shadow: 0 4px 20px var(--realm-gold-glow);
+        transition: all 0.25s ease;
+        cursor: pointer;
+        text-decoration: none;
+      }
+      .btn-realm-gold:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 28px var(--realm-gold-glow);
+        filter: brightness(1.1);
+        color: #0b0700 !important;
+      }
+
+      /* Aliases for citadel classes */
+      .citadel-card {
+        background: var(--realm-surface);
+        border: 1px solid var(--realm-border);
+        border-radius: 24px;
+        transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        overflow: hidden;
+      }
+      .citadel-card:hover {
+        border-color: var(--realm-border-light);
+        box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.8), 0 0 25px -6px var(--realm-primary-glow);
+      }
+      .btn-citadel, .btn-citadel-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px 24px;
+        border-radius: 14px;
+        font-weight: 700;
+        font-size: 0.875rem;
+        background: linear-gradient(135deg, var(--realm-primary) 0%, #4f46e5 100%);
+        color: #ffffff !important;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 0 4px 20px var(--realm-primary-glow);
+        transition: all 0.25s ease;
+        cursor: pointer;
+        text-decoration: none;
+      }
+      .btn-citadel:hover, .btn-citadel-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 26px var(--realm-primary-glow);
+        filter: brightness(1.1);
+      }
+      .btn-citadel-gold {
+        background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%) !important;
+        color: #0b0700 !important;
+        box-shadow: 0 4px 20px var(--realm-gold-glow) !important;
+      }
+      .btn-citadel-ghost {
+        background: rgba(255, 255, 255, 0.07) !important;
+        color: #e2e8f0 !important;
+        border: 1px solid var(--realm-border-light) !important;
+      }
+      .item-card {
+        background: var(--realm-surface);
+        border: 1px solid var(--realm-border);
+        border-radius: 20px;
+        padding: 16px;
+        transition: all 0.25s ease;
+      }
+      .item-card:hover {
+        border-color: var(--realm-border-light);
+        transform: translateY(-2px);
+      }
+
+      /* Kayan Yazı (Seamless Infinite Ticker) */
+      .ticker-container {
+        width: 100%;
+        overflow: hidden;
+        user-select: none;
+        position: relative;
+        display: flex;
+        mask-image: linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%);
+        -webkit-mask-image: linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%);
+      }
+      .ticker-row {
+        display: flex;
+        align-items: center;
+        flex-shrink: 0;
+        white-space: nowrap;
+        gap: 24px;
+        padding-right: 24px;
+        animation: scrollTicker 35s linear infinite;
+        will-change: transform;
+      }
+      .ticker-container:hover .ticker-row {
+        animation-play-state: paused;
+      }
+      @keyframes scrollTicker {
+        0% { transform: translate3d(0, 0, 0); }
+        100% { transform: translate3d(-100%, 0, 0); }
+      }
+
+      /* Scroll Down Animation */
+      @keyframes bounceScroll {
+        0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+        40% { transform: translateY(8px); }
+        60% { transform: translateY(4px); }
+      }
+      .animate-scroll-bounce {
+        animation: bounceScroll 2.2s infinite ease-in-out;
+      }
+
+      /* ── Universal Lexical & Rich-Text Styling for Realms Dark Theme ── */
+      .editor-text-bold { font-weight: 700; }
+      .editor-text-italic { font-style: italic; }
+      .editor-text-underline { text-decoration: underline; }
+      .editor-text-strikethrough { text-decoration: line-through; }
+      .editor-text-underlineStrikethrough { text-decoration: underline line-through; }
+
+      .lexical-content,
+      .prose.prose-invert {
+        color: #cbd5e1 !important;
+        word-break: break-word;
+        overflow-wrap: break-word;
+      }
+      .lexical-content p,
+      .prose.prose-invert p,
+      .lexical-content span:not([class*="text-"]):not([style*="color"]) {
+        color: #cbd5e1 !important;
+        line-height: 1.75;
+      }
+      /* Override Crafter CMS lexical serializer hardcoded light classes */
+      .lexical-content .text-gray-700,
+      .lexical-content .text-gray-800,
+      .lexical-content .text-gray-900,
+      .lexical-content [class*="text-gray-700"],
+      .lexical-content [class*="text-gray-800"],
+      .lexical-content [class*="text-gray-900"],
+      .prose.prose-invert .text-gray-700,
+      .prose.prose-invert .text-gray-800,
+      .prose.prose-invert .text-gray-900,
+      .prose .text-gray-700,
+      .prose .text-gray-900 {
+        color: #cbd5e1 !important;
+      }
+
+      /* Headings & Bold in White for high contrast */
+      .lexical-content h1,
+      .lexical-content h2,
+      .lexical-content h3,
+      .lexical-content h4,
+      .lexical-content h5,
+      .lexical-content h6,
+      .lexical-content strong,
+      .lexical-content b,
+      .lexical-content strong.text-gray-900,
+      .prose.prose-invert h1,
+      .prose.prose-invert h2,
+      .prose.prose-invert h3,
+      .prose.prose-invert h4,
+      .prose.prose-invert strong,
+      .prose strong.text-gray-900 {
+        color: #ffffff !important;
+        font-weight: 700 !important;
+      }
+      .lexical-content h1, .prose.prose-invert h1 { font-size: 1.75rem; margin-top: 1.5rem; margin-bottom: 0.75rem; font-family: 'Rajdhani', sans-serif; }
+      .lexical-content h2, .prose.prose-invert h2 { font-size: 1.5rem; margin-top: 1.25rem; margin-bottom: 0.65rem; font-family: 'Rajdhani', sans-serif; }
+      .lexical-content h3, .prose.prose-invert h3 { font-size: 1.25rem; margin-top: 1rem; margin-bottom: 0.5rem; }
+      .lexical-content h4, .prose.prose-invert h4 { font-size: 1.1rem; margin-top: 0.85rem; margin-bottom: 0.5rem; }
+
+      .lexical-content p, .prose.prose-invert p {
+        margin-bottom: 1rem;
+        line-height: 1.75;
+      }
+      .lexical-content p:last-child, .prose.prose-invert p:last-child {
+        margin-bottom: 0;
+      }
+
+      /* Override dark pasted text (Word/Discord/external HTML) */
+      .lexical-content span[style*="color: rgb(0, 0, 0)"],
+      .lexical-content span[style*="color: rgb(17, 24, 39)"],
+      .lexical-content span[style*="color: rgb(31, 41, 55)"],
+      .lexical-content span[style*="color: rgb(55, 65, 81)"],
+      .lexical-content span[style*="color: rgb(75, 85, 99)"],
+      .lexical-content span[style*="color:#000"],
+      .lexical-content span[style*="color: #000"],
+      .lexical-content span[style*="color:black"],
+      .lexical-content span[style*="color: black"],
+      .lexical-content [style*="color: #111827"],
+      .lexical-content [style*="color: #1f2937"],
+      .lexical-content [style*="color: #374151"] {
+        color: #cbd5e1 !important;
+      }
+
+      /* Links */
+      .lexical-content a, .prose.prose-invert a {
+        color: #818cf8 !important;
+        text-decoration: underline !important;
+        transition: color 0.15s ease;
+      }
+      .lexical-content a:hover, .prose.prose-invert a:hover {
+        color: #a5b4fc !important;
+      }
+
+      /* Blockquote Dark Theme Glassmorphism */
+      .lexical-content blockquote,
+      .lexical-content blockquote.text-gray-600,
+      .prose.prose-invert blockquote {
+        color: #94a3b8 !important;
+        background: rgba(255, 255, 255, 0.03) !important;
+        border-left: 4px solid var(--color-primary, #6366f1) !important;
+        border-radius: 0 16px 16px 0 !important;
+        padding: 0.85rem 1.25rem !important;
+        margin: 1.25rem 0 !important;
+        font-style: italic;
+      }
+      .lexical-content blockquote p,
+      .prose.prose-invert blockquote p {
+        color: #94a3b8 !important;
+      }
+
+      /* Inline Code & Code Blocks */
+      .lexical-content code,
+      .lexical-content code.bg-gray-100,
+      .prose.prose-invert code {
+        color: #f472b6 !important;
+        background: rgba(255, 255, 255, 0.08) !important;
+        border: 1px solid rgba(255, 255, 255, 0.12) !important;
+        padding: 0.15rem 0.4rem !important;
+        border-radius: 0.375rem !important;
+        font-family: 'JetBrains Mono', monospace !important;
+        font-size: 0.875em !important;
+      }
+      .lexical-content pre,
+      .lexical-content pre.bg-gray-900,
+      .prose.prose-invert pre {
+        background: rgba(7, 10, 18, 0.95) !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        border-radius: 1rem !important;
+        padding: 1.25rem !important;
+        margin: 1.25rem 0 !important;
+        overflow-x: auto !important;
+      }
+      .lexical-content pre code,
+      .prose.prose-invert pre code {
+        color: #e2e8f0 !important;
+        background: transparent !important;
+        border: none !important;
+        padding: 0 !important;
+      }
+
+      /* Lists */
+      .lexical-content ul, .prose.prose-invert ul {
+        list-style-type: disc !important;
+        padding-left: 1.5rem !important;
+        margin: 0.75rem 0 !important;
+      }
+      .lexical-content ol, .prose.prose-invert ol {
+        list-style-type: decimal !important;
+        padding-left: 1.5rem !important;
+        margin: 0.75rem 0 !important;
+      }
+      .lexical-content li, .prose.prose-invert li {
+        color: #cbd5e1 !important;
+        margin-bottom: 0.35rem !important;
+      }
+
+      /* Images */
+      .lexical-content img, .prose.prose-invert img {
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        border-radius: 1rem !important;
+        margin: 1.5rem 0 !important;
+      }
+
+      /* Editor Styling */
+      #lexical-editor {
+        color: #f1f5f9 !important;
+      }
+      #lexical-editor p {
+        color: #cbd5e1 !important;
+        margin-bottom: 0.75rem !important;
+        line-height: 1.7 !important;
+      }
+      #lexical-editor p:last-child {
+        margin-bottom: 0 !important;
+      }
+      .faq-question p {
+        display: inline !important;
+        margin: 0 !important;
+        color: inherit !important;
+      }
+    </style>
+
+    {% if settings.integrations.google_analytics_id != blank %}
+      <!-- Global site tag (gtag.js) - Google Analytics -->
+      <script async src="https://www.googletagmanager.com/gtag/js?id={{ settings.integrations.google_analytics_id }}"></script>
+      <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', '{{ settings.integrations.google_analytics_id }}');
+      </script>
+    {% endif %}
+  </head>
+
+  <body class="selection:bg-indigo-600 selection:text-white">
+    {% assign is_home = false %}
+    {% if template == 'index' or template == 'index.liquid' or request.path == '/' or request.path == blank %}
+      {% assign is_home = true %}
+    {% endif %}
+
+    
+    {% sections 'header-group' %}
+
+
+    <!-- MAIN PAGE CONTAINER (Ana Sayfada pt-0, Alt Sayfalarda pt-[72px]) -->
+    <main id="MainContent" class="flex-grow w-full relative z-10 {% if is_home or template == 'auth' or template contains 'auth/' or template == 'errors/maintenance' %}pt-0{% else %}pt-[72px]{% endif %}">
+      {%- comment -%} Page wrappers: the outer container of each section-based page lives here so its sections keep the original markup and spacing. {%- endcomment -%}
+      {%- assign page_wrap = '' -%}
+      {%- case template -%}
+        {%- when 'index' -%}{%- assign page_wrap = 'space-y-0 pb-20' -%}
+        {%- when 'store' -%}{%- assign page_wrap = 'max-w-[1360px] mx-auto px-4 sm:px-6 pt-6 pb-24 space-y-8 font-sans' -%}
+        {%- when 'store/server' -%}{%- assign page_wrap = 'max-w-[1400px] mx-auto px-4 sm:px-6 pt-6 pb-24 space-y-8 font-sans' -%}
+        {%- when 'store/category' -%}{%- assign page_wrap = 'max-w-[1360px] mx-auto px-4 sm:px-6 pt-6 pb-24 space-y-8 font-sans' -%}
+        {%- when 'store/product' -%}{%- assign page_wrap = 'max-w-[1400px] mx-auto px-4 sm:px-6 pt-6 pb-24 space-y-8 font-sans' -%}
+        {%- when 'cart' -%}{%- assign page_wrap = 'max-w-[1340px] mx-auto px-4 sm:px-6 pt-6 pb-24 space-y-8 min-h-[60vh]' -%}
+      {%- endcase -%}
+      {%- if page_wrap != blank -%}<div class="{{ page_wrap }}">{{ content_for_layout }}</div>{%- else -%}{{ content_for_layout }}{%- endif -%}
+    </main>
+
+    
+    {% sections 'footer-group' %}
+
+
+    <!-- TOAST CONTAINER -->
+    <div id="toast-container" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[999999] flex flex-col items-center gap-2 pointer-events-none"></div>
+
+    <!-- CORE SCRIPTS & SCROLL REVEAL LOGIC -->
+    <script>
+      NProgress.configure({ showSpinner: false });
+      NProgress.done();
+
+      document.addEventListener('click', (e) => {
+        const a = e.target.closest('a');
+        if (!a || !a.href) return;
+        const hrefAttr = a.getAttribute('href') || '';
+        // Anchor bağlantılarında (#main-content vb.) loader'ı çalıştırma
+        if (hrefAttr.startsWith('#') || (a.hash && a.pathname === window.location.pathname)) {
+          return;
+        }
+        if (a.target || a.host !== window.location.host || hrefAttr.startsWith('javascript:')) {
+          return;
+        }
+        if (a.href !== window.location.href) {
+          NProgress.start();
+        }
+      });
+
+      // NAVBAR SCROLL REVEAL (Ana Sayfada Başta Gizli, Scroll Yapıldıkça Pürüzsüzce Açılır)
+      const isHomePage = {% if is_home %}true{% else %}false{% endif %} || window.location.pathname === '/' || window.location.pathname === '' || window.location.pathname === '/index';
+      if (isHomePage) {
+        const updateNavbarVisibility = () => {
+          const nav = document.getElementById('site-navbar');
+          if (!nav) return;
+          if (window.scrollY > 100) {
+            nav.classList.remove('-translate-y-full', 'opacity-0', 'pointer-events-none');
+            nav.classList.add('translate-y-0', 'opacity-100', 'pointer-events-auto', 'shadow-2xl');
+          } else {
+            nav.classList.add('-translate-y-full', 'opacity-0', 'pointer-events-none');
+            nav.classList.remove('translate-y-0', 'opacity-100', 'pointer-events-auto', 'shadow-2xl');
+          }
+        };
+        window.addEventListener('scroll', updateNavbarVisibility, { passive: true });
+        updateNavbarVisibility();
+      }
+
+      function toggleMobileMenu() {
+        const overlay = document.getElementById('mobile-menu-overlay');
+        const sidebar = document.getElementById('mobile-menu-sidebar');
+        if (!overlay || !sidebar) return;
+        const isClosed = sidebar.classList.contains('-translate-x-full');
+        if (isClosed) {
+          overlay.classList.remove('opacity-0', 'pointer-events-none');
+          overlay.classList.add('opacity-100');
+          sidebar.classList.remove('-translate-x-full');
+          document.body.style.overflow = 'hidden';
+        } else {
+          overlay.classList.remove('opacity-100');
+          overlay.classList.add('opacity-0', 'pointer-events-none');
+          sidebar.classList.add('-translate-x-full');
+          document.body.style.overflow = '';
+        }
+      }
+
+      window.showToast = function(message, type = 'info') {
+        let container = document.getElementById('toast-container');
+        if (!container) {
+          container = document.createElement('div');
+          container.id = 'toast-container';
+          container.className = 'fixed bottom-6 left-1/2 -translate-x-1/2 z-[999999] flex flex-col items-center gap-2 pointer-events-none';
+          document.body.appendChild(container);
+        }
+
+        const toast = document.createElement('div');
+        let bgStyle = 'bg-[#090e1a]/95 border-white/10 text-white shadow-2xl';
+        let icon = `<i class="fa-solid fa-circle-info text-indigo-400"></i>`;
+
+        if (type === 'success') {
+          bgStyle = 'bg-emerald-950/95 border-emerald-500/40 text-emerald-200';
+          icon = `<i class="fa-solid fa-circle-check text-emerald-400"></i>`;
+        } else if (type === 'error') {
+          bgStyle = 'bg-rose-950/95 border-rose-500/40 text-rose-200';
+          icon = `<i class="fa-solid fa-triangle-exclamation text-rose-400"></i>`;
+        }
+
+        toast.className = `pointer-events-auto px-5 py-3 rounded-2xl shadow-2xl text-xs sm:text-sm font-bold border backdrop-blur-xl transform transition-all duration-300 translate-y-6 opacity-0 flex items-center gap-2.5 max-w-md ${bgStyle}`;
+        toast.innerHTML = icon + `<span>${message}</span>`;
+        container.appendChild(toast);
+
+        requestAnimationFrame(() => {
+          toast.classList.remove('translate-y-6', 'opacity-0');
+          toast.classList.add('translate-y-0', 'opacity-100');
+        });
+
+        setTimeout(() => {
+          toast.classList.remove('translate-y-0', 'opacity-100');
+          toast.classList.add('translate-y-6', 'opacity-0');
+          setTimeout(() => toast.remove(), 300);
+        }, 4000);
+      };
+
+      function copyIp(ip) {
+        if (!ip) return;
+        navigator.clipboard.writeText(ip).then(() => {
+          window.showToast(`Sunucu adresi (${ip}) kopyalandı!`, 'success');
+        }).catch(() => {
+          window.showToast('Adres kopyalanamadı.', 'error');
+        });
+      }
+
+      async function logoutAccount() {
+        try {
+          await fetch('/api/storefront/v2/auth/logout', { method: 'POST' });
+          window.location.reload();
+        } catch (err) {
+          window.location.reload();
+        }
+      }
+
+      // Custom Discord Integration (Widget & Invite API)
+      const configuredDiscordUrl = '{{ settings.discord_url | default: settings.discord.url | default: "" }}'.trim();
+      const configuredGuildId = '{{ settings.discord_guild_id | default: settings.discord.guild_id | default: "" }}'.trim();
+      const shopDisplayName = '{{ shop.name | default: website.name | default: "Realms" | escape }}';
+
+      function setDiscordStat(selector, val) {
+        if (val == null) return;
+        const formatted = typeof val === 'number' ? val.toLocaleString() : val;
+        document.querySelectorAll(selector).forEach((el) => {
+          if (el.dataset.heroStat === 'discord-members' || el.classList.contains('discord-member-count')) {
+            el.textContent = formatted;
+          } else if (el.classList.contains('discord-live-count') || el.classList.contains('discord-online-count')) {
+            el.textContent = `${formatted} Çevrimiçi`;
+          } else {
+            el.textContent = formatted;
+          }
+        });
+      }
+
+      function extractDiscordInviteCode(url) {
+        if (!url) return null;
+        const match = url.match(/(?:discord\.gg\/|discord\.com\/invite\/)([a-zA-Z0-9-]+)/i);
+        return match ? match[1] : null;
+      }
+
+      function renderDiscordFallbackChannels(channelsEl) {
+        if (!channelsEl) return;
+        channelsEl.innerHTML = `
+          <div class="flex items-center justify-between p-2.5 rounded-xl bg-white/[0.03] border border-white/5 text-xs text-gray-300 font-mono">
+            <span class="flex items-center gap-2 truncate font-medium text-white">
+              <i class="fa-brands fa-discord text-indigo-400 text-xs"></i>
+              <span class="truncate">Genel Topluluk &amp; Sohbet</span>
+            </span>
+            <span class="text-[10px] text-emerald-400 font-bold bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full shrink-0">Aktif</span>
+          </div>
+          <div class="flex items-center justify-between p-2.5 rounded-xl bg-white/[0.03] border border-white/5 text-xs text-gray-300 font-mono">
+            <span class="flex items-center gap-2 truncate font-medium text-white">
+              <i class="fa-solid fa-volume-high text-indigo-400 text-xs"></i>
+              <span class="truncate">Ses Kanalı #1</span>
+            </span>
+            <span class="text-[10px] text-indigo-300 font-bold bg-indigo-500/10 border border-indigo-500/20 px-2 py-0.5 rounded-full shrink-0">Canlı</span>
+          </div>
+        `;
+      }
+
+      function renderDiscordFallbackMembers(membersEl) {
+        if (!membersEl) return;
+        const fallbackAvatars = [
+          'https://cdn.discordapp.com/embed/avatars/0.png',
+          'https://cdn.discordapp.com/embed/avatars/1.png',
+          'https://cdn.discordapp.com/embed/avatars/2.png',
+          'https://cdn.discordapp.com/embed/avatars/3.png',
+          'https://cdn.discordapp.com/embed/avatars/4.png'
+        ];
+        membersEl.innerHTML = '';
+        fallbackAvatars.forEach((avatarUrl) => {
+          const div = document.createElement('div');
+          div.className = 'relative w-9 h-9 mx-auto shrink-0 flex items-center justify-center';
+          div.innerHTML = `
+            <img src="${avatarUrl}" class="w-full h-full rounded-xl border border-white/10 bg-gray-900 object-cover shadow" alt="Discord Member">
+            <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-400 border-2 border-[#0e121b] shadow-sm"></span>
+          `;
+          membersEl.appendChild(div);
+        });
+      }
+
+      async function initDiscordWidget() {
+        // If user explicitly configured a custom Discord URL in settings, enforce it on all invite buttons
+        if (configuredDiscordUrl) {
+          document.querySelectorAll('.discord-invite-link').forEach((el) => {
+            el.href = configuredDiscordUrl;
+          });
+        }
+
+        const inviteCode = extractDiscordInviteCode(configuredDiscordUrl);
+        let resolvedGuildId = configuredGuildId;
+
+        // 1. If we have an invite code, fetch invite details (Server name & live member counts)
+        if (inviteCode) {
+          try {
+            const invRes = await fetch('https://discord.com/api/v9/invites/' + encodeURIComponent(inviteCode) + '?with_counts=true');
+            if (invRes.ok) {
+              const inv = await invRes.json();
+              if (inv) {
+                if (inv.guild && inv.guild.name) {
+                  document.querySelectorAll('.discord-server-name').forEach((el) => {
+                    el.textContent = `${inv.guild.name} Discord`;
+                  });
+                }
+                if (inv.guild && inv.guild.id && !resolvedGuildId) {
+                  resolvedGuildId = inv.guild.id;
+                }
+                if (inv.approximate_member_count != null) {
+                  setDiscordStat('[data-hero-stat="discord-members"]', inv.approximate_member_count);
+                  setDiscordStat('.discord-member-count', inv.approximate_member_count);
+                }
+                if (inv.approximate_presence_count != null) {
+                  setDiscordStat('.discord-live-count', inv.approximate_presence_count);
+                  setDiscordStat('.discord-online-count', inv.approximate_presence_count);
+                }
+              }
+            }
+          } catch (e) {
+            console.warn('Discord invite fetch error', e);
+          }
+        }
+
+        // 2. Fetch Guild Widget if a real guild ID is available (explicitly entered or extracted from invite)
+        if (resolvedGuildId) {
+          try {
+            const wRes = await fetch(`https://discord.com/api/guilds/${resolvedGuildId}/widget.json`);
+            if (wRes.ok) {
+              const data = await wRes.json();
+              if (data) {
+                if (typeof data.presence_count === 'number') {
+                  setDiscordStat('.discord-live-count', data.presence_count);
+                  setDiscordStat('.discord-online-count', data.presence_count);
+                  const heroMembers = document.querySelector('[data-hero-stat="discord-members"]');
+                  if (heroMembers && (heroMembers.textContent === '0' || heroMembers.textContent === '')) {
+                    setDiscordStat('[data-hero-stat="discord-members"]', data.presence_count);
+                  }
+                }
+
+                if (data.name) {
+                  document.querySelectorAll('.discord-server-name').forEach((el) => {
+                    el.textContent = `${data.name} Discord`;
+                  });
+                }
+
+                // Only update invite link if user DID NOT configure their own discord_url
+                if (!configuredDiscordUrl && data.instant_invite) {
+                  document.querySelectorAll('.discord-invite-link').forEach((el) => {
+                    el.href = data.instant_invite;
+                  });
+                }
+
+                // Real Members Avatars Preview
+                const membersEl = document.getElementById('discord-members-preview');
+                if (membersEl) {
+                  if (data.members && data.members.length > 0) {
+                    membersEl.innerHTML = '';
+                    data.members.slice(0, 10).forEach((member) => {
+                      const div = document.createElement('div');
+                      div.className = 'relative w-9 h-9 mx-auto shrink-0 flex items-center justify-center group cursor-pointer';
+                      const gameInfo = member.game && member.game.name ? ` | Oynuyor: ${member.game.name}` : '';
+                      div.title = `${member.username} (${member.status || 'online'})${gameInfo}`;
+                      const statusColor = member.status === 'online' ? 'bg-emerald-400' : (member.status === 'idle' ? 'bg-amber-400' : 'bg-rose-500');
+                      div.innerHTML = `
+                        <img src="${member.avatar_url}" class="w-full h-full rounded-xl border border-white/10 bg-gray-900 object-cover shadow transition-transform group-hover:scale-105" alt="${member.username}">
+                        <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full ${statusColor} border-2 border-[#0e121b] shadow-sm"></span>
+                      `;
+                      membersEl.appendChild(div);
+                    });
+                  } else {
+                    renderDiscordFallbackMembers(membersEl);
+                  }
+                }
+
+                // Real Voice / Public Channels Preview
+                const channelsEl = document.getElementById('discord-channels-preview');
+                if (channelsEl) {
+                  if (data.channels && data.channels.length > 0) {
+                    channelsEl.innerHTML = '';
+                    data.channels.slice(0, 3).forEach((ch) => {
+                      const cDiv = document.createElement('div');
+                      cDiv.className = 'flex items-center justify-between p-2.5 rounded-xl bg-white/[0.03] border border-white/5 text-xs text-gray-300 font-mono hover:bg-white/[0.06] transition-colors';
+                      cDiv.innerHTML = `
+                        <span class="flex items-center gap-2 truncate font-medium text-white">
+                          <i class="fa-solid fa-volume-high text-indigo-400 text-xs"></i>
+                          <span class="truncate">${ch.name}</span>
+                        </span>
+                        <span class="text-[10px] text-emerald-400 font-bold bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full shrink-0">Ses Kanalı</span>
+                      `;
+                      channelsEl.appendChild(cDiv);
+                    });
+                  } else {
+                    renderDiscordFallbackChannels(channelsEl);
+                  }
+                }
+
+                // If instant_invite exists and we didn't fetch invite yet, get approximate members count
+                if (!inviteCode && data.instant_invite) {
+                  const subCode = String(data.instant_invite).split('/').filter(Boolean).pop();
+                  if (subCode) {
+                    fetch('https://discord.com/api/v9/invites/' + encodeURIComponent(subCode) + '?with_counts=true')
+                      .then((res) => res.json())
+                      .then((inv) => {
+                        if (!inv) return;
+                        if (inv.approximate_member_count != null) {
+                          setDiscordStat('[data-hero-stat="discord-members"]', inv.approximate_member_count);
+                          setDiscordStat('.discord-member-count', inv.approximate_member_count);
+                        }
+                        if (inv.approximate_presence_count != null) {
+                          setDiscordStat('.discord-live-count', inv.approximate_presence_count);
+                          setDiscordStat('.discord-online-count', inv.approximate_presence_count);
+                        }
+                      })
+                      .catch(() => {});
+                  }
+                }
+              }
+            } else {
+              renderDiscordFallbackMembers(document.getElementById('discord-members-preview'));
+              renderDiscordFallbackChannels(document.getElementById('discord-channels-preview'));
+            }
+          } catch (err) {
+            console.warn('Discord widget fetch error', err);
+            renderDiscordFallbackMembers(document.getElementById('discord-members-preview'));
+            renderDiscordFallbackChannels(document.getElementById('discord-channels-preview'));
+          }
+        } else {
+          renderDiscordFallbackMembers(document.getElementById('discord-members-preview'));
+          renderDiscordFallbackChannels(document.getElementById('discord-channels-preview'));
+        }
+      }
+      initDiscordWidget();
+
+      // Server Status (mcapi.tr with mcsrvstat fallback)
+      const layoutServerIp = '{{ settings.server_ip | default: '' }}';
+      if (layoutServerIp) {
+        async function fetchServerStatus() {
+          try {
+            const res = await fetch(`https://mcapi.tr/api/v1/status/${layoutServerIp}`);
+            if (res.ok) {
+              const data = await res.json();
+              if (data.online && data.players) return data.players.online;
+            }
+          } catch (e) {}
+          try {
+            const res2 = await fetch(`https://api.mcsrvstat.us/3/${layoutServerIp}`);
+            if (res2.ok) {
+              const data2 = await res2.json();
+              if (data2.online && data2.players) return data2.players.online;
+            }
+          } catch (e2) {}
+          return null;
+        }
+
+        fetchServerStatus().then(online => {
+          const count = (online !== null) ? online : '18';
+          document.querySelectorAll('.server-online-count').forEach(el => {
+            el.textContent = count;
+          });
+          const text = (online !== null) ? `${Number(online).toLocaleString()} OYUNCU AKTİF` : '18 OYUNCU AKTİF';
+          const heroCountEl = document.getElementById('hero-server-count');
+          if (heroCountEl) heroCountEl.textContent = text;
+          const countEl = document.getElementById('server-player-count');
+          if (countEl) countEl.textContent = text;
+          const navCountEl = document.getElementById('nav-live-count');
+          if (navCountEl) navCountEl.textContent = `${count} Oyuncu`;
+        });
+      }
+
+      // SIDEBAR CART WIDGET ENGINE (DYNAMIC MINI CART ON ALL PAGES)
+      window.removeFromCartFast = function(productId, e) {
+        if (e) { e.preventDefault(); e.stopPropagation(); }
+        try {
+          let cart = LegacyCart.read();
+          cart = cart.filter(p => (p.id || p._id) !== productId);
+          LegacyCart.write(cart);
+          window.updateGlobalCartBadge();
+          window.renderSidebarCartWidgets();
+          if (typeof window.renderCart === 'function') {
+            window.cartProducts = cart;
+            window.renderCart();
+          }
+          window.showToast?.('Ürün sepetten kaldırıldı', 'info');
+        } catch(e) {}
+      };
+
+      window.renderSidebarCartWidgets = function() {
+        try {
+          const widgets = document.querySelectorAll('.sidebar-cart-widget');
+          if (!widgets.length) return;
+          const cart = LegacyCart.read();
+          const totalCount = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+          
+          let subtotal = 0;
+          cart.forEach(item => {
+            const p = Number(item.price) || 0;
+            const q = item.quantity || 1;
+            let finalPrice = p;
+            if (item.discountValue > 0) {
+              finalPrice = item.discountType === 'percentage' ? p - (p * item.discountValue / 100) : p - item.discountValue;
+            }
+            subtotal += Math.max(0, finalPrice) * q;
+          });
+
+          widgets.forEach(w => {
+            if (cart.length === 0) {
+              w.innerHTML = `
+                <div class="flex items-center justify-between pb-3.5 mb-3.5 border-b border-white/10">
+                  <div class="flex items-center gap-2 text-xs font-mono font-bold text-white uppercase">
+                    <i class="fa-solid fa-basket-shopping text-indigo-400"></i>
+                    <span>Alışveriş Sepeti</span>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-gray-400 text-[10px] font-mono font-bold">Boş</span>
+                </div>
+                <div class="text-center py-5 px-2">
+                  <div class="w-10 h-10 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-gray-500 mx-auto mb-2 text-lg">
+                    <i class="fa-solid fa-basket-shopping"></i>
+                  </div>
+                  <p class="text-xs text-gray-400 font-mono mb-1">Sepetinizde ürün bulunmuyor.</p>
+                  <p class="text-[11px] text-gray-500 font-mono">Dilediğiniz eşyayı ekleyebilirsiniz.</p>
+                </div>
+                <a href="/store" class="w-full flex items-center justify-center gap-2 py-2 px-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-bold text-xs font-mono transition-all">
+                  <span>Mağazayı İncele</span>
+                  <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                </a>
+              `;
+            } else {
+              let itemsHtml = '';
+              cart.forEach(item => {
+                const p = Number(item.price) || 0;
+                const q = item.quantity || 1;
+                let finalPrice = p;
+                if (item.discountValue > 0) {
+                  finalPrice = item.discountType === 'percentage' ? p - (p * item.discountValue / 100) : p - item.discountValue;
+                }
+                const lineTotal = Math.max(0, finalPrice) * q;
+                const img = item.image ? `<img src="${item.image}" class="w-8 h-8 rounded-lg object-contain bg-white/5 border border-white/10 p-1 shrink-0" alt="">` : `<div class="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-gray-500 text-xs shrink-0"><i class="fa-solid fa-cube"></i></div>`;
+                
+                itemsHtml += `
+                  <div class="flex items-center gap-2.5 p-2 rounded-xl bg-white/[0.02] border border-white/5 text-xs font-mono group hover:bg-white/[0.05] transition-colors">
+                    ${img}
+                    <div class="flex-grow min-w-0">
+                      <div class="font-bold text-white text-[11px] truncate">${item.name}</div>
+                      <div class="text-[10px] text-gray-400 flex items-center gap-1.5 mt-0.5">
+                        <span class="px-1.5 py-0.2 rounded bg-white/10 font-bold text-white">${q}x</span>
+                        <span class="text-amber-400 font-black">${lineTotal.toFixed(2)} {{ localization.available_currencies.first.symbol }}</span>
+                      </div>
+                    </div>
+                    <button onclick="window.removeFromCartFast('${item.id || item._id}', event)" class="w-6 h-6 rounded-lg hover:bg-rose-500/20 text-gray-400 hover:text-rose-400 flex items-center justify-center text-xs transition-colors shrink-0" title="Kaldır">
+                      <i class="fa-solid fa-xmark"></i>
+                    </button>
+                  </div>
+                `;
+              });
+
+              w.innerHTML = `
+                <div class="flex items-center justify-between pb-3 mb-3 border-b border-white/10">
+                  <div class="flex items-center gap-2 text-xs font-mono font-bold text-white uppercase">
+                    <i class="fa-solid fa-basket-shopping text-indigo-400"></i>
+                    <span>Sepet Özeti</span>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-mono font-bold shadow-md">
+                    ${totalCount} Ürün
+                  </span>
+                </div>
+                
+                <!-- Ürün Listesi -->
+                <div class="space-y-1.5 mb-3 max-h-48 overflow-y-auto pr-1">
+                  ${itemsHtml}
+                </div>
+
+                <!-- Toplam ve Sipariş Butonu -->
+                <div class="pt-2.5 border-t border-white/10 mb-3 flex items-center justify-between text-xs font-mono">
+                  <span class="text-gray-400">Ara Toplam:</span>
+                  <span class="text-base font-black text-amber-400">${subtotal.toFixed(2)} {{ localization.available_currencies.first.symbol }}</span>
+                </div>
+
+                <a
+                  href="/cart"
+                  class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-gradient-to-r from-indigo-600 via-indigo-500 to-indigo-600 hover:from-indigo-500 hover:to-indigo-400 text-white font-black text-xs font-mono shadow-lg shadow-indigo-600/30 transition-all hover:scale-[1.02] active:scale-95"
+                >
+                  <span>Sepete Git ve Öde</span>
+                  <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                </a>
+              `;
+            }
+          });
+        } catch (e) {
+          console.error('renderSidebarCartWidgets error:', e);
+        }
+      };
+
+      window.updateGlobalCartBadge = function() {
+        try {
+          const cart = LegacyCart.read();
+          const count = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+          document.querySelectorAll('.header-cart-badge').forEach((el) => {
+            el.innerText = count;
+            if (count > 0) el.classList.remove('hidden');
+            else el.classList.add('hidden');
+          });
+          window.renderSidebarCartWidgets();
+        } catch (e) {}
+      };
+
+      // LocalStorage Cart (matching Aether-theme structure)
+      window.addToCart = function(product, quantity = 1) {
+        try {
+          const productId = product.id || product._id;
+          if (!productId) return;
+          let cart = LegacyCart.read();
+          const idx = cart.findIndex((i) => (i.id || i._id) === productId);
+          const addQty = Math.max(1, parseInt(quantity) || 1);
+          if (idx !== -1) {
+            cart[idx].quantity = (Number(cart[idx].quantity) || 1) + addQty;
+          } else {
+            cart.push({
+              id: productId,
+              name: product.name || 'Eşya #' + productId,
+              price: Number(product.price) || 0,
+              discountValue: Number(product.discountValue) || 0,
+              discountType: product.discountType || 'fixed',
+              image: product.image || (product.images && product.images[0]) || '',
+              quantity: addQty
+            });
+          }
+          LegacyCart.write(cart);
+          window.updateGlobalCartBadge();
+          window.showToast?.(`"${product.name || 'Eşya'}" sepete eklendi!`, 'success');
+        } catch (e) {
+          console.error('addToCart error:', e);
+        }
+      };
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', window.renderSidebarCartWidgets);
+      } else {
+        window.renderSidebarCartWidgets();
+      }
+
+      // Cookie Helper & Crafter CMS Auth Bridge
+      window.getCrafterCookie = function(name) {
+        try {
+          const parts = (document.cookie || '').split(';');
+          for (let i = 0; i < parts.length; i++) {
+            const item = parts[i].trim();
+            if (item.indexOf(name + '=') === 0) {
+              return item.substring(name.length + 1);
+            }
+          }
+        } catch (e) {}
+        try {
+          const ls = localStorage.getItem(name);
+          if (ls) return ls;
+        } catch (e) {}
+        if (name === 'crafter_token' && window.crafter && typeof window.crafter.getToken === 'function') {
+          return window.crafter.getToken() || '';
+        }
+        return '';
+      };
+
+      window.openCmsPanel = function(websiteId, e) {
+        if (e) {
+          if (e.preventDefault) e.preventDefault();
+          if (e.stopPropagation) e.stopPropagation();
+        }
+        const token = window.getCrafterCookie('crafter_token');
+        const refreshToken = window.getCrafterCookie('crafter_refresh_token');
+        const wid = websiteId || '{{ customer.websiteId }}';
+        const url = 'https://app.crafter.net.tr/cms/auth?websiteId=' + encodeURIComponent(wid) + '&accessToken=' + encodeURIComponent(token) + '&refreshToken=' + encodeURIComponent(refreshToken);
+        window.open(url, '_blank');
+        return false;
+      };
+
+      window.updateCmsAuthLinks = function() {
+        const token = window.getCrafterCookie('crafter_token');
+        const refreshToken = window.getCrafterCookie('crafter_refresh_token');
+        document.querySelectorAll('a.cms-admin-link').forEach((link) => {
+          const wid = link.getAttribute('data-website-id') || '{{ customer.websiteId }}';
+          link.href = 'https://app.crafter.net.tr/cms/auth?websiteId=' + encodeURIComponent(wid) + '&accessToken=' + encodeURIComponent(token) + '&refreshToken=' + encodeURIComponent(refreshToken);
+        });
+      };
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', window.updateCmsAuthLinks);
+      } else {
+        window.updateCmsAuthLinks();
+      }
+
+      // Reactive Crafter SDK Event Bus Listeners
+      if (window.crafter) {
+        async function syncHeaderBalance() {
+          try {
+            {% if customer %}
+            const data = await window.crafter.users.getBalance('me');
+            if (data && data.balance !== undefined) {
+              document.querySelectorAll('#nav-credit, .header-balance').forEach(el => {
+                el.innerHTML = `<i class="fa-solid fa-coins text-[10px]"></i> ${data.balance} ${data.currency || '{{ localization.available_currencies.first.symbol }}'}`;
+              });
+            }
+            {% endif %}
+          } catch (e) {}
+        }
+
+        window.crafter.on('cart:purchased', async (order) => {
+          LegacyCart.clear();
+          updateGlobalCartBadge();
+          await syncHeaderBalance();
+        });
+
+        window.crafter.on('balance:sent', async () => {
+          await syncHeaderBalance();
+        });
+
+        window.crafter.on('redeem:used', async (res) => {
+          if (res?.bonus) {
+            await syncHeaderBalance();
+          }
+        });
+
+        window.crafter.on('auth:logout', () => {
+          window.location.reload();
+        });
+
+        window.crafter.on('2fa:enabled', (data) => {
+          window.showToast?.(`İki aşamalı doğrulama (${data?.method || '2FA'}) aktifleştirildi.`, 'success');
+        });
+
+        window.crafter.on('2fa:disabled', () => {
+          window.showToast?.('İki aşamalı doğrulama devre dışı bırakıldı.', 'info');
+        });
+
+        window.crafter.on('discord:unlinked', () => {
+          window.showToast?.('Discord bağlantısı kaldırıldı.', 'info');
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        updateGlobalCartBadge();
+        const urlParams = new URLSearchParams(window.location.search);
+        const accessToken = urlParams.get('accessToken');
+        const refreshToken = urlParams.get('refreshToken');
+        const discordStatus = urlParams.get('discord_status');
+        const discordError = urlParams.get('discord_error');
+        const discordUsername = urlParams.get('discord_username');
+        const generalError = urlParams.get('error');
+        const isAuthPage = window.location.pathname.includes('/auth');
+
+        if (accessToken) {
+          try {
+            localStorage.setItem('accessToken', accessToken);
+            if (refreshToken) localStorage.setItem('refreshToken', refreshToken);
+          } catch(e) {}
+          if (!isAuthPage) {
+            window.showToast('Giriş başarılı! Hoş geldiniz.', 'success');
+            urlParams.delete('accessToken');
+            urlParams.delete('refreshToken');
+            const cleanUrl = window.location.pathname + (urlParams.toString() ? '?' + urlParams.toString() : '');
+            window.history.replaceState({}, document.title, cleanUrl);
+          }
+        }
+
+        if (discordStatus === 'connected' && !isAuthPage) {
+          const uName = discordUsername ? decodeURIComponent(discordUsername) : '';
+          window.showToast(uName ? `"${uName}" Discord hesabınız bağlandı!` : 'Discord bağlandı!', 'success');
+          urlParams.delete('discord_status');
+          urlParams.delete('discord_username');
+          const cleanUrl = window.location.pathname + (urlParams.toString() ? '?' + urlParams.toString() : '');
+          window.history.replaceState({}, document.title, cleanUrl);
+        }
+
+        if (discordError && !isAuthPage) {
+          window.showToast(decodeURIComponent(discordError), 'error');
+          urlParams.delete('discord_error');
+          urlParams.delete('discord_username');
+          const cleanUrl = window.location.pathname + (urlParams.toString() ? '?' + urlParams.toString() : '');
+          window.history.replaceState({}, document.title, cleanUrl);
+        } else if (generalError && !isAuthPage) {
+          window.showToast(decodeURIComponent(generalError), 'error');
+          urlParams.delete('error');
+          const cleanUrl = window.location.pathname + (urlParams.toString() ? '?' + urlParams.toString() : '');
+          window.history.replaceState({}, document.title, cleanUrl);
+        }
+      });
+
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'cart') updateGlobalCartBadge();
+      });
+
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'cart') updateGlobalCartBadge();
+      });
+    </script>
+
+    {% if settings.integrations.tawk_to_id != blank %}
+      <script type="text/javascript">
+        var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
+        (function () {
+          var s1 = document.createElement('script'), s0 = document.getElementsByTagName('script')[0];
+          s1.async = true;
+          s1.src = 'https://embed.tawk.to/{{ settings.integrations.tawk_to_id }}';
+          s1.charset = 'UTF-8';
+          s1.setAttribute('crossorigin', '*');
+          s0.parentNode.insertBefore(s1, s0);
+        })();
+      </script>
+    {% endif %}
+  </body>
+</html>

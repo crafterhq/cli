@@ -22,7 +22,7 @@
             "label_1": "t:content.digital.docs", "url_1": "/help",
             "label_2": "t:content.digital.my_licenses", "url_2": "/licenses",
             "label_3": "t:content.common.blog", "url_3": "/posts",
-            "label_4": "t:content.common.contact", "url_4": "/iletisim"
+            "label_4": "t:content.common.contact", "url_4": "/support"
           }
         }
       },

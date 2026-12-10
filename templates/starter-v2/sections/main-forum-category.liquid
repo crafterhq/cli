@@ -6,13 +6,17 @@
 <div class="section">
   <div class="container">
     <ol class="breadcrumbs"><li><a href="{{ '/forum' | locale_url }}">{{ 'forum.title' | t }}</a></li><li aria-current="page">{{ forumCategory.name }}</li></ol>
-    <div class="section-heading"><h1>{{ forumCategory.name }}</h1></div>
+    <div class="section-heading">
+      <h1>{{ forumCategory.name }}</h1>
+      {%- comment -%} Hidden by the storefront while the plan has no forum feature (links to /forum/new) {%- endcomment -%}
+      <a class="button button--primary button--sm" href="{{ '/forum/new' | locale_url }}?category={{ forumCategory.id | url_encode }}">{{ 'forum.new_topic' | t }}</a>
+    </div>
     {%- if topics.size > 0 -%}
       <ul class="list">
         {%- for topic in topics -%}
           <li class="list__item">
             <div>
-              <a href="/forum/{{ forumCategory.id }}/{{ topic.id }}">{{ topic.title }}</a>
+              <a href="{{ '/forum/' | append: forumCategory.id | append: '/' | append: topic.id | locale_url }}">{{ topic.title }}</a>
               {%- if topic.isPinned -%} <span class="badge">{{ 'forum.pinned' | t }}</span>{%- endif -%}
               {%- if topic.isLocked -%} <span class="badge">{{ 'forum.locked' | t }}</span>{%- endif -%}
               <div class="list__meta">

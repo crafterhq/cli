@@ -1,0 +1,131 @@
+{% if products.size > 0 %}
+  {% if category.type == 'listed_products' and category.addons and category.addons.size > 0 %}
+    <div class="ax-compare-wrap">
+      <div class="ax-compare" style="--compare-cols: {{ products.size }};">
+        <div class="ax-compare__head">
+          <div class="ax-compare__spacer"></div>
+          {% for product in products %}
+            <div class="ax-panel ax-compare__product">
+              <a href="/store/{{ server.slug }}/{{ category.slug }}/{{ product.slug }}" class="ax-compare__thumb">
+                {% if product.images and product.images.size > 0 %}
+                  <img src="{{ product.images[0] }}" alt="{{ product.name }}">
+                {% elsif product.image %}
+                  <img src="{{ product.image }}" alt="{{ product.name }}">
+                {% else %}
+                  <i class="fa-solid fa-box"></i>
+                {% endif %}
+              </a>
+              <a href="/store/{{ server.slug }}/{{ category.slug }}/{{ product.slug }}" class="ax-compare__name">
+                {{ product.name }}
+              </a>
+              <p class="ax-compare__desc">{{ product.description | lexical_text | truncate: 100 }}</p>
+              <div class="ax-price">{{ product.price }} ₺</div>
+              <button
+                type="button"
+                data-product="{{ product | json | escape }}"
+                onclick="window.addToCart(JSON.parse(this.dataset.product))"
+                class="ax-btn ax-btn--primary ax-btn--sm"
+              >
+                Sepete Ekle
+              </button>
+            </div>
+          {% endfor %}
+        </div>
+
+        <div class="ax-panel ax-compare__table">
+          {% for addon in category.addons %}
+            <div class="ax-compare__group">
+              <div class="ax-compare__group-title">{{ addon.title }}</div>
+              {% for feature in addon.features %}
+                <div class="ax-compare__row">
+                  <div class="ax-compare__feature">{{ feature.title }}</div>
+                  {% for product in products %}
+                    {% assign found_addon = null %}
+                    {% assign found_feature = null %}
+                    {% for pa in product.selectedAddons %}
+                      {% if pa.addonId == addon.id %}{% assign found_addon = pa %}{% endif %}
+                    {% endfor %}
+                    {% if found_addon %}
+                      {% for pf in found_addon.features %}
+                        {% if pf.featureId == feature.id %}{% assign found_feature = pf %}{% endif %}
+                      {% endfor %}
+                    {% endif %}
+                    <div class="ax-compare__cell">
+                      {% if found_feature and found_feature.included %}
+                        {% if found_feature.customValue and found_feature.customValue != '' %}
+                          <span class="ax-chip ax-chip--type">{{ found_feature.customValue }}</span>
+                        {% else %}
+                          <i class="fa-solid fa-check ax-compare__yes"></i>
+                        {% endif %}
+                      {% else %}
+                        <i class="fa-solid fa-xmark ax-compare__no"></i>
+                      {% endif %}
+                    </div>
+                  {% endfor %}
+                </div>
+              {% endfor %}
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  {% else %}
+    <div class="ax-products">
+      {% for product in products %}
+        <div class="ax-panel ax-product">
+          <div class="ax-product__badges">
+            {% if product.discountValue and product.discountValue > 0 %}
+              <span class="ax-chip ax-chip--date">
+                -{{ product.discountValue }}{% if product.discountType == 'percentage' %}%{% else %}₺{% endif %}
+              </span>
+            {% endif %}
+            {% if product.stock <= 0 %}
+              <span class="ax-chip ax-chip--views">Sınırsız</span>
+            {% elsif product.stock <= 10 %}
+              <span class="ax-chip ax-chip--date">Son {{ product.stock }}</span>
+            {% endif %}
+          </div>
+          <a href="/store/{{ server.slug }}/{{ category.slug }}/{{ product.slug }}" class="ax-product__art">
+            {% if product.images and product.images.size > 0 %}
+              <img src="{{ product.images[0] }}" alt="{{ product.name }}">
+            {% elsif product.image != blank %}
+              <img src="{{ product.image }}" alt="{{ product.name }}">
+            {% else %}
+              <i class="fa-solid fa-cube"></i>
+            {% endif %}
+          </a>
+          <a href="/store/{{ server.slug }}/{{ category.slug }}/{{ product.slug }}" class="ax-product__name">
+            {{ product.name }}
+          </a>
+            {% render 'credits-only-badge', product: product %}
+          <div class="ax-product__price">{{ product.price }} ₺</div>
+          <button
+            type="button"
+            data-product="{{ product | json | escape }}"
+            onclick="window.addToCart(JSON.parse(this.dataset.product))"
+            class="ax-btn ax-btn--primary ax-btn--sm"
+          >
+            Sepete Ekle
+          </button>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% else %}
+  <div class="ax-panel ax-empty">
+    <i class="fa-solid fa-box-open"></i>
+    <h3>Bu Kategoride Ürün Yok</h3>
+    <p>Henüz satışa sunulmuş ürün bulunmuyor.</p>
+    <a href="/store/{{ server.slug }}" class="ax-btn ax-btn--ghost" style="margin-top:1rem;">
+      ← {{ server.name }} Kategorilerine Dön
+    </a>
+  </div>
+{% endif %}
+{% schema %}
+{
+  "name": "Ürün listesi",
+  "class": "ax-shell ax-seg",
+  "settings": [],
+  "presets": [{ "name": "Ürün listesi" }]
+}
+{% endschema %}

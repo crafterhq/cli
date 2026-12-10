@@ -1,0 +1,26 @@
+  <!-- Breadcrumb -->
+  <div class="flex flex-wrap items-center gap-2 text-xs font-mono font-bold text-gray-400 bg-white/[0.03] py-2 px-4 rounded-full w-fit border border-white/10 backdrop-blur-md">
+    <a href="/store" class="hover:text-white transition-colors flex items-center gap-1.5">
+      <i class="fa-solid fa-store text-indigo-400"></i>
+      <span>Mağaza</span>
+    </a>
+    <i class="fa-solid fa-chevron-right text-[9px] text-gray-600"></i>
+    <span class="text-white">{{ server.name | default: 'Sunucu' }}</span>
+  </div>
+
+{% schema %}
+{
+  "name": "Sunucu yolu",
+  "enabled_on": {
+    "templates": [
+      "store/server"
+    ]
+  },
+  "limit": 1,
+  "presets": [
+    {
+      "name": "Sunucu yolu"
+    }
+  ]
+}
+{% endschema %}

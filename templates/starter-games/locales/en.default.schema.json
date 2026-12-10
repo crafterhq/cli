@@ -8,6 +8,9 @@
         },
         "show_game": {
           "label": "Show game"
+        },
+        "show_live_status": {
+          "label": "Show live status"
         }
       }
     },
@@ -71,6 +74,67 @@
       "settings": {
         "show_uuid": {
           "label": "Show UUID with copy button"
+        }
+      }
+    },
+    "server-status": {
+      "name": "Server status",
+      "settings": {
+        "heading": {
+          "label": "Heading"
+        },
+        "server": {
+          "label": "Server",
+          "info": "Leave empty to show all servers, or add server blocks to pick several."
+        },
+        "layout": {
+          "label": "Layout",
+          "options": {
+            "card": "Cards",
+            "list": "List",
+            "banner": "Compact banner"
+          }
+        },
+        "show_players": {
+          "label": "Show players online"
+        },
+        "show_max_players": {
+          "label": "Show maximum players"
+        },
+        "show_map": {
+          "label": "Show map"
+        },
+        "show_version": {
+          "label": "Show version"
+        },
+        "show_join": {
+          "label": "Show join button"
+        },
+        "show_copy": {
+          "label": "Show copy address button"
+        },
+        "accent": {
+          "label": "Accent color",
+          "options": {
+            "primary": "Primary",
+            "accent": "Accent",
+            "success": "Success"
+          }
+        }
+      },
+      "blocks": {
+        "server": {
+          "name": "Server",
+          "settings": {
+            "server": {
+              "label": "Server"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Server status"
         }
       }
     }

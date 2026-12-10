@@ -539,6 +539,10 @@
         }
       }
     },
+    "main-legal": {
+      "name": "법적 문서 페이지",
+      "settings": {}
+    },
     "main-help": {
       "name": "도움말 센터",
       "settings": {
@@ -654,6 +658,9 @@
               "label": "텍스트"
             }
           }
+        },
+        "facts": {
+          "name": "상품 상세"
         }
       }
     },
@@ -668,6 +675,9 @@
         },
         "show_wall": {
           "label": "프로필 담벼락"
+        },
+        "show_redeem": {
+          "label": "코드 사용 양식 표시"
         }
       }
     },
@@ -861,7 +871,138 @@
     "shared": {
       "muted_background": {
         "label": "음영 배경"
+      },
+      "show_amounts": {
+        "label": "금액 표시",
+        "info": "스토어가 커뮤니티 설정에서 금액을 공개한 경우에만 표시됩니다."
+      },
+      "hide_empty": {
+        "label": "표시할 내용이 없으면 섹션 숨기기"
+      },
+      "list_limit": {
+        "label": "항목 수",
+        "info": "공유할 항목 수는 스토어가 정합니다(최대 20개). 더 적게 표시될 수 있습니다."
       }
+    },
+    "main-account-orders": {
+      "name": "주문 내역"
+    },
+    "main-account-order": {
+      "name": "주문 상세"
+    },
+    "sale-countdown": {
+      "name": "세일 카운트다운",
+      "settings": {
+        "heading": {
+          "label": "제목"
+        },
+        "show_discount": {
+          "label": "할인 표시"
+        },
+        "store_wide_only": {
+          "label": "스토어 전체 세일만",
+          "info": "카테고리 및 상품 세일은 건너뜁니다"
+        },
+        "link": {
+          "label": "링크"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "세일 카운트다운"
+        }
+      }
+    },
+    "community-goal": {
+      "name": "커뮤니티 목표",
+      "settings": {
+        "heading": {
+          "label": "제목"
+        },
+        "goal_id": {
+          "label": "목표 ID",
+          "info": "스토어 패널의 커뮤니티 목표에서 목표 ID를 붙여 넣으세요. 비워 두면 진행 중인 모든 목표를 표시합니다."
+        },
+        "limit": {
+          "label": "최대 목표 수"
+        },
+        "show_description": {
+          "label": "설명 표시"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "커뮤니티 목표"
+        }
+      }
+    },
+    "top-donators": {
+      "name": "상위 후원자",
+      "settings": {
+        "heading": {
+          "label": "제목"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "상위 후원자"
+        }
+      }
+    },
+    "recent-payments": {
+      "name": "최근 결제",
+      "settings": {
+        "heading": {
+          "label": "제목"
+        },
+        "show_items": {
+          "label": "구매한 아이템 표시"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "최근 결제"
+        }
+      }
+    },
+    "apps": {
+      "name": "앱",
+      "settings": {
+        "narrow": {
+          "label": "좁은 열"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "앱 블록"
+        }
+      }
+    },
+    "main-support": {
+      "name": "지원 티켓"
+    },
+    "main-support-new": {
+      "name": "새 지원 티켓"
+    },
+    "main-support-ticket": {
+      "name": "지원 티켓"
+    },
+    "main-applications": {
+      "name": "지원서",
+      "settings": {
+        "heading": {
+          "label": "제목"
+        },
+        "show_mine": {
+          "label": "내 지원서 표시"
+        }
+      }
+    },
+    "main-application": {
+      "name": "지원 양식"
+    },
+    "main-forum-new": {
+      "name": "포럼: 새 글"
     }
   },
   "settings_schema": {

@@ -1,0 +1,118 @@
+{% assign ax_blocks = section.blocks %}
+{% assign ax_slides = settings.home.slider %}
+{% if ax_blocks.size > 0 or ax_slides != blank and ax_slides.size > 0 %}
+  {% if ax_blocks.size > 0 %}{% assign ax_count = ax_blocks.size %}{% else %}{% assign ax_count = ax_slides.size %}{% endif %}
+  <div class="ax-feature ax-rise mb-10" data-ax-feature>
+    {% if ax_blocks.size > 0 %}
+      {% for block in ax_blocks %}
+        {% render 'ax-slide', s: block.settings, first: forloop.first, attrs: block.crafter_attributes, fb_title: section.settings.fallback_title, fb_desc: section.settings.fallback_desc, g_title: settings.home.slide_fallback_title, g_desc: settings.home.slide_fallback_desc, shop_name: shop.name %}
+      {% endfor %}
+    {% else %}
+      {% for slide in ax_slides %}
+        {% render 'ax-slide', s: slide, first: forloop.first, attrs: '', fb_title: section.settings.fallback_title, fb_desc: section.settings.fallback_desc, g_title: settings.home.slide_fallback_title, g_desc: settings.home.slide_fallback_desc, shop_name: shop.name %}
+      {% endfor %}
+    {% endif %}
+    {% if ax_count > 1 %}
+      <div class="ax-feature__dots" style="margin-top:0.85rem;padding-left:0.25rem;">
+        {% for i in (1..ax_count) %}
+          <button type="button" class="ax-feature__dot{% if forloop.first %} is-active{% endif %}" data-feature-dot="{{ forloop.index0 }}" aria-label="Slayt {{ forloop.index }}"></button>
+        {% endfor %}
+      </div>
+      <button type="button" class="ax-feature__next" data-feature-next aria-label="Sonraki">
+        <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    {% endif %}
+  </div>
+{% elsif posts.size > 0 %}
+  {% assign feature = posts.first %}
+  <div class="ax-feature ax-rise mb-10">
+    <div class="ax-feature__slide">
+      <div class="ax-feature__media">
+        {% if feature.featuredImage != blank %}
+          <img src="{{ feature.featuredImage }}" alt="{{ feature.title }}" loading="eager">
+        {% else %}
+          <div style="width:100%;height:100%;background:linear-gradient(135deg,color-mix(in srgb,var(--brand) 25%,#111),#0b0e14);"></div>
+        {% endif %}
+        <div class="ax-feature__corners" aria-hidden="true">
+          <span class="c-tl"></span><span class="c-tr"></span><span class="c-bl"></span><span class="c-br"></span>
+        </div>
+      </div>
+      <div class="ax-feature__copy">
+        <div class="ax-feature__head">
+          <h2 class="ax-feature__title">{{ feature.title }}</h2>
+          <span class="ax-feature__badge">Haberler</span>
+        </div>
+        <p class="ax-feature__excerpt">
+          {% assign feature_body = feature.content | lexical_text %}
+          {% if feature_body != blank %}
+            {{ feature_body }}
+          {% elsif feature.metaDescription != blank %}
+            {{ feature.metaDescription }}
+          {% else %}
+            Devamını okumak için tıkla.
+          {% endif %}
+        </p>
+        <div class="ax-feature__foot">
+          <a href="/posts/{{ feature.slug }}" class="ax-btn ax-btn--primary">
+            Devamını Oku <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endif %}
+
+<script>
+  (function () {
+    const root = document.querySelector('[data-ax-feature]');
+    if (!root) return;
+    const slides = Array.from(root.querySelectorAll('[data-feature-slide]'));
+    if (slides.length < 2) return;
+    const dots = Array.from(root.querySelectorAll('[data-feature-dot]'));
+    const nextBtn = root.querySelector('[data-feature-next]');
+    let index = 0;
+    let timer;
+
+    function goTo(i) {
+      index = (i + slides.length) % slides.length;
+      slides.forEach((s, si) => { s.style.display = si === index ? '' : 'none'; });
+      dots.forEach((d, di) => d.classList.toggle('is-active', di === index));
+    }
+    function start() {
+      clearInterval(timer);
+      timer = setInterval(() => goTo(index + 1), 5600);
+    }
+    dots.forEach((dot) => {
+      dot.addEventListener('click', () => { goTo(Number(dot.getAttribute('data-feature-dot'))); start(); });
+    });
+    nextBtn?.addEventListener('click', () => { goTo(index + 1); start(); });
+    goTo(0);
+    start();
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Öne çıkan haber (slider)",
+  "class": "ax-shell ax-seg",
+  "settings": [
+    { "type": "paragraph", "content": "Slaytları blok olarak ekle. Hiç blok yoksa genel ayardaki ana sayfa slider'ı, o da yoksa son yazı gösterilir." },
+    { "type": "text", "id": "fallback_title", "label": "Başlıksız slayt için başlık (boşsa genel ayar)" },
+    { "type": "text", "id": "fallback_desc", "label": "Açıklamasız slayt için metin (boşsa genel ayar)" }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slayt",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Görsel" },
+        { "type": "text", "id": "title", "label": "Başlık" },
+        { "type": "text", "id": "description", "label": "Açıklama" },
+        { "type": "text", "id": "button_text", "label": "Buton yazısı" },
+        { "type": "url", "id": "button_url", "label": "Buton linki" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Öne çıkan haber" }]
+}
+{% endschema %}

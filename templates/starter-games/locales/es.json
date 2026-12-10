@@ -56,12 +56,24 @@
       "connect": "Vincular cuenta de Microsoft",
       "connect_hint": "Tu nombre de usuario en el sitio debe coincidir con tu nombre de Minecraft.",
       "unlink": "Desvincular"
+    },
+    "server_status": {
+      "online": "En línea",
+      "offline": "Sin conexión",
+      "stale": "Último estado conocido",
+      "checking": "Comprobando estado…",
+      "players": "Jugadores",
+      "map": "Mapa",
+      "version": "Versión",
+      "join": "Unirse",
+      "copy_address": "Copiar dirección",
+      "offline_hint": "Este servidor está fuera de línea ahora mismo."
     }
   },
   "content": {
     "games": {
       "hero_heading": "Tu servidor, tu comunidad",
-      "hero_subheading": "Rangos, cosméticos y cajas entregados en el juego en cuanto pagas.",
+      "hero_subheading": "Rangos, cosméticos y ventajas entregados en el juego en cuanto pagas.",
       "vote_button": "Vota por nosotros",
       "servers_heading": "Nuestros servidores",
       "ranks_heading": "Rangos",
@@ -82,7 +94,8 @@
       "open_chest": "Abrir mi cofre",
       "vote": "Votar",
       "punishments": "Sanciones",
-      "chest": "Cofre"
+      "chest": "Cofre",
+      "server_status_heading": "Estado del servidor"
     }
   }
 }

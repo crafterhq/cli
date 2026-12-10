@@ -1,0 +1,18 @@
+{
+  "sections": {
+    "breadcrumb": {
+      "type": "category-breadcrumb"
+    },
+    "hero": {
+      "type": "category-hero"
+    },
+    "grid": {
+      "type": "category-grid"
+    }
+  },
+  "order": [
+    "breadcrumb",
+    "hero",
+    "grid"
+  ]
+}

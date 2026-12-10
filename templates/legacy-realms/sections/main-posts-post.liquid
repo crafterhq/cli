@@ -1,0 +1,165 @@
+<!-- REALMS CITADEL: POST DETAIL -->
+<div class="max-w-[1040px] mx-auto px-4 sm:px-6 pt-6 pb-24 space-y-8">
+  
+  <!-- Breadcrumb -->
+  <div class="flex flex-wrap items-center gap-2 text-xs font-mono font-bold text-gray-400 bg-white/[0.03] py-2 px-4 rounded-full w-fit border border-white/10 backdrop-blur-md">
+    <a href="/" class="hover:text-white transition-colors flex items-center gap-1.5">
+      <i class="fa-solid fa-house text-indigo-400"></i>
+      <span>Ana Sayfa</span>
+    </a>
+    <i class="fa-solid fa-chevron-right text-[9px] text-gray-600"></i>
+    <a href="/posts" class="hover:text-white transition-colors">Yazılar</a>
+    <i class="fa-solid fa-chevron-right text-[9px] text-gray-600"></i>
+    <span class="text-white line-clamp-1">{{ post.title }}</span>
+  </div>
+
+  <div class="citadel-card overflow-hidden">
+    <!-- Post Hero Cover -->
+    <div class="h-[280px] sm:h-[420px] relative">
+      <img
+        src="{% if post.featuredImage != blank %}{{ post.featuredImage }}{% else %}data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 9'%3E%3Crect width='16' height='9' fill='%23e5e7eb'/%3E%3C/svg%3E{% endif %}"
+        class="w-full h-full object-cover"
+        alt="{{ post.title }}"
+      >
+      <div class="absolute inset-0 bg-gradient-to-t from-[#0b1120] via-[#0b1120]/60 to-transparent"></div>
+
+      <div class="absolute bottom-0 left-0 p-6 sm:p-10 w-full">
+        <div class="flex items-center gap-3 mb-3">
+          <span class="bg-indigo-600 text-white px-3 py-1 rounded-md text-[10px] font-mono font-extrabold uppercase tracking-wider shadow-md">
+            {% if post.type == 'update' -%}
+              Güncelleme
+            {% elsif post.type == 'announcement' -%}
+              Duyuru
+            {% elsif post.type == 'news' -%}
+              Haber
+            {% elsif post.type == 'blog' -%}
+              Blog
+            {% else -%}
+              {{- post.type | default: 'Duyuru' -}}
+            {%- endif %}
+          </span>
+          <span class="text-xs font-mono text-gray-300">
+            {{ post.createdAt | date: '%d.%m.%Y' }} &bull;
+            {{ post.author.username | default: post.authorName | default: shop.name }}
+          </span>
+        </div>
+
+        <h1 class="text-2xl sm:text-4xl font-black text-white font-heading tracking-wide leading-tight drop-shadow-md">
+          {{ post.title }}
+        </h1>
+      </div>
+    </div>
+
+    <!-- Post Article Body -->
+    <div class="p-6 sm:p-10">
+      <article class="prose prose-invert prose-indigo max-w-none text-gray-300 text-sm sm:text-base leading-relaxed lexical-content">
+        {{ post.content | lexical_html }}
+      </article>
+
+      {% if post.tags and post.tags.size > 0 %}
+        <div class="mt-10 pt-6 border-t border-white/5 flex flex-wrap gap-2">
+          {% for tag in post.tags %}
+            <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-cyan-400 text-xs font-mono font-bold">
+              #{{ tag }}
+            </span>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <!-- Post Stats & Actions -->
+      <div class="mt-8 pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-6 text-gray-400 font-mono text-xs">
+          <div class="flex items-center gap-1.5">
+            <i class="fa-regular fa-eye text-indigo-400"></i>
+            <span>{{ post.viewCount | default: 0 }} Görüntülenme</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <i class="fa-regular fa-heart text-rose-400"></i>
+            <span id="likeCountText">{{ post.likeCount | default: 0 }} Beğeni</span>
+          </div>
+        </div>
+
+        <button 
+          id="likeBtn" 
+          data-post-id="{{ post.id }}"
+          data-liked="{% if customer and post.likedBy contains customer.id %}true{% else %}false{% endif %}"
+          class="btn-citadel text-xs py-2.5 px-6 font-mono {% if customer and post.likedBy contains customer.id %}bg-rose-500/20 text-rose-400 border border-rose-500/40{% else %}btn-citadel-ghost{% endif %}"
+        >
+          <i class="fa-solid fa-heart {% if customer and post.likedBy contains customer.id %}text-rose-500{% endif %}"></i>
+          <span id="likeBtnText">{% if customer and post.likedBy contains customer.id %}Beğendin{% else %}Beğen{% endif %}</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="flex justify-center pt-2">
+    <a
+      href="/posts"
+      class="btn-citadel btn-citadel-ghost text-xs px-6 py-2.5"
+    >
+      <i class="fa-solid fa-arrow-left text-[10px]"></i>
+      <span>Tüm Gönderilere Dön</span>
+    </a>
+  </div>
+</div>
+
+<!-- PRESERVED LIKE SCRIPT -->
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const likeBtn = document.getElementById('likeBtn');
+    const likeCountText = document.getElementById('likeCountText');
+    const likeBtnText = document.getElementById('likeBtnText');
+    const likeIcon = likeBtn ? likeBtn.querySelector('i') : null;
+
+    if (likeBtn) {
+      likeBtn.addEventListener('click', async () => {
+        {% if customer %}
+          const postId = likeBtn.getAttribute('data-post-id');
+          const isLiked = likeBtn.getAttribute('data-liked') === 'true';
+          const currentLikes = parseInt(likeCountText.innerText) || 0;
+          
+          if (isLiked) {
+            likeBtn.setAttribute('data-liked', 'false');
+            likeBtn.className = 'btn-citadel btn-citadel-ghost text-xs py-2.5 px-6 font-mono';
+            if (likeIcon) likeIcon.classList.remove('text-rose-500');
+            likeBtnText.innerText = 'Beğen';
+            likeCountText.innerText = Math.max(0, currentLikes - 1) + ' Beğeni';
+          } else {
+            likeBtn.setAttribute('data-liked', 'true');
+            likeBtn.className = 'btn-citadel text-xs py-2.5 px-6 font-mono bg-rose-500/20 text-rose-400 border border-rose-500/40';
+            if (likeIcon) likeIcon.classList.add('text-rose-500');
+            likeBtnText.innerText = 'Beğendin';
+            likeCountText.innerText = (currentLikes + 1) + ' Beğeni';
+          }
+
+          try {
+            await window.crafter.posts.like(postId);
+            // Crafter SDK will emit post:liked event
+          } catch (err) {
+            console.error('Like error:', err);
+            window.showToast?.(err.message || 'Beğeni gönderilemedi!', 'error');
+            setTimeout(() => window.location.reload(), 1500);
+          }
+        {% else %}
+          window.location.href = '/auth';
+        {% endif %}
+      });
+    }
+
+    if (window.crafter) {
+      window.crafter.on('post:liked', (res) => {
+        const count = res?.likeCount ?? res?.data?.likeCount;
+        if (count !== undefined && likeCountText) {
+          likeCountText.innerText = count + ' Beğeni';
+        }
+      });
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "posts / post"
+}
+{% endschema %}

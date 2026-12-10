@@ -1,0 +1,18 @@
+{
+  "sections": {
+    "breadcrumb": {
+      "type": "store-breadcrumb"
+    },
+    "banner": {
+      "type": "store-banner"
+    },
+    "servers": {
+      "type": "store-servers"
+    }
+  },
+  "order": [
+    "breadcrumb",
+    "banner",
+    "servers"
+  ]
+}

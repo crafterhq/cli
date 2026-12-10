@@ -10,12 +10,17 @@ import { m } from '../../lib/i18n';
 import { ChangeBatcher } from '../../dev/batcher';
 import { decideReload, FileChange, reloadMessage } from '../../dev/hot-reload';
 import { DevProxy, DevRenderError, formatDevError, ProxyState, startDevProxy } from '../../dev/proxy';
-import { getUploadSkipReason, describeSkipReason, isIgnoredPath, toThemeKey } from '../../utils/ignore';
+import { buildIgnoreMatcher, collectThemeFiles, getUploadSkipReason, describeSkipReason, isIgnoredPath, toThemeKey } from '../../utils/ignore';
+import { resolveMarketplaceThemeId } from '../../marketplace/review';
+import { isMarketplacePackageFile, marketplaceUploadApi, PreviewLink, previewRefreshDelayMs, syncMarketplaceTheme } from '../../marketplace/upload';
 import { DevPreview, themeApi } from '../../theme/api';
 import { storeFlag } from '../../theme/flags';
 import { assertThemeFolder } from '../../theme/guard';
 import { selectLocalFiles, skippedLines } from '../../theme/local';
 import { deleteRemoteFiles, hashLocalFiles, jsonError, LocalFile, planPush, sha256Hex, themeFileAbsPath, uploadFiles, findInvalidJson } from '../../theme/sync';
+
+/** More changes than this in one batch are re-sent as a single ZIP (marketplace mode) */
+const MARKETPLACE_RESYNC_THRESHOLD = 15;
 
 /** The preview token is refreshed this long before it expires */
 const PREVIEW_REFRESH_BEFORE_MS = 5 * 60 * 1000;
@@ -33,6 +38,13 @@ export default class ThemeDev extends BaseCommand<typeof ThemeDev> {
         port: Flags.integer({ char: 'p', min: 1, max: 65535, description: m('Yerel önizleme portu (varsayılan 9292)', 'Local preview port (default 9292)') }),
         open: Flags.boolean({ char: 'o', description: m('Önizlemeyi tarayıcıda aç', 'Open the preview in the browser') }),
         ignore: Flags.string({ multiple: true, description: m('Bu desenlere uyan dosyaları eşitleme', 'Do not sync files matching these patterns') }),
+        marketplace: Flags.boolean({
+            description: m(
+                'Mağaza yerine marketplace temanızın çalışma kopyasını eşitle: açılışta ZIP yükler, sonra değişen dosyaları gönderir (önizleme proxy\'si yok)',
+                'Sync your marketplace theme\'s working copy instead of a store: uploads a ZIP at start, then sends changed files (no preview proxy)',
+            ),
+        }),
+        theme: Flags.string({ char: 't', description: m('--marketplace ile: marketplace tema kimliği (varsayılan: crafter-manifest.json içindeki marketplaceThemeId)', 'With --marketplace: marketplace theme id (default: marketplaceThemeId in crafter-manifest.json)') }),
     };
 
     private stopping = false;
@@ -40,6 +52,7 @@ export default class ThemeDev extends BaseCommand<typeof ThemeDev> {
     async run() {
         // Running dev in the wrong folder replaces the development theme with unrelated files
         assertThemeFolder(this.projectDir);
+        if (this.flags.marketplace) return this.runMarketplace();
         const env = await this.environment();
         const api = await this.api();
         const storeId = await this.resolveStore(this.flags.store);
@@ -187,6 +200,144 @@ export default class ThemeDev extends BaseCommand<typeof ThemeDev> {
         });
     }
 
+    /**
+     * `--marketplace`: keeps the marketplace theme's working copy (dev/) in step with the folder. The backend has no preview of
+     * that copy, so there is no proxy. Small changes go through PUT/DELETE :id/file, a large burst (branch switch, formatter
+     * run) is re-sent as one ZIP.
+     */
+    private async runMarketplace(): Promise<void> {
+        const env = await this.environment();
+        const themeId = await resolveMarketplaceThemeId(this.projectDir, this.flags.theme);
+        const api = await this.api();
+        const extraIgnore = [...env.ignore, ...(this.flags.ignore ?? [])];
+        const ignore = buildIgnoreMatcher(this.projectDir, extraIgnore);
+
+        const spinner = this.spinner(m('Tema paketleniyor...', 'Packing the theme...')).start();
+        const known = new Map<string, string>();
+        let preview: PreviewLink | null = null;
+        try {
+            const res = await syncMarketplaceTheme(api, themeId, this.projectDir, { ignore: extraIgnore, onStatus: (t) => (spinner.text = t) });
+            spinner.succeed(m(`Marketplace teması ${themeId}: ${res.files} dosya yüklendi.`, `Marketplace theme ${themeId}: ${res.files} files uploaded.`));
+            skippedLines(res.skipped).forEach((l) => this.info(l));
+            if (res.previewUrl) preview = { url: res.previewUrl, expiresAt: res.previewExpiresAt };
+        } catch (e) {
+            spinner.fail();
+            throw e;
+        }
+        // Preview of the working copy (2-hour signed link): printed now, renewed a few minutes before it expires
+        let previewTimer: NodeJS.Timeout | undefined;
+        let stopped = false;
+        const showPreview = (link: PreviewLink) => {
+            this.log(chalk.bold(m('Önizleme:', 'Preview:')) + ' ' + chalk.cyan.underline(link.url));
+            if (link.expiresAt) this.log(chalk.dim(m(`Bağlantı ${new Date(link.expiresAt).toLocaleTimeString()} saatine kadar geçerli; otomatik yenilenir.`, `The link is valid until ${new Date(link.expiresAt).toLocaleTimeString()}; it renews itself.`)));
+        };
+        const schedulePreview = (link: PreviewLink | null) => {
+            if (stopped) return;
+            previewTimer = setTimeout(async () => {
+                try {
+                    const next = await marketplaceUploadApi.devPreview(api, themeId);
+                    showPreview(next);
+                    schedulePreview(next);
+                } catch (e: any) {
+                    this.info(chalk.yellow(m(`Önizleme bağlantısı yenilenemedi: ${e?.message ?? e}`, `Could not renew the preview link: ${e?.message ?? e}`)));
+                    schedulePreview(null);
+                }
+            }, link ? previewRefreshDelayMs(link.expiresAt) : 60_000);
+        };
+        if (!preview) preview = await marketplaceUploadApi.devPreview(api, themeId).catch((e: any) => {
+            this.info(chalk.yellow(m(`Önizleme bağlantısı alınamadı: ${e?.message ?? e}`, `No preview link: ${e?.message ?? e}`)));
+            return null;
+        });
+        if (preview) showPreview(preview);
+        if (preview) schedulePreview(preview);
+
+        const initial = await selectMarketplaceHashes(this.projectDir, extraIgnore);
+        for (const [k, sha] of initial) known.set(k, sha);
+
+        const resync = async () => {
+            const res = await syncMarketplaceTheme(api, themeId, this.projectDir, { ignore: extraIgnore });
+            known.clear();
+            for (const [k, sha] of await selectMarketplaceHashes(this.projectDir, extraIgnore)) known.set(k, sha);
+            this.info(`${chalk.green('↑')} ${m(`${res.files} dosya yeniden yüklendi`, `${res.files} files re-uploaded`)}`);
+        };
+        const batcher = new ChangeBatcher(async (changes) => {
+            try {
+                if (changes.length > MARKETPLACE_RESYNC_THRESHOLD) return await resync();
+                for (const change of changes) {
+                    const key = change.path;
+                    if (!isMarketplacePackageFile(key, ignore)) continue;
+                    let buf: Buffer | null = null;
+                    if (change.kind === 'write') buf = await fs.readFile(themeFileAbsPath(this.projectDir, key)).catch(() => null);
+                    if (!buf) {
+                        if (known.delete(key)) {
+                            await marketplaceUploadApi.deleteFile(api, themeId, key);
+                            this.info(`${chalk.red('✕')} ${key}`);
+                        }
+                        continue;
+                    }
+                    const reason = getUploadSkipReason(key, buf.length);
+                    if (reason) {
+                        this.info(chalk.yellow(m(`Atlandı: ${key} (${describeSkipReason(reason)})`, `Skipped: ${key} (${describeSkipReason(reason)})`)));
+                        continue;
+                    }
+                    if (key.endsWith('.json')) {
+                        const err = jsonError(buf.toString('utf8'));
+                        if (err) {
+                            this.printJsonError(key, err);
+                            continue;
+                        }
+                    }
+                    const sha = sha256Hex(buf);
+                    if (known.get(key) === sha) continue;
+                    await marketplaceUploadApi.putFile(api, themeId, key, buf);
+                    known.set(key, sha);
+                    this.info(`${chalk.green('↑')} ${key}`);
+                }
+            } catch (e: any) {
+                if (this.isSessionEnded(e)) {
+                    this.info(chalk.red(e.message ?? String(e)));
+                    process.exitCode = 1;
+                    this.done?.();
+                    return;
+                }
+                this.info(chalk.red(e?.message ?? String(e)));
+            }
+        }, 300);
+
+        const watcher = chokidar.watch(this.projectDir, {
+            ignoreInitial: true,
+            persistent: true,
+            ignored: (p: string) => {
+                const key = toThemeKey(this.projectDir, p);
+                if (!key || key.startsWith('..')) return false;
+                // Folders are walked unless a dot folder or an ignored folder; files are decided in the batch
+                return isIgnoredPath(key);
+            },
+            awaitWriteFinish: { stabilityThreshold: 50, pollInterval: 20 },
+        });
+        const onEvent = (kind: 'write' | 'delete') => (p: string) => batcher.add(toThemeKey(this.projectDir, p), kind);
+        watcher.on('add', onEvent('write')).on('change', onEvent('write')).on('unlink', onEvent('delete'));
+        watcher.on('error', (err) => this.info(chalk.yellow(String(err))));
+
+        this.log('');
+        this.log(chalk.bold(m('Eşitleniyor:', 'Watching:')) + ` ${this.projectDir} -> marketplace ${themeId}`);
+        this.log(chalk.dim(m('Değişen dosyalar çalışma kopyasına gönderilir. Sürüm göndermek için "crafter publish". Durdurmak için Ctrl+C.', 'Changed files go to the working copy. Submit a version with "crafter publish". Press Ctrl+C to stop.')));
+        this.log('');
+
+        const stop = async () => {
+            stopped = true;
+            if (previewTimer) clearTimeout(previewTimer);
+            await batcher.close().catch(() => undefined);
+            await watcher.close().catch(() => undefined);
+            this.done?.();
+        };
+        process.once('SIGINT', () => void stop());
+        process.once('SIGTERM', () => void stop());
+        await new Promise<void>((resolve) => {
+            this.done = resolve;
+        });
+    }
+
     private cleanup?: () => Promise<void>;
     private done?: () => void;
 
@@ -285,4 +436,11 @@ export default class ThemeDev extends BaseCommand<typeof ThemeDev> {
         const msg = reloadMessage(decideReload(applied), getRev());
         if (msg) proxy.broadcast(msg);
     }
+}
+
+/** sha256 of every file the marketplace package contains (what the server's working copy holds after a sync) */
+async function selectMarketplaceHashes(projectDir: string, extraIgnore: string[]): Promise<Map<string, string>> {
+    const { files } = await collectThemeFiles(projectDir, { includeLocalOnly: true, includeListing: true, ignore: buildIgnoreMatcher(projectDir, extraIgnore) });
+    const hashes = await hashLocalFiles(projectDir, files);
+    return new Map([...hashes].map(([k, f]) => [k, f.sha256]));
 }

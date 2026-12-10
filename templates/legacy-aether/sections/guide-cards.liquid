@@ -1,0 +1,126 @@
+<style>
+  .gd-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+  @media (max-width: 900px) { .gd-grid { grid-template-columns: 1fr; } }
+  .gd-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.55rem;
+    padding: 1.2rem 1.15rem 1.3rem;
+    border: 3px solid #111;
+    background:
+      linear-gradient(180deg, rgba(255,255,255,0.05), transparent 42%),
+      var(--bg-card, #141925);
+    box-shadow: inset 2px 2px 0 rgba(255,255,255,0.06), 0 4px 0 rgba(0,0,0,0.35);
+    min-height: 100%;
+  }
+  .gd-card h3 {
+    margin: 0;
+    font-family: 'Teko', sans-serif;
+    font-size: 1.7rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+  .gd-card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.92rem;
+    font-weight: 650;
+    line-height: 1.5;
+  }
+  .gd-cmd {
+    border: 2px solid #111;
+    background: linear-gradient(180deg, var(--mc-gold-hi), var(--mc-gold) 45%, var(--mc-gold-lo));
+    color: #141414;
+    font-weight: 800;
+    font-size: 0.82rem;
+    letter-spacing: 0.02em;
+    padding: 0.28rem 0.6rem;
+    cursor: pointer;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 2px 0 #0d0d0d;
+  }
+  .gd-cmd:hover { filter: brightness(1.08); }
+</style>
+
+<div class="ax-panel ax-crumb">
+  <a href="/">Ana Sayfa</a>
+  <span>/</span>
+  <span class="ax-crumb__current">{{ section.settings.title | default: settings.pages.guide_title | default: 'Rehber' }}</span>
+</div>
+
+<div class="ax-section__head">
+  <div>
+    <div class="ax-kicker">{{ section.settings.kicker | default: settings.pages.guide_kicker | default: 'Nasıl oynanır' }}</div>
+    <h1 class="ax-title">{{ section.settings.title | default: settings.pages.guide_title | default: 'Rehber' }}</h1>
+    <p style="color: var(--muted); margin-top: 0.35rem;">{{ section.settings.description | default: settings.pages.guide_description | default: 'Claim, market, warp ve diğer komutların kısa anlatımı.' }}</p>
+  </div>
+</div>
+
+<div class="gd-grid">
+  {% if section.blocks.size > 0 %}
+    {% for block in section.blocks %}
+      {% if block.settings.title != blank or block.settings.body != blank %}
+        <article class="gd-card" {{ block.crafter_attributes }}>
+          {% if block.settings.command != blank %}
+            <button type="button" class="gd-cmd" data-cmd="{{ block.settings.command }}" onclick="navigator.clipboard.writeText(this.getAttribute('data-cmd')); window.showToast?.('Komut kopyalandı', 'success')">{{ block.settings.command }}</button>
+          {% endif %}
+          <h3>{{ block.settings.title }}</h3>
+          {% if block.settings.body != blank %}<p>{{ block.settings.body }}</p>{% endif %}
+        </article>
+      {% endif %}
+    {% endfor %}
+  {% elsif settings.guide.items != blank and settings.guide.items.size > 0 %}
+    {% for item in settings.guide.items %}
+      {% if item.title != blank or item.body != blank %}
+        <article class="gd-card">
+          {% if item.command != blank %}
+            <button type="button" class="gd-cmd" data-cmd="{{ item.command }}" onclick="navigator.clipboard.writeText(this.getAttribute('data-cmd')); window.showToast?.('Komut kopyalandı', 'success')">{{ item.command }}</button>
+          {% endif %}
+          <h3>{{ item.title }}</h3>
+          {% if item.body != blank %}<p>{{ item.body }}</p>{% endif %}
+        </article>
+      {% endif %}
+    {% endfor %}
+  {% else %}
+    <article class="gd-card">
+      <button type="button" class="gd-cmd" data-cmd="/claim" onclick="navigator.clipboard.writeText(this.getAttribute('data-cmd')); window.showToast?.('Komut kopyalandı', 'success')">/claim</button>
+      <h3>Claim</h3>
+      <p>Arazini korumak için bir köşede /claim yaz. Karşı köşeyi de işaretle. O alan senin olur.</p>
+    </article>
+    <article class="gd-card">
+      <button type="button" class="gd-cmd" data-cmd="/market" onclick="navigator.clipboard.writeText(this.getAttribute('data-cmd')); window.showToast?.('Komut kopyalandı', 'success')">/market</button>
+      <h3>Market</h3>
+      <p>/market ile alışveriş açılır. Eşya al, sat, ilan bırak. Satın aldığın ürün sandığa düşer.</p>
+    </article>
+    <article class="gd-card">
+      <button type="button" class="gd-cmd" data-cmd="/warp" onclick="navigator.clipboard.writeText(this.getAttribute('data-cmd')); window.showToast?.('Komut kopyalandı', 'success')">/warp</button>
+      <h3>Warp</h3>
+      <p>/warp spawn gibi bir isim yazarak kayıtlı noktaya ışınlanırsın. Tüm noktalar için sadece /warp yeter.</p>
+    </article>
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "Rehber",
+  "class": "ax-shell ax-section",
+  "settings": [
+    { "type": "paragraph", "content": "Kartları blok olarak ekle. Blok yoksa genel ayardaki rehber kartları, o da yoksa claim, market ve warp gösterilir." },
+    { "type": "text", "id": "kicker", "label": "Üst etiket (boşsa genel ayar)" },
+    { "type": "text", "id": "title", "label": "Başlık (boşsa genel ayar)" },
+    { "type": "textarea", "id": "description", "label": "Açıklama (boşsa genel ayar)" }
+  ],
+  "blocks": [
+    { "type": "card", "name": "Kart", "settings": [
+      { "type": "text", "id": "title", "label": "Başlık" },
+      { "type": "text", "id": "command", "label": "Komut" },
+      { "type": "textarea", "id": "body", "label": "Anlatım" } ] }
+  ],
+  "presets": [{ "name": "Rehber" }]
+}
+{% endschema %}

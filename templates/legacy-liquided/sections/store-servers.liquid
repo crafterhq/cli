@@ -1,0 +1,48 @@
+{%- comment -%}Server cards of the store page.{%- endcomment -%}
+{% if servers and servers.size > 0 %}
+<div class="container max-w-[1400px] mx-auto px-4 mt-10">
+    <section>
+      <h2 class="text-xl font-black text-gray-900 mb-4">{{ section.settings.heading }}</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        {% for server in servers %}
+          {% assign game = server.game | default: 'minecraft' %}
+          <a href="/store/{{ server.slug }}" class="group relative overflow-hidden rounded-3xl min-h-[150px] bg-gray-900 block">
+            {% if server.image != blank %}
+              <img src="{{ server.image }}" alt="" class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-500">
+            {% endif %}
+            <div class="relative z-10 h-full p-6 flex flex-col justify-end">
+              <span class="text-[10px] font-black uppercase tracking-widest text-white/80 mb-2">
+                {% case game %}
+                  {% when 'fivem' %}FiveM
+                  {% when 'rust' %}Rust
+                  {% when 'gmod' %}Garry's Mod
+                  {% when 'cs2' %}CS2
+                  {% when 'ark' %}ARK
+                  {% when 'dayz' %}DayZ
+                  {% when 'empyrion' %}Empyrion
+                  {% when 'mtasa' %}MTA:SA
+                  {% when 'samp' %}SA-MP
+                  {% when 'forest' %}The Forest
+                  {% when 'unturned' %}Unturned
+                  {% when 'valheim' %}Valheim
+                  {% else %}Minecraft
+                {% endcase %}
+              </span>
+              <h3 class="text-2xl font-black text-white">{{ server.name }}</h3>
+            </div>
+          </a>
+        {% endfor %}
+      </div>
+    </section>
+</div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Store servers",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Sunucular" }
+  ],
+  "presets": [{ "name": "Store servers" }]
+}
+{% endschema %}

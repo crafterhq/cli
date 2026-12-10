@@ -1,0 +1,16 @@
+{%- comment -%}
+  Message field, attachments and send button of the ticket create and reply forms (assets/theme.js: data-ticket-form).
+  Files are uploaded first (POST /api/storefront/v2/tickets/attachments) and sent as ids; see the #675 contract.
+  Usage: {% render 'ticket-composer', id: 'Reply', submit: 'support.reply_submit' %}
+{%- endcomment -%}
+<div class="field">
+  <label for="TicketMessage{{ id }}">{{ 'support.message' | t }}</label>
+  <textarea class="input" id="TicketMessage{{ id }}" name="message" rows="6" maxlength="5000" required></textarea>
+</div>
+<div class="field">
+  <label for="TicketFiles{{ id }}">{{ 'support.attachments' | t }}</label>
+  <input class="input" id="TicketFiles{{ id }}" type="file" name="files" multiple accept="image/png,image/jpeg,image/webp,application/pdf" aria-describedby="TicketFilesHint{{ id }}" data-ticket-files>
+  <p class="muted" id="TicketFilesHint{{ id }}">{{ 'support.attachments_hint' | t }}</p>
+</div>
+<p class="form__message form__message--error" data-form-error role="alert" hidden></p>
+<button class="button button--primary" type="submit">{{ submit | t }}</button>

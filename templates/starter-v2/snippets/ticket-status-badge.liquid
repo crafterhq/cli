@@ -1,0 +1,19 @@
+{%- comment -%}
+  Support ticket status badge: {% render 'ticket-status-badge', status: ticket.status %}
+  Statuses: OPEN (waiting for the team), REPLIED (the team answered), ON_OPERATE (being handled), CLOSED.
+{%- endcomment -%}
+{%- liquid
+  assign tone = 'badge--muted'
+  assign key = 'support.status.open'
+  case status
+    when 'REPLIED'
+      assign tone = 'badge--success'
+      assign key = 'support.status.replied'
+    when 'ON_OPERATE'
+      assign tone = 'badge--accent'
+      assign key = 'support.status.in_progress'
+    when 'CLOSED'
+      assign key = 'support.status.closed'
+  endcase
+-%}
+<span class="badge {{ tone }}">{{ key | t }}</span>

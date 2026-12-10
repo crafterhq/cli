@@ -1,0 +1,237 @@
+{%- comment -%}
+  Live server status. Add this section anywhere: it shows one server, the servers chosen with blocks, or all servers.
+  Data: `catalog.servers` (per server: `status` online | offline | stale | unknown, `players`, `max_players`, `map`,
+  `version`, `join_url`, `copy_text`, `show_status`). Crafter queries the game server on its own backend and caches
+  the answer; visitors' browsers never contact a game server or a third party. A number a game cannot report is nil
+  and its row is hidden, never shown as 0. assets/server-status.js refreshes the numbers every 30 seconds from the
+  store's own endpoint. Texts for JS come from data-* attributes (no text in JS).
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign all_servers = catalog.servers
+  assign chosen = ''
+  assign accent = s.accent | default: 'primary'
+  assign layout = s.layout | default: 'card'
+-%}
+<link rel="stylesheet" href="{{ 'server-status.css' | asset_url }}">
+<div
+  class="section server-status server-status--{{ layout }}"
+  id="ServerStatus-{{ section.id }}"
+  style="--ss-accent: var(--color-{{ accent }});"
+  data-server-status
+  data-endpoint="/api/storefront/v1/config/servers/status"
+  data-label-online="{{ 'games.server_status.online' | t }}"
+  data-label-offline="{{ 'games.server_status.offline' | t }}"
+  data-label-stale="{{ 'games.server_status.stale' | t }}"
+  data-label-checking="{{ 'games.server_status.checking' | t }}"
+  data-label-offline-hint="{{ 'games.server_status.offline_hint' | t }}"
+>
+  <div class="container">
+    {%- if s.heading != blank -%}
+      <div class="section-heading"><h2>{{ s.heading }}</h2></div>
+    {%- endif -%}
+
+    <div class="server-status__list server-status__list--{{ s.columns | default: '3' }}">
+      {%- for server in all_servers -%}
+        {%- liquid
+          assign visible = false
+          if section.blocks.size > 0
+            for block in section.blocks
+              assign picked = block.settings.server.id | default: block.settings.server
+              if picked == server.id
+                assign visible = true
+              endif
+            endfor
+          elsif s.server != blank
+            assign picked = s.server.id | default: s.server
+            if picked == server.id
+              assign visible = true
+            endif
+          else
+            assign visible = true
+          endif
+        -%}
+        {%- if visible -%}
+          {%- liquid
+            assign state = server.status
+            unless server.show_status
+              assign state = 'hidden'
+            endunless
+            assign players_text = ''
+            if server.players != nil
+              if s.show_max_players and server.max_players != nil
+                assign players_text = server.players | append: ' / ' | append: server.max_players
+              else
+                assign players_text = server.players
+              endif
+            endif
+          -%}
+          <article
+            class="server-status__item"
+            data-server-id="{{ server.id }}"
+            data-state="{{ state }}"
+            {%- unless s.show_max_players %} data-ss-no-max{% endunless %}
+            {%- if state == 'unknown' %} aria-busy="true"{% endif %}
+          >
+            <header class="server-status__head">
+              <h3 class="server-status__name h4">
+                <a href="{{ server.url | locale_url }}">{{ server.name }}</a>
+              </h3>
+              {%- if state != 'hidden' -%}
+                <p class="server-status__state" role="status">
+                  <span class="status-dot server-status__dot" aria-hidden="true"></span>
+                  <span data-ss="state-label">
+                    {%- case state -%}
+                      {%- when 'online' -%}{{ 'games.server_status.online' | t }}
+                      {%- when 'offline' -%}{{ 'games.server_status.offline' | t }}
+                      {%- when 'stale' -%}{{ 'games.server_status.stale' | t }}
+                      {%- else -%}{{ 'games.server_status.checking' | t }}
+                    {%- endcase -%}
+                  </span>
+                </p>
+              {%- endif -%}
+            </header>
+
+            {%- if state != 'hidden' -%}
+              <dl class="server-status__facts">
+                <div data-ss-row="players"{% unless s.show_players %} data-ss-off{% endunless %}{% unless s.show_players and players_text != blank %} hidden{% endunless %}>
+                  <dt>{{ 'games.server_status.players' | t }}</dt>
+                  <dd data-ss="players">{{ players_text }}</dd>
+                </div>
+                <div data-ss-row="map"{% unless s.show_map %} data-ss-off{% endunless %}{% unless s.show_map and server.map != blank %} hidden{% endunless %}>
+                  <dt>{{ 'games.server_status.map' | t }}</dt>
+                  <dd data-ss="map">{{ server.map }}</dd>
+                </div>
+                <div data-ss-row="version"{% unless s.show_version %} data-ss-off{% endunless %}{% unless s.show_version and server.version != blank %} hidden{% endunless %}>
+                  <dt>{{ 'games.server_status.version' | t }}</dt>
+                  <dd data-ss="version">{{ server.version }}</dd>
+                </div>
+              </dl>
+              <p class="server-status__hint muted" data-ss="hint"{% unless state == 'offline' %} hidden{% endunless %}>{{ 'games.server_status.offline_hint' | t }}</p>
+            {%- endif -%}
+
+            {%- if s.show_join or s.show_copy -%}
+              <div class="server-status__actions">
+                {%- if s.show_join -%}
+                  <a class="button button--primary button--sm" data-ss="join" href="{{ server.join_url }}"{% if server.join_url == blank %} hidden{% endif %}{% if server.join_url contains 'http' %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ 'games.server_status.join' | t }}</a>
+                {%- endif -%}
+                {%- if s.show_copy -%}
+                  <button type="button" class="button button--secondary button--sm" data-ss="copy" data-copy="{{ server.copy_text }}" data-copied="{{ 'general.copied' | t }}"{% if server.copy_text == blank %} hidden{% endif %}>{{ 'games.server_status.copy_address' | t }}</button>
+                {%- endif -%}
+              </div>
+            {%- endif -%}
+          </article>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+    {%- if all_servers.size == 0 -%}
+      <p class="empty">{{ 'store.no_servers' | t }}</p>
+    {%- endif -%}
+  </div>
+</div>
+<script src="{{ 'server-status.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "t:sections.server-status.name",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.server-status.settings.heading.label",
+      "default": "t:content.games.server_status_heading"
+    },
+    {
+      "type": "server",
+      "id": "server",
+      "label": "t:sections.server-status.settings.server.label",
+      "info": "t:sections.server-status.settings.server.info"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:sections.server-status.settings.layout.label",
+      "default": "card",
+      "options": [
+        { "value": "card", "label": "t:sections.server-status.settings.layout.options.card" },
+        { "value": "list", "label": "t:sections.server-status.settings.layout.options.list" },
+        { "value": "banner", "label": "t:sections.server-status.settings.layout.options.banner" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "columns",
+      "label": "t:sections.featured-products.settings.columns.label",
+      "default": "3",
+      "options": [
+        { "value": "2", "label": "2" },
+        { "value": "3", "label": "3" },
+        { "value": "4", "label": "4" }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "show_players",
+      "label": "t:sections.server-status.settings.show_players.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_max_players",
+      "label": "t:sections.server-status.settings.show_max_players.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_map",
+      "label": "t:sections.server-status.settings.show_map.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_version",
+      "label": "t:sections.server-status.settings.show_version.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_join",
+      "label": "t:sections.server-status.settings.show_join.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_copy",
+      "label": "t:sections.server-status.settings.show_copy.label",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "accent",
+      "label": "t:sections.server-status.settings.accent.label",
+      "default": "primary",
+      "options": [
+        { "value": "primary", "label": "t:sections.server-status.settings.accent.options.primary" },
+        { "value": "accent", "label": "t:sections.server-status.settings.accent.options.accent" },
+        { "value": "success", "label": "t:sections.server-status.settings.accent.options.success" }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "server",
+      "name": "t:sections.server-status.blocks.server.name",
+      "settings": [
+        {
+          "type": "server",
+          "id": "server",
+          "label": "t:sections.server-status.blocks.server.settings.server.label"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [{ "name": "t:sections.server-status.presets.preset_1.name" }]
+}
+{% endschema %}

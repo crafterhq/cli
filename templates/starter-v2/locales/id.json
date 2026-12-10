@@ -28,7 +28,82 @@
     "description": "Deskripsi",
     "empty": "Belum ada produk di sini.",
     "not_found": "Produk tidak ditemukan",
-    "delivery_servers": "Dikirim ke"
+    "delivery_servers": "Dikirim ke",
+    "purchase_limit": {
+      "lifetime": "Batas: {{ max }} per pelanggan",
+      "day": "Batas: {{ max }} per pelanggan per hari",
+      "week": "Batas: {{ max }} per pelanggan per minggu",
+      "month": "Batas: {{ max }} per pelanggan per bulan"
+    },
+    "limit_reached": "Kamu telah mencapai batas pembelian produk ini.",
+    "requires_products": "Memerlukan: {{ products }}",
+    "requires_any_product": "Memerlukan salah satu dari: {{ products }}",
+    "add_error": "Produk ini tidak dapat ditambahkan ke keranjang.",
+    "variables": {
+      "heading": "Opsi produk",
+      "required": "wajib",
+      "choose": "Pilih opsi",
+      "choose_options": "Pilih opsi produk",
+      "price_up": "+{{ amount }}",
+      "price_down": "−{{ amount }}",
+      "price_options": "{{ amount }} untuk opsi yang dipilih",
+      "price_now": "Harga dengan opsi yang dipilih: {{ amount }}",
+      "yes": "Ya",
+      "invalid": "Periksa kolom yang ditandai.",
+      "errors": {
+        "required": "Kolom ini wajib diisi.",
+        "unknown": "Opsi ini tidak tersedia untuk produk ini.",
+        "type": "Format nilai salah.",
+        "pattern": "Nilai tidak sesuai dengan format yang diwajibkan.",
+        "unsafe": "Gunakan satu kata: hanya huruf, angka, _ . - dan tanpa spasi.",
+        "too_short": "Nilai terlalu pendek.",
+        "too_long": "Nilai terlalu panjang.",
+        "too_small": "Nilai terlalu kecil.",
+        "too_large": "Nilai terlalu besar.",
+        "option": "Pilih salah satu opsi yang tersedia."
+      }
+    },
+    "tier": {
+      "upgrade_for": "Upgrade seharga",
+      "upgrade": "Upgrade",
+      "higher_owned": "Tingkat lebih tinggi dimiliki",
+      "higher_owned_note": "Kamu sudah memiliki tingkat yang lebih tinggi di grup ini.",
+      "owned": "dimiliki",
+      "ladder_label": "Tingkat {{ group }}",
+      "credit_note": "{{ tier }} milikmu diperhitungkan: potongan {{ amount }}."
+    },
+    "gallery_show": "Tampilkan gambar {{ number }}",
+    "facts": {
+      "billing": "Penagihan",
+      "billed_month": "Setiap bulan",
+      "billed_year": "Setiap tahun",
+      "billed_months": "Setiap {{ count }} bulan",
+      "billed_years": "Setiap {{ count }} tahun",
+      "short_month": "/ bulan",
+      "short_year": "/ tahun",
+      "short_months": "setiap {{ count }} bulan",
+      "short_years": "setiap {{ count }} tahun",
+      "duration": "Durasi (hari)",
+      "gift_card": "Kartu hadiah",
+      "gift_card_custom": "Pilih nominal bebas dari {{ min }} sampai {{ max }} saat checkout",
+      "gift_card_fixed": "Gunakan kode saat checkout",
+      "gift": "Hadiah",
+      "giftable": "Kamu bisa mengirim ini ke pemain lain saat checkout",
+      "requirement": "Persyaratan",
+      "verified_minecraft": "Akun Minecraft terverifikasi diperlukan",
+      "download": "Unduhan",
+      "license": "Lisensi",
+      "license_key": "Kunci dikirim setelah pembelian",
+      "activations": "{{ count }} aktivasi",
+      "downloads": "Unduhan",
+      "download_limit": "Hingga {{ count }} unduhan"
+    },
+    "buy_with_credits": "Beli dengan kredit",
+    "credits_only": "Peti: hadiah berupa item dalam game, tidak dapat diuangkan · 18+",
+    "odds": {
+      "title": "Peluang drop",
+      "note": "Hadiah berupa item game acak dan tidak dapat diuangkan. Kamu bisa membayar dengan kartu atau kredit toko."
+    }
   },
   "cart": {
     "title": "Keranjang",
@@ -62,6 +137,12 @@
         "invalid_for_product": "Kupon ini tidak berlaku untuk produk di keranjang Anda.",
         "invalid_type": "Kupon ini tidak dapat digunakan untuk pesanan ini."
       }
+    },
+    "variable_issue_hint": "Hapus item ini lalu tambahkan lagi dengan opsi yang valid.",
+    "upgrade": {
+      "from": "Upgrade dari {{ tier }}",
+      "generic": "Harga upgrade",
+      "credit": "Kredit tingkat: −{{ amount }}"
     }
   },
   "store": {
@@ -116,17 +197,58 @@
     "microsoft": "Masuk dengan Microsoft",
     "microsoft_hint": "Gunakan akun Minecraft: Java Edition. Pembelian dikirim ke akunmu yang terverifikasi.",
     "microsoft_bedrock_hint": "Pemain Bedrock dapat masuk dengan akun Xbox.",
-    "connected": "Terhubung: {{ username }}"
+    "connected": "Terhubung: {{ username }}",
+    "challenge": {
+      "two_factor_title": "Verifikasi dua langkah",
+      "two_factor_hint": "Masukkan kode 6 digit dari aplikasi autentikator Anda.",
+      "two_factor_email_hint": "Masukkan kode 6 digit yang dikirim ke alamat email Anda.",
+      "two_factor_discord_hint": "Masukkan kode 6 digit yang dikirim melalui Discord.",
+      "email_title": "Verifikasi email",
+      "email_hint": "Masukkan kode 6 digit yang dikirim ke {{ email }}.",
+      "email_temp_hint": "Akun Anda tidak memiliki alamat email terverifikasi. Hubungi staf toko untuk melanjutkan.",
+      "code_label": "Kode verifikasi",
+      "submit": "Verifikasi",
+      "resend": "Kirim ulang kode",
+      "resent": "Kode telah dikirim ulang.",
+      "back": "Masuk dengan akun lain",
+      "recovery": "Kode pemulihan juga dapat digunakan."
+    }
   },
   "account": {
     "title": "Akun saya",
     "guest": "Masuk untuk melihat profil",
     "member_since": "Anggota sejak",
     "balance": "Saldo",
-    "top_up": "Isi saldo",
+    "top_up": "Beli kredit",
     "wall": "Dinding profil",
     "no_wall": "Belum ada pesan.",
-    "data_export": "Unduh data Anda"
+    "data_export": "Unduh data Anda",
+    "orders": "Pesanan",
+    "orders_lead": "Pembelian Anda di toko ini.",
+    "orders_empty": "Anda belum membuat pesanan.",
+    "orders_load_failed": "Pesanan Anda tidak dapat dimuat. Muat ulang halaman.",
+    "order_not_found": "Pesanan ini tidak ditemukan.",
+    "order_number": "Pesanan {{ number }}",
+    "older_orders": "Tampilkan pesanan lama",
+    "back_to_account": "Kembali ke akun saya",
+    "back_to_orders": "Semua pesanan",
+    "order_items": "Item",
+    "order_subtotal": "Subtotal",
+    "order_discount": "Diskon",
+    "order_tax": "Pajak",
+    "order_total": "Total",
+    "order_refunded": "Dikembalikan",
+    "order_receipt": "Tanda terima",
+    "order_invoice": "Faktur",
+    "community_privacy": "Privasi komunitas",
+    "subscriptions": "Langganan",
+    "redeem": {
+      "title": "Tukarkan kode",
+      "help": "Punya kode? Masukkan untuk mendapatkan hadiahmu.",
+      "label": "Kode",
+      "submit": "Tukarkan",
+      "success": "Kode berhasil ditukarkan. Akunmu sudah diperbarui."
+    }
   },
   "blog": {
     "title": "Blog",
@@ -145,7 +267,18 @@
     "not_found": "Topik tidak ditemukan.",
     "pinned": "Disematkan",
     "locked": "Dikunci",
-    "login_to_reply": "Masuk untuk membalas"
+    "login_to_reply": "Masuk untuk membalas",
+    "new_topic": "Topik baru",
+    "new_title": "Mulai topik",
+    "category": "Kategori",
+    "topic_title": "Judul",
+    "message": "Pesan",
+    "post_topic": "Kirim topik",
+    "reply": "Balas",
+    "send_reply": "Kirim balasan",
+    "pending_notice": "Topikmu terkirim dan menunggu persetujuan.",
+    "locked_notice": "Topik ini dikunci.",
+    "login_to_post": "Masuk untuk memulai topik"
   },
   "help": {
     "title": "Bantuan",
@@ -168,6 +301,16 @@
   },
   "page": {
     "empty": "Konten halaman tidak ditemukan."
+  },
+  "legal": {
+    "rules": "Aturan",
+    "privacy_policy": "Kebijakan privasi",
+    "terms_of_service": "Ketentuan layanan",
+    "empty": "Halaman ini belum dibuat.",
+    "index_title": "Kebijakan",
+    "platform_heading": "Dokumen Crafter",
+    "version": "Versi {{ version }}",
+    "back_to_index": "Semua kebijakan"
   },
   "errors": {
     "not_found_title": "Halaman tidak ditemukan",
@@ -211,7 +354,8 @@
       "blog": "Blog",
       "forum": "Forum",
       "help": "Bantuan",
-      "contact": "Kontak"
+      "contact": "Kontak",
+      "applications": "Lamaran"
     },
     "footer": {
       "text": "<p>Toko yang cepat dan aman untuk para pemain.</p>",
@@ -224,7 +368,7 @@
     },
     "hero": {
       "heading": "Selamat datang di server kami",
-      "subheading": "Rank, peti, dan lainnya, dikirim <strong>seketika</strong>.",
+      "subheading": "Rank, kosmetik, dan lainnya, dikirim <strong>seketika</strong>.",
       "shop_button": "Ke toko",
       "join_server": "Gabung ke server",
       "how_to_join": "Bagaimana cara bergabung?"
@@ -271,6 +415,11 @@
     },
     "order": {
       "account_label": "Ke akun saya"
+    },
+    "community": {
+      "goals_heading": "Target komunitas",
+      "donators_heading": "Donatur teratas",
+      "payments_heading": "Pembayaran terbaru"
     }
   },
   "formats": {
@@ -299,5 +448,79 @@
       "failed": "Pengiriman gagal. Tim kami sudah diberi tahu.",
       "refunded": "Dikembalikan"
     }
+  },
+  "sale": {
+    "ends_in": "Berakhir dalam {{ time }}",
+    "ends_in_days": "Berakhir dalam {{ days }} h {{ hours }} j",
+    "ended": "Promo berakhir",
+    "off": "Diskon {{ amount }}",
+    "shop_now": "Lihat promo"
+  },
+  "community": {
+    "anonymous": "Anonim",
+    "goal_reached": "Target tercapai!",
+    "goal_monthly": "Target bulanan",
+    "goal_progress": "{{ progress }} dari {{ target }}",
+    "goal_percent": "{{ percent }}% tercapai",
+    "goal_ends": "Berakhir",
+    "goals_empty": "Saat ini tidak ada target aktif.",
+    "donators_empty": "Belum ada donatur teratas.",
+    "payments_empty": "Belum ada pembayaran terbaru.",
+    "just_now": "baru saja",
+    "minutes_ago": "{{ count }} mnt lalu",
+    "hours_ago": "{{ count }} jam lalu",
+    "days_ago": "{{ count }} hr lalu"
+  },
+  "support": {
+    "title": "Dukungan",
+    "lead": "Tiket dukunganmu di toko ini.",
+    "new": "Tiket baru",
+    "login": "Masuk untuk melihat tiket dukunganmu.",
+    "empty": "Kamu belum membuka tiket dukungan.",
+    "new_title": "Buka tiket dukungan",
+    "no_categories": "Tiket dukungan belum tersedia di toko ini.",
+    "subject": "Subjek",
+    "category": "Kategori",
+    "message": "Pesan",
+    "attachments": "Lampiran",
+    "attachments_hint": "PNG, JPG, WEBP, atau PDF, maksimal 10 MB per file, paling banyak 5 file.",
+    "create_submit": "Kirim tiket",
+    "reply_title": "Balas",
+    "reply_submit": "Kirim balasan",
+    "close": "Tutup tiket",
+    "reopen": "Buka kembali tiket",
+    "closed_note": "Tiket ini sudah ditutup. Buka kembali jika kamu masih butuh bantuan.",
+    "system": "Balasan otomatis",
+    "you": "Kamu",
+    "not_found": "Tiket ini tidak ditemukan.",
+    "status": {
+      "open": "Terbuka",
+      "replied": "Dibalas",
+      "in_progress": "Diproses",
+      "closed": "Ditutup"
+    },
+    "errors": {
+      "file_type": "Hanya file PNG, JPG, WEBP, dan PDF yang dapat dilampirkan.",
+      "file_size": "Setiap file maksimal 10 MB.",
+      "too_many": "Kamu bisa melampirkan paling banyak 5 file.",
+      "upload_failed": "Sebuah file gagal diunggah. Coba lagi."
+    }
+  },
+  "applications": {
+    "title": "Lamaran",
+    "lead": "Lamar untuk bergabung dengan tim. Pilih formulir untuk memulai.",
+    "apply": "Lamar",
+    "empty": "Saat ini tidak ada lamaran yang dibuka.",
+    "mine": "Lamaranmu",
+    "team_note": "Catatan tim",
+    "status": {
+      "pending": "Menunggu",
+      "approved": "Disetujui",
+      "rejected": "Ditolak"
+    },
+    "login": "Masuk untuk melamar",
+    "submit": "Kirim lamaran",
+    "sent": "Lamaranmu terkirim.",
+    "not_found": "Formulir lamaran ini tidak ditemukan."
   }
 }

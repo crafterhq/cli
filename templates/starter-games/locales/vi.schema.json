@@ -8,6 +8,9 @@
         },
         "show_game": {
           "label": "Hiển thị trò chơi"
+        },
+        "show_live_status": {
+          "label": "Hiển thị trạng thái trực tiếp"
         }
       }
     },
@@ -71,6 +74,67 @@
       "settings": {
         "show_uuid": {
           "label": "Hiển thị UUID kèm nút sao chép"
+        }
+      }
+    },
+    "server-status": {
+      "name": "Trạng thái máy chủ",
+      "settings": {
+        "heading": {
+          "label": "Tiêu đề"
+        },
+        "server": {
+          "label": "Máy chủ",
+          "info": "Để trống để hiển thị tất cả máy chủ, hoặc thêm khối máy chủ để chọn nhiều máy chủ."
+        },
+        "layout": {
+          "label": "Bố cục",
+          "options": {
+            "card": "Thẻ",
+            "list": "Danh sách",
+            "banner": "Biểu ngữ gọn"
+          }
+        },
+        "show_players": {
+          "label": "Hiển thị người chơi trực tuyến"
+        },
+        "show_max_players": {
+          "label": "Hiển thị số người chơi tối đa"
+        },
+        "show_map": {
+          "label": "Hiển thị bản đồ"
+        },
+        "show_version": {
+          "label": "Hiển thị phiên bản"
+        },
+        "show_join": {
+          "label": "Hiển thị nút Tham gia"
+        },
+        "show_copy": {
+          "label": "Hiển thị nút Sao chép địa chỉ"
+        },
+        "accent": {
+          "label": "Màu nhấn",
+          "options": {
+            "primary": "Chính",
+            "accent": "Nhấn",
+            "success": "Thành công"
+          }
+        }
+      },
+      "blocks": {
+        "server": {
+          "name": "Máy chủ",
+          "settings": {
+            "server": {
+              "label": "Máy chủ"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Trạng thái máy chủ"
         }
       }
     }

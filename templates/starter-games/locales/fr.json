@@ -56,12 +56,24 @@
       "connect": "Associer un compte Microsoft",
       "connect_hint": "Ton nom d'utilisateur sur le site doit correspondre à ton pseudo Minecraft.",
       "unlink": "Dissocier"
+    },
+    "server_status": {
+      "online": "En ligne",
+      "offline": "Hors ligne",
+      "stale": "Dernier état connu",
+      "checking": "Vérification du statut…",
+      "players": "Joueurs",
+      "map": "Carte",
+      "version": "Version",
+      "join": "Rejoindre",
+      "copy_address": "Copier l'adresse",
+      "offline_hint": "Ce serveur est actuellement hors ligne."
     }
   },
   "content": {
     "games": {
       "hero_heading": "Ton serveur, ta communauté",
-      "hero_subheading": "Grades, cosmétiques et caisses livrés en jeu dès le paiement.",
+      "hero_subheading": "Grades, cosmétiques et avantages livrés en jeu dès le paiement.",
       "vote_button": "Vote pour nous",
       "servers_heading": "Nos serveurs",
       "ranks_heading": "Grades",
@@ -82,7 +94,8 @@
       "open_chest": "Ouvrir mon coffre",
       "vote": "Voter",
       "punishments": "Sanctions",
-      "chest": "Coffre"
+      "chest": "Coffre",
+      "server_status_heading": "Statut du serveur"
     }
   }
 }

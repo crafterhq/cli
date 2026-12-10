@@ -1,0 +1,117 @@
+{%- comment -%}
+  Product variables (#689): inputs the buyer fills in before adding the product to the cart (player name, server
+  region, add-ons …). The store owner defines them on the product; their values go into the delivery commands.
+  Usage: {% render 'product-variables', product: product, form_id: 'ProductVariables-' | append: section.id %}
+  and pass the same id to the buy button: {% render 'buy-button', product: product, variables_form: form_id %}.
+
+  product.variables[]: key, input_name, label, type (text | number | select | checkbox), required, description,
+  pattern, min_length, max_length (text), min, max, integer, step (number), options[] (value, label, price_delta;
+  select), price_delta (checkbox). Price deltas are store-currency amounts added to one unit; `| money` shows them in
+  the customer's currency.
+  assets/theme.js reads the values from [data-variable] fields, checks them with the same rules as the server (the
+  server is authoritative) and adds the item with Crafter.cart.add({ …, options: { key: value } }). Errors appear
+  under each field ([data-variable-error]) and are linked with aria-describedby.
+  Live price: the checkbox and each dropdown option carry data-price-delta (store currency); on change theme.js adds the
+  chosen deltas to the price snippet with data-live-price="<the fieldset's data-product-id>" (see snippets/price.liquid).
+{%- endcomment -%}
+{%- if product.variables.size > 0 -%}
+  <fieldset class="product-variables" id="{{ form_id }}" data-product-variables data-product-id="{{ product.id }}">
+    <legend class="visually-hidden">{{ 'product.variables.heading' | t }}</legend>
+    {%- for variable in product.variables -%}
+      {%- liquid
+        assign field_id = form_id | append: '-' | append: variable.key
+        assign help_id = field_id | append: '-help'
+        assign error_id = field_id | append: '-error'
+        assign described = error_id
+        if variable.description != blank
+          assign described = help_id | append: ' ' | append: error_id
+        endif
+      -%}
+      <div
+        class="field product-variable product-variable--{{ variable.type }}"
+        data-variable="{{ variable.input_name }}"
+        data-variable-type="{{ variable.type }}"
+        {%- if variable.required %} data-required{% endif %}
+        {%- if variable.pattern != blank %} data-pattern="{{ variable.pattern }}"{% endif %}
+        {%- if variable.min_length != nil %} data-min-length="{{ variable.min_length }}"{% endif %}
+        {%- if variable.max_length != nil %} data-max-length="{{ variable.max_length }}"{% endif %}
+        {%- if variable.min != nil %} data-min="{{ variable.min }}"{% endif %}
+        {%- if variable.max != nil %} data-max="{{ variable.max }}"{% endif %}
+        {%- if variable.integer %} data-integer{% endif %}
+      >
+        {%- case variable.type -%}
+          {%- when 'checkbox' -%}
+            <label class="product-variable__check" for="{{ field_id }}">
+              <input type="checkbox" id="{{ field_id }}" name="{{ variable.input_name }}" value="true" aria-describedby="{{ described }}" data-variable-input data-price-delta="{{ variable.price_delta | default: 0 }}">
+              <span>{{ variable.label }}</span>
+              {%- if variable.price_delta > 0 -%}
+                {%- assign delta = variable.price_delta | money -%}
+                <span class="product-variable__delta">{{ 'product.variables.price_up' | t: amount: delta }}</span>
+              {%- elsif variable.price_delta < 0 -%}
+                {%- assign delta = variable.price_delta | abs | money -%}
+                <span class="product-variable__delta">{{ 'product.variables.price_down' | t: amount: delta }}</span>
+              {%- endif -%}
+            </label>
+          {%- else -%}
+            <label for="{{ field_id }}">
+              {{- variable.label -}}
+              {%- if variable.required -%}
+                <span class="product-variable__required" aria-hidden="true">*</span><span class="visually-hidden">{{ 'product.variables.required' | t }}</span>
+              {%- endif -%}
+            </label>
+            {%- case variable.type -%}
+              {%- when 'select' -%}
+                <select class="select" id="{{ field_id }}" name="{{ variable.input_name }}" aria-describedby="{{ described }}" data-variable-input{% if variable.required %} required aria-required="true"{% endif %}>
+                  <option value="">{{ 'product.variables.choose' | t }}</option>
+                  {%- for option in variable.options -%}
+                    {%- if option.price_delta > 0 -%}
+                      {%- assign delta = option.price_delta | money -%}
+                      {%- assign delta_text = 'product.variables.price_up' | t: amount: delta -%}
+                    {%- elsif option.price_delta < 0 -%}
+                      {%- assign delta = option.price_delta | abs | money -%}
+                      {%- assign delta_text = 'product.variables.price_down' | t: amount: delta -%}
+                    {%- else -%}
+                      {%- assign delta_text = '' -%}
+                    {%- endif -%}
+                    <option value="{{ option.value }}" data-price-delta="{{ option.price_delta | default: 0 }}">{{ option.label }}{% if delta_text != '' %} ({{ delta_text }}){% endif %}</option>
+                  {%- endfor -%}
+                </select>
+              {%- when 'number' -%}
+                <input
+                  class="input"
+                  type="number"
+                  id="{{ field_id }}"
+                  name="{{ variable.input_name }}"
+                  inputmode="{% if variable.integer %}numeric{% else %}decimal{% endif %}"
+                  step="{{ variable.step }}"
+                  {%- if variable.min != nil %} min="{{ variable.min }}"{% endif %}
+                  {%- if variable.max != nil %} max="{{ variable.max }}"{% endif %}
+                  {%- if variable.required %} required aria-required="true"{% endif %}
+                  aria-describedby="{{ described }}"
+                  data-variable-input
+                >
+              {%- else -%}
+                <input
+                  class="input"
+                  type="text"
+                  id="{{ field_id }}"
+                  name="{{ variable.input_name }}"
+                  autocomplete="off"
+                  autocapitalize="off"
+                  spellcheck="false"
+                  {%- if variable.min_length != nil %} minlength="{{ variable.min_length }}"{% endif %}
+                  maxlength="{{ variable.max_length | default: 64 }}"
+                  {%- if variable.required %} required aria-required="true"{% endif %}
+                  aria-describedby="{{ described }}"
+                  data-variable-input
+                >
+            {%- endcase -%}
+        {%- endcase -%}
+        {%- if variable.description != blank -%}
+          <p class="product-variable__help muted" id="{{ help_id }}">{{ variable.description }}</p>
+        {%- endif -%}
+        <p class="product-variable__error" id="{{ error_id }}" data-variable-error aria-live="polite"></p>
+      </div>
+    {%- endfor -%}
+  </fieldset>
+{%- endif -%}

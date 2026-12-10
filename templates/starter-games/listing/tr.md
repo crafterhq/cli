@@ -9,6 +9,7 @@ features:
   - Sandık, oy ödülleri ve herkese açık ceza listesi
   - Forum, blog, yardım merkezi ve Discord bölümü
   - 20 dil, müşteri para birimleri, açık ve koyu mod
+  - Personel başvuru formları, forum yazma, kod kullanma ve abonelikler bağlantısı
 ---
 
 ## Genel bakış

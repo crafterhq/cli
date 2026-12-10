@@ -1,0 +1,238 @@
+<style>
+  .ap .hidden { display: none !important; }
+  .ap-tabs {
+    display: inline-flex;
+    gap: 0.35rem;
+    padding: 0.35rem;
+    margin-bottom: 1.25rem;
+    max-width: 100%;
+  }
+  .ap-tab {
+    min-height: 42px;
+    padding: 0.55rem 1.1rem;
+    border: 2px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    font-size: 0.86rem;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+  }
+  .ap-tab:hover { color: var(--ink); background: rgba(0,0,0,0.22); }
+  .ap-tab.is-active {
+    color: #141414;
+    border-color: #111;
+    background: linear-gradient(180deg, var(--mc-gold-hi), var(--mc-gold) 42%, var(--mc-gold-lo));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 3px 0 #0d0d0d;
+  }
+  .ap-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+  @media (max-width: 980px) { .ap-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { .ap-grid { grid-template-columns: 1fr; } }
+  .ap-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    padding: 1.25rem;
+    text-decoration: none;
+    color: inherit;
+    min-height: 100%;
+    transition: filter 0.12s ease, transform 0.1s ease, border-color 0.12s ease;
+  }
+  a.ap-card:hover {
+    filter: brightness(1.08);
+    transform: translateY(-2px);
+    border-color: var(--mc-gold);
+  }
+  .ap-card__top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.65rem;
+  }
+  .ap-card__top h3 {
+    margin: 0;
+    font-family: 'Teko', sans-serif;
+    font-size: 1.45rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    line-height: 1.05;
+  }
+  .ap-card__top i { color: var(--muted); margin-top: 0.2rem; }
+  a.ap-card:hover .ap-card__top i { color: var(--mc-gold); }
+  .ap-card__desc {
+    margin: 0;
+    flex: 1;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--muted);
+    line-height: 1.45;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .ap-card__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    padding-top: 0.85rem;
+    border-top: 2px solid rgba(255,255,255,0.08);
+    font-size: 0.75rem;
+    font-weight: 800;
+  }
+  .ap-card__meta { color: var(--muted); display: inline-flex; align-items: center; gap: 0.35rem; }
+  .ap-pill {
+    display: inline-flex;
+    padding: 0.2rem 0.55rem;
+    border: 2px solid #111;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .ap-pill--ok { background: rgba(34,197,94,0.16); color: #86efac; }
+  .ap-pill--wait { background: color-mix(in srgb, var(--mc-gold) 16%, transparent); color: #fcd34d; }
+  .ap-pill--err { background: rgba(239,68,68,0.16); color: #fca5a5; }
+  .ap-pill--mute { background: rgba(255,255,255,0.06); color: var(--muted); }
+  .ap-field { margin-bottom: 0.75rem; }
+  .ap-field small {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .ap-field div {
+    padding: 0.55rem 0.7rem;
+    border: 2px solid #111;
+    background: rgba(0,0,0,0.28);
+    font-size: 0.86rem;
+    font-weight: 600;
+    word-break: break-word;
+  }
+</style>
+
+<div class="ax-shell ax-section ap min-h-[60vh]">
+  <div class="ax-panel ax-crumb">
+    <a href="/">Ana Sayfa</a>
+    <span>/</span>
+    <span class="ax-crumb__current">{{ settings.pages.applications_title | default: 'Başvuru Merkezi' }}</span>
+  </div>
+
+  <div class="ax-section__head">
+    <div>
+      <div class="ax-kicker">{{ settings.pages.applications_kicker | default: 'Ekip' }}</div>
+      <h1 class="ax-title">{{ settings.pages.applications_title | default: 'Başvuru Merkezi' }}</h1>
+      <p style="color: var(--muted); margin-top: 0.35rem; max-width: 36rem;">
+        {{ settings.pages.applications_description | default: 'Açık formlara başvur, kendi başvurularını takip et.' }}
+      </p>
+    </div>
+  </div>
+
+  <div class="ax-panel ap-tabs">
+    <button type="button" class="ap-tab is-active tab-btn" data-target="tab-forms">Mevcut Formlar</button>
+    <button type="button" class="ap-tab tab-btn" data-target="tab-my-apps">Başvurularım</button>
+  </div>
+
+  <div id="tab-forms" class="tab-content">
+    {% if staffForms.size == 0 %}
+      <div class="ax-panel ax-empty">
+        <i class="fa-regular fa-file-lines"></i>
+        <h3>Form Bulunamadı</h3>
+        <p>Şu anda başvurabileceğiniz aktif bir form bulunmuyor.</p>
+      </div>
+    {% else %}
+      <div class="ap-grid">
+        {% for form in staffForms %}
+          <a href="/applications/{{ form.slug }}" class="ax-panel ap-card">
+            <div class="ap-card__top">
+              <h3>{{ form.title }}</h3>
+              <i class="fa-solid fa-arrow-right"></i>
+            </div>
+            <p class="ap-card__desc">{{ form.description }}</p>
+            <div class="ap-card__foot">
+              <span class="ap-card__meta"><i class="fa-solid fa-list"></i> {{ form.inputs.size }} Alan</span>
+              {% if form.isActive %}
+                <span class="ap-pill ap-pill--ok">Aktif</span>
+              {% else %}
+                <span class="ap-pill ap-pill--mute">Pasif</span>
+              {% endif %}
+            </div>
+          </a>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+
+  <div id="tab-my-apps" class="tab-content hidden">
+    {% if myApplications.size == 0 %}
+      <div class="ax-panel ax-empty">
+        <i class="fa-regular fa-clipboard"></i>
+        <h3>Başvuru Yok</h3>
+        <p>Henüz herhangi bir forma başvuru yapmamışsınız.</p>
+      </div>
+    {% else %}
+      <div class="ap-grid">
+        {% for app in myApplications %}
+          <div class="ax-panel ap-card">
+            <div class="ap-card__top">
+              <h3>{{ app.form.title }}</h3>
+            </div>
+            <div style="flex:1;">
+              {% for value in app.values %}
+                <div class="ap-field">
+                  <small>{{ value.inputId }}</small>
+                  <div>{{ value.value }}</div>
+                </div>
+              {% endfor %}
+            </div>
+            <div class="ap-card__foot">
+              <span class="ap-card__meta">{{ app.createdAt | date: '%d.%m.%Y' }}</span>
+              {% if app.status == 'PENDING' or app.status == 'pending' %}
+                <span class="ap-pill ap-pill--wait">Bekliyor</span>
+              {% elsif app.status == 'APPROVED' or app.status == 'approved' %}
+                <span class="ap-pill ap-pill--ok">Onaylandı</span>
+              {% elsif app.status == 'REJECTED' or app.status == 'rejected' %}
+                <span class="ap-pill ap-pill--err">Reddedildi</span>
+              {% else %}
+                <span class="ap-pill ap-pill--mute">{{ app.status | capitalize }}</span>
+              {% endif %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const btns = document.querySelectorAll('.tab-btn');
+    const contents = document.querySelectorAll('.tab-content');
+
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        btns.forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+
+        contents.forEach((c) => c.classList.add('hidden'));
+        const target = document.getElementById(btn.getAttribute('data-target'));
+        if (target) target.classList.remove('hidden');
+      });
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "applications"
+}
+{% endschema %}

@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "cart-heading": {
+      "type": "cart-heading"
+    },
+    "cart-body": {
+      "type": "cart-body"
+    }
+  },
+  "order": [
+    "cart-heading",
+    "cart-body"
+  ]
+}

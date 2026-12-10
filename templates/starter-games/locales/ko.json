@@ -56,12 +56,24 @@
       "connect": "Microsoft 계정 연결",
       "connect_hint": "사이트 사용자 이름이 Minecraft 이름과 같아야 합니다.",
       "unlink": "연결 해제"
+    },
+    "server_status": {
+      "online": "온라인",
+      "offline": "오프라인",
+      "stale": "마지막으로 확인된 상태",
+      "checking": "상태 확인 중…",
+      "players": "플레이어",
+      "map": "맵",
+      "version": "버전",
+      "join": "참가",
+      "copy_address": "주소 복사",
+      "offline_hint": "이 서버는 현재 오프라인입니다."
     }
   },
   "content": {
     "games": {
       "hero_heading": "당신의 서버, 당신의 커뮤니티",
-      "hero_subheading": "등급, 꾸미기 아이템, 상자를 결제 즉시 게임에서 받아 보세요.",
+      "hero_subheading": "등급, 꾸미기 아이템, 혜택을 결제 즉시 게임에서 받아 보세요.",
       "vote_button": "투표로 응원하기",
       "servers_heading": "서버 목록",
       "ranks_heading": "등급",
@@ -82,7 +94,8 @@
       "open_chest": "내 상자 열기",
       "vote": "투표",
       "punishments": "처벌",
-      "chest": "상자"
+      "chest": "상자",
+      "server_status_heading": "서버 상태"
     }
   }
 }

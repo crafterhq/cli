@@ -56,12 +56,24 @@
       "connect": "Microsoft アカウントを連携",
       "connect_hint": "サイトのユーザー名は Minecraft の名前と同じである必要があります。",
       "unlink": "連携を解除"
+    },
+    "server_status": {
+      "online": "オンライン",
+      "offline": "オフライン",
+      "stale": "最後に確認した状態",
+      "checking": "状態を確認中…",
+      "players": "プレイヤー",
+      "map": "マップ",
+      "version": "バージョン",
+      "join": "参加する",
+      "copy_address": "アドレスをコピー",
+      "offline_hint": "このサーバーは現在オフラインです。"
     }
   },
   "content": {
     "games": {
       "hero_heading": "あなたのサーバー、あなたのコミュニティ",
-      "hero_subheading": "ランク、コスメ、クレートは支払った瞬間にゲーム内へ届きます。",
+      "hero_subheading": "ランク、コスメ、特典は支払った瞬間にゲーム内へ届きます。",
       "vote_button": "投票で応援",
       "servers_heading": "サーバー一覧",
       "ranks_heading": "ランク",
@@ -82,7 +94,8 @@
       "open_chest": "チェストを開く",
       "vote": "投票",
       "punishments": "処罰",
-      "chest": "チェスト"
+      "chest": "チェスト",
+      "server_status_heading": "サーバーステータス"
     }
   }
 }

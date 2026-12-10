@@ -1,0 +1,83 @@
+{% assign default_logo = 'https://avatars.githubusercontent.com/u/3840546?s=280&v=4' %}
+{% assign brand_logo = settings.logo_light | default: settings.logo_dark | default: default_logo %}
+{% unless template == 'auth' or template contains 'auth/' %}
+      <footer class="ax-footer">
+        <div class="ax-shell">
+          <div class="ax-footer__grid">
+            <div>
+              {% assign footer_logo = section.settings.logo | default: settings.footer.logo | default: brand_logo %}
+              <img src="{{ footer_logo }}" alt="{{ shop.name }}" style="width: {{ section.settings.logo_width | default: settings.footer.logo_width | default: 160 }}px; max-width: 100%;">
+              <p class="ax-footer__about">{{ section.settings.about | default: settings.footer.about | default: "Rank, kozmetik, etkinlik — hepsi tek yerde. Takılmak istersen Discord'a da bak." }}</p>
+              <div class="ax-social">
+                {% if settings.discord_url != blank %}<a href="{{ settings.discord_url }}" target="_blank" rel="noopener" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>{% endif %}
+                {% if settings.instagram_url != blank %}<a href="{{ settings.instagram_url }}" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>{% endif %}
+                {% if settings.tiktok_url != blank %}<a href="{{ settings.tiktok_url }}" target="_blank" rel="noopener" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>{% endif %}
+                {% if settings.youtube_url != blank %}<a href="{{ settings.youtube_url }}" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>{% endif %}
+                {% if settings.forum_url != blank %}<a href="{{ settings.forum_url }}" target="_blank" rel="noopener" aria-label="Forum"><i class="fa-solid fa-comments"></i></a>{% endif %}
+              </div>
+            </div>
+            <div>
+              <h3>{{ section.settings.explore_title | default: settings.footer.explore_title | default: 'Keşfet' }}</h3>
+              <ul>
+                {% assign ql_blocks = section.blocks | where: 'type', 'quick_link' %}
+                {% if ql_blocks.size > 0 %}
+                  {% for block in ql_blocks %}<li {{ block.crafter_attributes }}><a href="{{ block.settings.url }}">{{ block.settings.title }}</a></li>{% endfor %}
+                {% elsif settings.footer.quick_links != blank %}
+                  {% for link in settings.footer.quick_links %}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{% endfor %}
+                {% else %}
+                  <li><a href="/">Ana Sayfa</a></li>
+                  <li><a href="/store">Mağaza</a></li>
+                  <li><a href="/forum">Forum</a></li>
+                {% endif %}
+              </ul>
+            </div>
+            <div>
+              <h3>{{ section.settings.support_title | default: settings.footer.support_title | default: 'Destek' }}</h3>
+              <ul>
+                {% assign sl_blocks = section.blocks | where: 'type', 'support_link' %}
+                {% if sl_blocks.size > 0 %}
+                  {% for block in sl_blocks %}<li {{ block.crafter_attributes }}><a href="{{ block.settings.url }}">{{ block.settings.title }}</a></li>{% endfor %}
+                {% elsif settings.footer.support_links != blank %}
+                  {% for link in settings.footer.support_links %}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{% endfor %}
+                {% else %}
+                  <li><a href="/help">Yardım Merkezi</a></li>
+                  <li><a href="/support">Destek</a></li>
+                  <li><a href="/team">Ekip</a></li>
+                  <li><a href="/guide">Rehber</a></li>
+                {% endif %}
+                {% if settings.footer.contact_email != blank %}<li><a href="mailto:{{ settings.footer.contact_email }}">{{ settings.footer.contact_email }}</a></li>{% endif %}
+              </ul>
+            </div>
+          </div>
+          <div class="ax-footer__bar">
+            <span>{{ section.settings.copyright | default: settings.footer.copyright | default: '© 2026 Tüm hakları saklıdır.' }}</span>
+            <span>Altyapı: <a href="https://crafter.net.tr" target="_blank" rel="noopener">Crafter</a> · Tema: <a href="https://sismail.info" target="_blank" rel="noopener">Sismail</a></span>
+          </div>
+          <p class="ax-footer__legal">{{ section.settings.disclaimer | default: settings.footer.disclaimer | default: "Minecraft is a trademark of Mojang Studios. This site is not affiliated with or endorsed by Mojang Studios or Microsoft." }}</p>
+        </div>
+      </footer>
+    {% endunless %}
+{% schema %}
+{
+  "name": "Alt bilgi",
+  "settings": [
+    { "type": "paragraph", "content": "Boş bırakılan alanlar genel tema ayarlarındaki 'Alt Kısım' değerlerini kullanır. Bağlantıları blok olarak ekle; blok yoksa genel ayardaki listeler gösterilir." },
+    { "type": "image_picker", "id": "logo", "label": "Logo" },
+    { "type": "number", "id": "logo_width", "label": "Logo genişliği (px)" },
+    { "type": "textarea", "id": "about", "label": "Hakkında metni" },
+    { "type": "text", "id": "explore_title", "label": "Birinci sütun başlığı" },
+    { "type": "text", "id": "support_title", "label": "İkinci sütun başlığı" },
+    { "type": "text", "id": "copyright", "label": "Telif metni" },
+    { "type": "textarea", "id": "disclaimer", "label": "Yasal not" }
+  ],
+  "blocks": [
+    { "type": "quick_link", "name": "Birinci sütun bağlantısı", "settings": [
+      { "type": "text", "id": "title", "label": "Başlık" },
+      { "type": "url", "id": "url", "label": "Adres" } ] },
+    { "type": "support_link", "name": "İkinci sütun bağlantısı", "settings": [
+      { "type": "text", "id": "title", "label": "Başlık" },
+      { "type": "url", "id": "url", "label": "Adres" } ] }
+  ],
+  "presets": [{ "name": "Alt bilgi" }]
+}
+{% endschema %}

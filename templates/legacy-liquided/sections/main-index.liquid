@@ -1,0 +1,11 @@
+{%- comment -%}Compatibility: stores that saved the old one-section home template keep working. New stores use templates/index.json with home-slider, home-news and home-featured.{%- endcomment -%}
+{% section 'home-slider' %}
+{% section 'home-news' %}
+{% section 'home-featured' %}
+
+{% schema %}
+{
+  "name": "Home (all sections)",
+  "enabled_on": { "templates": [] }
+}
+{% endschema %}

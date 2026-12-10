@@ -47,45 +47,95 @@ Pushing to the live theme (`--allow-live`) is not needed for this theme. To pull
 | Server-side search (`search.terms`, `search.performed`, `search.results_count`, `search.products`, `search.posts`) | `main-search.liquid` (no JS needed) |
 | Turnstile (`website.turnstile_site_key`) | `snippets/turnstile.liquid` → `main-auth.liquid`, `main-password.liquid` |
 | Real statistics (`stats.totalMembers`, `stats.serverCount`; values without data are hidden) | `stats.liquid` |
+| Community data (#691): `community.goals[]` (`title`, `description`, `period`, `target_amount`, `progress`, `remaining`, `percent`, `reached`, `reached_at`, `cycle_start`, `cycle_end`), `community.top_donators[]` (`rank`, `name`, `anonymous`, `amount`), `community.recent_payments[]` (`name`, `anonymous`, `amount`, `items[]`, `at`), `community.currency`, `community.available`; loaded when read, amounts in the store currency (`\| money` converts), `amount` nil unless the store shows amounts, `name` nil = anonymous | `community-goal.liquid` (progress bar with `role="progressbar"`), `top-donators.liquid`, `recent-payments.liquid` (relative time) |
+| Community privacy link (`customer.community_settings_url`, /profile/community: hide my name from top donators and recent payments) | `main-profile.liquid` |
 | `section.index`, `section.id`, `section.location` | `hero.liquid` (`h1` and priority image when it is the first section), `announcement-bar.liquid` (dismiss by id), `header.liquid` (sticky only inside a group) |
 | JSON templates | `templates/*.json` (table below) |
 | `.liquid` template (when there is no JSON in v2) | `templates/errors/500.liquid` |
-| `page.<suffix>` template | `templates/page.contact.json` (page template suffix `contact`) |
+| `page.<suffix>` template | `templates/page.contact.json`, `page.wide.json`, `page.faq.json` (page template suffixes `contact`, `wide`, `faq`; chosen per page in the panel, #679) |
 | Same section, different settings in two templates | `main-password` → `templates/auth/password/forgot.json`, `reset.json` |
 | Section rendering endpoint (`?section_id=`) | `main-category.liquid` filter + `assets/theme.js` (`renderSection`) |
-| Locale files (default en + 19 languages), `\| t` | `locales/en.default.json`, `locales/<lang>.json` (en, tr, de, fr, es, it, pt-BR, nl, pl, ru, uk, ar, ja, ko, zh-CN, sv, cs, ro, id, vi); all UI text (no hardcoded text in Liquid, `crafter theme check` → `hardcoded_text`) |
+| Locale files (default en + 20 languages), `\| t` | `locales/en.default.json`, `locales/<lang>.json` (en, tr, de, fr, es, it, pt-BR, nl, pl, ru, uk, ar, ja, ko, zh-CN, sv, cs, ro, id, vi, az); all UI text (no hardcoded text in Liquid, `crafter theme check` → `hardcoded_text`) |
 | JS strings | `layout/theme.liquid` → `<script type="application/json" id="theme-strings">`; `assets/theme.js` writes no text of its own and reads it from here |
-| Default content translations (`"t:content.…"` setting values, #442) | `templates/*.json`, `sections/*-group.json`, presets and schema `default`s; strings in `locales/<lang>.json` → `content` (20 languages). The storefront resolves them in the visitor's language; text written by the store owner stays as is |
-| Schema translations (`t:` keys) | `locales/en.default.schema.json`, `locales/<lang>.schema.json` (same 20 languages); every `{% schema %}` and `config/settings_schema.json` |
+| Default content translations (`"t:content.…"` setting values, #442) | `templates/*.json`, `sections/*-group.json`, presets and schema `default`s; strings in `locales/<lang>.json` → `content` (21 languages). The storefront resolves them in the visitor's language; text written by the store owner stays as is |
+| Schema translations (`t:` keys) | `locales/en.default.schema.json`, `locales/<lang>.schema.json` (same 21 languages); every `{% schema %}` and `config/settings_schema.json` |
 | Global settings → design tokens | `config/settings_schema.json` → `snippets/design-tokens.liquid` |
 | Light / dark theme | `appearance.color_scheme` setting, `colors_dark.*` tokens, `data-theme-toggle` |
 | Money formatting in one place | `snippets/money.liquid` (the theme never writes `₺`; `crafter theme check` warns) |
 | `{% crafter_badge %}` | `sections/footer.liquid` |
-| App blocks (`@app`, #410) | Not accepted by the engine yet: `TODO(#410)` in `sections/main-product.liquid` |
+| Tier upgrades (#688): "Upgrade for X", higher tier owned, tier ladder, cart "Upgrade from" | `snippets/price.liquid`, `snippets/buy-button.liquid`, `snippets/tier-ladder.liquid` (`product.upgrade`, `product.tier_group`), `sections/main-cart.liquid` (`item.upgrade`) |
+| App blocks (`@app`, #410, #679) | `sections/apps.liquid` (a section for app blocks on any template), `main-product.liquid` and `main-page.liquid` accept `{ "type": "@app" }`; the loop renders `{% when '@app' %}<div class="app-block" {{ block.crafter_attributes }}>{{ block.content }}</div>` |
 | Sign-in / sign-up / password screens | `main-auth.liquid` (social login, #381 Microsoft slot), `main-password.liquid` |
+| Staff applications (`/applications`) | `sections/main-applications.liquid`, `main-application.liquid`; sent by `assets/theme.js` (`data-content-form="application"`) to `POST /api/storefront/v1/staff-forms/<id>/apply` |
+| Forum posting (new topic, reply) | `sections/main-forum-new.liquid`, `main-forum-topic.liquid`; `data-content-form="forum-topic"` / `"forum-reply"` |
+| Redeem a code | `sections/main-profile.liquid` (`show_redeem`), `data-content-form="redeem"` → `POST /api/storefront/v1/redeem-codes/use` |
+| Product facts (subscription period, duration, gift card, download, license) | `snippets/product-facts.liquid` (block `facts` of `main-product`), `snippets/price.liquid` (billing period) |
+| Plan-gated menu links (`website.features`) | `snippets/feature-key.liquid` → `header.liquid`, `footer.liquid` (`data-crafter-feature`) |
+| Product variables (#689) | `snippets/product-variables.liquid` in the buy buttons block of `main-product.liquid`; cart lines in `main-cart.liquid`; see "Product variables" |
 
 ### Templates
 
 | Template | Path | Section |
 |---|---|---|
-| `index` | `/` | hero, stats, featured-products, multicolumn, image-with-text, latest-posts, video (disabled), faq |
+| `index` | `/` | hero, stats, community-goal, top-donators, recent-payments (hidden while empty), featured-products, multicolumn, image-with-text, latest-posts, video (disabled), faq |
 | `store` | `/store` | main-store, multicolumn |
 | `store/server` | `/store/<server>` | main-server |
 | `store/category` | `/store/<server>/<category>` | main-category (filter, sort) |
 | `store/product` | `/store/<server>/<category>/<product>` | main-product (blocks), faq |
 | `cart` | `/cart` → `/checkout` | main-cart |
-| `page`, `page.contact` | `/<page>` | main-page (+ multicolumn) |
+| `page`, `page.contact`, `page.wide`, `page.faq` | `/<page>` | main-page (+ multicolumn on contact, faq on faq) |
 | `profile` | `/profile`, `/profile/<name>` | main-profile |
+| `account/orders` | `/account/orders` (`?cursor=` for older orders) | main-account-orders |
+| `account/order` | `/account/orders/<id>` | main-account-order |
 | `auth` | `/auth`, `/auth/sign-in`, `/auth/sign-up`, `/login`, `/register` | main-auth |
 | `auth/password/forgot`, `auth/password/reset` | `/auth/password/...` | main-password |
 | `search` | `/search?q=` | main-search |
 | `posts`, `posts/post` | `/posts`, `/posts/<slug>` | main-blog, main-article, latest-posts |
 | `forum`, `forum/category`, `forum/topic` | `/forum/...` | main-forum, main-forum-category, main-forum-topic |
 | `help`, `help/category` | `/help`, `/help/category/<id>` | main-help, rich-text, main-help-category |
+| `support`, `support/new`, `support/ticket` | `/support`, `/support/new`, `/support/<id>` | main-support, main-support-new, main-support-ticket |
 | `errors/404`, `errors/maintenance` | — | main-message |
 | `errors/500` | — | `.liquid` template |
 
-Storefront pages without a template yet (next step): `vote`, `support`, `applications`, `chest`, `gift`, `licenses`, `punishments`, `legal`, `leaderboards`, `forum/new`, `help/article`, `profile/settings`. If there is no file for these paths, the storefront shows the 404 template.
+| `applications`, `applications/detail` | `/applications`, `/applications/<form>` | main-applications, main-application (staff application forms, `staff_applications` plan feature) |
+| `forum/new` | `/forum/new?category=<id>` | main-forum-new (new topic; replies are on `main-forum-topic`) |
+
+Storefront pages without a template in this core: `vote`, `chest`, `licenses`, `punishments` (provided by the game and digital starters), `gift` (chest gifting needs a recipient lookup the storefront does not expose), `leaderboards` (no public statistics endpoint yet), `vote/provider`, `help/article` (articles are listed inline on `help/category`), `profile/settings`. If there is no file for these paths, the storefront shows the 404 template.
+
+## Product variables (#689)
+
+Store owners can ask the buyer for values on the product page (player name, region, add-ons); the values are placed
+into the delivery commands as `%var:<key>%`. The storefront validates them again on the cart and at checkout (it is
+authoritative); the theme only renders the inputs, checks them with the same rules for quick feedback and sends them as
+the cart line's `options`.
+
+| Object | Fields |
+|---|---|
+| `product.variables[]` | `key`, `input_name` (the option key to post), `label`, `type` (`text`, `number`, `select`, `checkbox`), `required`, `description`, `pattern`, `min_length`, `max_length` (text), `min`, `max`, `integer`, `step` (number), `options[]` with `value`, `label`, `price_delta` (select), `price_delta` (checkbox) |
+| `cart.items[].variables[]` | `key`, `label`, `type`, `value`, `display` (the option label for a dropdown), `price_delta` |
+| `cart.items[].variable_issues[]` | `key`, `label`, `reason` (`required`, `unknown`, `type`, `pattern`, `unsafe`, `too_short`, `too_long`, `too_small`, `too_large`, `option`) |
+
+- Price deltas are store-currency amounts added to one unit (`{{ option.price_delta | money }}` converts them); the cart
+  prices (`item.final_price`, `item.line_price`) already include them.
+- Text values are one word: letters, digits, `_ . -`, no spaces, at most 64 characters (a merchant pattern can only
+  narrow it). Checkbox values are `"true"` / `"false"`.
+- Lines of one product with different values are separate cart lines with their own `item.key`; change them by key. One
+  order can contain only one set of values per product (the checkout refuses two different sets).
+- A product with variables shows a "Choose options" link instead of the add button outside the product page
+  (`snippets/buy-button.liquid` without `variables_form`).
+- Live price: when a product's variables have price deltas, the product page price follows the chosen options.
+  `snippets/price.liquid` (size `large`) marks the price with `data-live-price="<product id>"` and the store-currency
+  unit it was built from (`data-price`, plus `data-price-compare` for a discount or sale, `data-upgrade-credit` for a
+  tier upgrade); `snippets/product-variables.liquid` puts `data-price-delta` on the checkbox and each dropdown option and
+  `data-product-id` on the fieldset. On change `theme.js` computes the unit like the server: discounted or sale price +
+  deltas (at least 0), then the tier credit (#688) for "Upgrade for X"; the struck-through price gets the same deltas.
+  Amounts are formatted with `Crafter.money.format` (the buyer's currency, same as `| money`). The reserved
+  `[data-price-options]` line shows "+X for selected options" (`product.variables.price_options`) and the visually
+  hidden `[data-price-status]` region (`aria-live="polite"`) announces the new price
+  (`product.variables.price_now`). Without JS or the SDK the server-rendered price stays; the cart and checkout price
+  the line on the server either way.
+- Errors from `Crafter.cart.add`: `CrafterError` with `type: 'product_variable_value_invalid'` and
+  `details.issues[]` (`key`, `reason`); `theme.js` shows them under the fields.
 
 ## Design tokens
 
@@ -126,8 +176,8 @@ In this theme (`assets/theme.js`):
 
 | Task | SDK |
 |---|---|
-| Add to cart (`snippets/buy-button.liquid`, `data-add-to-cart` + `data-product-*`) | `Crafter.cart.add({ id, name, price, discountType, discountValue, image })` |
-| Cart page lines, quantity, removal (`sections/main-cart.liquid`) | `Crafter.cart.get()`, `update(id, quantity)`, `remove(id)`; amounts `Crafter.money.format(line.lineTotal)` / `cart.subtotal` |
+| Add to cart (`snippets/buy-button.liquid`, `data-add-to-cart` + `data-product-*`) | `Crafter.cart.add({ id, name, price, discountType, discountValue, image, options })`; `options` are the product variable values (#689) |
+| Cart page lines, quantity, removal (`sections/main-cart.liquid`) | `Crafter.cart.get()`, `update(key, quantity)`, `remove(key)` with the line key (`line.key`, the product id for lines without options); amounts `Crafter.money.format(line.lineTotal)` / `cart.subtotal` |
 | Cart page coupon (`data-coupon`) | `Crafter.cart.setCoupon(code)` (`CrafterError` if invalid: `type`, `message`, `details.minCartValue`); remove with `removeCoupon()` or `setCoupon(null)`; discount / total `cart.discount`, `cart.total` (SDK 1.5.1; otherwise the section is refreshed with `Crafter.sections.render`) |
 | Header cart counter (`data-cart-count`) | `crafter:cart:updated` event (`event.detail.itemCount`; includes changes in other tabs) |
 | Go to checkout (`data-checkout`) | `Crafter.checkout({ purpose: 'cart' })` → `/checkout?purpose=cart` (checkout has no language prefix) |
@@ -159,7 +209,6 @@ filter forms also work without JS. Events: `crafter:ready`, `crafter:cart:update
 The theme does not hide these gaps; it will work correctly without changes as the engine is completed.
 
 - **Schema translations in the section editor.** The global settings form resolves `t:` strings in the panel language; the editor catalog (`GET …/editor/sections`) returns translations in the `schemaLocales` field, and the section editor resolves them.
-- **No `@app` blocks** (#410).
 - **No public data for online players and total sales.** `stats.liquid` hides these statistics until a value is available; the same applies to forum totals (`forumStatistics.totalTopics`).
 - The cart lives in the SDK (`Crafter.cart`) and in the browser today; the server-side `cart` object only carries the currency (hybrid cart #434).
 

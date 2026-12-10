@@ -1,0 +1,78 @@
+{%- comment -%}
+  /applications: staff application forms (needs the `staff_applications` plan feature; the storefront sends guests to /auth).
+  Data: `staffForms` (forms: `id`, `slug`, `title`, `description`, `inputs`) and `myApplications` (the signed-in buyer's own
+  applications: `status` pending | approved | rejected, `createdAt`, `form.title`, `comments[]`).
+  Never print `form.applications`: for a staff member the backend returns every buyer's answers there.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign forms = staffForms.items | default: staffForms
+  assign mine = myApplications.items | default: myApplications
+-%}
+{%- assign default_heading = 'applications.title' | t -%}
+<div class="section">
+  <div class="container container--narrow">
+    <div class="section-heading"><h1>{{ s.heading | default: default_heading }}</h1></div>
+    <p class="muted">{{ 'applications.lead' | t }}</p>
+    {%- if forms.size > 0 -%}
+      <ul class="list">
+        {%- for form in forms -%}
+          {%- assign form_key = form.slug | default: form.id -%}
+          {%- assign form_url = '/applications/' | append: form_key | locale_url -%}
+          <li class="list__item">
+            <div>
+              <a href="{{ form_url }}">{{ form.title }}</a>
+              {%- if form.description != blank -%}<div class="muted">{{ form.description }}</div>{%- endif -%}
+            </div>
+            <a class="button button--secondary button--sm" href="{{ form_url }}">{{ 'applications.apply' | t }}</a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- else -%}
+      <p class="empty">{{ 'applications.empty' | t }}</p>
+    {%- endif -%}
+
+    {%- if s.show_mine and mine.size > 0 -%}
+      <h2 class="h3" style="margin-top: 2rem;">{{ 'applications.mine' | t }}</h2>
+      <ul class="list">
+        {%- for application in mine -%}
+          <li class="list__item">
+            <div>
+              <strong>{{ application.form.title }}</strong>
+              <div class="list__meta">{% render 'date', value: application.createdAt %}</div>
+              {%- for comment in application.comments -%}
+                <p class="muted"><small>{{ 'applications.team_note' | t }}: {{ comment.message }}</small></p>
+              {%- endfor -%}
+            </div>
+            {%- case application.status -%}
+              {%- when 'approved' -%}<span class="badge badge--success">{{ 'applications.status.approved' | t }}</span>
+              {%- when 'rejected' -%}<span class="badge badge--danger">{{ 'applications.status.rejected' | t }}</span>
+              {%- else -%}<span class="badge badge--muted">{{ 'applications.status.pending' | t }}</span>
+            {%- endcase -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main-applications.name",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.main-applications.settings.heading.label",
+      "default": "t:content.common.applications"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_mine",
+      "label": "t:sections.main-applications.settings.show_mine.label",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

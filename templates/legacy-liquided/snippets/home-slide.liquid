@@ -1,0 +1,29 @@
+{%- comment -%} One slide of the home slider. Args: image, title, description, button_text, button_url, attrs, default_title, default_description {%- endcomment -%}
+<div class="relative w-full h-full flex-shrink-0" {{ attrs }}>
+  <img
+    src="{% if image %}{{ image }}{% else %}https://images.unsplash.com/photo-1607513746994-51f730a44832?q=80&w=2000&auto=format&fit=crop{% endif %}"
+    class="w-full h-full object-cover"
+    alt="{{ title }}"
+  >
+  <div class="absolute inset-0 bg-gradient-to-r from-gray-900/80 via-gray-900/40 to-transparent"></div>
+
+  <div class="absolute inset-0 flex flex-col justify-center px-12 md:px-24">
+    <h2 class="text-4xl md:text-5xl font-black text-white mb-4 drop-shadow-lg tracking-tight">
+      {{ title | default: default_title }}
+    </h2>
+    <p class="text-lg md:text-xl text-gray-200 mb-8 max-w-2xl font-medium drop-shadow">
+      {{ description | default: default_description }}
+    </p>
+    {% if button_text != blank %}
+      <a
+        href="{{ button_url }}"
+        class="w-fit bg-primary hover:bg-blue-600 text-white font-bold py-4 px-8 rounded-xl transition-all hover:scale-105 hover:shadow-lg shadow-primary/30 flex items-center gap-2"
+      >
+        {{ button_text }}
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+        </svg>
+      </a>
+    {% endif %}
+  </div>
+</div>

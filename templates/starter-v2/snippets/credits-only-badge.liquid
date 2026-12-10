@@ -1,0 +1,8 @@
+{%- comment -%}
+  Crate badge (Azure #949, #994): shown on random-reward products (crates, `product.random_reward`), which are sold by
+  card and with store credits. File name kept for compatibility. Renders nothing for other products.
+  Usage: {% render 'credits-only-badge', product: product %}
+{%- endcomment -%}
+{%- if product.random_reward or product.isRandomReward -%}
+  <span class="badge badge--accent">{{ 'product.credits_only' | t }}</span>
+{%- endif -%}

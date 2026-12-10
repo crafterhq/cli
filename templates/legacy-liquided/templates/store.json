@@ -1,0 +1,8 @@
+{
+  "sections": {
+    "banner": { "type": "store-banner" },
+    "servers": { "type": "store-servers" },
+    "catalog": { "type": "store-catalog" }
+  },
+  "order": ["banner", "servers", "catalog"]
+}

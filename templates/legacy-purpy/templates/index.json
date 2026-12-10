@@ -1,0 +1,22 @@
+{
+  "sections": {
+    "news": {
+      "type": "home-news"
+    },
+    "spotlight": {
+      "type": "spotlight-banner"
+    },
+    "community": {
+      "type": "community-stats"
+    },
+    "cta": {
+      "type": "join-cta"
+    }
+  },
+  "order": [
+    "news",
+    "spotlight",
+    "community",
+    "cta"
+  ]
+}

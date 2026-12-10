@@ -1,0 +1,47 @@
+{% unless template == 'auth' or template contains 'auth/' or template == 'errors/maintenance' %}
+{% assign server_ip = section.settings.server_ip | default: settings.server_ip | default: '' %}
+{% assign show_broadcast = false %}
+{% if section.settings.broadcast_text != blank %}{% assign show_broadcast = true %}{% elsif settings.header.promo_texts != blank and settings.header.promo_texts.size > 0 %}{% assign show_broadcast = true %}{% endif %}
+      <div class="nebula-statusbar">
+        <div class="container max-w-[1400px] mx-auto px-4">
+          <button data-nebula-copy-text="{{ server_ip }}" data-nebula-copy-message="Sunucu adresi başarıyla kopyalandı!"><i class="fa-solid fa-globe"></i>{{ server_ip }}</button>
+          <span class="nebula-statusbar__online server-player-count"><i></i>{{ statistics.onlinePlayers | default: '0' }}</span>
+          {% if show_broadcast %}<span class="nebula-statusbar__broadcast"><i class="fa-solid fa-bullhorn"></i>{{ section.settings.broadcast_text | default: settings.header.promo_texts[0].text }}</span>{% endif %}
+          <span class="nebula-statusbar__socials">
+            {% if settings.discord_url != blank %}<a href="{{ settings.discord_url }}" target="_blank"><i class="fa-brands fa-discord"></i></a>{% endif %}
+            {% if settings.instagram_url != blank %}<a href="{{ settings.instagram_url }}" target="_blank"><i class="fa-brands fa-instagram"></i></a>{% endif %}
+            {% if settings.youtube_url != blank %}<a href="{{ settings.youtube_url }}" target="_blank"><i class="fa-brands fa-youtube"></i></a>{% endif %}
+          </span>
+        </div>
+      </div>
+{% endunless %}
+{% schema %}
+{
+  "name": "Üst bilgi çubuğu",
+  "enabled_on": {
+    "groups": [
+      "header"
+    ]
+  },
+  "limit": 1,
+  "settings": [
+    {
+      "type": "text",
+      "id": "server_ip",
+      "label": "Sunucu adresi",
+      "info": "Boş bırakılırsa genel tema ayarı kullanılır."
+    },
+    {
+      "type": "text",
+      "id": "broadcast_text",
+      "label": "Duyuru metni",
+      "info": "Boş bırakılırsa ilk kayan duyuru (genel ayar) kullanılır."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Üst bilgi çubuğu"
+    }
+  ]
+}
+{% endschema %}

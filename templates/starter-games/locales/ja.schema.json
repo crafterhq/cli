@@ -8,6 +8,9 @@
         },
         "show_game": {
           "label": "ゲームを表示"
+        },
+        "show_live_status": {
+          "label": "ライブステータスを表示"
         }
       }
     },
@@ -71,6 +74,67 @@
       "settings": {
         "show_uuid": {
           "label": "コピーボタン付きで UUID を表示"
+        }
+      }
+    },
+    "server-status": {
+      "name": "サーバーステータス",
+      "settings": {
+        "heading": {
+          "label": "見出し"
+        },
+        "server": {
+          "label": "サーバー",
+          "info": "空欄にするとすべてのサーバーを表示します。複数選ぶにはサーバーブロックを追加してください。"
+        },
+        "layout": {
+          "label": "レイアウト",
+          "options": {
+            "card": "カード",
+            "list": "リスト",
+            "banner": "コンパクトバナー"
+          }
+        },
+        "show_players": {
+          "label": "オンラインのプレイヤーを表示"
+        },
+        "show_max_players": {
+          "label": "最大プレイヤー数を表示"
+        },
+        "show_map": {
+          "label": "マップを表示"
+        },
+        "show_version": {
+          "label": "バージョンを表示"
+        },
+        "show_join": {
+          "label": "参加ボタンを表示"
+        },
+        "show_copy": {
+          "label": "アドレスのコピーボタンを表示"
+        },
+        "accent": {
+          "label": "アクセントカラー",
+          "options": {
+            "primary": "プライマリ",
+            "accent": "アクセント",
+            "success": "成功"
+          }
+        }
+      },
+      "blocks": {
+        "server": {
+          "name": "サーバー",
+          "settings": {
+            "server": {
+              "label": "サーバー"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "サーバーステータス"
         }
       }
     }

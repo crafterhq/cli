@@ -539,6 +539,10 @@
         }
       }
     },
+    "main-legal": {
+      "name": "Pagină juridică",
+      "settings": {}
+    },
     "main-help": {
       "name": "Centru de ajutor",
       "settings": {
@@ -654,6 +658,9 @@
               "label": "Text"
             }
           }
+        },
+        "facts": {
+          "name": "Detaliile produsului"
         }
       }
     },
@@ -668,6 +675,9 @@
         },
         "show_wall": {
           "label": "Peretele profilului"
+        },
+        "show_redeem": {
+          "label": "Afișează formularul pentru folosirea codurilor"
         }
       }
     },
@@ -861,7 +871,138 @@
     "shared": {
       "muted_background": {
         "label": "Fundal umbrit"
+      },
+      "show_amounts": {
+        "label": "Afișează sumele",
+        "info": "Afișate doar dacă magazinul partajează sumele în setările comunității."
+      },
+      "hide_empty": {
+        "label": "Ascunde secțiunea când nu există nimic de afișat"
+      },
+      "list_limit": {
+        "label": "Număr de intrări",
+        "info": "Magazinul stabilește câte intrări partajează (până la 20); pot fi afișate mai puține."
       }
+    },
+    "main-account-orders": {
+      "name": "Istoricul comenzilor"
+    },
+    "main-account-order": {
+      "name": "Detaliile comenzii"
+    },
+    "sale-countdown": {
+      "name": "Numărătoare inversă reduceri",
+      "settings": {
+        "heading": {
+          "label": "Titlu"
+        },
+        "show_discount": {
+          "label": "Afișează reducerea"
+        },
+        "store_wide_only": {
+          "label": "Doar reduceri pentru tot magazinul",
+          "info": "Reducerile pe categorii și produse sunt ignorate"
+        },
+        "link": {
+          "label": "Link"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Numărătoare inversă reduceri"
+        }
+      }
+    },
+    "community-goal": {
+      "name": "Obiectivul comunității",
+      "settings": {
+        "heading": {
+          "label": "Titlu"
+        },
+        "goal_id": {
+          "label": "ID obiectiv",
+          "info": "Lipește ID-ul unui obiectiv din Obiectivele comunității din panoul magazinului. Lasă gol pentru a afișa toate obiectivele active."
+        },
+        "limit": {
+          "label": "Număr maxim de obiective"
+        },
+        "show_description": {
+          "label": "Afișează descrierea"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Obiectivul comunității"
+        }
+      }
+    },
+    "top-donators": {
+      "name": "Donatori de top",
+      "settings": {
+        "heading": {
+          "label": "Titlu"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Donatori de top"
+        }
+      }
+    },
+    "recent-payments": {
+      "name": "Plăți recente",
+      "settings": {
+        "heading": {
+          "label": "Titlu"
+        },
+        "show_items": {
+          "label": "Afișează produsele cumpărate"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Plăți recente"
+        }
+      }
+    },
+    "apps": {
+      "name": "Aplicații",
+      "settings": {
+        "narrow": {
+          "label": "Coloană îngustă"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Blocuri de aplicații"
+        }
+      }
+    },
+    "main-support": {
+      "name": "Tichete de asistență"
+    },
+    "main-support-new": {
+      "name": "Tichet de asistență nou"
+    },
+    "main-support-ticket": {
+      "name": "Tichet de asistență"
+    },
+    "main-applications": {
+      "name": "Candidaturi",
+      "settings": {
+        "heading": {
+          "label": "Titlu"
+        },
+        "show_mine": {
+          "label": "Afișează candidaturile mele"
+        }
+      }
+    },
+    "main-application": {
+      "name": "Formular de candidatură"
+    },
+    "main-forum-new": {
+      "name": "Forum: subiect nou"
     }
   },
   "settings_schema": {

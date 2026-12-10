@@ -28,7 +28,82 @@
     "description": "Beschreibung",
     "empty": "Hier gibt es noch keine Produkte.",
     "not_found": "Produkt nicht gefunden",
-    "delivery_servers": "Geliefert an"
+    "delivery_servers": "Geliefert an",
+    "purchase_limit": {
+      "lifetime": "Limit: {{ max }} pro Kunde",
+      "day": "Limit: {{ max }} pro Kunde und Tag",
+      "week": "Limit: {{ max }} pro Kunde und Woche",
+      "month": "Limit: {{ max }} pro Kunde und Monat"
+    },
+    "limit_reached": "Du hast das Kauflimit für dieses Produkt erreicht.",
+    "requires_products": "Erfordert: {{ products }}",
+    "requires_any_product": "Erfordert eines von: {{ products }}",
+    "add_error": "Dieses Produkt konnte nicht in den Warenkorb gelegt werden.",
+    "variables": {
+      "heading": "Produktoptionen",
+      "required": "erforderlich",
+      "choose": "Option wählen",
+      "choose_options": "Optionen wählen",
+      "price_up": "+{{ amount }}",
+      "price_down": "−{{ amount }}",
+      "price_options": "{{ amount }} für die gewählten Optionen",
+      "price_now": "Preis mit den gewählten Optionen: {{ amount }}",
+      "yes": "Ja",
+      "invalid": "Prüfe die markierten Felder.",
+      "errors": {
+        "required": "Dieses Feld ist erforderlich.",
+        "unknown": "Diese Option ist für das Produkt nicht verfügbar.",
+        "type": "Der Wert hat das falsche Format.",
+        "pattern": "Der Wert entspricht nicht dem erforderlichen Format.",
+        "unsafe": "Verwende ein einzelnes Wort: nur Buchstaben, Ziffern, _ . - und keine Leerzeichen.",
+        "too_short": "Der Wert ist zu kurz.",
+        "too_long": "Der Wert ist zu lang.",
+        "too_small": "Der Wert ist zu klein.",
+        "too_large": "Der Wert ist zu groß.",
+        "option": "Wähle eine der aufgeführten Optionen."
+      }
+    },
+    "tier": {
+      "upgrade_for": "Upgrade für",
+      "upgrade": "Upgraden",
+      "higher_owned": "Höhere Stufe im Besitz",
+      "higher_owned_note": "Du besitzt bereits eine höhere Stufe dieser Gruppe.",
+      "owned": "im Besitz",
+      "ladder_label": "{{ group }}-Stufen",
+      "credit_note": "Dein {{ tier }} wird angerechnet: {{ amount }} Rabatt."
+    },
+    "gallery_show": "Bild {{ number }} anzeigen",
+    "facts": {
+      "billing": "Abrechnung",
+      "billed_month": "Jeden Monat",
+      "billed_year": "Jedes Jahr",
+      "billed_months": "Alle {{ count }} Monate",
+      "billed_years": "Alle {{ count }} Jahre",
+      "short_month": "/ Monat",
+      "short_year": "/ Jahr",
+      "short_months": "alle {{ count }} Monate",
+      "short_years": "alle {{ count }} Jahre",
+      "duration": "Laufzeit (Tage)",
+      "gift_card": "Geschenkkarte",
+      "gift_card_custom": "Wähle an der Kasse einen beliebigen Betrag von {{ min }} bis {{ max }}",
+      "gift_card_fixed": "Löse den Code an der Kasse ein",
+      "gift": "Geschenk",
+      "giftable": "Du kannst das an der Kasse an einen anderen Spieler verschenken",
+      "requirement": "Voraussetzung",
+      "verified_minecraft": "Ein verifiziertes Minecraft-Konto ist erforderlich",
+      "download": "Download",
+      "license": "Lizenz",
+      "license_key": "Schlüssel wird nach dem Kauf geliefert",
+      "activations": "{{ count }} Aktivierungen",
+      "downloads": "Downloads",
+      "download_limit": "Bis zu {{ count }} Downloads"
+    },
+    "buy_with_credits": "Mit Guthaben kaufen",
+    "credits_only": "Kiste: Belohnungen sind Spielgegenstände, keine Auszahlung möglich · 18+",
+    "odds": {
+      "title": "Drop-Raten",
+      "note": "Belohnungen sind zufällige Spielgegenstände und können nicht ausgezahlt werden. Du kannst per Karte oder mit Shop-Guthaben bezahlen."
+    }
   },
   "cart": {
     "title": "Warenkorb",
@@ -62,6 +137,12 @@
         "invalid_for_product": "Dieser Gutschein gilt nicht für die Artikel in deinem Warenkorb.",
         "invalid_type": "Dieser Gutschein kann für diese Bestellung nicht verwendet werden."
       }
+    },
+    "variable_issue_hint": "Entferne diesen Artikel und füge ihn mit gültigen Optionen erneut hinzu.",
+    "upgrade": {
+      "from": "Upgrade von {{ tier }}",
+      "generic": "Upgrade-Preis",
+      "credit": "Stufen-Gutschrift: −{{ amount }}"
     }
   },
   "store": {
@@ -116,17 +197,58 @@
     "microsoft": "Mit Microsoft anmelden",
     "microsoft_hint": "Nutze dein Minecraft: Java Edition-Konto. Käufe werden an dein verifiziertes Konto geliefert.",
     "microsoft_bedrock_hint": "Bedrock-Spieler können sich mit ihrem Xbox-Konto anmelden.",
-    "connected": "Verbunden: {{ username }}"
+    "connected": "Verbunden: {{ username }}",
+    "challenge": {
+      "two_factor_title": "Zwei-Schritt-Bestätigung",
+      "two_factor_hint": "Gib den 6-stelligen Code aus deiner Authenticator-App ein.",
+      "two_factor_email_hint": "Gib den 6-stelligen Code ein, der an deine E-Mail-Adresse gesendet wurde.",
+      "two_factor_discord_hint": "Gib den 6-stelligen Code ein, den du über Discord erhalten hast.",
+      "email_title": "E-Mail-Bestätigung",
+      "email_hint": "Gib den 6-stelligen Code ein, der an {{ email }} gesendet wurde.",
+      "email_temp_hint": "Dein Konto hat keine bestätigte E-Mail-Adresse. Wende dich an das Shop-Team, um fortzufahren.",
+      "code_label": "Bestätigungscode",
+      "submit": "Bestätigen",
+      "resend": "Code erneut senden",
+      "resent": "Der Code wurde erneut gesendet.",
+      "back": "Mit einem anderen Konto anmelden",
+      "recovery": "Ein Wiederherstellungscode funktioniert auch."
+    }
   },
   "account": {
     "title": "Mein Konto",
     "guest": "Melde dich an, um das Profil zu sehen",
     "member_since": "Mitglied seit",
     "balance": "Guthaben",
-    "top_up": "Guthaben aufladen",
+    "top_up": "Guthaben kaufen",
     "wall": "Pinnwand",
     "no_wall": "Noch keine Nachrichten.",
-    "data_export": "Meine Daten herunterladen"
+    "data_export": "Meine Daten herunterladen",
+    "orders": "Bestellungen",
+    "orders_lead": "Deine Käufe in diesem Shop.",
+    "orders_empty": "Du hast noch keine Bestellungen aufgegeben.",
+    "orders_load_failed": "Deine Bestellungen konnten nicht geladen werden. Bitte lade die Seite neu.",
+    "order_not_found": "Diese Bestellung wurde nicht gefunden.",
+    "order_number": "Bestellung {{ number }}",
+    "older_orders": "Ältere Bestellungen anzeigen",
+    "back_to_account": "Zurück zu meinem Konto",
+    "back_to_orders": "Alle Bestellungen",
+    "order_items": "Artikel",
+    "order_subtotal": "Zwischensumme",
+    "order_discount": "Rabatt",
+    "order_tax": "Steuer",
+    "order_total": "Gesamt",
+    "order_refunded": "Erstattet",
+    "order_receipt": "Beleg",
+    "order_invoice": "Rechnung",
+    "community_privacy": "Community-Datenschutz",
+    "subscriptions": "Abonnements",
+    "redeem": {
+      "title": "Code einlösen",
+      "help": "Du hast einen Code? Gib ihn ein, um deine Belohnung zu erhalten.",
+      "label": "Einlösecode",
+      "submit": "Einlösen",
+      "success": "Code eingelöst. Dein Konto wurde aktualisiert."
+    }
   },
   "blog": {
     "title": "Blog",
@@ -145,7 +267,18 @@
     "not_found": "Thema nicht gefunden.",
     "pinned": "Angepinnt",
     "locked": "Geschlossen",
-    "login_to_reply": "Zum Antworten anmelden"
+    "login_to_reply": "Zum Antworten anmelden",
+    "new_topic": "Neues Thema",
+    "new_title": "Thema erstellen",
+    "category": "Kategorie",
+    "topic_title": "Titel",
+    "message": "Nachricht",
+    "post_topic": "Thema veröffentlichen",
+    "reply": "Antworten",
+    "send_reply": "Antwort senden",
+    "pending_notice": "Dein Thema wurde gesendet und wartet auf Freigabe.",
+    "locked_notice": "Dieses Thema ist gesperrt.",
+    "login_to_post": "Melde dich an, um ein Thema zu erstellen"
   },
   "help": {
     "title": "Hilfe",
@@ -168,6 +301,16 @@
   },
   "page": {
     "empty": "Seiteninhalt nicht gefunden."
+  },
+  "legal": {
+    "rules": "Regeln",
+    "privacy_policy": "Datenschutzerklärung",
+    "terms_of_service": "Nutzungsbedingungen",
+    "empty": "Diese Seite wurde noch nicht erstellt.",
+    "index_title": "Richtlinien",
+    "platform_heading": "Crafter-Dokumente",
+    "version": "Version {{ version }}",
+    "back_to_index": "Alle Richtlinien"
   },
   "errors": {
     "not_found_title": "Seite nicht gefunden",
@@ -211,7 +354,8 @@
       "blog": "Blog",
       "forum": "Forum",
       "help": "Hilfe",
-      "contact": "Kontakt"
+      "contact": "Kontakt",
+      "applications": "Bewerbungen"
     },
     "footer": {
       "text": "<p>Ein schneller und sicherer Shop für Spieler.</p>",
@@ -224,7 +368,7 @@
     },
     "hero": {
       "heading": "Willkommen auf unserem Server",
-      "subheading": "Ränge, Kisten und mehr, <strong>sofort</strong> geliefert.",
+      "subheading": "Ränge, Kosmetik und mehr, <strong>sofort</strong> geliefert.",
       "shop_button": "Zum Shop",
       "join_server": "Dem Server beitreten",
       "how_to_join": "Wie trete ich bei?"
@@ -271,6 +415,11 @@
     },
     "order": {
       "account_label": "Zu meinem Konto"
+    },
+    "community": {
+      "goals_heading": "Community-Ziele",
+      "donators_heading": "Top-Unterstützer",
+      "payments_heading": "Letzte Zahlungen"
     }
   },
   "formats": {
@@ -299,5 +448,79 @@
       "failed": "Die Lieferung ist fehlgeschlagen. Unser Team wurde benachrichtigt.",
       "refunded": "Erstattet"
     }
+  },
+  "sale": {
+    "ends_in": "Endet in {{ time }}",
+    "ends_in_days": "Endet in {{ days }} T. {{ hours }} Std.",
+    "ended": "Aktion beendet",
+    "off": "{{ amount }} Rabatt",
+    "shop_now": "Zur Aktion"
+  },
+  "community": {
+    "anonymous": "Anonym",
+    "goal_reached": "Ziel erreicht!",
+    "goal_monthly": "Monatsziel",
+    "goal_progress": "{{ progress }} von {{ target }}",
+    "goal_percent": "{{ percent }} % erreicht",
+    "goal_ends": "Endet am",
+    "goals_empty": "Derzeit gibt es keine aktiven Ziele.",
+    "donators_empty": "Noch keine Top-Unterstützer.",
+    "payments_empty": "Noch keine Zahlungen.",
+    "just_now": "gerade eben",
+    "minutes_ago": "vor {{ count }} Min.",
+    "hours_ago": "vor {{ count }} Std.",
+    "days_ago": "vor {{ count }} T."
+  },
+  "support": {
+    "title": "Support",
+    "lead": "Deine Support-Tickets in diesem Shop.",
+    "new": "Neues Ticket",
+    "login": "Melde dich an, um deine Support-Tickets zu sehen.",
+    "empty": "Du hast noch kein Support-Ticket eröffnet.",
+    "new_title": "Support-Ticket eröffnen",
+    "no_categories": "Support-Tickets sind in diesem Shop noch nicht verfügbar.",
+    "subject": "Betreff",
+    "category": "Kategorie",
+    "message": "Nachricht",
+    "attachments": "Anhänge",
+    "attachments_hint": "PNG, JPG, WEBP oder PDF, je bis 10 MB, höchstens 5 Dateien.",
+    "create_submit": "Ticket senden",
+    "reply_title": "Antworten",
+    "reply_submit": "Antwort senden",
+    "close": "Ticket schließen",
+    "reopen": "Ticket wieder öffnen",
+    "closed_note": "Dieses Ticket ist geschlossen. Öffne es erneut, wenn du noch Hilfe brauchst.",
+    "system": "Automatische Antwort",
+    "you": "Du",
+    "not_found": "Dieses Ticket wurde nicht gefunden.",
+    "status": {
+      "open": "Offen",
+      "replied": "Beantwortet",
+      "in_progress": "In Bearbeitung",
+      "closed": "Geschlossen"
+    },
+    "errors": {
+      "file_type": "Nur PNG-, JPG-, WEBP- und PDF-Dateien können angehängt werden.",
+      "file_size": "Jede Datei darf höchstens 10 MB groß sein.",
+      "too_many": "Du kannst höchstens 5 Dateien anhängen.",
+      "upload_failed": "Eine Datei konnte nicht hochgeladen werden. Versuche es erneut."
+    }
+  },
+  "applications": {
+    "title": "Bewerbungen",
+    "lead": "Bewirb dich für das Team. Wähle ein Formular, um zu starten.",
+    "apply": "Bewerben",
+    "empty": "Derzeit gibt es keine offenen Bewerbungen.",
+    "mine": "Deine Bewerbungen",
+    "team_note": "Hinweis vom Team",
+    "status": {
+      "pending": "Ausstehend",
+      "approved": "Angenommen",
+      "rejected": "Abgelehnt"
+    },
+    "login": "Melde dich an, um dich zu bewerben",
+    "submit": "Bewerbung senden",
+    "sent": "Deine Bewerbung wurde gesendet.",
+    "not_found": "Dieses Bewerbungsformular wurde nicht gefunden."
   }
 }

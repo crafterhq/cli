@@ -1,0 +1,16 @@
+{%- comment -%}
+  Drop table of a random-reward product (TASK-928): every reward with its probability. Random-reward products (crates)
+  are sold by card and with store credits (#994). Renders nothing for products without odds.
+  Usage: {% render 'product-odds', product: product %}
+{%- endcomment -%}
+{%- if product.odds.size > 0 -%}
+  <section class="product-odds" aria-labelledby="odds-{{ product.id }}">
+    <h3 id="odds-{{ product.id }}" class="product-odds__title">{{ 'product.odds.title' | t }}</h3>
+    <ul class="product-odds__list">
+      {%- for odd in product.odds -%}
+        <li class="product-odds__row"><span>{{ odd.name | escape }}</span><span>{{ odd.probability }}%</span></li>
+      {%- endfor -%}
+    </ul>
+    <p class="muted product-odds__note">{{ 'product.odds.note' | t }}</p>
+  </section>
+{%- endif -%}

@@ -1,0 +1,68 @@
+{%- comment -%}
+  Promo ticker under the banner. Items come from the section blocks; while the section has no blocks the global "header.promo_texts" setting is used.
+{%- endcomment -%}
+{% unless template == 'auth' or template contains 'auth/' or template == 'errors/maintenance' %}
+      {%- assign promo_count = settings.header.promo_texts.size -%}
+      {%- if section.blocks.size > 0 -%}{%- assign promo_count = section.blocks.size -%}{%- endif -%}
+      {% if promo_count > 0 %}
+        <div class="w-full bg-white border-b border-gray-100 shadow-sm relative z-20 overflow-hidden flex text-sm font-bold py-3">
+          <div class="flex whitespace-nowrap animate-[marquee_40s_linear_infinite] hover:[animation-play-state:paused] items-center">
+            {% assign loop_count = '1,2,3,4,5,6,7,8' | split: ',' %}
+            {% for i in loop_count %}
+              {% for promo_i in (1..promo_count) %}
+                {% if section.blocks.size > 0 %}
+                  {% assign promo_block = section.blocks[forloop.index0] %}
+                  {% assign p_text = promo_block.settings.text %}
+                  {% assign p_bg = nil %}
+                  {% if promo_block.settings.bg_color != blank %}{% assign p_bg = promo_block.settings.bg_color %}{% endif %}
+                  {% assign p_color = nil %}
+                  {% if promo_block.settings.text_color != blank %}{% assign p_color = promo_block.settings.text_color %}{% endif %}
+                  {% assign p_attrs = promo_block.crafter_attributes %}
+                {% else %}
+                  {% assign promo = settings.header.promo_texts[forloop.index0] %}
+                  {% assign p_text = promo.text %}
+                  {% assign p_bg = promo.bg_color %}
+                  {% assign p_color = promo.text_color %}
+                {% endif %}
+                <div
+                  class="inline-flex items-center gap-2 px-8 py-2 mx-4 rounded-xl shadow-sm border border-black/5"
+                  style="
+                    {% if p_bg %}background-color: {{ p_bg }};{% else %}background-color: #ffffff;{% endif %}
+                    {% if p_color %}color: {{ p_color }};{% else %}color: #1f2937;{% endif %}
+                  "
+                  {{ p_attrs }}
+                >
+                  <span
+                    class="w-2 h-2 rounded-full animate-pulse"
+                    style="background-color: {% if p_color %}{{ p_color }}{% else %}var(--color-primary){% endif %};"
+                  ></span>
+                  {{ p_text }}
+                </div>
+              {% endfor %}
+            {% endfor %}
+          </div>
+        </div>
+      {% endif %}
+    {% endunless %}
+
+{% schema %}
+{
+  "name": "Promo ticker",
+  "class": "ldq-contents",
+  "settings": [
+    { "type": "paragraph", "content": "Add Promo blocks to edit the ticker here. With no blocks, the global Header promo texts setting is used." }
+  ],
+  "blocks": [
+    {
+      "type": "promo",
+      "name": "Promo",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Text" },
+        { "type": "color", "id": "bg_color", "label": "Background color" },
+        { "type": "color", "id": "text_color", "label": "Text color" }
+      ]
+    }
+  ],
+  "max_blocks": 12
+}
+{% endschema %}

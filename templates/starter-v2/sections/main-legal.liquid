@@ -1,0 +1,67 @@
+{%- comment -%}
+  Policies (#842). /legal lists the store's published policies (Settings > Policies) and, while Crafter is the seller,
+  Crafter's own platform documents as a separate group. /legal/<type-or-slug> shows one policy: `policy` is the
+  published version (Markdown body, printed with the `markdown` filter). The old keys (rules, privacy_policy,
+  terms_of_service) still resolve; if a store has no policy for one, the old Lexical document (`legalDocs`) is shown.
+  A page that does not exist shows a short note, never an error.
+{%- endcomment -%}
+{%- liquid
+  assign path_parts = request.path | split: '/'
+  assign last_part = path_parts | last
+  assign is_index = false
+  if last_part == 'legal'
+    assign is_index = true
+  endif
+  assign legacy_key = ''
+  if last_part == 'rules'
+    assign legacy_key = 'rules'
+  elsif last_part == 'privacy_policy'
+    assign legacy_key = 'privacy_policy'
+  elsif last_part == 'terms_of_service'
+    assign legacy_key = 'terms_of_service'
+  endif
+-%}
+<div class="section">
+  <div class="container container--narrow">
+    {%- if is_index -%}
+      <h1>{{ 'legal.index_title' | t }}</h1>
+      {%- if policies.items.size > 0 -%}
+        <ul class="legal-list">
+          {%- for item in policies.items -%}
+            <li><a href="{{ item.url }}">{{ item.title }}</a></li>
+          {%- endfor -%}
+        </ul>
+      {%- elsif policies.platform.size == 0 -%}
+        <p class="empty">{{ 'legal.empty' | t }}</p>
+      {%- endif -%}
+      {%- if policies.platform.size > 0 -%}
+        <h2>{{ 'legal.platform_heading' | t }}</h2>
+        <ul class="legal-list">
+          {%- for doc in policies.platform -%}
+            <li><a href="{{ doc.url }}" rel="noopener" target="_blank">{{ doc.title }}</a></li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    {%- elsif policy != blank -%}
+      <h1>{{ policy.title }}</h1>
+      <div class="rte">{{ policy.body | markdown }}</div>
+      <p class="muted"><small>{{ 'legal.version' | t: version: policy.version }}</small></p>
+      <p><a href="{{ policies.url }}">{{ 'legal.back_to_index' | t }}</a></p>
+    {%- elsif legacy_key != blank and legalDocs[legacy_key] != blank -%}
+      <h1>{{ legacy_key | prepend: 'legal.' | t }}</h1>
+      <div class="rte">{{ legalDocs[legacy_key] | lexical_html }}</div>
+    {%- else -%}
+      <h1>{{ 'legal.index_title' | t }}</h1>
+      <p class="empty">{{ 'legal.empty' | t }}</p>
+      <p><a href="{{ policies.url }}">{{ 'legal.back_to_index' | t }}</a></p>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main-legal.name",
+  "limit": 1,
+  "settings": []
+}
+{% endschema %}

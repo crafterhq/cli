@@ -1,0 +1,54 @@
+{% if category_products and category_products.size > 0 %}
+  <div class="ax-section__head" style="margin-top:2.75rem;">
+    <div>
+      <div class="ax-kicker">{{ section.settings.kicker | default: 'Mağaza' }}</div>
+      <h2 class="ax-title">{{ section.settings.title | default: 'Öne çıkan ürünler' }}</h2>
+    </div>
+    <a href="/store" class="ax-link">Mağazaya git <i class="fa-solid fa-arrow-right"></i></a>
+  </div>
+  <div class="ax-products">
+    {% for product in category_products limit: section.settings.product_count | default: 4 %}
+      <a href="/store/{{ product.serverSlug }}/{{ product.categorySlug }}/{{ product.slug }}" class="ax-panel ax-product">
+        <div class="ax-product__art">
+          {% if product.images and product.images.size > 0 %}
+            <img src="{{ product.images[0] }}" alt="{{ product.name }}" loading="lazy">
+          {% elsif product.image != blank %}
+            <img src="{{ product.image }}" alt="{{ product.name }}" loading="lazy">
+          {% else %}
+            <i class="fa-solid fa-cube text-4xl" style="color:var(--muted);"></i>
+          {% endif %}
+        </div>
+        <div>
+          <div class="ax-product__name">{{ product.name }}</div>
+          {% render 'credits-only-badge', product: product %}
+          <div class="ax-product__price" style="margin-top:0.3rem;">
+            {% if product.discountValue and product.discountValue > 0 %}
+              <span style="opacity:.45;text-decoration:line-through;font-size:.85rem;margin-right:.35rem;">₺{{ product.price }}</span>
+              {% if product.discountType == 'percentage' %}
+                ₺{{ product.price | times: product.discountValue | divided_by: 100 | minus: product.price | abs }}
+              {% else %}
+                ₺{{ product.price | minus: product.discountValue }}
+              {% endif %}
+            {% else %}
+              ₺{{ product.price }}
+            {% endif %}
+          </div>
+        </div>
+      </a>
+    {% endfor %}
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Öne çıkan ürünler",
+  "class": "ax-shell ax-seg",
+  "settings": [
+    { "type": "paragraph", "content": "Ürünler, genel ayarlardaki 'Ana sayfa öne çıkan kategori'den gelir." },
+    { "type": "text", "id": "kicker", "label": "Üst etiket" },
+    { "type": "text", "id": "title", "label": "Başlık" },
+    { "type": "number", "id": "product_count", "label": "Ürün sayısı" }
+  ],
+  "presets": [{ "name": "Öne çıkan ürünler" }]
+}
+{% endschema %}

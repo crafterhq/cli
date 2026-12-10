@@ -1,0 +1,57 @@
+{%- comment -%}
+  Store-wide sale banner with a countdown (#692). The storefront knows the active sales only at request time, so the
+  banner is filled by assets/theme.js from /api/storefront/v1/sales/active: the sale that ends first (a whole-store sale
+  first when the "Whole store sales only" setting is on). Nothing is shown when no sale is active. Prices themselves are
+  computed by the server (product.salePrice, cart, checkout).
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+<div class="sale-banner" data-sale-banner{% if s.store_wide_only %} data-store-wide-only{% endif %} hidden>
+  <div class="container sale-banner__inner">
+    <p class="sale-banner__title">
+      {%- if s.heading != blank -%}<span>{{ s.heading }}</span> {% endif -%}
+      <strong data-sale-name></strong>
+      {%- if s.show_discount -%} <span class="badge badge--accent" data-sale-discount></span>{%- endif -%}
+    </p>
+    <p class="sale-banner__countdown" data-countdown aria-live="off"></p>
+    {%- if s.link != blank -%}
+      <a class="button button--secondary button--sm" href="{{ s.link }}">{{ 'sale.shop_now' | t }}</a>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.sale-countdown.name",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.sale-countdown.settings.heading.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_discount",
+      "label": "t:sections.sale-countdown.settings.show_discount.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "store_wide_only",
+      "label": "t:sections.sale-countdown.settings.store_wide_only.label",
+      "info": "t:sections.sale-countdown.settings.store_wide_only.info",
+      "default": false
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "t:sections.sale-countdown.settings.link.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.sale-countdown.presets.preset_1.name"
+    }
+  ]
+}
+{% endschema %}

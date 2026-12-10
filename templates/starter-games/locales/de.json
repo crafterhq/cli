@@ -56,12 +56,24 @@
       "connect": "Microsoft-Konto verbinden",
       "connect_hint": "Dein Benutzername auf der Seite muss deinem Minecraft-Namen entsprechen.",
       "unlink": "Trennen"
+    },
+    "server_status": {
+      "online": "Online",
+      "offline": "Offline",
+      "stale": "Zuletzt bekannter Status",
+      "checking": "Status wird geprüft…",
+      "players": "Spieler",
+      "map": "Karte",
+      "version": "Version",
+      "join": "Beitreten",
+      "copy_address": "Adresse kopieren",
+      "offline_hint": "Dieser Server ist gerade offline."
     }
   },
   "content": {
     "games": {
       "hero_heading": "Dein Server, deine Community",
-      "hero_subheading": "Ränge, Kosmetik und Kisten landen im Spiel, sobald du bezahlt hast.",
+      "hero_subheading": "Ränge, Kosmetik und Vorteile landen im Spiel, sobald du bezahlt hast.",
       "vote_button": "Stimm für uns ab",
       "servers_heading": "Unsere Server",
       "ranks_heading": "Ränge",
@@ -82,7 +94,8 @@
       "open_chest": "Meine Truhe öffnen",
       "vote": "Abstimmen",
       "punishments": "Strafen",
-      "chest": "Truhe"
+      "chest": "Truhe",
+      "server_status_heading": "Serverstatus"
     }
   }
 }
